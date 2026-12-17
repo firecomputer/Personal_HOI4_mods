@@ -10,6 +10,12 @@
 @OP_MOD_EFFICIENCY = 0.05
 @OP_MOD_CONSTRUCTION = 0.05
 @OP_MOD_CONSUMER = 0.03
+# Manpower restriction (conscription_factor)
+@OP_MP_MINOR_PEACE = -0.9
+@OP_MP_MINOR_WAR = -0.5
+@OP_MP_MAJOR_BASE = -0.25
+@OP_MP_MAJOR_STEP = 0.02
+@OP_MP_MAJOR_MAX_STEPS = 5
 
 # Country scope. Sets op_core_pop_m, op_total_pop_m
 op_calc_population = {
@@ -174,28 +180,74 @@ op_remove_country_gdp = {
 	}
 }
 
-# Country scope. Minor peacetime disarmament (conscription -90%)
-op_update_disarmament = {
+# Country scope. Manpower restriction (conscription_factor via dynamic modifier op_manpower_restriction)
+#   Waived (op_waive_disarmament decision, player only): 0
+#   Minor: peace -90%, war -50%
+#   Major: -25%, each full year at war +2% (max 5 steps -> -15%). Counter resets when at peace.
+
+# Country scope. Monthly war-time counter (call once per month only)
+op_tick_war_months = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { op_war_months = 1 }
+		if = {
+			limit = { check_variable = { op_war_months > 11 } }
+			set_variable = { op_war_months = 0 }
+			add_to_variable = { op_war_years = 1 }
+			clamp_variable = { var = op_war_years min = 0 max = @OP_MP_MAJOR_MAX_STEPS }
+		}
+	}
+	else = {
+		set_variable = { op_war_months = 0 }
+		set_variable = { op_war_years = 0 }
+	}
+}
+
+# Country scope. Recalculate penalty (safe to call any time)
+op_update_manpower_restriction = {
+	if = {
+		limit = { has_country_flag = op_disarm_waived }
+		set_variable = { op_mp_penalty = 0 }
+	}
+	else_if = {
+		limit = { is_major = no }
+		if = {
+			limit = { has_war = yes }
+			set_variable = { op_mp_penalty = @OP_MP_MINOR_WAR }
+		}
+		else = {
+			set_variable = { op_mp_penalty = @OP_MP_MINOR_PEACE }
+		}
+	}
+	else = {
+		set_variable = { op_mp_penalty = 0 }
+		if = {
+			limit = { has_war = yes }
+			set_variable = { op_mp_penalty = op_war_years }
+			multiply_variable = { op_mp_penalty = @OP_MP_MAJOR_STEP }
+		}
+		add_to_variable = { op_mp_penalty = @OP_MP_MAJOR_BASE }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = op_manpower_restriction } } }
+		add_dynamic_modifier = { modifier = op_manpower_restriction }
+	}
+	# Human players only: conscription_factor +50%
 	if = {
 		limit = {
-			is_major = no
-			has_war = no
-			NOT = { has_country_flag = op_disarm_waived }
-			NOT = { has_idea = op_minor_disarmament }
+			is_ai = no
+			NOT = { has_idea = op_player_conscription }
 		}
-		add_ideas = op_minor_disarmament
+		add_ideas = op_player_conscription
 	}
 	else_if = {
 		limit = {
-			has_idea = op_minor_disarmament
-			OR = {
-				is_major = yes
-				has_war = yes
-				has_country_flag = op_disarm_waived
-			}
+			is_ai = yes
+			has_idea = op_player_conscription
 		}
-		remove_ideas = op_minor_disarmament
+		remove_ideas = op_player_conscription
 	}
+	force_update_dynamic_modifier = yes
 }
 
 # Country scope. Global industrial constraints + South American underdevelopment
@@ -217,21 +269,6 @@ op_update_production_nerfs = {
 			NOT = { capital_scope = { is_on_continent = south_america } }
 		}
 		remove_ideas = op_south_american_underdevelopment
-	}
-	# Human players only: restore v1.3 production level
-	if = {
-		limit = {
-			is_ai = no
-			NOT = { has_idea = op_player_industrial_support }
-		}
-		add_ideas = op_player_industrial_support
-	}
-	else_if = {
-		limit = {
-			is_ai = yes
-			has_idea = op_player_industrial_support
-		}
-		remove_ideas = op_player_industrial_support
 	}
 }
 

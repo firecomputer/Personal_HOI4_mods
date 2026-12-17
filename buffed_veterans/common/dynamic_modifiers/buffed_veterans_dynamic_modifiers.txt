@@ -7,6 +7,7 @@ buffed_veterans_player_modifier = {
 
 	max_training = 5.0
 	minimum_training_level = -0.95
+  training_time_army_factor = -0.50
 	experience_gain_army_unit_factor = 5.0
 	experience_loss_factor = -0.35
 
@@ -14,4 +15,152 @@ buffed_veterans_player_modifier = {
 	attrition = -0.15
 	out_of_supply_factor = -0.5
 	casualty_trickleback = 0.25
+}
+
+# ---------------------------------------------------------------------------
+# Staged progression (player only). Swapped in/out by buffed_veterans_update_stages.
+#   1936      : penalty full
+#   1937.1.1  : penalty half
+#   1938.1.1  : penalty removed
+#   1940.1.1  : industry base
+#   1941.1.1  : army base
+#   1942.1.1  : air base
+#   1943.1.1  : navy base
+#   1944.1.1  : all four upgraded to final (final / base = 2.0x ~ 3.0x)
+# ---------------------------------------------------------------------------
+
+buffed_veterans_penalty_full = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_economic_crisis
+
+	industrial_capacity_factory = -0.40
+	production_factory_max_efficiency_factor = -0.04
+}
+
+buffed_veterans_penalty_half = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_economic_crisis
+
+	industrial_capacity_factory = -0.20
+	production_factory_max_efficiency_factor = -0.02
+}
+
+# --- Industry (1940) -------------------------------------------------------
+
+buffed_veterans_industry_base = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_production_bonus
+
+	production_factory_efficiency_gain_factor = 0.10
+	production_factory_start_efficiency_factor = 0.05
+	line_change_production_efficiency_factor = 0.08
+	production_lack_of_resource_penalty_factor = -0.10
+	industry_repair_factor = 0.10
+	equipment_conversion_speed = 0.10
+}
+
+buffed_veterans_industry_final = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_production_bonus
+
+	production_factory_efficiency_gain_factor = 0.25
+	production_factory_start_efficiency_factor = 0.15
+	line_change_production_efficiency_factor = 0.20
+	production_lack_of_resource_penalty_factor = -0.25
+	industry_repair_factor = 0.25
+	equipment_conversion_speed = 0.25
+}
+
+# --- Army (1941) -----------------------------------------------------------
+
+buffed_veterans_army_base = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_cult_of_heroism_army_spirit
+
+	land_reinforce_rate = 0.02
+	army_morale_factor = 0.05
+	org_loss_when_moving = -0.05
+	winter_attrition_factor = -0.08
+	command_power_gain_mult = 0.10
+	experience_gain_army = 0.05
+	army_leader_start_level = 1
+}
+
+buffed_veterans_army_final = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_cult_of_heroism_army_spirit
+
+	land_reinforce_rate = 0.05
+	army_morale_factor = 0.15
+	org_loss_when_moving = -0.15
+	winter_attrition_factor = -0.20
+	command_power_gain_mult = 0.25
+	experience_gain_army = 0.15
+	army_leader_start_level = 2
+}
+
+# --- Air (1942) ------------------------------------------------------------
+
+buffed_veterans_air_base = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_air_bonus
+
+	air_training_xp_gain_factor = 0.08
+	air_mission_xp_gain_factor = 0.05
+	air_wing_xp_loss_when_killed_factor = -0.10
+	air_ace_generation_chance_factor = 0.10
+	air_accidents_factor = -0.10
+	air_weather_penalty = -0.05
+	air_night_penalty = -0.05
+	air_fuel_consumption_factor = -0.05
+	experience_gain_air = 0.04
+}
+
+buffed_veterans_air_final = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_air_bonus
+
+	air_training_xp_gain_factor = 0.20
+	air_mission_xp_gain_factor = 0.15
+	air_wing_xp_loss_when_killed_factor = -0.25
+	air_ace_generation_chance_factor = 0.25
+	air_accidents_factor = -0.30
+	air_weather_penalty = -0.15
+	air_night_penalty = -0.15
+	air_fuel_consumption_factor = -0.15
+	experience_gain_air = 0.10
+}
+
+# --- Navy (1943) -----------------------------------------------------------
+
+buffed_veterans_navy_base = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_navy_bonus
+
+	experience_gain_navy_unit_factor = 0.10
+	experience_gain_navy = 0.04
+	naval_accidents_chance = -0.10
+	repair_speed_factor = 0.10
+	refit_speed = 0.08
+	naval_critical_effect_factor = -0.08
+	naval_retreat_speed = 0.05
+	navy_fuel_consumption_factor = -0.05
+	navy_max_range_factor = 0.05
+	naval_mine_hit_chance = -0.10
+}
+
+buffed_veterans_navy_final = {
+	enable = { buffed_veterans_is_player_country = yes }
+	icon = GFX_idea_generic_navy_bonus
+
+	experience_gain_navy_unit_factor = 0.25
+	experience_gain_navy = 0.10
+	naval_accidents_chance = -0.25
+	repair_speed_factor = 0.25
+	refit_speed = 0.20
+	naval_critical_effect_factor = -0.20
+	naval_retreat_speed = 0.15
+	navy_fuel_consumption_factor = -0.15
+	navy_max_range_factor = 0.15
+	naval_mine_hit_chance = -0.25
 }

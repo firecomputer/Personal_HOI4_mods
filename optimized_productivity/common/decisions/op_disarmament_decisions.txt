@@ -6,7 +6,7 @@ op_disarmament_category = {
 
 		visible = {
 			is_ai = no
-			has_idea = op_minor_disarmament
+			NOT = { has_country_flag = op_disarm_waived }
 		}
 
 		available = {
@@ -15,7 +15,7 @@ op_disarmament_category = {
 
 		complete_effect = {
 			set_country_flag = op_disarm_waived
-			remove_ideas = op_minor_disarmament
+			op_update_manpower_restriction = yes
 		}
 
 		ai_will_do = {

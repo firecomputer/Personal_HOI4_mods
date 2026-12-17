@@ -5,6 +5,20 @@ on_actions = {
 			every_country = {
 				add_dynamic_modifier = { modifier = buffed_veterans_player_modifier }
 			}
+			every_country = {
+				limit = { buffed_veterans_is_player_country = yes }
+				buffed_veterans_update_stages = yes
+			}
+		}
+	}
+
+	# Staged penalty/buff: checked daily so each event fires on its exact date.
+	on_daily = {
+		effect = {
+			if = {
+				limit = { buffed_veterans_is_player_country = yes }
+				buffed_veterans_update_stages = yes
+			}
 		}
 	}
 

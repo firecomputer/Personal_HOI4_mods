@@ -1,0 +1,124 @@
+add_namespace = buffed_veterans
+
+# Modifiers are applied by buffed_veterans_update_stages before the event fires.
+# Options only show them via effect_tooltip.
+
+# 1937: penalty halved
+country_event = {
+	id = buffed_veterans.1
+	title = buffed_veterans.1.t
+	desc = buffed_veterans.1.d
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_veterans.1.a
+		effect_tooltip = {
+			remove_dynamic_modifier = { modifier = buffed_veterans_penalty_full }
+			add_dynamic_modifier = { modifier = buffed_veterans_penalty_half }
+		}
+	}
+}
+
+# 1938: penalty removed
+country_event = {
+	id = buffed_veterans.2
+	title = buffed_veterans.2.t
+	desc = buffed_veterans.2.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_veterans.2.a
+		effect_tooltip = {
+			remove_dynamic_modifier = { modifier = buffed_veterans_penalty_half }
+		}
+	}
+}
+
+# 1940: industry
+country_event = {
+	id = buffed_veterans.3
+	title = buffed_veterans.3.t
+	desc = buffed_veterans.3.d
+	picture = GFX_report_event_france_tank_production
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_veterans.3.a
+		effect_tooltip = {
+			add_dynamic_modifier = { modifier = buffed_veterans_industry_base }
+		}
+	}
+}
+
+# 1941: army
+country_event = {
+	id = buffed_veterans.4
+	title = buffed_veterans.4.t
+	desc = buffed_veterans.4.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_veterans.4.a
+		effect_tooltip = {
+			add_dynamic_modifier = { modifier = buffed_veterans_army_base }
+		}
+	}
+}
+
+# 1942: air
+country_event = {
+	id = buffed_veterans.5
+	title = buffed_veterans.5.t
+	desc = buffed_veterans.5.d
+	picture = GFX_report_event_fighters
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_veterans.5.a
+		effect_tooltip = {
+			add_dynamic_modifier = { modifier = buffed_veterans_air_base }
+		}
+	}
+}
+
+# 1943: navy
+country_event = {
+	id = buffed_veterans.6
+	title = buffed_veterans.6.t
+	desc = buffed_veterans.6.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_veterans.6.a
+		effect_tooltip = {
+			add_dynamic_modifier = { modifier = buffed_veterans_navy_base }
+		}
+	}
+}
+
+# 1944: all final
+country_event = {
+	id = buffed_veterans.7
+	title = buffed_veterans.7.t
+	desc = buffed_veterans.7.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_veterans.7.a
+		effect_tooltip = {
+			remove_dynamic_modifier = { modifier = buffed_veterans_industry_base }
+			remove_dynamic_modifier = { modifier = buffed_veterans_army_base }
+			remove_dynamic_modifier = { modifier = buffed_veterans_air_base }
+			remove_dynamic_modifier = { modifier = buffed_veterans_navy_base }
+			add_dynamic_modifier = { modifier = buffed_veterans_industry_final }
+			add_dynamic_modifier = { modifier = buffed_veterans_army_final }
+			add_dynamic_modifier = { modifier = buffed_veterans_air_final }
+			add_dynamic_modifier = { modifier = buffed_veterans_navy_final }
+		}
+	}
+}

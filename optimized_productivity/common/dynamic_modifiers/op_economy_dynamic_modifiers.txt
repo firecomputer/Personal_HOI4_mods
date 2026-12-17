@@ -15,3 +15,10 @@ op_south_american_land = {
 
 	local_building_slots_factor = -0.5
 }
+
+# Country scope. Manpower restriction, value set by op_update_manpower_restriction
+op_manpower_restriction = {
+	icon = GFX_idea_disarmed_nation
+
+	conscription_factor = op_mp_penalty
+}

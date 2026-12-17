@@ -1,0 +1,120 @@
+# Country scope. Advances the staged penalty/buff by date.
+# First run on a country (new game, bookmark after 1936, old save, tag switch)
+# catches up silently; every later step fires its event.
+buffed_veterans_update_stages = {
+	if = {
+		limit = { NOT = { has_country_flag = buffed_veterans_initialized } }
+		set_country_flag = buffed_veterans_initialized
+		set_country_flag = buffed_veterans_silent
+		add_dynamic_modifier = { modifier = buffed_veterans_penalty_full }
+	}
+
+	# 1937: penalty halved
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_veterans_step_1 }
+			NOT = { date < 1937.1.1 }
+		}
+		set_country_flag = buffed_veterans_step_1
+		remove_dynamic_modifier = { modifier = buffed_veterans_penalty_full }
+		add_dynamic_modifier = { modifier = buffed_veterans_penalty_half }
+		if = {
+			limit = { NOT = { has_country_flag = buffed_veterans_silent } }
+			country_event = buffed_veterans.1
+		}
+	}
+
+	# 1938: penalty removed
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_veterans_step_2 }
+			NOT = { date < 1938.1.1 }
+		}
+		set_country_flag = buffed_veterans_step_2
+		remove_dynamic_modifier = { modifier = buffed_veterans_penalty_full }
+		remove_dynamic_modifier = { modifier = buffed_veterans_penalty_half }
+		if = {
+			limit = { NOT = { has_country_flag = buffed_veterans_silent } }
+			country_event = buffed_veterans.2
+		}
+	}
+
+	# 1940: industry
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_veterans_step_3 }
+			NOT = { date < 1940.1.1 }
+		}
+		set_country_flag = buffed_veterans_step_3
+		add_dynamic_modifier = { modifier = buffed_veterans_industry_base }
+		if = {
+			limit = { NOT = { has_country_flag = buffed_veterans_silent } }
+			country_event = buffed_veterans.3
+		}
+	}
+
+	# 1941: army
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_veterans_step_4 }
+			NOT = { date < 1941.1.1 }
+		}
+		set_country_flag = buffed_veterans_step_4
+		add_dynamic_modifier = { modifier = buffed_veterans_army_base }
+		if = {
+			limit = { NOT = { has_country_flag = buffed_veterans_silent } }
+			country_event = buffed_veterans.4
+		}
+	}
+
+	# 1942: air
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_veterans_step_5 }
+			NOT = { date < 1942.1.1 }
+		}
+		set_country_flag = buffed_veterans_step_5
+		add_dynamic_modifier = { modifier = buffed_veterans_air_base }
+		if = {
+			limit = { NOT = { has_country_flag = buffed_veterans_silent } }
+			country_event = buffed_veterans.5
+		}
+	}
+
+	# 1943: navy
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_veterans_step_6 }
+			NOT = { date < 1943.1.1 }
+		}
+		set_country_flag = buffed_veterans_step_6
+		add_dynamic_modifier = { modifier = buffed_veterans_navy_base }
+		if = {
+			limit = { NOT = { has_country_flag = buffed_veterans_silent } }
+			country_event = buffed_veterans.6
+		}
+	}
+
+	# 1944: everything upgraded to final
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_veterans_step_7 }
+			NOT = { date < 1944.1.1 }
+		}
+		set_country_flag = buffed_veterans_step_7
+		remove_dynamic_modifier = { modifier = buffed_veterans_industry_base }
+		remove_dynamic_modifier = { modifier = buffed_veterans_army_base }
+		remove_dynamic_modifier = { modifier = buffed_veterans_air_base }
+		remove_dynamic_modifier = { modifier = buffed_veterans_navy_base }
+		add_dynamic_modifier = { modifier = buffed_veterans_industry_final }
+		add_dynamic_modifier = { modifier = buffed_veterans_army_final }
+		add_dynamic_modifier = { modifier = buffed_veterans_air_final }
+		add_dynamic_modifier = { modifier = buffed_veterans_navy_final }
+		if = {
+			limit = { NOT = { has_country_flag = buffed_veterans_silent } }
+			country_event = buffed_veterans.7
+		}
+	}
+
+	clr_country_flag = buffed_veterans_silent
+}
