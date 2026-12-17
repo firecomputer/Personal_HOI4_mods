@@ -1,0 +1,185 @@
+{
+  "game": "hoi4",
+  "id": "ca0b39c7-c983-4ac1-b97b-266a290c37d7",
+  "name": "Initial playset",
+  "isActive": false,
+  "mods": [
+    {
+      "displayName": "Player-Led Peace Conferences",
+      "enabled": true,
+      "position": 0,
+      "source": "steam",
+      "steamId": "846066944",
+      "gameRegistryId": "mod/ugc_846066944.mod"
+    },
+    {
+      "displayName": "Puppet Invest and Exploit",
+      "enabled": true,
+      "position": 1,
+      "source": "local",
+      "gameRegistryId": "mod/puppet_invest_and_exploit.mod"
+    },
+    {
+      "displayName": "FPS BOOSTER",
+      "enabled": true,
+      "position": 2,
+      "source": "steam",
+      "steamId": "3765424442",
+      "gameRegistryId": "mod/ugc_3765424442.mod"
+    },
+    {
+      "displayName": "Buffed Puppets",
+      "enabled": true,
+      "position": 3,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_puppets.mod"
+    },
+    {
+      "displayName": "Support Companies Do not reduce orgs only for user",
+      "enabled": true,
+      "position": 4,
+      "source": "local",
+      "gameRegistryId": "mod/Buffed_Support_Orgs.mod"
+    },
+    {
+      "displayName": "All-In Strategic Decisions",
+      "enabled": true,
+      "position": 5,
+      "source": "local",
+      "gameRegistryId": "mod/all_in_decisions.mod"
+    },
+    {
+      "displayName": "Commander Growth for User",
+      "enabled": true,
+      "position": 6,
+      "source": "local",
+      "gameRegistryId": "mod/commander_growth.mod"
+    },
+    {
+      "displayName": "buffed armored car",
+      "enabled": true,
+      "position": 7,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_armored_car.mod"
+    },
+    {
+      "displayName": "buffed building slot",
+      "enabled": true,
+      "position": 8,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_slot.mod"
+    },
+    {
+      "displayName": "Opaque Political Map latest version of",
+      "enabled": true,
+      "position": 9,
+      "source": "steam",
+      "steamId": "3612672104",
+      "gameRegistryId": "mod/ugc_3612672104.mod"
+    },
+    {
+      "displayName": "Late-Game Slowdown Fix - No New Docking Rights",
+      "enabled": true,
+      "position": 10,
+      "source": "steam",
+      "steamId": "3777836114",
+      "gameRegistryId": "mod/ugc_3777836114.mod"
+    },
+    {
+      "displayName": "AI Airborne Assaults",
+      "enabled": true,
+      "position": 11,
+      "source": "steam",
+      "steamId": "3785211035",
+      "gameRegistryId": "mod/ugc_3785211035.mod"
+    },
+    {
+      "displayName": "분단 한국 1936",
+      "enabled": true,
+      "position": 12,
+      "source": "local",
+      "gameRegistryId": "mod/korea_mod.mod"
+    },
+    {
+      "displayName": "Buffed Grand Doctrines",
+      "enabled": true,
+      "position": 13,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_grand_doctrines.mod"
+    },
+    {
+      "displayName": "More Special Projects",
+      "enabled": true,
+      "position": 14,
+      "source": "steam",
+      "steamId": "3373299258",
+      "gameRegistryId": "mod/ugc_3373299258.mod"
+    },
+    {
+      "displayName": "More Division Limits - 120 division cap version",
+      "enabled": true,
+      "position": 15,
+      "source": "steam",
+      "steamId": "2324578959",
+      "gameRegistryId": "mod/ugc_2324578959.mod"
+    },
+    {
+      "displayName": "buffed_research",
+      "enabled": true,
+      "position": 16,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_research.mod"
+    },
+    {
+      "displayName": "Cheap Doctrines for User",
+      "enabled": true,
+      "position": 17,
+      "source": "local",
+      "gameRegistryId": "mod/cheap_doctrines.mod"
+    },
+    {
+      "displayName": "More Special Projects Korean",
+      "enabled": true,
+      "position": 18,
+      "source": "local",
+      "gameRegistryId": "mod/More_Special_Projects_Korean.mod"
+    },
+    {
+      "displayName": "Buffed AI",
+      "enabled": true,
+      "position": 19,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_ai.mod"
+    },
+    {
+      "displayName": "Basic Economy Decisions",
+      "enabled": true,
+      "position": 20,
+      "source": "local",
+      "gameRegistryId": "mod/basic_economy_decisions.mod"
+    },
+    {
+      "displayName": "Automatic Construction Assistant",
+      "enabled": true,
+      "position": 21,
+      "source": "steam",
+      "steamId": "3789876653",
+      "gameRegistryId": "mod/ugc_3789876653.mod"
+    },
+    {
+      "displayName": "More Division Icons [Updated]",
+      "enabled": true,
+      "position": 22,
+      "source": "steam",
+      "steamId": "3124469902",
+      "gameRegistryId": "mod/ugc_3124469902.mod"
+    },
+    {
+      "displayName": "ACA Mixed Build (Buffed Slot)",
+      "enabled": true,
+      "position": 23,
+      "source": "local",
+      "gameRegistryId": "mod/aca_buffed_slot_compat.mod"
+    }
+  ]
+}

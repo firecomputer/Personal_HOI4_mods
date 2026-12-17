@@ -1,0 +1,88 @@
+{
+  "game": "hoi4",
+  "id": "1246185e-3d4b-44dd-b2fa-40cf1c523668",
+  "name": "DIPLO",
+  "isActive": false,
+  "mods": [
+    {
+      "displayName": "Immersive Diplomacy",
+      "enabled": true,
+      "position": 0,
+      "source": "local",
+      "gameRegistryId": "mod/immersive_diplomacy.mod"
+    },
+    {
+      "displayName": "Vanilla Korea",
+      "enabled": true,
+      "position": 1,
+      "source": "local",
+      "gameRegistryId": "mod/Vanilla Korea.mod"
+    },
+    {
+      "displayName": "FPS BOOSTER",
+      "enabled": true,
+      "position": 2,
+      "source": "steam",
+      "steamId": "3765424442",
+      "gameRegistryId": "mod/ugc_3765424442.mod"
+    },
+    {
+      "displayName": "Late-Game Slowdown Fix - No New Docking Rights",
+      "enabled": true,
+      "position": 3,
+      "source": "steam",
+      "steamId": "3777836114",
+      "gameRegistryId": "mod/ugc_3777836114.mod"
+    },
+    {
+      "displayName": "AI Airborne Assaults",
+      "enabled": true,
+      "position": 4,
+      "source": "steam",
+      "steamId": "3785211035",
+      "gameRegistryId": "mod/ugc_3785211035.mod"
+    },
+    {
+      "displayName": "Buffed PRC and Japan",
+      "enabled": true,
+      "position": 5,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_prc_japan.mod"
+    },
+    {
+      "displayName": "Friendly Stalin",
+      "enabled": true,
+      "position": 6,
+      "source": "local",
+      "gameRegistryId": "mod/friendly_stalin.mod"
+    },
+    {
+      "displayName": "Buffed Grand Doctrines",
+      "enabled": true,
+      "position": 7,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_grand_doctrines.mod"
+    },
+    {
+      "displayName": "Realistic Army Experience Use",
+      "enabled": true,
+      "position": 8,
+      "source": "local",
+      "gameRegistryId": "mod/realistic_army_experience_use.mod"
+    },
+    {
+      "displayName": "Buffed Soviet Republics",
+      "enabled": true,
+      "position": 9,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_soviet_republics.mod"
+    },
+    {
+      "displayName": "국가 강화 모드 (로컬)",
+      "enabled": true,
+      "position": 10,
+      "source": "local",
+      "gameRegistryId": "mod/국가 강화 모드.mod"
+    }
+  ]
+}

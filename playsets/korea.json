@@ -1,0 +1,23 @@
+{
+  "game": "hoi4",
+  "id": "db5ac26d-59d8-44fc-bf17-6a333fa89b09",
+  "name": "korea",
+  "isActive": false,
+  "mods": [
+    {
+      "displayName": "분단 한국 1936",
+      "enabled": true,
+      "position": 0,
+      "source": "local",
+      "gameRegistryId": "mod/korea_mod.mod"
+    },
+    {
+      "displayName": "TNO GFX for Vanilla",
+      "enabled": true,
+      "position": 1,
+      "source": "steam",
+      "steamId": "2327113118",
+      "gameRegistryId": "mod/ugc_2327113118.mod"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "game": "hoi4",
+  "id": "01d54ea5-995b-464e-a5f1-01ef2518c688",
+  "name": "korea3",
+  "isActive": false,
+  "mods": [
+    {
+      "displayName": "Vanilla and more Units",
+      "enabled": true,
+      "position": 0,
+      "source": "steam",
+      "steamId": "3793092382",
+      "gameRegistryId": "mod/ugc_3793092382.mod"
+    },
+    {
+      "displayName": "Artillery Designer (+AT/AA)",
+      "enabled": true,
+      "position": 1,
+      "source": "steam",
+      "steamId": "3783427912",
+      "gameRegistryId": "mod/ugc_3783427912.mod"
+    },
+    {
+      "displayName": "Units and Artillery Designer Korean",
+      "enabled": true,
+      "position": 2,
+      "source": "local",
+      "gameRegistryId": "mod/Units_Artillery_Designer_Korean.mod"
+    },
+    {
+      "displayName": "More Division Icons [Updated]",
+      "enabled": true,
+      "position": 3,
+      "source": "steam",
+      "steamId": "3124469902",
+      "gameRegistryId": "mod/ugc_3124469902.mod"
+    },
+    {
+      "displayName": "Buffed Grand Doctrines",
+      "enabled": true,
+      "position": 4,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_grand_doctrines.mod"
+    },
+    {
+      "displayName": "buffed armored car",
+      "enabled": true,
+      "position": 5,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_armored_car.mod"
+    },
+    {
+      "displayName": "AI Airborne Assaults",
+      "enabled": true,
+      "position": 6,
+      "source": "steam",
+      "steamId": "3785211035",
+      "gameRegistryId": "mod/ugc_3785211035.mod"
+    },
+    {
+      "displayName": "Realistic Army Experience Use",
+      "enabled": true,
+      "position": 7,
+      "source": "local",
+      "gameRegistryId": "mod/realistic_army_experience_use.mod"
+    },
+    {
+      "displayName": "Puppet Invest and Exploit",
+      "enabled": true,
+      "position": 8,
+      "source": "local",
+      "gameRegistryId": "mod/puppet_invest_and_exploit.mod"
+    },
+    {
+      "displayName": "Universal Colored Puppets",
+      "enabled": true,
+      "position": 9,
+      "source": "local",
+      "gameRegistryId": "mod/Universal Colored Puppets.mod"
+    },
+    {
+      "displayName": "Buffed Puppets",
+      "enabled": true,
+      "position": 10,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_puppets.mod"
+    },
+    {
+      "displayName": "buffed building slot",
+      "enabled": true,
+      "position": 11,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_slot.mod"
+    },
+    {
+      "displayName": "Player-Led Peace Conferences",
+      "enabled": true,
+      "position": 12,
+      "source": "steam",
+      "steamId": "846066944",
+      "gameRegistryId": "mod/ugc_846066944.mod"
+    },
+    {
+      "displayName": "Late-Game Slowdown Fix - No New Docking Rights",
+      "enabled": true,
+      "position": 13,
+      "source": "steam",
+      "steamId": "3777836114",
+      "gameRegistryId": "mod/ugc_3777836114.mod"
+    },
+    {
+      "displayName": "Opaque Political Map latest version of",
+      "enabled": true,
+      "position": 14,
+      "source": "steam",
+      "steamId": "3612672104",
+      "gameRegistryId": "mod/ugc_3612672104.mod"
+    },
+    {
+      "displayName": "+2 Research Slots",
+      "enabled": true,
+      "position": 15,
+      "source": "steam",
+      "steamId": "1094200653",
+      "gameRegistryId": "mod/ugc_1094200653.mod"
+    },
+    {
+      "displayName": "Automated Research",
+      "enabled": true,
+      "position": 16,
+      "source": "steam",
+      "steamId": "3824039649",
+      "gameRegistryId": "mod/ugc_3824039649.mod"
+    },
+    {
+      "displayName": "Research Queue Korean",
+      "enabled": true,
+      "position": 17,
+      "source": "local",
+      "gameRegistryId": "mod/Research_Queue_Korean.mod"
+    },
+    {
+      "displayName": "Reimu in Korea",
+      "enabled": true,
+      "position": 18,
+      "source": "local",
+      "gameRegistryId": "mod/reimu_in_korea.mod"
+    }
+  ]
+}
