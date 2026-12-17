@@ -1,0 +1,109 @@
+TIK_dont_join_axis = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { is_in_faction_with = GER }
+
+	ai_strategy = {
+		type = alliance
+		id = "GER"
+		value = -500
+	}
+}
+
+TIK_dont_join_comintern = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { is_in_faction_with = SOV }
+
+	ai_strategy = {
+		type = alliance
+		id = "SOV"
+		value = -500
+	}
+}
+
+TIK_dont_join_allies = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { is_in_faction_with = ENG }
+
+	ai_strategy = {
+		type = alliance
+		id = "ENG"
+		value = -500
+	}
+}
+
+TIK_dont_join_allies_usa = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { is_in_faction_with = USA }
+
+	ai_strategy = {
+		type = alliance
+		id = "USA"
+		value = -500
+	}
+}
+
+TIK_dont_join_japan = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { is_in_faction_with = JAP }
+
+	ai_strategy = {
+		type = alliance
+		id = "JAP"
+		value = -500
+	}
+}
+
+TIK_antagonize_japan = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { has_war_with = JAP }
+
+	ai_strategy = {
+		type = antagonize
+		id = "JAP"
+		value = 200
+	}
+}
+
+TIK_ignore_manchukuo_threat = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = {
+		NOT = { country_exists = MAN }
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = "MAN"
+		value = 200
+	}
+}
+
+TIK_dont_join_italy = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { is_in_faction_with = ITA }
+
+	ai_strategy = {
+		type = alliance
+		id = "ITA"
+		value = -500
+	}
+}
+
+TIK_dont_join_france = {
+	allowed = { original_tag = TIK }
+	enable = { always = yes }
+	abort = { is_in_faction_with = FRA }
+
+	ai_strategy = {
+		type = alliance
+		id = "FRA"
+		value = -500
+	}
+}

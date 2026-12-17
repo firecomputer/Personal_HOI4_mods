@@ -1,0 +1,160 @@
+TIK_historical_plan = {
+	name = "TIK historical plan"
+	desc = "Historical behavior for Touhou in Korea"
+
+	allowed = {
+		original_tag = TIK
+	}
+	enable = {
+		is_historical_focus_on = yes
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+
+		# Phase 1 - Initial Foundation (early 1936)
+		TIK_national_reconstruction # 70
+		TIK_industrial_recovery # 35
+		TIK_political_reform # 70
+		TIK_expand_light_industry # 35
+
+		# Phase 2 - Political Transition + Early Character Recruitment (mid 1936)
+		TIK_gensokyo_supreme_council # 70
+		TIK_army_reorganization # 70
+		TIK_yeongnam_civilian_expansion_1 # 35
+		TIK_resource_gain_1 # 35
+		TIK_industrial_shipyard # 35
+		TIK_scarlet_patronage # 70
+		TIK_scarlet_officer_corps # 70
+		TIK_yeongnam_military_expansion_1 # 35
+
+		# Phase 3 - Regime Establishment + Navy/Air (late 1936 - early 1937)
+		TIK_remilia_advisory_mission # 70
+		TIK_naval_revival # 70
+		TIK_modern_infantry_drills # 70
+		TIK_seoul_magic_university # 70
+
+		# Phase 4 - Industrial Surge (mid 1937)
+		TIK_magic_industrial_complex # 35
+		TIK_airforce_foundation # 70
+		TIK_yeongnam_civilian_expansion_2 # 70
+		TIK_yeongnam_military_expansion_2 # 70
+		TIK_resource_gain_2 # 35
+		TIK_gensokyo_first_propaganda # 70
+		TIK_coastal_defense_command # 70
+
+		# Phase 5 - Political Consolidation (late 1937 - early 1938)
+		TIK_pilot_training_program # 70
+		TIK_promote_safe_gensokyo # 70 - AI picks the nonaligned victory route
+		TIK_new_gensokyo_industry # 35
+
+		# Phase 6 - Joseon Gensokyo Creation (late 1937 - 1938)
+		TIK_neo_greater_gensokyo_koreanism # 70
+
+		# Phase 7 - North Korea Annexation (1938)
+		TIK_core_north_korea # 70 - cores the peninsula after KOR is destroyed
+
+		# Phase 8 - Industry Consolidation (1938-1939)
+		TIK_yeongnam_civilian_expansion_3 # 70
+		TIK_yeongnam_military_expansion_3 # 70
+		TIK_resource_gain_3 # 35
+
+		# Phase 9 - Late Industry + Self-Sufficiency (1939)
+		TIK_expand_research_budget # 70
+		TIK_advanced_construction # 35
+		TIK_expand_civil_construction # 35
+		TIK_gensokyo_military_industry # 35
+		TIK_gensokyo_shipbuilding # 35
+		TIK_gensokyo_self_sufficiency # 35
+
+		# Phase 10 - War Preparation (1940)
+		TIK_gensokyo_doctrine_improvement # 70
+		TIK_gensokyo_expansionism # 70
+		TIK_assault_division_formation # 70
+		TIK_resource_gain_4 # 35
+		TIK_resource_gain_5 # 35
+
+		# Phase 11 - Continental Expansion (1940-1941)
+		TIK_attack_manchukuo # 70 - wargoals on all Manchuria and East Hebei occupiers
+		TIK_integrate_manchuria # 70 - cores Manchuria and East Hebei, must control all states
+		TIK_return_korean_territory # 70 - releases JSN across the peninsula
+		TIK_puppet_joseon # 70 - puppets JSN and adds it to the faction
+		TIK_manchurian_industrial_base # 35 - replaces lost Korean industry with Manchurian industry
+		TIK_continental_supply_corridor # 35 - prepares Manchurian rail and supply for China/SOV campaigns
+		TIK_subject_diplomatic_corps # 35 - stabilizes JSN and grants broader Asian puppet wargoals
+		TIK_attack_china # 70 - requires peace with Japan or JAP not existing
+		TIK_attack_soviet # 70 - includes GER non-aggression pact if SOV vs GER
+		TIK_attack_japan # 70
+		TIK_attack_allies # 70 - requires peace with SOV or SOV not existing
+
+		# Phase 12 - Final Touch (late game)
+		TIK_koreas_rising_status # 70
+	}
+
+	research = {
+		mobile_warfare = 15.0
+		armor = 10.0
+		industry = 8.0
+		infantry_weapons = 5.0
+		air_equipment = 5.0
+		support_tech = 5.0
+		artillery = 3.0
+		naval = 3.0
+		electronic_mechanical_engineering = 3.0
+		motorised_equipment = 2.0
+	}
+
+	traits = {
+		TIK_flandre_scarlet_theorist = 10
+		TIK_patchouli_air_theorist = 9
+		TIK_hong_meiling_armor = 8
+		TIK_sakuya_mobility = 8
+		TIK_remilia_scarlet_chief = 7
+		TIK_matara_okina_infantry = 6
+		TIK_koakuma_infantry = 5
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 5
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = 5
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 5
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = armor
+		value = 3
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = capital_ship
+		value = 5
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = capital_ship
+		value = 2
+	}
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = 10
+	}
+
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

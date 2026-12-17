@@ -1,0 +1,6 @@
+spriteTypes = {	
+	SpriteType = {
+		name = "GFX_event_pic_ai_paradrop"
+		texturefile = "gfx/event_pictures/event_pic_ai_paradrop.dds"			
+	}	
+}

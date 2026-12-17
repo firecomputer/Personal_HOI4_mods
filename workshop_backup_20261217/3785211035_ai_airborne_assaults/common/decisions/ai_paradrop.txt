@@ -1,0 +1,1741 @@
+ai_paradrop_decisions = {
+	ai_paradrop_decision_1 = {
+	#	icon = GFX_decision_infiltrate_state
+		state_target = yes
+		on_map_mode = map_only #map_and_decisions_view 
+		target_root_trigger = {
+			has_war = yes
+		}
+		target_trigger = {
+			#Feind hat volle Kontrolle über State
+			FROM = {
+				controller = {
+					has_full_control_of_state = FROM	#Ändern?
+				}
+			}
+
+			#Nur States von Ländern im Krieg mit ROOT
+			FROM = {
+				controller = {
+					has_war_with = ROOT
+				}
+
+				#Transportplane 3
+				if = {
+					limit = {
+						ROOT = {
+							has_tech = bba_strategic_airlifter
+						}
+					}
+					ROOT = {
+						any_controlled_state = {	#Nur eigene States
+							distance_to = {
+								value < 1801	#Reichweite Transportflugzeug 1.000, 1.300 und 1.800 Range,
+								target = FROM
+							}
+						}
+					#	any_state = {				#Auch verbündete States
+					#		is_controlled_by_ROOT_or_ally = yes
+					#		distance_to = {
+					#			value < 1801	#Reichweite Transportflugzeug 1.000, 1.300 und 1.800 Range,
+					#			target = FROM
+					#		}
+					#	}
+					}
+				}
+
+				#Transportplane 2
+				else_if = {
+					limit = {
+						ROOT = {
+							has_tech = bba_improved_transport_plane
+						}
+					}
+					ROOT = {
+						any_controlled_state = {
+							distance_to = {
+								value < 1301	#Reichweite Transportflugzeug 1.000, 1.300 und 1.800 Range,
+								target = FROM
+							}
+						}
+					#	any_state = {
+					#		is_controlled_by_ROOT_or_ally = yes
+					#		distance_to = {
+					#			value < 1301	#Reichweite Transportflugzeug 1.000, 1.300 und 1.800 Range,
+					#			target = FROM
+					#		}
+					#	}
+					}
+				}
+
+				#Transportplane 1
+				else_if = {
+					limit = {
+						ROOT = {
+							has_tech = bba_early_transport_plane
+						}
+					}
+					ROOT = {
+						any_controlled_state = {
+							distance_to = {
+								value < 1001	#Reichweite Transportflugzeug 1.000, 1.300 und 1.800 Range,
+								target = FROM
+							}
+						}
+					#	any_state = {
+					#		is_controlled_by_ROOT_or_ally = yes
+					#		distance_to = {
+					#			value < 1001	#Reichweite Transportflugzeug 1.000, 1.300 und 1.800 Range,
+					#			target = FROM
+					#		}
+					#	}
+					}
+				}
+
+				#No Transportplane
+				else = {
+					always = no
+				}
+			}
+		}
+		visible = {	
+			#Paratrooper Tech
+			ROOT = {
+				has_tech = paratroopers
+			}
+		}
+		available = {
+			#Weniger als 3 Flak in State
+			FROM = {
+				anti_air_building < 4 #3
+			}
+
+	#		#Man hat selber mehr Fighter planes als der Feind - Nur zur Übersicht
+			if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 10000
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 10000
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 6250
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 6250
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 3750
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 3750
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 2500
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 2500
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 1900
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 1900
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 1250
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 1250
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 950
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 950
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 650
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 650
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 400
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 400
+								type = fighter
+							}
+						}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 300
+								type = fighter
+							}
+						}
+					}
+					ROOT = {
+							has_deployed_air_force_size = {
+								size > 300
+								type = fighter
+							}
+						}
+				}
+			
+				else = {
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 50
+								type = fighter
+							}
+						}
+					}
+				}
+	#		if = {
+	#			limit = {
+	#				ROOT = {
+	#					has_deployed_air_force_size = {
+	#						size > 9999
+	#						type = fighter
+	#					}
+	#				}
+	#			}
+	#			ROOT = {
+	#				has_deployed_air_force_size = {
+	#					size > 9999
+	#					type = fighter
+	#				}
+	#			}
+	#		}
+	#		else_if = {
+	#			limit = {
+	#				ROOT = {
+	#					has_deployed_air_force_size = {
+	#						size > 4999
+	#						type = fighter
+	#					}
+	#				}
+	#			}
+	#			ROOT = {
+	#				has_deployed_air_force_size = {
+	#					size > 4999
+	#					type = fighter
+	#				}
+	#			}
+	#		}
+	#		else_if = {
+	#			limit = {
+	#				ROOT = {
+	#					has_deployed_air_force_size = {
+	#						size > 2499
+	#						type = fighter
+	#					}
+	#				}
+	#			}
+	#			ROOT = {
+	#				has_deployed_air_force_size = {
+	#					size > 2499
+	#					type = fighter
+	#				}
+	#			}
+	#		}
+	#		else_if = {
+	#			limit = {
+	#				ROOT = {
+	#					has_deployed_air_force_size = {
+	#						size > 999
+	#						type = fighter
+	#					}
+	#				}
+	#			}
+	#			ROOT = {
+	#				has_deployed_air_force_size = {
+	#					size > 999
+	#					type = fighter
+	#				}
+	#			}
+	#		}
+	#		else_if = {
+	#			limit = {
+	#				ROOT = {
+	#					has_deployed_air_force_size = {
+	#						size > 299
+	#						type = fighter
+	#					}
+	#				}
+	#			}
+	#			ROOT = {
+	#				has_deployed_air_force_size = {
+	#					size > 299
+	#					type = fighter
+	#				}
+	#			}
+	#		}
+	#		else = {
+	#			ROOT = {
+	#				has_deployed_air_force_size = {
+	#					size > 299
+	#					type = fighter
+	#				}
+	#			}
+	#		}
+
+			#Feind braucht nur eine gewisse Anzahl um zu blocken - Verhältnis 1,25 
+			FROM = {
+				if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 10000
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 8000
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 6250
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 5000
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 3750
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 3000
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 2500
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 2000
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 1900
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 1500
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 1250
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 1000
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 950
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 750
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 650
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 500
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 400
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 250
+								type = fighter
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							has_deployed_air_force_size = {
+								size > 300
+								type = fighter
+							}
+						}
+					}
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 100
+								type = fighter
+							}
+						}
+					}
+				}
+			
+				else = {
+					NOT = {
+						controller = {
+							has_deployed_air_force_size = {
+								size > 50
+								type = fighter
+							}
+						}
+					}
+				}
+			}
+
+			#Equipment Kosten
+			if = {
+				limit = {
+					ROOT = { 
+						has_tech = paratroopers3 
+						num_of_military_factories > 200
+					}
+				}
+			#	has_equipment = {
+			#		infantry_equipment > 4679
+			#	}
+			#	has_equipment = {
+			#		artillery_equipment > 71
+			#	}
+				#Manpower - Wird nicht abgezogen, da nicht möglich ohne Bug
+				has_manpower > 64560 #37800
+			}
+			else_if = {
+				limit = {
+					ROOT = { 
+						has_tech = paratroopers2 
+						num_of_military_factories > 100
+					}
+				}
+			#	has_equipment = {
+			#		infantry_equipment > 3119
+			#	}
+			#	has_equipment = {
+			#		artillery_equipment > 47
+			#	}
+				#Manpower - Wird nicht abgezogen, da nicht möglich ohne Bug
+				has_manpower > 28320 #25200
+			}
+			else_if = {
+				limit = {
+					ROOT = { has_tech = paratroopers }
+				}
+			#	has_equipment = {
+			#		infantry_equipment > 1559
+			#	}
+			#	has_equipment = {
+			#		artillery_equipment > 23
+			#	}
+				#Manpower - Wird nicht abgezogen, da nicht möglich ohne Bug
+				has_manpower > 12600
+			}
+			#Equipmet 1x
+		#	has_equipment = {
+    	#		infantry_equipment > 779
+		#	}
+		#	has_equipment = {
+		#		artillery_equipment > 11
+		#	}
+
+
+			#Manpower - Wird nicht abgezogen, da nicht möglich ohne Bug
+		#	has_manpower > 6300
+
+			#Timer um spammen zu verhindern - Test
+			ROOT = { 
+				NOT = {
+					has_country_flag = cf_ai_do_paradrops
+				}
+			}
+		}
+	    custom_cost_trigger = {
+	    	command_power > 24
+	    }
+	    custom_cost_text = decision_cost_CP_25
+		fire_only_once = no
+		days_re_enable = 60
+		complete_effect = {
+
+			#Get State ID of Attack for Event
+			set_variable = {
+				var = global.ai_paradrop_state_id
+				value = FROM
+			}
+
+			#Advanced Paratrooper
+			if = {
+				limit = {
+					ROOT = {
+						has_tech = paratroopers3
+					}
+				}
+				#Template 2
+				if = {
+					limit = {
+						ROOT = {
+							NOT = {
+								has_template = "Advanced Paratroopers (AI)"
+							}
+						}
+					}
+					division_template = {
+						name = "Advanced Paratroopers (AI)"
+						is_locked = yes
+						force_allow_recruiting = no
+					#	division_cap = 12
+					#	division_names_group = USA_INF_01
+						priority = 1
+					#	template_counter = 0
+						regiments = {
+							paratrooper = { x = 0 y = 0 }
+							paratrooper = { x = 0 y = 1 }
+							paratrooper = { x = 0 y = 2 }
+							paratrooper = { x = 1 y = 0 }
+							paratrooper = { x = 1 y = 1 }
+							paratrooper = { x = 1 y = 2 }
+							paratrooper = { x = 2 y = 0 }
+							paratrooper = { x = 2 y = 1 }
+							paratrooper = { x = 2 y = 2 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+							fire_support = { x = 1 y = 0 }
+							field_guns = { x = 2 y = 0 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+							engineer = { x = 0 y = 1 }
+							airborne_light_armor = { x = 0 y = 2 }
+						}
+					}
+				}
+			}
+
+			#Improved Paratrooper
+			else_if = {
+				limit = {
+					ROOT = {
+						has_tech = paratroopers2
+					}
+				}
+				#Template 2
+				if = {
+					limit = {
+						ROOT = {
+							NOT = {
+								has_template = "Improved Paratroopers (AI)"
+							}
+						}
+					}
+					division_template = {
+						name = "Improved Paratroopers (AI)"
+						is_locked = yes
+						force_allow_recruiting = no
+					#	division_cap = 12
+					#	division_names_group = USA_INF_01
+						priority = 1
+					#	template_counter = 0
+						regiments = {
+							paratrooper = { x = 0 y = 0 }
+							paratrooper = { x = 0 y = 1 }
+							paratrooper = { x = 0 y = 2 }
+							paratrooper = { x = 1 y = 0 }
+							paratrooper = { x = 1 y = 1 }
+							paratrooper = { x = 1 y = 2 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+							fire_support = { x = 1 y = 0 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+							engineer = { x = 0 y = 1 }
+						}
+					}
+				}
+			}
+			#Basic Paratrooper
+			else_if = {
+				limit = {
+					ROOT = {
+						has_tech = paratroopers
+					}
+				}
+				#Template 1
+				if = {
+					limit = {
+						ROOT = {
+							NOT = {
+								has_template = "Basic Paratroopers (AI)"
+							}
+						}
+					}
+					division_template = {
+						name = "Basic Paratroopers (AI)"
+						is_locked = yes
+						force_allow_recruiting = no
+					#	division_cap = 12
+					#	division_names_group = USA_INF_01
+						priority = 1
+					#	template_counter = 0
+						regiments = {
+							paratrooper = { x = 0 y = 0 }
+							paratrooper = { x = 0 y = 1 }
+							paratrooper = { x = 0 y = 2 }
+							paratrooper = { x = 1 y = 0 }
+							paratrooper = { x = 1 y = 1 }
+							paratrooper = { x = 1 y = 2 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+						}
+					}
+				}
+			}
+
+			#Test Counter
+			add_to_variable = {
+    			var = global.var_test_ai_do_paradrops
+    			value = 1
+			}
+			if = {
+				limit = {
+					ROOT = {
+						tag = GER
+					}
+				}
+				add_to_variable = {
+					var = global.var_test_ai_do_paradrops_GER
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						tag = ENG
+					}
+				}
+				add_to_variable = {
+					var = global.var_test_ai_do_paradrops_ENG
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						tag = USA
+					}
+				}
+				add_to_variable = {
+					var = global.var_test_ai_do_paradrops_USA
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						tag = JAP
+					}
+				}
+				add_to_variable = {
+					var = global.var_test_ai_do_paradrops_JAP
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						tag = SOV
+					}
+				}
+				add_to_variable = {
+					var = global.var_test_ai_do_paradrops_SOV
+					value = 1
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						tag = ITA
+					}
+				}
+				add_to_variable = {
+					var = global.var_test_ai_do_paradrops_ITA
+					value = 1
+				}
+			}
+
+			# Debug Log
+			log = "---> [?global.var_test_ai_do_paradrops]. AI PARADROP: [ROOT.GetName] has conducted a paradrop operation at [FROM.GetName] at [?global.date.GetDateString]. <---" #Test
+
+			#CP Kosten
+			hidden_effect = {
+				ROOT = {
+					add_command_power = -25
+				}
+			}
+
+			#Equipment Kosten
+			if = {
+				limit = {
+					ROOT = { has_tech = paratroopers3 }
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -7440
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = -240
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = -96
+				}
+				add_equipment_to_stockpile = {
+					type = light_tank_chassis
+					amount = -144
+				}
+				#64560 man
+			}
+			else_if = { #4x
+				limit = {
+					ROOT = { has_tech = paratroopers2 }
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -3400
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = -160
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = -48
+				}
+				#28320 man
+			}
+			else_if = { #2x
+				limit = {
+					ROOT = { has_tech = paratroopers }
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -1560
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = -24
+				}
+				#12600 man
+			}	
+
+			#Info Event
+			FROM = {
+				controller = {
+					country_event = ai_paradrops.1
+				}
+			}
+
+			#Spawn Units
+			FROM = {
+				if = {
+					limit = {
+						ROOT = { 
+							has_tech = paratroopers3 
+							num_of_military_factories > 200
+						}
+					}
+					create_unit = {
+						division = "name = \"Paratrooper\" division_template = \"Advanced Paratroopers (AI)\" start_experience_factor = 0.5  start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = ROOT
+						allow_spawning_on_enemy_provs = yes
+						count = 6
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = { 
+							has_tech = paratroopers2 
+							num_of_military_factories > 100
+						}
+					}
+					create_unit = {
+						division = "name = \"Paratrooper\" division_template = \"Improved Paratroopers (AI)\" start_experience_factor = 0.5  start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = ROOT
+						allow_spawning_on_enemy_provs = yes
+						count = 4
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = { has_tech = paratroopers }
+					}
+					create_unit = {
+						division = "name = \"Paratrooper\" division_template = \"Basic Paratroopers (AI)\" start_experience_factor = 0.5  start_equipment_factor = 1 start_manpower_factor = 1"
+						owner = ROOT
+						allow_spawning_on_enemy_provs = yes 
+						count = 2
+					}
+				}	
+			}
+
+			#Timer um spammen zu verhindern
+			ROOT = {
+				set_country_flag = {
+					flag = cf_ai_do_paradrops
+					days = 90
+					value = 1
+				}
+			}
+
+			#Goto State - klappt nicht
+		#	FROM = {
+		#		controller = {
+		#			if = {
+		#				limit = {
+		#					FROM = {
+		#						controller = {
+		#							is_ai = no
+		#						}
+		#					}
+		#				}
+		#				goto_state = FROM
+		#			}
+		#		}
+		#	}
+		}
+
+		ai_will_do = {
+			#Grundsätzlich erstmal niemand
+			base = 0
+
+		#	modifier = {
+		#		add = 1
+		#		has_tech = paratroopers
+		#	}
+		#	modifier = {
+		#		add = 1
+		#		has_tech = paratroopers2
+		#	}
+		#	modifier = {
+		#		add = 1
+		#		has_tech = paratroopers3
+		#	}
+
+			modifier = {
+			#	factor = 10
+				add = 40
+				tag = GER
+				date > 1939.1.1
+			}
+			modifier = {
+			#	factor = 10
+				add = 40
+				tag = ENG
+				date > 1941.1.1
+			}
+			modifier = {
+			#	factor = 10
+				add = 40
+				tag = USA
+				date > 1942.1.1
+			}
+			modifier = {
+			#	factor = 5
+				add = 20
+				tag = JAP
+				date > 1942.1.1
+			}
+			modifier = {
+			#	factor = 5
+				add = 10
+				tag = SOV
+				date > 1942.1.1
+			}
+			modifier = {
+			#	factor = 5
+				add = 10
+				tag = ITA
+				date > 1942.1.1
+			}
+
+			modifier = {
+			#	factor = 5
+				add = 10
+				is_major = yes
+				date > 1943.1.1
+			}
+		}
+	}
+
+	test_decision = {
+		visible = {
+			always = yes
+		}
+		complete_effect = {
+
+			division_template = {
+						name = "Basic Paratroopers (AI)"
+						is_locked = yes
+						force_allow_recruiting = no
+					#	division_cap = 12
+					#	division_names_group = USA_INF_01
+						priority = 1
+					#	template_counter = 0
+						regiments = {
+							paratrooper = { x = 0 y = 0 }
+							paratrooper = { x = 0 y = 1 }
+							paratrooper = { x = 0 y = 2 }
+							paratrooper = { x = 1 y = 0 }
+							paratrooper = { x = 1 y = 1 }
+							paratrooper = { x = 1 y = 2 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+						}
+					}
+					division_template = {
+						name = "Advanced Paratroopers (AI)"
+						is_locked = yes
+						force_allow_recruiting = no
+					#	division_cap = 12
+					#	division_names_group = USA_INF_01
+						priority = 1
+					#	template_counter = 0
+						regiments = {
+							paratrooper = { x = 0 y = 0 }
+							paratrooper = { x = 0 y = 1 }
+							paratrooper = { x = 0 y = 2 }
+							paratrooper = { x = 1 y = 0 }
+							paratrooper = { x = 1 y = 1 }
+							paratrooper = { x = 1 y = 2 }
+							paratrooper = { x = 2 y = 0 }
+							paratrooper = { x = 2 y = 1 }
+							paratrooper = { x = 2 y = 2 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+							fire_support = { x = 1 y = 0 }
+							field_guns = { x = 2 y = 0 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+							engineer = { x = 0 y = 1 }
+							airborne_light_armor = { x = 0 y = 2 }
+						}
+					}
+
+					division_template = {
+						name = "Improved Paratroopers (AI)"
+						is_locked = yes
+						force_allow_recruiting = no
+					#	division_cap = 12
+					#	division_names_group = USA_INF_01
+						priority = 1
+					#	template_counter = 0
+						regiments = {
+							paratrooper = { x = 0 y = 0 }
+							paratrooper = { x = 0 y = 1 }
+							paratrooper = { x = 0 y = 2 }
+							paratrooper = { x = 1 y = 0 }
+							paratrooper = { x = 1 y = 1 }
+							paratrooper = { x = 1 y = 2 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+							fire_support = { x = 1 y = 0 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+							engineer = { x = 0 y = 1 }
+						}
+					}
+		}
+	}
+
+	#Unlock Techs - Paratrooper 1
+	decision_unlock_paratrooper_1_ger = {
+		allowed = {
+			tag = GER
+		}
+		visible = {}
+		available = {
+			date > 1940.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_1 at [?global.date.GetDateString] <---"
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_1_eng = {
+		allowed = {
+			tag = ENG
+		}
+		visible = {}
+		available = {
+			date > 1941.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_1 at [?global.date.GetDateString] <---"
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_1_USA_SOV_JAP_ITA = {
+		allowed = {
+			OR = {
+				tag = USA
+				tag = SOV
+				tag = JAP
+				tag = ITA
+			}
+		}
+		visible = {}
+		available = {
+			date > 1942.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_1 at [?global.date.GetDateString] <---"
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_1 = {
+		allowed = {
+			NOT = { 
+				OR = {
+					tag = GER
+					tag = ENG
+					tag = USA
+					tag = SOV
+					tag = JAP
+					tag = ITA
+				}
+			}
+		}
+		visible = {}
+		available = {
+			date > 1943.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_1 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	#Unlock Techs - Paratrooper 2
+	decision_unlock_paratrooper_2_ger = {
+		allowed = {
+			tag = GER
+		}
+		visible = {}
+		available = {
+			date > 1941.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers2 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_2_eng = {
+		allowed = {
+			tag = ENG
+		}
+		visible = {}
+		available = {
+			date > 1942.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers2 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_2_USA_SOV_JAP_ITA = {
+		allowed = {
+			OR = {
+				tag = USA
+				tag = SOV
+				tag = JAP
+				tag = ITA
+			}
+		}
+		visible = {}
+		available = {
+			date > 1943.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers2 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_2 = {
+		allowed = {
+			NOT = { 
+				OR = {
+					tag = GER
+					tag = ENG
+					tag = USA
+					tag = SOV
+					tag = JAP
+					tag = ITA
+				}
+			}
+		}
+		visible = {}
+		available = {
+			date > 1944.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers2 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	#Unlock Techs - Paratrooper 3
+	decision_unlock_paratrooper_3_ger = {
+		allowed = {
+			tag = GER
+		}
+		visible = {}
+		available = {
+			date > 1943.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers3 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_3 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_3_eng = {
+		allowed = {
+			tag = ENG
+		}
+		visible = {}
+		available = {
+			date > 1944.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers3 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_3 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_3_USA_SOV_JAP_ITA = {
+		allowed = {
+			OR = {
+				tag = USA
+				tag = SOV
+				tag = JAP
+				tag = ITA
+			}
+		}
+		visible = {}
+		available = {
+			date > 1945.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers3 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_3 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_paratrooper_3 = {
+		allowed = {
+			NOT = { 
+				OR = {
+					tag = GER
+					tag = ENG
+					tag = USA
+					tag = SOV
+					tag = JAP
+					tag = ITA
+				}
+			}
+		}
+		visible = {}
+		available = {
+			date > 1946.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					paratroopers3 = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: paratrooper_3 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	#Unlock Techs - Transport Plane 1
+	decision_unlock_transporter_1_ger = {
+		allowed = {
+			tag = GER
+		}
+		visible = {}
+		available = {
+			date > 1939.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_early_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_1 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_1_eng = {
+		allowed = {
+			tag = ENG
+		}
+		visible = {}
+		available = {
+			date > 1940.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_early_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_1 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_1_USA_SOV_JAP_ITA = {
+		allowed = {
+			OR = {
+				tag = USA
+				tag = SOV
+				tag = JAP
+				tag = ITA
+			}
+		}
+		visible = {}
+		available = {
+			date > 1941.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_early_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_1 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_1 = {
+		allowed = {
+			NOT = { 
+				OR = {
+					tag = GER
+					tag = ENG
+					tag = USA
+					tag = SOV
+					tag = JAP
+					tag = ITA
+				}
+			}
+		}
+		visible = {}
+		available = {
+			date > 1942.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_early_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_1 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	#Unlock Techs - Transport Plane 2
+	decision_unlock_transporter_2_ger = {
+		allowed = {
+			tag = GER
+		}
+		visible = {}
+		available = {
+			date > 1940.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_improved_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_2_eng = {
+		allowed = {
+			tag = ENG
+		}
+		visible = {}
+		available = {
+			date > 1941.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_improved_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_2_USA_SOV_JAP_ITA = {
+		allowed = {
+			OR = {
+				tag = USA
+				tag = SOV
+				tag = JAP
+				tag = ITA
+			}
+		}
+		visible = {}
+		available = {
+			date > 1942.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_improved_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_2 = {
+		allowed = {
+			NOT = { 
+				OR = {
+					tag = GER
+					tag = ENG
+					tag = USA
+					tag = SOV
+					tag = JAP
+					tag = ITA
+				}
+			}
+		}
+		visible = {}
+		available = {
+			date > 1943.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_improved_transport_plane = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_2 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	#Unlock Techs - Transport Plane 3
+	decision_unlock_transporter_3_ger = {
+		allowed = {
+			tag = GER
+		}
+		visible = {}
+		available = {
+			date > 1945.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_strategic_airlifter = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_3 at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_3_eng = {
+		allowed = {
+			tag = ENG
+		}
+		visible = {}
+		available = {
+			date > 1945.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_strategic_airlifter = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_3  at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_3_USA_SOV_JAP_ITA = {
+		allowed = {
+			OR = {
+				tag = USA
+				tag = SOV
+				tag = JAP
+				tag = ITA
+			}
+		}
+		visible = {}
+		available = {
+			date > 1945.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_strategic_airlifter = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_3   at [?global.date.GetDateString]<---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+	decision_unlock_transporter_3 = {
+		allowed = {
+			NOT = { 
+				OR = {
+					tag = GER
+					tag = ENG
+					tag = USA
+					tag = SOV
+					tag = JAP
+					tag = ITA
+				}
+			}
+		}
+		visible = {}
+		available = {
+			date > 1946.01.01
+		}
+		fire_only_once = yes
+		complete_effect = {
+			ROOT = {
+				set_technology = {
+					bba_strategic_airlifter = 1
+				}
+			}
+			log = "---> AI PARADROP: [ROOT.GetName] has got Tech: transporter_3  at [?global.date.GetDateString] <---" 
+		}
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+}

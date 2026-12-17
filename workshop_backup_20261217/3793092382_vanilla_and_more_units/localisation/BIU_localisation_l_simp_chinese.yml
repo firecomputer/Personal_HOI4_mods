@@ -1,0 +1,16 @@
+﻿l_simp_chinese:
+ BIU_light_infantry: "轻装步兵营"
+ BIU_heavy_infantry: "重装步兵营"
+ BIU_garrison_infantry: "警备营"
+ BIU_home_guard_infantry: "国土防卫队"
+
+ BIU_light_tank_infantry: "轻型坦克支援步兵"
+ BIU_medium_tank_infantry: "中型坦克支援步兵"
+ BIU_heavy_tank_infantry: "重型坦克支援步兵"
+ BIU_modern_tank_infantry: "现代坦克支援步兵"
+
+ BIU_forward_hq: "前线司令部"
+ BIU_semi_armored_forward_hq: "半装甲化司令部"
+ BIU_armored_forward_hq: "装甲化司令部"
+ BIU_reserve_infantry: "预备兵员"
+ BIU_service_company: "轻型支援连"

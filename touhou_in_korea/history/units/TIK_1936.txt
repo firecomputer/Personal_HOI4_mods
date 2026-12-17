@@ -1,0 +1,56 @@
+division_template = {
+	name = "Daehanminguk Yuk-gun"
+	division_names_group = KOR_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+	}
+}
+
+units = {
+	# State 525 - Seoul
+	division = { division_name = { is_name_ordered = yes name_order = 1 }  location = 7125  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 2 }  location = 1100  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 3 }  location = 7221  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	# State 1029 - Gangwon
+	division = { division_name = { is_name_ordered = yes name_order = 4 }  location = 1148  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 5 }  location = 4004  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 6 }  location = 7021  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	# State 1030 - Gyeongsang
+	division = { division_name = { is_name_ordered = yes name_order = 7 }  location = 4056  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 8 }  location = 12089 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 9 }  location = 1054  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	# State 1031 - Chungcheong Jeolla
+	division = { division_name = { is_name_ordered = yes name_order = 10 } location = 10115 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 11 } location = 11977 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 12 } location = 4126  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 13 } location = 10110 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	# Second wave
+	division = { division_name = { is_name_ordered = yes name_order = 14 } location = 7125  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 15 } location = 10036 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 16 } location = 9936  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 17 } location = 11958 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 18 } location = 7121  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 19 } location = 10085 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 20 } location = 1177  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 21 } location = 7204  division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 22 } location = 11948 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 23 } location = 11992 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+	division = { division_name = { is_name_ordered = yes name_order = 24 } location = 12085 division_template = "Daehanminguk Yuk-gun" start_experience_factor = 0.2 }
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "TIK"
+		}
+		requested_factories = 1
+		progress = 0.79
+		efficiency = 100
+	}
+}

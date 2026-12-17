@@ -1,0 +1,123 @@
+add_namespace = tikkor
+
+country_event = {
+	id = tikkor.1
+	title = tikkor.1.t
+	desc = tikkor.1.d
+	picture = GFX_report_event_generic_propaganda
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = tikkor_faction_created
+		set_country_flag = tikkor_pending_kor_uprising
+		if = {
+			limit = {
+				NOT = { country_exists = KOR }
+			}
+			release_autonomy = {
+				target = KOR
+				autonomy_state = autonomy_free
+			}
+		}
+		if = {
+			limit = { country_exists = KOR }
+			every_state = {
+				limit = {
+					OR = {
+						state = 610
+						state = 714
+						state = 715
+						state = 761
+					}
+					NOT = { is_owned_by = KOR }
+				}
+				transfer_state_to = KOR
+			}
+			# Keep the revolt alive in north Manchuria, then hand the Korean peninsula back to TIK.
+			KOR = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 525
+							state = 527
+							state = 1028
+							state = 1030
+							state = 1031
+						}
+					}
+					transfer_state_to = TIK
+				}
+			}
+			KOR = {
+				set_capital = { state = 714 }
+				country_event = { id = tikkor.2 }
+			}
+		}
+	}
+
+	option = {
+		name = tikkor.1.a
+	}
+}
+
+country_event = {
+	id = tikkor.2
+	title = tikkor.2.t
+	desc = tikkor.2.d
+	picture = GFX_report_event_generic_propaganda
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = KOR_china_uprising_started
+		FROM = {
+			clr_country_flag = tikkor_pending_kor_uprising
+		}
+		clr_country_flag = KOR_kim_route_active
+		clr_country_flag = KOR_kim_attack_tik_prepared
+		clr_country_flag = KOR_kim_declare_war_on_tik
+		clr_country_flag = KOR_purge_stage_2
+		clr_country_flag = KOR_purge_stage_3
+		clr_country_flag = KOR_purge_stage_4
+		clr_country_flag = KOR_purge_stage_5
+		if = {
+			limit = { has_idea = KOR_kim_route_dogmatism }
+			remove_ideas = KOR_kim_route_dogmatism
+		}
+		if = {
+			limit = { has_idea = KOR_purge_crisis_1 }
+			remove_ideas = KOR_purge_crisis_1
+		}
+		if = {
+			limit = { has_idea = KOR_china_uprising_disarray }
+			remove_ideas = KOR_china_uprising_disarray
+		}
+		set_politics = {
+			ruling_party = neutrality
+			last_election = "1936.1.1"
+			election_frequency = 48
+			elections_allowed = no
+		}
+		set_popularities = {
+			democratic = 10
+			fascism = 10
+			communism = 10
+			neutrality = 70
+		}
+		set_party_name = {
+			ideology = neutrality
+			long_name = KOR_neutrality_party_long
+			name = KOR_neutrality_party
+		}
+		set_rule = { can_join_factions = yes can_create_factions = no }
+		retire_character = KOR_kim_il_sung
+		KOR_lyuh_woon_hyung = {
+			promote_character = { ideology = centrism }
+		}
+		add_timed_idea = { idea = KOR_china_uprising_disarray days = 730 }
+		add_to_faction = FROM
+	}
+
+	option = {
+		name = tikkor.2.a
+	}
+}

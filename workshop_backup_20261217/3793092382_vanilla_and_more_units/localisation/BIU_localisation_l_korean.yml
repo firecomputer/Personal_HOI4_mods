@@ -1,0 +1,16 @@
+﻿l_korean:
+ BIU_light_infantry: "경장 보병대대"
+ BIU_heavy_infantry: "중장 보병대대"
+ BIU_garrison_infantry: "경비대대"
+ BIU_home_guard_infantry: "향토방위대"
+
+ BIU_light_tank_infantry: "경전차 지원 보병"
+ BIU_medium_tank_infantry: "중전차 지원 보병"
+ BIU_heavy_tank_infantry: "대형 전차 지원 보병"
+ BIU_modern_tank_infantry: "현대전차 지원 보병"
+
+ BIU_forward_hq: "전선 사령부"
+ BIU_semi_armored_forward_hq: "반장갑화 사령부"
+ BIU_armored_forward_hq: "장갑화 사령부"
+ BIU_reserve_infantry: "예비 인력"
+ BIU_service_company: "경지원 중대"

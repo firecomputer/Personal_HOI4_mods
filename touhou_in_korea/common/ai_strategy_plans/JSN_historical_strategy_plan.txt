@@ -1,0 +1,43 @@
+﻿JSN_historical_plan = {
+	name = "JSN historical plan"
+	desc = "Historical behavior for the Joseon release path"
+
+	allowed = {
+		original_tag = JSN
+	}
+	enable = {
+		is_historical_focus_on = yes
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+		JSN_national_reconstruction
+		JSN_industrial_recovery
+		JSN_peninsula_workshops
+		JSN_resource_commission
+		JSN_oil_synthesis_program
+		JSN_defense_reorganization
+		JSN_peninsula_arsenals
+		JSN_expeditionary_logistics
+		JSN_research_bureau
+		JSN_puppet_coordination
+		JSN_magic_research_liaison
+		JSN_special_projects_section
+	}
+
+	research = {
+		industry = 8.0
+		infantry_weapons = 6.0
+		support_tech = 4.0
+		electronic_mechanical_engineering = 4.0
+		artillery = 2.0
+	}
+
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}

@@ -1,0 +1,116 @@
+### Vanila and more Units - automatic unit unlocks ###
+#
+# There is NO button any more. The old "All Land Unit Activation" decision is
+# gone, and this technology is granted silently at game start by
+# common/on_actions/BIU_on_actions.txt.
+#
+# WHAT IS IN HERE
+# ---------------
+# ONLY units that have no researchable technology of their own - things vanilla
+# hands out through national focuses and events, or not at all. Militia,
+# Irregular Infantry, Penal Battalions, Camelry, Elephantry, Cavalry, the HQ
+# companies and so on. Without this they would be unavailable to most countries.
+#
+# WHAT IS DELIBERATELY *NOT* IN HERE
+# ----------------------------------
+# Anything with a real researchable tech now waits for that tech, the way vanilla
+# intends. Mountaineers need Mountaineers, Rangers need Rangers, Marines need
+# Marines, Armored Cars need Armored Car I, tanks need their tank tech, recon
+# companies need Recon, and so on. That is why normal Mountaineers no longer show
+# up in the division designer on day one.
+#
+# Camelry and Elephantry ARE in the list: their techs exist but are
+# allow = { always = no }, so no country can ever research them.
+#
+# Removed on purpose and not obtainable any more:
+#   fake_intel_unit, marine_commando, bus,
+#   blackshirt_assault_battalion, northern_territory_recon_support
+# The last two still exist in vanilla behind their own focus-only techs, so
+# Italy and Australia can still get them from their focus trees - they just are
+# not handed to everybody any more.
+
+technologies = {
+	BIU_auto_units_tech = {
+
+		allow = {
+			always = no
+		}
+
+		categories = {
+			support_tech
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		enable_subunits = {
+			#inf
+			bicycle_battalion
+			penal_battalion
+			irregular_infantry
+			militia
+			#cav
+			cavalry
+			camelry
+			elephantry
+			#artillery
+			artillery_brigade
+			mot_rocket_artillery_brigade
+			#AA
+			anti_air_brigade
+			#AT
+			anti_tank_brigade
+			#amphibious
+			amphibious_light_armor
+			amphibious_medium_armor
+			amphibious_heavy_armor
+			#support
+			artillery
+			rocket_artillery
+			super_heavy_artillery
+			self_propelled_super_heavy_artillery
+			anti_tank
+			anti_air
+			land_cruiser
+			pioneer_support
+			jungle_pioneers_support
+			assault_engineer
+			airborne_light_armor
+			rangers_support
+			winter_logistics_support
+			long_range_patrol_support
+			helicopter_brigade
+			sturmtruppe_battalion
+			#bat_sup
+			rocket_battery
+			#armor
+			light_sp_anti_air_support
+			medium_sp_anti_air_support
+			heavy_sp_anti_air_support
+			modern_sp_anti_air_support
+			light_tank_destroyer_support
+			medium_tank_destroyer_support
+			heavy_tank_destroyer_support
+			modern_tank_destroyer_support
+			#HQ
+			hq_support_company
+			hq_engineer
+			hq_recon
+			hq_military_police
+			hq_maintenance
+			hq_field_hospital
+			hq_logistics
+			hq_signal
+			hq_naval_liaison
+			hq_air_liaison
+			hq_specops
+			hq_infantry
+			hq_motorized
+			hq_paratrooper
+			hq_light_armor
+			hq_medium_armor
+			hq_heavy_armor
+		}
+	}
+}

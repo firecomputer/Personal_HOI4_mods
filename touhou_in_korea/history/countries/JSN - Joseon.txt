@@ -1,0 +1,92 @@
+﻿capital = 525
+
+oob = "JSN_1936"
+
+set_research_slots = 4
+
+set_technology = {
+	interwar_artillery = 1
+	interwar_antitank = 1
+	infantry_weapons2 = 1
+	improved_infantry_weapons = 1
+	support_weapons = 1
+	support_weapons2 = 1
+	paratroopers = 1
+	electronic_mechanical_engineering = 1
+	radio = 1
+	cavity_magnatron = 1
+	mechanical_computing = 1
+	computing_machine = 1
+	basic_encryption = 1
+	basic_decryption = 1
+	basic_machine_tools = 1
+	improved_machine_tools = 1
+	advanced_machine_tools = 1
+	oil_processing = 1
+	fuel_refining2 = 1
+	construction1 = 1
+	construction2 = 1
+	construction3 = 1
+	construction4 = 1
+	dispersed_industry = 1
+	dispersed_industry2 = 1
+	dispersed_industry3 = 1
+	dispersed_industry4 = 1
+	basic_fortification_tech = 1
+}
+
+set_grand_doctrine = new_mobile_warfare
+set_grand_doctrine = new_convoy_raiding
+set_grand_doctrine = new_battlefield_support
+set_sub_doctrine = mobile_infantry
+add_mastery = {
+	amount = 200
+	sub_doctrine = mobile_infantry
+}
+set_sub_doctrine = mission_type_tactics
+add_mastery = {
+	amount = 100
+	sub_doctrine = mission_type_tactics
+}
+set_sub_doctrine = mobile_recon_and_assault
+add_mastery = {
+	amount = 150
+	sub_doctrine = mobile_recon_and_assault
+}
+set_sub_doctrine = air_subdoctrine_tactical_flexibility
+add_mastery = {
+	amount = 100
+	sub_doctrine = air_subdoctrine_tactical_flexibility
+}
+set_sub_doctrine = air_subdoctrine_dive_bombers
+add_mastery = {
+	amount = 50
+	sub_doctrine = air_subdoctrine_dive_bombers
+}
+
+set_convoys = 5
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	democratic = 20
+	fascism = 20
+	communism = 10
+	neutrality = 50
+}
+
+create_country_leader = {
+	name = "이은"
+	desc = ""
+	picture = GFX_portrait_KOR_yi_un
+	expire = "1965.1.1"
+	ideology = despotism
+	traits = { KOR_highness_yi_of_changdeokgung }
+}
+
+set_rule = { can_join_factions = yes can_create_factions = no }

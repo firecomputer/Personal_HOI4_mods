@@ -1,0 +1,21 @@
+﻿add_namespace = ai_paradrops
+
+# Ley Line Found
+country_event = {
+	id = ai_paradrops.1
+	title = ai_paradrops.1.t
+	desc = ai_paradrops.1.d
+	picture = GFX_event_pic_ai_paradrop
+	trigger = {
+		is_ai = no
+	}
+	is_triggered_only = yes
+	fire_only_once = no
+	option = {
+		name = ai_paradrops.1.a
+	#	goto_state = var:global.ai_paradrop_state_id
+	#	add_political_power = global.ai_paradrop_state_id
+		# Debug Log
+	#	log = "---> Event showed up at [?global.date.GetDateString]. <---"
+	}
+}

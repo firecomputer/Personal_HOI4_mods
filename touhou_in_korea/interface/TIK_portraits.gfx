@@ -1,0 +1,53 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_idea_TIK_remilia_scarlet"
+		texturefile = "gfx/interface/ideas/idea_TIK_remilia_scarlet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_flandre_scarlet"
+		texturefile = "gfx/interface/ideas/idea_TIK_flandre_scarlet.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_hong_meiling"
+		texturefile = "gfx/interface/ideas/idea_TIK_hong_meiling.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_koakuma"
+		texturefile = "gfx/interface/ideas/idea_TIK_koakuma.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_patchouli_knowledge"
+		texturefile = "gfx/interface/ideas/idea_TIK_patchouli_knowledge.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_sakuya_izayoi"
+		texturefile = "gfx/interface/ideas/idea_TIK_sakuya_izayoi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_letty_whiterock"
+		texturefile = "gfx/interface/ideas/idea_TIK_letty_whiterock.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_hinanawi_tenshi"
+		texturefile = "gfx/interface/ideas/idea_TIK_hinanawi_tenshi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_matara_okina"
+		texturefile = "gfx/interface/ideas/idea_TIK_matara_okina.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_TIK_reisen_udongein_inaba"
+		texturefile = "gfx/interface/ideas/idea_TIK_reisen_udongein_inaba.dds"
+	}
+
+}

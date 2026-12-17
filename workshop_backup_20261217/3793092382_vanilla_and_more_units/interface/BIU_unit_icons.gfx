@@ -1,0 +1,540 @@
+spriteTypes = {	
+
+########################## Custom Units - Large #####################################
+
+	spriteType = { name = "GFX_unit_BIU_light_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_light_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_heavy_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_heavy_infantry_icon.dds" noOfFrames = 2 }
+
+
+	spriteType = { name = "GFX_unit_BIU_garrison_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_garrison _icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_home_guard_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_home_guard _icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_light_tank_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_light_tank_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_medium_tank_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_medium_tank_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_heavy_tank_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_heavy_tank_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_modern_tank_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_modern_tank_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_forward_hq_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_forward_hq_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_semi_armored_forward_hq_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_semiarmored_hq_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_armored_forward_hq_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_armored_hq_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_reserve_infantry_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_infantry_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_service_company_icon_medium"									textureFile = "gfx/interface/counters/divisions_large/unit_BIU_service_company_icon.dds" noOfFrames = 2 }
+
+
+########################## custom Units - small ##########################
+	spriteType = { name = "GFX_unit_BIU_light_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_light_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_heavy_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_heavy_infantry_icon.dds" noOfFrames = 2 }
+
+
+	spriteType = { name = "GFX_unit_BIU_garrison_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_garrison_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_home_guard_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_home_guard_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_light_tank_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_light_tank_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_medium_tank_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_medium_tank_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_heavy_tank_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_heavy_tank_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_modern_tank_infantry_icon_medium_white"								textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_modern_tank_infantry_icon.dds" noOfFrames = 2 }
+
+########################## text icons - NATO ##########################
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_light_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_heavy_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_garrison_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_home_guard_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_light_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_medium_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_heavy_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_modern_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+
+########################## text icons - RTS ##########################
+
+	spriteType = {
+		name = "GFX_unit_BIU_light_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_unit_BIU_heavy_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+
+	spriteType = {
+		name = "GFX_unit_BIU_garrison_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_unit_BIU_home_guard_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_unit_BIU_light_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_unit_BIU_medium_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_unit_BIU_heavy_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_unit_BIU_modern_tank_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+
+
+########################## Extra battalions - Large (division designer) ##########################
+# These .dds live in this mod. Replace the file to change the icon - keep the name and the 152x42 / 2-frame layout.
+
+	spriteType = { name = "GFX_unit_BIU_tank_ranger_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_tank_ranger_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_armored_car_ranger_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_armored_car_ranger_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_armored_car_mountaineer_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_armored_car_mountaineer_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_tank_mountaineer_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_tank_mountaineer_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_shock_troops_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_shock_troops_icon.dds" noOfFrames = 2 }
+
+########################## Extra battalions - map counters ##########################
+
+	spriteType = { name = "GFX_unit_BIU_tank_ranger_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_tank_ranger_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_armored_car_ranger_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_armored_car_ranger_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_armored_car_mountaineer_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_armored_car_mountaineer_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_tank_mountaineer_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_tank_mountaineer_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_shock_troops_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_shock_troops_icon.dds" noOfFrames = 2 }
+
+########################## Extra battalions - text icons (RTS) ##########################
+
+	spriteType = {
+		name = "GFX_unit_BIU_tank_ranger_icon_small"
+		texturefile = "gfx/texticons/unit_ranger_battalion_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_armored_car_ranger_icon_small"
+		texturefile = "gfx/texticons/unit_armored_car_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_armored_car_mountaineer_icon_small"
+		texturefile = "gfx/texticons/unit_mountaineers_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_tank_mountaineer_icon_small"
+		texturefile = "gfx/texticons/unit_mountaineers_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_shock_troops_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+########################## Extra battalions - text icons (NATO) ##########################
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_tank_ranger_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_armored_car_ranger_icon_small"
+		texturefile = "gfx/texticons/nato_unit_light_armor_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_armored_car_mountaineer_icon_small"
+		texturefile = "gfx/texticons/nato_unit_mountaineers_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_tank_mountaineer_icon_small"
+		texturefile = "gfx/texticons/nato_unit_mountaineers_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_shock_troops_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+########################## Mounted battalions - Large (division designer) ##########################
+
+	spriteType = { name = "GFX_unit_BIU_mounted_ranger_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_mounted_ranger_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mounted_mountaineer_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_mounted_mountaineer_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_elephant_mountaineer_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_elephant_mountaineer_icon.dds" noOfFrames = 2 }
+
+########################## Mounted battalions - map counters ##########################
+
+	spriteType = { name = "GFX_unit_BIU_mounted_ranger_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_mounted_ranger_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mounted_mountaineer_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_mounted_mountaineer_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_elephant_mountaineer_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_elephant_mountaineer_icon.dds" noOfFrames = 2 }
+
+########################## Mounted battalions - text icons (RTS) ##########################
+
+	spriteType = {
+		name = "GFX_unit_BIU_mounted_ranger_icon_small"
+		texturefile = "gfx/texticons/unit_cavalry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_mounted_mountaineer_icon_small"
+		texturefile = "gfx/texticons/unit_cavalry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_elephant_mountaineer_icon_small"
+		texturefile = "gfx/texticons/unit_elephantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+########################## Mounted battalions - text icons (NATO) ##########################
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_mounted_ranger_icon_small"
+		texturefile = "gfx/texticons/nato_unit_cavalry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_mounted_mountaineer_icon_small"
+		texturefile = "gfx/texticons/nato_unit_cavalry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_elephant_mountaineer_icon_small"
+		texturefile = "gfx/texticons/nato_unit_cavalry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+########################## Artillery / recon battalions ##########################
+
+	spriteType = { name = "GFX_unit_BIU_mountain_artillery_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_mountain_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_pack_artillery_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_pack_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_ranger_artillery_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_ranger_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mountain_anti_air_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_mountain_anti_air_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mountain_ranger_recon_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_mountain_ranger_recon_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mechanized_recon_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_mechanized_recon_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_mountain_artillery_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_mountain_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_pack_artillery_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_pack_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_ranger_artillery_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_ranger_artillery_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mountain_anti_air_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_mountain_anti_air_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mountain_ranger_recon_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_mountain_ranger_recon_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mechanized_recon_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_mechanized_recon_icon.dds" noOfFrames = 2 }
+
+	spriteType = {
+		name = "GFX_unit_BIU_mountain_artillery_icon_small"
+		texturefile = "gfx/texticons/unit_artillery_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_pack_artillery_icon_small"
+		texturefile = "gfx/texticons/unit_artillery_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_ranger_artillery_icon_small"
+		texturefile = "gfx/texticons/unit_artillery_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_mountain_anti_air_icon_small"
+		texturefile = "gfx/texticons/unit_anti_air_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_mountain_ranger_recon_icon_small"
+		texturefile = "gfx/texticons/support_rangers_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_mechanized_recon_icon_small"
+		texturefile = "gfx/texticons/support_armored_recon.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_mountain_artillery_icon_small"
+		texturefile = "gfx/texticons/nato_unit_artillery_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_pack_artillery_icon_small"
+		texturefile = "gfx/texticons/nato_unit_artillery_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_ranger_artillery_icon_small"
+		texturefile = "gfx/texticons/nato_unit_artillery_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_mountain_anti_air_icon_small"
+		texturefile = "gfx/texticons/nato_unit_anti_air_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_mountain_ranger_recon_icon_small"
+		texturefile = "gfx/texticons/nato_unit_recon_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_mechanized_recon_icon_small"
+		texturefile = "gfx/texticons/nato_unit_mechanized_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+########################## Original BIU support units - missing small icons ##########################
+# These five had no _medium_white / _small / nato sprite in the original mod,
+# which made HOI4 log a missing-sprite error for each. Pointed at the vanilla
+# infantry icons, matching what BIU does for its other units.
+
+	spriteType = { name = "GFX_unit_BIU_forward_hq_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_forward_hq_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_semi_armored_forward_hq_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_semi_armored_forward_hq_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_armored_forward_hq_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_armored_forward_hq_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_reserve_infantry_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_infantry_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_service_company_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_service_company_icon.dds" noOfFrames = 2 }
+
+	spriteType = {
+		name = "GFX_unit_BIU_forward_hq_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_semi_armored_forward_hq_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_armored_forward_hq_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_reserve_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_service_company_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_forward_hq_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_semi_armored_forward_hq_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_armored_forward_hq_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_reserve_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_service_company_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+########################## Mechanized Shock Troops ##########################
+
+	spriteType = { name = "GFX_unit_BIU_mechanized_shock_troops_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_mechanized_shock_troops_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_mechanized_shock_troops_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_mechanized_shock_troops_icon.dds" noOfFrames = 2 }
+
+	spriteType = {
+		name = "GFX_unit_BIU_mechanized_shock_troops_icon_small"
+		texturefile = "gfx/texticons/unit_mechanized_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_mechanized_shock_troops_icon_small"
+		texturefile = "gfx/texticons/nato_unit_mechanized_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+########################## Desert Infantry ##########################
+
+	spriteType = { name = "GFX_unit_BIU_desert_infantry_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_desert_infantry_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_desert_infantry_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_desert_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = {
+		name = "GFX_unit_BIU_desert_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_desert_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+
+########################## Desert vehicles + Pack Infantry ##########################
+
+	spriteType = { name = "GFX_unit_BIU_desert_light_tank_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_desert_light_tank_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_desert_motorized_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_desert_motorized_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_desert_mechanized_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_desert_mechanized_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_pack_infantry_icon_medium"					textureFile = "gfx/interface/counters/divisions_large/unit_BIU_pack_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = { name = "GFX_unit_BIU_desert_light_tank_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_desert_light_tank_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_desert_motorized_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_desert_motorized_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_desert_mechanized_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_desert_mechanized_icon.dds" noOfFrames = 2 }
+	spriteType = { name = "GFX_unit_BIU_pack_infantry_icon_medium_white"					textureFile = "gfx/interface/counters/divisions_small/onmap_unit_BIU_pack_infantry_icon.dds" noOfFrames = 2 }
+
+	spriteType = {
+		name = "GFX_unit_BIU_desert_light_tank_icon_small"
+		texturefile = "gfx/texticons/unit_light_armor_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_desert_motorized_icon_small"
+		texturefile = "gfx/texticons/unit_motorized_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_desert_mechanized_icon_small"
+		texturefile = "gfx/texticons/unit_mechanized_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_BIU_pack_infantry_icon_small"
+		texturefile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_nato_unit_BIU_desert_light_tank_icon_small"
+		texturefile = "gfx/texticons/nato_unit_light_armor_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_desert_motorized_icon_small"
+		texturefile = "gfx/texticons/nato_unit_motorized_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_desert_mechanized_icon_small"
+		texturefile = "gfx/texticons/nato_unit_mechanized_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_nato_unit_BIU_pack_infantry_icon_small"
+		texturefile = "gfx/texticons/nato_unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+
+}

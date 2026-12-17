@@ -1,0 +1,350 @@
+### Vanila and more Units - automatic unlocks ###
+#
+# ROOT is the country; this runs for the player and the AI alike.
+# Adds to the vanilla on_actions - the filename differs from any vanilla file,
+# so nothing is replaced.
+#
+# NOTE ON THE TANK GATES
+# No Step Back renamed every armour chassis technology - basic_light_tank
+# became basic_light_tank_chassis, gwtank became gwtank_chassis, and so on in
+# common/technologies/NSB_armor.txt. The old names in common/technologies/
+# armor.txt still exist but nobody researches them with NSB installed, so any
+# gate asking for them never fired. Every tank gate now accepts BOTH spellings.
+#
+# NOTE ON THE ARTILLERY GATES
+# These used to require interwar_artillery. That is NOT the tech that gives you
+# artillery - it is the node one step past it. The root of the artillery folder is
+# gw_artillery, which enables artillery_equipment_1 ("Towed Artillery", the very
+# equipment these battalions need) and has no start_year. 274 of the 364 country
+# history files already have gw_artillery in 1936; interwar_artillery costs 1.5 and
+# is start_year = 1936, so gating on it forced even Germany or Italy - who begin
+# with mountaineers AND towed guns - to research an extra tech until roughly
+# 17 January 1936 before Mountain Artillery appeared. The gates now ask for the
+# root, with the old tech kept as an OR so nothing that already fired stops firing.
+#
+# Mountain Anti-Air deliberately still asks for interwar_antiair: unlike artillery,
+# there is no earlier anti-air node: interwar_antiair is itself what enables
+# anti_air_equipment_1, so it is the correct gate.
+#
+# NOTE ON THE DESERT FAMILY
+# These used to require has_tech = tech_special_forces. That tech carries
+#     allow_branch = { NOT = { has_dlc = "Arms Against Tyranny" } }
+# in vanilla common/technologies/infantry.txt, so with AAT installed it is hidden
+# from the tree and can never be researched - which left all four desert units
+# permanently unbuildable. They now unlock from Rangers I (rangers_tech), with
+# Mountaineers as a fallback because rangers_tech itself needs the
+# No Compromise, No Surrender DLC. tech_special_forces is kept as a third option
+# so pre-AAT installs still behave the way they always did.
+
+on_actions = {
+
+	on_weekly = {
+		effect = {
+
+			# units with no researchable tech of their own (militia, irregular,
+			# camelry, elephantry, HQ companies...) - handed out silently at start
+			if = {
+				limit = { NOT = { has_tech = BIU_auto_units_tech } }
+				set_technology = { BIU_auto_units_tech = 1 popup = no }
+			}
+
+			# light tank chassis
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_light_tank_infantry }
+					OR = {
+						has_tech = basic_light_tank_chassis	# No Step Back
+						has_tech = gwtank_chassis			# No Step Back
+						has_tech = basic_light_tank			# pre-NSB
+						has_tech = gwtank					# pre-NSB
+					}
+				}
+				set_technology = { BIU_gate_light_tank_infantry = 1 popup = no }
+			}
+
+			# medium tank chassis
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_medium_tank_infantry }
+					OR = {
+						has_tech = basic_medium_tank_chassis	# No Step Back
+						has_tech = basic_medium_tank			# pre-NSB
+					}
+				}
+				set_technology = { BIU_gate_medium_tank_infantry = 1 popup = no }
+			}
+
+			# heavy tank chassis
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_heavy_tank_infantry }
+					OR = {
+						has_tech = basic_heavy_tank_chassis	# No Step Back
+						has_tech = basic_heavy_tank			# pre-NSB
+					}
+				}
+				set_technology = { BIU_gate_heavy_tank_infantry = 1 popup = no }
+			}
+
+			# modern tank chassis
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_modern_tank_infantry }
+					OR = {
+						has_tech = main_battle_tank_chassis	# No Step Back
+						has_tech = main_battle_tank			# pre-NSB
+					}
+				}
+				set_technology = { BIU_gate_modern_tank_infantry = 1 popup = no }
+			}
+
+			# light tanks AND Rangers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_tank_ranger }
+					OR = {
+						has_tech = basic_light_tank_chassis	# No Step Back
+						has_tech = gwtank_chassis			# No Step Back
+						has_tech = basic_light_tank			# pre-NSB
+						has_tech = gwtank					# pre-NSB
+					}
+					has_tech = rangers_tech
+				}
+				set_technology = { BIU_gate_tank_ranger = 1 popup = no }
+			}
+
+			# light tanks AND Mountaineers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_tank_mountaineer }
+					OR = {
+						has_tech = basic_light_tank_chassis	# No Step Back
+						has_tech = gwtank_chassis			# No Step Back
+						has_tech = basic_light_tank			# pre-NSB
+						has_tech = gwtank					# pre-NSB
+					}
+					has_tech = tech_mountaineers
+				}
+				set_technology = { BIU_gate_tank_mountaineer = 1 popup = no }
+			}
+
+			# Armored Car I AND Rangers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_armored_car_ranger }
+					has_tech = armored_car1
+					has_tech = rangers_tech
+				}
+				set_technology = { BIU_gate_armored_car_ranger = 1 popup = no }
+			}
+
+			# Armored Car I AND Mountaineers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_armored_car_mountaineer }
+					has_tech = armored_car1
+					has_tech = tech_mountaineers
+				}
+				set_technology = { BIU_gate_armored_car_mountaineer = 1 popup = no }
+			}
+
+			# Rangers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_mounted_ranger }
+					has_tech = rangers_tech
+				}
+				set_technology = { BIU_gate_mounted_ranger = 1 popup = no }
+			}
+
+			# Mountaineers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_mounted_mountaineer }
+					has_tech = tech_mountaineers
+				}
+				set_technology = { BIU_gate_mounted_mountaineer = 1 popup = no }
+			}
+
+			# Mountaineers (elephantry tech is focus-only, so not required)
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_elephant_mountaineer }
+					has_tech = tech_mountaineers
+				}
+				set_technology = { BIU_gate_elephant_mountaineer = 1 popup = no }
+			}
+
+			# Support Equipment
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_shock_troops }
+					has_tech = tech_support
+				}
+				set_technology = { BIU_gate_shock_troops = 1 popup = no }
+			}
+
+			# Support Equipment AND Mechanized Infantry
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_mechanized_shock_troops }
+					has_tech = tech_support
+					has_tech = mechanised_infantry
+				}
+				set_technology = { BIU_gate_mechanized_shock_troops = 1 popup = no }
+			}
+
+			# Towed Artillery AND Mountaineers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_mountain_artillery }
+					OR = {
+						has_tech = gw_artillery			# "Towed Artillery" - the root node
+						has_tech = interwar_artillery	# in case a focus granted this alone
+					}
+					has_tech = tech_mountaineers
+				}
+				set_technology = { BIU_gate_mountain_artillery = 1 popup = no }
+			}
+
+			# Towed Artillery AND Rangers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_ranger_artillery }
+					OR = {
+						has_tech = gw_artillery			# "Towed Artillery" - the root node
+						has_tech = interwar_artillery	# in case a focus granted this alone
+					}
+					has_tech = rangers_tech
+				}
+				set_technology = { BIU_gate_ranger_artillery = 1 popup = no }
+			}
+
+			# Towed Artillery AND (Mountaineers OR Rangers) - Pack Artillery stays shared
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_pack_artillery }
+					OR = {
+						has_tech = gw_artillery			# "Towed Artillery" - the root node
+						has_tech = interwar_artillery	# in case a focus granted this alone
+					}
+					OR = {
+						has_tech = tech_mountaineers
+						has_tech = rangers_tech
+					}
+				}
+				set_technology = { BIU_gate_pack_artillery = 1 popup = no }
+			}
+
+			# Anti-Air AND (Mountaineers OR Rangers)
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_mountain_anti_air }
+					has_tech = interwar_antiair
+					OR = {
+						has_tech = tech_mountaineers
+						has_tech = rangers_tech
+					}
+				}
+				set_technology = { BIU_gate_mountain_anti_air = 1 popup = no }
+			}
+
+			# Rangers (or Mountaineers) - see note above
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_desert_infantry }
+					OR = {
+						has_tech = rangers_tech
+						has_tech = tech_mountaineers
+						has_tech = tech_special_forces
+					}
+				}
+				set_technology = { BIU_gate_desert_infantry = 1 popup = no }
+			}
+
+			# Rangers (or Mountaineers) AND light tanks
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_desert_light_tank }
+					OR = {
+						has_tech = rangers_tech
+						has_tech = tech_mountaineers
+						has_tech = tech_special_forces
+					}
+					OR = {
+						has_tech = basic_light_tank_chassis	# No Step Back
+						has_tech = gwtank_chassis			# No Step Back
+						has_tech = basic_light_tank			# pre-NSB
+						has_tech = gwtank					# pre-NSB
+					}
+				}
+				set_technology = { BIU_gate_desert_light_tank = 1 popup = no }
+			}
+
+			# Rangers (or Mountaineers) AND Motorized Infantry
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_desert_motorized }
+					OR = {
+						has_tech = rangers_tech
+						has_tech = tech_mountaineers
+						has_tech = tech_special_forces
+					}
+					has_tech = motorised_infantry
+				}
+				set_technology = { BIU_gate_desert_motorized = 1 popup = no }
+			}
+
+			# Rangers (or Mountaineers) AND Mechanized Infantry
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_desert_mechanized }
+					OR = {
+						has_tech = rangers_tech
+						has_tech = tech_mountaineers
+						has_tech = tech_special_forces
+					}
+					has_tech = mechanised_infantry
+				}
+				set_technology = { BIU_gate_desert_mechanized = 1 popup = no }
+			}
+
+			# Mountaineers OR Rangers
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_pack_infantry }
+					OR = {
+						has_tech = tech_mountaineers
+						has_tech = rangers_tech
+					}
+				}
+				set_technology = { BIU_gate_pack_infantry = 1 popup = no }
+			}
+
+			# Recon AND (Mountaineers OR Rangers)
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_mountain_ranger_recon }
+					has_tech = tech_recon
+					OR = {
+						has_tech = tech_mountaineers
+						has_tech = rangers_tech
+					}
+				}
+				set_technology = { BIU_gate_mountain_ranger_recon = 1 popup = no }
+			}
+
+			# Recon AND Mechanized Infantry
+			if = {
+				limit = {
+					NOT = { has_tech = BIU_gate_mechanized_recon }
+					has_tech = tech_recon
+					has_tech = mechanised_infantry
+				}
+				set_technology = { BIU_gate_mechanized_recon = 1 popup = no }
+			}
+
+		}
+	}
+
+}

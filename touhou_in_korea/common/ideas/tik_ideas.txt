@@ -1,0 +1,568 @@
+ideas = {
+	country = {
+		TIK_post_integration_crisis = {
+			picture = generic_stability_down
+			allowed = { original_tag = TIK }
+			modifier = {
+				constructionSpeedBonus = -0.50
+				research_speed_factor = -0.50
+				stability_factor = -0.30
+				industrial_capacity_factory = -0.30
+			}
+		}
+
+		KOR_kim_route_dogmatism = {
+			picture = generic_negative_effect
+			allowed = { original_tag = KOR }
+			modifier = {
+				land_attack_factor = -0.50
+				army_defence_factor = -0.50
+				army_org_factor = -0.30
+				army_infantry_attack_factor = -0.70
+			}
+		}
+
+		KOR_purge_crisis_1 = {
+			picture = generic_negative_effect
+			allowed = { original_tag = KOR }
+			modifier = {
+				stability_factor = -0.03
+				war_support_factor = -0.03
+				political_power_factor = -0.03
+				research_speed_factor = -0.03
+				consumer_goods_factor = 0.02
+			}
+		}
+
+		KOR_purge_crisis_2 = {
+			picture = generic_negative_effect
+			allowed = { original_tag = KOR }
+			modifier = {
+				stability_factor = -0.05
+				war_support_factor = -0.05
+				political_power_factor = -0.05
+				research_speed_factor = -0.05
+			}
+		}
+
+		KOR_purge_crisis_3 = {
+			picture = generic_negative_effect
+			allowed = { original_tag = KOR }
+			modifier = {
+				stability_factor = -0.08
+				consumer_goods_factor = 0.05
+				constructionSpeedBonus = -0.05
+				land_attack_factor = -0.05
+			}
+		}
+
+		KOR_purge_crisis_4 = {
+			picture = generic_negative_effect
+			allowed = { original_tag = KOR }
+			modifier = {
+				stability_factor = -0.12
+				war_support_factor = -0.05
+				research_speed_factor = -0.08
+				army_defence_factor = -0.05
+				production_speed_arms_factory_factor = -0.10
+			}
+		}
+
+		KOR_purge_crisis_5 = {
+			picture = generic_negative_effect
+			allowed = { original_tag = KOR }
+			modifier = {
+				stability_factor = -0.15
+				consumer_goods_factor = 0.10
+				political_power_factor = -0.10
+				army_org_factor = -0.10
+				constructionSpeedBonus = -0.10
+			}
+		}
+
+		KOR_china_uprising_disarray = {
+			picture = generic_stability_down
+			allowed = { original_tag = KOR }
+			modifier = {
+				stability_factor = -0.10
+				war_support_factor = -0.05
+				political_power_factor = -0.10
+				research_speed_factor = -0.10
+				constructionSpeedBonus = -0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		KOR_revolutionary_discipline = {
+			picture = generic_war_support
+			allowed = { original_tag = KOR }
+			modifier = {
+				stability_factor = 0.10
+				war_support_factor = 0.10
+				political_power_factor = 0.05
+				land_attack_factor = 0.15
+				army_defence_factor = 0.15
+				army_org_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				constructionSpeedBonus = 0.10
+			}
+		}
+
+		KOR_continental_ascendancy_idea = {
+			picture = generic_industry
+			allowed = { original_tag = KOR }
+			modifier = {
+				consumer_goods_factor = -0.20
+				stability_factor = 0.15
+				war_support_factor = 0.10
+				political_power_factor = 0.20
+				research_speed_factor = 0.30
+				constructionSpeedBonus = 0.30
+				weekly_manpower = 4000
+				land_attack_factor = 0.20
+				army_defence_factor = 0.20
+				army_org_factor = 0.15
+				production_speed_industrial_complex_factor = 0.35
+				production_speed_arms_factory_factor = 0.35
+				production_speed_supply_node_factor = 0.50
+				local_resources_factor = 0.20
+			}
+		}
+
+		TIK_scarlet_patronage_idea = {
+			picture = generic_political_reform
+			allowed = { original_tag = TIK }
+			modifier = {
+				consumer_goods_factor = -0.10
+				political_power_factor = 0.15
+				monthly_population = 0.50
+			}
+		}
+
+		TIK_recovering_research_environment = {
+			picture = generic_research
+			allowed = { original_tag = TIK }
+			modifier = {
+				monthly_population = 0.05
+				research_speed_factor = 0.07
+				special_project_speed_factor = 0.05
+			}
+		}
+
+		TIK_improved_research_environment = {
+			picture = generic_research
+			allowed = { original_tag = TIK }
+			modifier = {
+				monthly_population = 0.15
+				research_speed_factor = 0.20
+				special_project_speed_factor = 0.15
+				production_speed_air_facility_factor = 0.25
+				production_speed_land_facility_factor = 0.25
+				production_speed_naval_facility_factor = 0.25
+				production_speed_nuclear_facility_factor = 0.25
+			}
+		}
+
+		TIK_advanced_research_environment = {
+			picture = generic_research
+			allowed = { original_tag = TIK }
+			modifier = {
+				monthly_population = 0.25
+				research_speed_factor = 0.45
+				special_project_speed_factor = 0.35
+				special_project_facility_supply_consumption_factor = -0.20
+				production_speed_air_facility_factor = 0.50
+				production_speed_land_facility_factor = 0.50
+				production_speed_naval_facility_factor = 0.50
+				production_speed_nuclear_facility_factor = 0.50
+			}
+		}
+
+		TIK_gensokyo_industry_timed = {
+			picture = generic_industry
+			allowed = { original_tag = TIK }
+			modifier = {
+				consumer_goods_factor = -0.30
+				industrial_capacity_factory = 0.50
+				constructionSpeedBonus = 0.3
+			}
+		}
+
+		TIK_gensokyo_industry_permanent = {
+			picture = generic_industry
+			allowed = { original_tag = TIK }
+			modifier = {
+				consumer_goods_factor = -0.30
+				industrial_capacity_factory = 0.50
+				industrial_capacity_dockyard = 0.30
+				constructionSpeedBonus = 0.5
+				research_speed_factor = 0.35
+				infrastructure_construction_speed = 0.50
+				production_speed_rail_way_factor = 0.30
+				production_speed_supply_node_factor = 1.00
+			}
+		}
+
+		TIK_gensokyo_supremacy = {
+			picture = generic_neutrality_drift_bonus
+			allowed = { original_tag = TIK }
+			modifier = {
+				monthly_population = 0.75
+				political_power_factor = 0.50
+				neutrality_drift = 0.1
+			}
+		}
+
+		TIK_anti_gensokyo_watch = {
+			picture = generic_war_support
+			allowed = { original_tag = TIK }
+			modifier = {
+				war_support_factor = 0.10
+				neutrality_drift = 0.2
+				operative_slot = 1
+				intel_network_gain_factor = 0.25
+				encryption = 1
+				decryption = 1
+			}
+		}
+
+		TIK_anti_gensokyo_purge = {
+			picture = generic_propaganda
+			allowed = { original_tag = TIK }
+			modifier = {
+				democratic_drift = -0.1
+				communism_drift = -0.1
+				fascism_drift = -0.1
+				neutrality_drift = 0.20
+				offensive_war_stability_factor = 0.10
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
+				war_support_factor = 0.15
+			}
+		}
+
+		TIK_safe_gensokyo = {
+			picture = generic_population2
+			allowed = { original_tag = TIK }
+			modifier = {
+				monthly_population = 1.00
+				weekly_manpower = 1000
+				stability_factor = 0.30
+			}
+		}
+
+		TIK_gensokyo_self_sufficiency = {
+			picture = generic_resource_bonus
+			allowed = { original_tag = TIK }
+			modifier = {
+				local_resources_factor = 0.15
+				production_lack_of_resource_penalty_factor = -0.10
+			}
+		}
+
+		TIK_gensokyo_doctrine_improvement = {
+			picture = generic_military_school
+			allowed = { original_tag = TIK }
+			modifier = {
+				experience_gain_army = 0.4
+				experience_gain_navy = 0.4
+				experience_gain_air = 0.4
+				land_attack_factor = 0.20
+				breakthrough_factor = 0.20
+				division_attrition = -0.20
+				supply_consumption_factor = -0.35
+				industrial_capacity_dockyard = 5.00
+			}
+		}
+
+		TIK_gensokyo_conscription = {
+			picture = generic_population2
+			allowed = { original_tag = TIK }
+			modifier = {
+				conscription = 0.05
+				max_planning = 0.20
+				planning_speed = 0.15
+			}
+		}
+
+		TIK_modern_infantry_drills_timed = {
+			picture = generic_military_school
+			allowed = { original_tag = TIK }
+			modifier = {
+				experience_gain_army = 0.4
+				land_attack_factor = 0.10
+				breakthrough_factor = 0.10
+			}
+		}
+
+		TIK_coastal_defense_command_idea = {
+			picture = generic_coastal_defense
+			allowed = { original_tag = TIK }
+			modifier = {
+				experience_gain_navy = 0.4
+				conscription = 0.02
+				industrial_capacity_dockyard = 2.00
+			}
+		}
+
+		TIK_gensokyo_airforce = {
+			picture = generic_air_fighter
+			allowed = { original_tag = TIK }
+			modifier = {
+				air_ace_generation_chance_factor = 0.20
+				air_mission_efficiency = 0.15
+				air_cas_efficiency = 0.15
+			}
+			equipment_bonus = {
+				small_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				cv_small_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				small_plane_cas_airframe = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				cv_small_plane_cas_airframe = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				medium_plane_fighter_airframe = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				medium_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				large_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+			}
+		}
+
+		TIK_naval_industrial_surge = {
+			picture = generic_production
+			allowed = { original_tag = TIK }
+			modifier = {
+				industrial_capacity_dockyard = 2.00
+			}
+		}
+
+		TIK_gensokyo_expansionism = {
+			picture = generic_warmonger
+			allowed = { original_tag = TIK }
+			modifier = {
+				justify_war_goal_time = -0.55
+				generate_wargoal_tension = -0.90
+			}
+		}
+
+		TIK_economic_miracle = {
+			picture = generic_goods_red_bonus
+			allowed = { original_tag = TIK }
+			modifier = {
+				consumer_goods_factor = -0.20
+				production_speed_buildings_factor = 0.50
+			}
+		}
+
+		TIK_manchurian_resource_base = {
+			picture = generic_resource_bonus
+			allowed = { original_tag = TIK }
+			modifier = {
+				local_resources_factor = 0.20
+				production_lack_of_resource_penalty_factor = -0.15
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.10
+			}
+		}
+
+		TIK_continental_logistics = {
+			picture = generic_construction
+			allowed = { original_tag = TIK }
+			modifier = {
+				supply_consumption_factor = -0.20
+				out_of_supply_factor = -0.20
+				supply_node_range = 0.15
+				no_supply_grace = 72
+				production_speed_rail_way_factor = 0.50
+				production_speed_supply_node_factor = 1.00
+			}
+		}
+
+		TIK_greater_gensokyo_diplomacy = {
+			picture = generic_political_reform
+			allowed = { original_tag = TIK }
+			modifier = {
+				political_power_factor = 0.15
+				justify_war_goal_time = -0.20
+				generate_wargoal_tension = -0.25
+				subjects_autonomy_gain = -0.20
+			}
+		}
+
+		JSN_tik_loyal_administration = {
+			picture = generic_political_reform
+			allowed = { original_tag = JSN }
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.10
+				subjects_autonomy_gain = -0.30
+			}
+		}
+
+		JSN_peninsula_logistics = {
+			picture = generic_construction
+			allowed = { original_tag = JSN }
+			modifier = {
+				supply_consumption_factor = -0.15
+				supply_node_range = 0.10
+				production_speed_rail_way_factor = 0.50
+				production_speed_supply_node_factor = 1.00
+			}
+		}
+
+		JSN_subject_research_network = {
+			picture = generic_research
+			allowed = { original_tag = JSN }
+			modifier = {
+				research_speed_factor = 0.10
+				special_project_speed_factor = 0.10
+			}
+		}
+
+		TIK_yeongnam_magic_civilian = {
+			picture = generic_industry
+			allowed = { original_tag = TIK }
+			modifier = {
+				industrial_capacity_factory = 2.00
+				constructionSpeedBonus = 0.30
+				production_speed_industrial_complex_factor = 0.50
+			}
+		}
+
+		TIK_yeongnam_magic_military = {
+			picture = generic_production
+			allowed = { original_tag = TIK }
+			modifier = {
+				industrial_capacity_factory = 2.00
+				industrial_capacity_dockyard = 1.00
+				constructionSpeedBonus = 0.30
+				production_speed_arms_factory_factor = 0.50
+				production_speed_dockyard_factor = 0.50
+			}
+		}
+
+		TIK_yeongnam_civilian_infrastructure = {
+			picture = generic_construction
+			allowed = { original_tag = TIK }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.50
+				production_speed_rail_way_factor = 1.00
+				production_speed_supply_node_factor = 2.00
+				production_speed_fuel_silo_factor = 2.00
+				production_speed_synthetic_refinery_factor = 2.00
+			}
+		}
+
+		TIK_yeongnam_military_infrastructure = {
+			picture = generic_production
+			allowed = { original_tag = TIK }
+			modifier = {
+				production_speed_arms_factory_factor = 0.50
+				production_speed_dockyard_factor = 0.50
+				production_speed_air_base_factor = 0.50
+				production_speed_radar_station_factor = 0.50
+			}
+		}
+
+		TIK_remilia_scarlet_chief = {
+			picture = generic_army_chief
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_flandre_scarlet_air = {
+			picture = generic_air_chief
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_flandre_scarlet_theorist = {
+			picture = generic_air_warfare_theorist
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_patchouli_knowledge_minister = {
+			picture = generic_political_advisor
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_koakuma_navy = {
+			picture = generic_navy_chief
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_hong_meiling_commando = {
+			picture = generic_high_command
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_hong_meiling_armor = {
+			picture = generic_high_command
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_koakuma_infantry = {
+			picture = generic_high_command
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_patchouli_naval_aviation = {
+			picture = generic_high_command
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_patchouli_air_theorist = {
+			picture = generic_air_warfare_theorist
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_sakuya_mobility = {
+			picture = generic_high_command
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_matara_okina_infantry = {
+			picture = generic_high_command
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_hinanawi_tenshi_minister = {
+			picture = generic_political_advisor
+			allowed = { always = no }
+			removal_cost = -1
+		}
+
+		TIK_reisen_udongein_inaba_minister = {
+			picture = generic_political_advisor
+			allowed = { always = no }
+			removal_cost = -1
+		}
+	}
+}

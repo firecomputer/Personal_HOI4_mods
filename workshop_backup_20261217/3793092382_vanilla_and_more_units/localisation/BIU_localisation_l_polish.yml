@@ -1,0 +1,16 @@
+﻿l_polish:
+ BIU_light_infantry: "Batalion Piechoty Lekkiej"
+ BIU_heavy_infantry: "Batalion Piechoty Ciężkiej"
+ BIU_garrison_infantry: "Batalion Garnizonowy"
+ BIU_home_guard_infantry: "Batalion Obrony Terytorialnej"
+
+ BIU_light_tank_infantry: "Piechota z Czołgami Lekkimi"
+ BIU_medium_tank_infantry: "Piechota z Czołgami Średnimi"
+ BIU_heavy_tank_infantry: "Piechota z Czołgami Ciężkimi"
+ BIU_modern_tank_infantry: "Piechota z Czołgami Nowoczesnymi"
+
+ BIU_forward_hq: "Wysunięte Dowództwo"
+ BIU_semi_armored_forward_hq: "Półopancerzone Dowództwo"
+ BIU_armored_forward_hq: "Opancerzone Dowództwo"
+ BIU_reserve_infantry: "Rezerwa Kadrowa"
+ BIU_service_company: "Lekka Kompania Wsparcia"

@@ -1,0 +1,16 @@
+ai_paradrop_decisions = {
+#	icon = generic_research
+	priority = 100
+	allowed = {
+		OR = {
+			is_debug = yes
+			is_ai = yes
+		}
+	}
+	visible_when_empty = yes
+	visible = {
+	#	has_tech = paratroopers
+	#s	has_tech = bba_early_transport_plane
+		always = yes
+	}
+}

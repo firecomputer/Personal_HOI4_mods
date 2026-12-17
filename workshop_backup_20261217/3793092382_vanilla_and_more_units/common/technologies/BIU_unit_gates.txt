@@ -1,0 +1,280 @@
+### Vanila and more Units - unit research gates ###
+#
+# Every battalion this mod adds is active = no in its unit file. These hidden
+# technologies switch them on, and common/on_actions/BIU_on_actions.txt grants
+# each one automatically the moment the country has the required vanilla
+# technologies. Nothing to click, nothing shows up in the tech tree.
+#
+# WHAT UNLOCKS WHAT
+#   BIU_light_tank_infantry            light tank chassis
+#   BIU_medium_tank_infantry           medium tank chassis
+#   BIU_heavy_tank_infantry            heavy tank chassis
+#   BIU_modern_tank_infantry           modern tank chassis
+#   BIU_tank_ranger                    light tanks AND Rangers
+#   BIU_tank_mountaineer               light tanks AND Mountaineers
+#   BIU_armored_car_ranger             Armored Car I AND Rangers
+#   BIU_armored_car_mountaineer        Armored Car I AND Mountaineers
+#   BIU_mounted_ranger                 Rangers
+#   BIU_mounted_mountaineer            Mountaineers
+#   BIU_elephant_mountaineer           Mountaineers (elephantry tech is focus-only, so not required)
+#   BIU_shock_troops                   Support Equipment
+#   BIU_mechanized_shock_troops        Support Equipment AND Mechanized Infantry
+#   BIU_mountain_artillery             Towed Artillery AND Mountaineers
+#   BIU_ranger_artillery               Towed Artillery AND Rangers
+#   BIU_pack_artillery                 Towed Artillery AND (Mountaineers OR Rangers)
+#   BIU_mountain_anti_air              Anti-Air AND (Mountaineers OR Rangers)
+#   BIU_desert_infantry                Rangers OR Mountaineers
+#   BIU_desert_light_tank              (Rangers OR Mountaineers) AND light tanks
+#   BIU_desert_motorized               (Rangers OR Mountaineers) AND Motorized Infantry
+#   BIU_desert_mechanized              (Rangers OR Mountaineers) AND Mechanized Infantry
+#   BIU_pack_infantry                  Mountaineers OR Rangers
+#   BIU_mountain_ranger_recon          Recon AND (Mountaineers OR Rangers)
+#   BIU_mechanized_recon               Recon AND Mechanized Infantry
+#
+# TO UNGATE SOMETHING
+# Set that battalion back to active = yes in its unit file. This file and the
+# on_actions file can stay where they are; they simply stop mattering for it.
+
+technologies = {
+
+	# light tank chassis
+	BIU_gate_light_tank_infantry = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_light_tank_infantry
+		}
+	}
+
+	# medium tank chassis
+	BIU_gate_medium_tank_infantry = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_medium_tank_infantry
+		}
+	}
+
+	# heavy tank chassis
+	BIU_gate_heavy_tank_infantry = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_heavy_tank_infantry
+		}
+	}
+
+	# modern tank chassis
+	BIU_gate_modern_tank_infantry = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_modern_tank_infantry
+		}
+	}
+
+	# light tanks AND Rangers
+	BIU_gate_tank_ranger = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_tank_ranger
+		}
+	}
+
+	# light tanks AND Mountaineers
+	BIU_gate_tank_mountaineer = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_tank_mountaineer
+		}
+	}
+
+	# Armored Car I AND Rangers
+	BIU_gate_armored_car_ranger = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_armored_car_ranger
+		}
+	}
+
+	# Armored Car I AND Mountaineers
+	BIU_gate_armored_car_mountaineer = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_armored_car_mountaineer
+		}
+	}
+
+	# Rangers
+	BIU_gate_mounted_ranger = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_mounted_ranger
+		}
+	}
+
+	# Mountaineers
+	BIU_gate_mounted_mountaineer = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_mounted_mountaineer
+		}
+	}
+
+	# Mountaineers (elephantry tech is focus-only, so not required)
+	BIU_gate_elephant_mountaineer = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_elephant_mountaineer
+		}
+	}
+
+	# Support Equipment
+	BIU_gate_shock_troops = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_shock_troops
+		}
+	}
+
+	# Support Equipment AND Mechanized Infantry
+	BIU_gate_mechanized_shock_troops = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_mechanized_shock_troops
+		}
+	}
+
+	# Towed Artillery AND Mountaineers
+	BIU_gate_mountain_artillery = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_mountain_artillery
+		}
+	}
+
+	# Towed Artillery AND Rangers
+	BIU_gate_ranger_artillery = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_ranger_artillery
+		}
+	}
+
+	# Towed Artillery AND (Mountaineers OR Rangers) - stays shared
+	BIU_gate_pack_artillery = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_pack_artillery
+		}
+	}
+
+	# Anti-Air AND (Mountaineers OR Rangers)
+	BIU_gate_mountain_anti_air = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_mountain_anti_air
+		}
+	}
+
+	# Rangers OR Mountaineers
+	BIU_gate_desert_infantry = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_desert_infantry
+		}
+	}
+
+	# (Rangers OR Mountaineers) AND light tanks
+	BIU_gate_desert_light_tank = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_desert_light_tank
+		}
+	}
+
+	# (Rangers OR Mountaineers) AND Motorized Infantry
+	BIU_gate_desert_motorized = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_desert_motorized
+		}
+	}
+
+	# (Rangers OR Mountaineers) AND Mechanized Infantry
+	BIU_gate_desert_mechanized = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_desert_mechanized
+		}
+	}
+
+	# Mountaineers OR Rangers
+	BIU_gate_pack_infantry = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_pack_infantry
+		}
+	}
+
+	# Recon AND (Mountaineers OR Rangers)
+	BIU_gate_mountain_ranger_recon = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_mountain_ranger_recon
+		}
+	}
+
+	# Recon AND Mechanized Infantry
+	BIU_gate_mechanized_recon = {
+		allow = { always = no }
+		ai_will_do = { factor = 0 }
+		categories = { support_tech }
+		enable_subunits = {
+			BIU_mechanized_recon
+		}
+	}
+
+}

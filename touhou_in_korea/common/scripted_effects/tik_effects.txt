@@ -1,0 +1,21 @@
+TIK_grant_asia_puppet_wargoals_effect = {
+	every_country = {
+		limit = {
+			NOT = { is_same_country = ROOT }
+			exists = yes
+			is_on_continent = asia
+			ROOT = {
+				NOT = {
+					has_wargoal_against = PREV
+				}
+			}
+			NOT = { has_war_with = ROOT }
+		}
+		ROOT = {
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = PREV
+			}
+		}
+	}
+}

@@ -1,0 +1,16 @@
+﻿l_braz_por:
+ BIU_light_infantry: "Batalhão de Infantaria Leve"
+ BIU_heavy_infantry: "Batalhão de Infantaria Pesada"
+ BIU_garrison_infantry: "Batalhão de Guarnição"
+ BIU_home_guard_infantry: "Batalhão da Guarda Territorial"
+
+ BIU_light_tank_infantry: "Infantaria com Tanques Leves"
+ BIU_medium_tank_infantry: "Infantaria com Tanques Médios"
+ BIU_heavy_tank_infantry: "Infantaria com Tanques Pesados"
+ BIU_modern_tank_infantry: "Infantaria com Tanques Modernos"
+
+ BIU_forward_hq: "Quartel-General Avançado"
+ BIU_semi_armored_forward_hq: "Quartel-General Semi-Blindado"
+ BIU_armored_forward_hq: "Quartel-General Blindado"
+ BIU_reserve_infantry: "Reserva de Pessoal"
+ BIU_service_company: "Companhia de Apoio Leve"

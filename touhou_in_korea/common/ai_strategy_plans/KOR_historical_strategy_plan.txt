@@ -1,0 +1,39 @@
+KOR_historical_plan = {
+	name = "KOR historical plan"
+	desc = "Historical behavior for the KOR Kim purge and Lyuh uprising route"
+
+	allowed = {
+		original_tag = KOR
+	}
+	enable = {
+		is_historical_focus_on = yes
+	}
+	abort = {
+	}
+
+	ai_national_focuses = {
+		KOR_kim_purge_consolidation
+		KOR_kim_purge_wave_2
+		KOR_kim_purge_wave_3
+		KOR_kim_purge_wave_4
+		KOR_kim_purge_wave_5
+		KOR_kim_attack_tik
+		KOR_manchurian_revival
+		KOR_northern_reclamation
+		KOR_southern_reclamation
+		KOR_continental_ascendancy
+	}
+
+	research = {
+	}
+
+	ideas = {
+	}
+
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}

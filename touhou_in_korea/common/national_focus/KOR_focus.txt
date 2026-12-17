@@ -1,0 +1,293 @@
+focus_tree = {
+	id = KOR_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = KOR
+		}
+	}
+
+	default = no
+	initial_show_position = { focus = KOR_kim_purge_consolidation }
+
+	focus = {
+		id = KOR_kim_purge_consolidation
+		icon = GFX_goal_generic_political_reform
+		x = 0
+		y = 0
+		cost = 10
+		available = {
+			NOT = { has_country_flag = KOR_china_uprising_started }
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = KOR_purge_crisis_1 } }
+				add_ideas = KOR_purge_crisis_1
+			}
+			add_stability = -0.02
+			add_political_power = 40
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = KOR_kim_purge_wave_2
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = KOR_kim_purge_consolidation }
+		x = 0
+		y = 1
+		cost = 10
+		available = {
+			NOT = { has_country_flag = KOR_china_uprising_started }
+			date > 1936.4.30
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = KOR_purge_crisis_2 } }
+				add_ideas = KOR_purge_crisis_2
+			}
+			add_political_power = 30
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = KOR_kim_purge_wave_3
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = KOR_kim_purge_wave_2 }
+		x = 0
+		y = 2
+		cost = 10
+		available = {
+			NOT = { has_country_flag = KOR_china_uprising_started }
+			date > 1936.12.31
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = KOR_purge_crisis_3 } }
+				add_ideas = KOR_purge_crisis_3
+			}
+			add_political_power = 30
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = KOR_kim_purge_wave_4
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = KOR_kim_purge_wave_3 }
+		x = 0
+		y = 3
+		cost = 10
+		available = {
+			NOT = { has_country_flag = KOR_china_uprising_started }
+			date > 1937.6.30
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = KOR_purge_crisis_4 } }
+				add_ideas = KOR_purge_crisis_4
+			}
+			add_political_power = 30
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = KOR_kim_purge_wave_5
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = KOR_kim_purge_wave_4 }
+		x = 0
+		y = 4
+		cost = 10
+		available = {
+			NOT = { has_country_flag = KOR_china_uprising_started }
+			date > 1938.2.28
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = KOR_purge_crisis_5 } }
+				add_ideas = KOR_purge_crisis_5
+			}
+			add_political_power = 50
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = KOR_kim_attack_tik
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = KOR_kim_purge_wave_5 }
+		x = 0
+		y = 5
+		cost = 10
+		available = {
+			NOT = { has_country_flag = KOR_china_uprising_started }
+			date > 1938.4.30
+			NOT = { has_war_with = TIK }
+		}
+		completion_reward = {
+			set_country_flag = KOR_kim_attack_tik_prepared
+			create_wargoal = {
+				type = annex_everything
+				target = TIK
+			}
+			add_war_support = 0.10
+			add_political_power = 120
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+	}
+
+	focus = {
+		id = KOR_manchurian_revival
+		icon = GFX_goal_generic_political_reform
+		x = 1
+		y = 0
+		cost = 10
+		available = {
+			has_country_flag = KOR_china_uprising_started
+		}
+		completion_reward = {
+			if = {
+				limit = { has_idea = KOR_kim_route_dogmatism }
+				remove_ideas = KOR_kim_route_dogmatism
+			}
+			if = {
+				limit = { has_idea = KOR_purge_crisis_1 }
+				remove_ideas = KOR_purge_crisis_1
+			}
+			if = {
+				limit = { has_idea = KOR_china_uprising_disarray }
+				remove_ideas = KOR_china_uprising_disarray
+			}
+			if = {
+				limit = { has_idea = KOR_purge_crisis_2 }
+				remove_ideas = KOR_purge_crisis_2
+			}
+			if = {
+				limit = { has_idea = KOR_purge_crisis_3 }
+				remove_ideas = KOR_purge_crisis_3
+			}
+			if = {
+				limit = { has_idea = KOR_purge_crisis_4 }
+				remove_ideas = KOR_purge_crisis_4
+			}
+			if = {
+				limit = { has_idea = KOR_purge_crisis_5 }
+				remove_ideas = KOR_purge_crisis_5
+			}
+			add_ideas = KOR_revolutionary_discipline
+			add_stability = 0.10
+			add_political_power = 120
+			every_state = {
+				limit = {
+					OR = {
+						state = 610
+						state = 714
+						state = 715
+						state = 761
+					}
+					NOT = { is_owned_by = ROOT }
+				}
+				transfer_state_to = ROOT
+			}
+			610 = { add_core_of = ROOT }
+			714 = { add_core_of = ROOT }
+			715 = { add_core_of = ROOT }
+			761 = { add_core_of = ROOT }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = KOR_northern_reclamation
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = KOR_manchurian_revival }
+		x = 2
+		y = 1
+		cost = 10
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = CHI
+					NOT = {
+						OR = {
+							state = 328
+							state = 716
+							state = 717
+							state = 745
+							state = 610
+							state = 714
+							state = 715
+							state = 761
+						}
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+			add_stability = 0.05
+			add_political_power = 100
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_STABILITY }
+	}
+
+	focus = {
+		id = KOR_southern_reclamation
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = KOR_northern_reclamation }
+		x = 3
+		y = 2
+		cost = 10
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = TIB
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+			add_research_slot = 1
+			add_stability = 0.05
+			add_political_power = 120
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_RESEARCH }
+	}
+
+	focus = {
+		id = KOR_continental_ascendancy
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = KOR_southern_reclamation }
+		x = 4
+		y = 3
+		cost = 10
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = CHI
+						is_core_of = TIB
+					}
+					NOT = {
+						OR = {
+							state = 328
+							state = 716
+							state = 717
+							state = 745
+						}
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+			add_ideas = KOR_continental_ascendancy_idea
+			add_research_slot = 1
+			add_stability = 0.10
+			add_war_support = 0.15
+			add_political_power = 200
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	}
+}

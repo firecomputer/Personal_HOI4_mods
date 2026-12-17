@@ -1,0 +1,1970 @@
+### BIU unit skins ###############################################################
+#
+# German infantry skins that shipped with the merged mods but were wired to
+# entity names the game never looks up, so nothing ever drew them.
+#
+# They are re-declared here WITHOUT a country tag. A tagless entity is the
+# game's last-resort lookup, so every country gets the skin, not just Germany.
+#
+#   lookup order:  <TAG>_<sprite>_entity -> <culture>_gfx_<sprite>_entity
+#                  -> <sprite>_entity          <- these
+#
+# The .mesh files keep their original names on purpose: a .mesh stores its
+# texture filenames inside the binary, so renaming textures breaks the model.
+#
+################################################################################
+
+### BIU_desert_infantry ###################################################
+
+entity = {
+	name = "BIU_desert_infantry_entity"
+	pdxmesh = "BIU_skin_afrikakorps_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_desert_infantry_2_entity"
+	pdxmesh = "BIU_skin_afrikakorps_b_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_mg_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_mg_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_mg_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_desert_infantry_3_entity"
+	pdxmesh = "BIU_skin_afrikakorps_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+### BIU_shock_troops ######################################################
+
+entity = {
+	name = "BIU_shock_troops_entity"
+	pdxmesh = "BIU_skin_ss_grenadier_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_shock_troops_2_entity"
+	pdxmesh = "BIU_skin_ss_grenadier_b_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "BIU_skin_mg42_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "BIU_skin_mg42_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "BIU_skin_mg42_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_shock_troops_3_entity"
+	pdxmesh = "BIU_skin_ss_grenadier_c_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+### BIU_garrison_infantry #################################################
+
+entity = {
+	name = "BIU_garrison_infantry_entity"
+	pdxmesh = "BIU_skin_ss_garrison_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_garrison_infantry_2_entity"
+	pdxmesh = "BIU_skin_ss_garrison_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_mg_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_mg_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_mg_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_garrison_infantry_3_entity"
+	pdxmesh = "BIU_skin_ss_motorized_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+
+entity = {
+	name = "BIU_mountaineer_rider_entity"
+	pdxmesh = "BIU_skin_gebirgsjager_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_mountaineer_rider_2_entity"
+	pdxmesh = "BIU_skin_gebirgsjager_1_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "BIU_skin_mg42_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "BIU_skin_mg42_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "BIU_skin_mg42_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_mountaineer_rider_3_entity"
+	pdxmesh = "BIU_skin_gebirgsjager_2_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_ranger_rider_entity"
+	pdxmesh = "BIU_skin_ss_grenadier_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_ranger_rider_2_entity"
+	pdxmesh = "BIU_skin_ss_grenadier_c_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "BIU_skin_mg42_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "BIU_skin_mg42_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "BIU_skin_mg42_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_ranger_rider_3_entity"
+	pdxmesh = "BIU_skin_ss_grenadier_b_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_mountain_ranger_recon_entity"
+	pdxmesh = "BIU_skin_fallschirmjager_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_mountain_ranger_recon_2_entity"
+	pdxmesh = "BIU_skin_fallschirmjager_1_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "BIU_skin_mg42_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "BIU_skin_mg42_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "BIU_skin_mg42_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_mountain_ranger_recon_3_entity"
+	pdxmesh = "BIU_skin_fallschirmjager_2_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_light_infantry_entity"
+	pdxmesh = "BIU_skin_heer_light_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_light_infantry_2_entity"
+	pdxmesh = "BIU_skin_heer_light_1_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "BIU_skin_mg42_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "BIU_skin_mg42_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "BIU_skin_mg42_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_light_infantry_3_entity"
+	pdxmesh = "BIU_skin_heer_light_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_heavy_infantry_entity"
+	pdxmesh = "BIU_skin_heer_heavy_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_heavy_infantry_2_entity"
+	pdxmesh = "BIU_skin_heer_heavy_1_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "BIU_skin_mg42_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "BIU_skin_mg42_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "BIU_skin_mg42_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_heavy_infantry_3_entity"
+	pdxmesh = "BIU_skin_heer_heavy_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_gun_crew_entity"
+	pdxmesh = "BIU_skin_gun_crew_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_gun_crew_2_entity"
+	pdxmesh = "BIU_skin_gun_crew_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "BIU_skin_mg42_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "BIU_skin_mg42_left_entity" }
+	attach = { 	name = "rifle4"	Root_node_2 = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "BIU_skin_mg42_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_gun_crew_3_entity"
+	pdxmesh = "BIU_skin_gun_crew_0_mesh"
+	default_state = "idle"
+	state = { name = "attack"			animation = "charge_mg" 					animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 2 propagate_state = { rifle2 = "idle" } }
+	state = { name = "attack"			animation = "charge_mg_shoot" 			animation_blend_time = 0.0  animation_speed = 1.0 looping = no next_state = "attack" chance = 1 }
+	state = { name = "defend"			animation = "attack" 			animation_blend_time = 0.3  animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "support_attack" 	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move" 		 		animation_blend_time = 0.3 animation_speed = 1.0
+		event = { sound = { soundeffect = "infantry_move_animation" } }
+	}
+	state = { name = "retreat"			animation = "retreat" 	 		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "death" 			animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "idle"				animation = "idle"       		animation_blend_time = 0.3 animation_speed = 1.0 chance = 15 looping = no }
+	state = { name = "idle"				animation = "long_idle02" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle03" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no propagate_state = { lighter = "smoke" }
+		event = { time = 0 node="head" particle = "cigarette_smoke_particle"  keep_particle = yes }
+	}
+	state = { name = "idle"				animation = "long_idle04" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "idle"				animation = "long_idle05" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "training" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 2 looping = no }
+	state = { name = "training"				animation = "jumping_jacks" 	animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "pushup" 			animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "guard_rifle" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+	state = { name = "training"				animation = "aim_exercise" 		animation_blend_time = 0.3 animation_speed = 1.0 chance = 1 looping = no }
+
+	attach = { 	name = "rifle1"	Right_Hand_node = "GER_infantry_weapon_rifle_right_entity" }
+	attach = { 	name = "rifle2"	Left_Hand_node = "GER_infantry_weapon_rifle_left_entity" }
+	attach = { 	name = "rifle3"	mid_back_node = "GER_infantry_weapon_rifle_long_idle_entity" }
+
+	attach = { 	name = "lighter"			Right_Hand_node_4 = "lighter_entity" }
+	attach = { 	name = "cigarette1"			Right_Hand_node_2 = "cigarette_entity" }
+	attach = { 	name = "cigarette_package1"	Right_Hand_node_3 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette_package2"	Left_Hand_node_2 = "cigarette_package_entity" }
+	attach = { 	name = "cigarette2"			Root_node_1 = "cigarette_entity" }
+
+	scale = 0.8
+}
+
+entity = {
+	name = "BIU_skin_mg42_right_entity"
+	pdxmesh = "BIU_skin_mg42_mesh"
+	scale = 1.0
+	
+	get_state_from_parent = yes
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "move"	}
+	
+	state = { name = "attack"	animation = "attack" 
+		event = { time = 0.5 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = infantry_mg_attack } } 
+		event = { time = 0.5 node="muzzle" particle = "mg_muzzle_smoke_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = infantry_mg_attack } } 
+		event = { time = 0.5 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 
+	}
+	
+	state = { name = "defend"
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = infantry_mg_attack } } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_smoke_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = infantry_mg_attack } } 
+		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes } 
+	}	
+	
+	state = { name = "support_attack"	animation = "support_attack" 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = infantry_mg_attack } } 
+		event = { time = 0 node="muzzle" particle = "mg_muzzle_smoke_particle"  keep_particle = yes   light = "mg_muzzle_flash" sound = { soundeffect = infantry_mg_attack } } 
+		event = { time = 0 node="cartridge" particle = "mg_cartridge_particle"  keep_particle = yes }
+	}
+}
+entity = {
+	name = "BIU_skin_mg42_long_idle_entity"
+	pdxmesh = "BIU_skin_mg42_mesh"
+	scale = 1.0
+}
+entity = {
+	name = "BIU_skin_mg42_left_entity"
+	pdxmesh = "BIU_skin_mg42_mesh"
+	scale = 1.0
+}
+
+
+############################################################################
+# WHEELED / TRACKED SKINS
+#
+# Same trick as vanilla: an invisible frame carries a "vehicle" attach and an
+# "infantry" attach. We keep the stock vehicle and replace only the riders, so
+# every country gets its normal truck or halftrack with our uniforms aboard.
+# All tagless, so this reaches all countries.
+############################################################################
+
+# Mechanized Shock Troops - stock halftrack, our SS grenadiers riding it.
+
+entity = {
+	name = "BIU_mechanized_shock_troops_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_mechanized_vehicle_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_shock_troops_entity" }
+}
+
+entity = {
+	name = "BIU_mechanized_shock_troops_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_mechanized_vehicle_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_shock_troops_2_entity" }
+}
+
+entity = {
+	name = "BIU_mechanized_shock_troops_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_mechanized_vehicle_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_shock_troops_3_entity" }
+}
+
+
+# Desert Mechanized - stock halftrack, Afrikakorps riding it.
+
+entity = {
+	name = "BIU_desert_mechanized_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_mechanized_vehicle_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_desert_infantry_entity" }
+}
+
+entity = {
+	name = "BIU_desert_mechanized_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_mechanized_vehicle_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_desert_infantry_2_entity" }
+}
+
+entity = {
+	name = "BIU_desert_mechanized_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_mechanized_vehicle_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_desert_infantry_3_entity" }
+}
+
+
+# Desert Motorized - stock truck, Afrikakorps riding it.
+
+entity = {
+	name = "BIU_desert_motorized_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "generic_motorized_vehicle_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_desert_infantry_entity" }
+}
+
+entity = {
+	name = "BIU_desert_motorized_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "generic_motorized_vehicle_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_desert_infantry_2_entity" }
+}
+
+entity = {
+	name = "BIU_desert_motorized_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "generic_motorized_vehicle_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_desert_infantry_3_entity" }
+}
+
+
+############################################################################
+# ARMOURED CAR SKINS - Sd.Kfz. 222   *** REQUIRES LA RESISTANCE ***
+#
+# GER_armored_car_0_entity is the Sd.Kfz. 222. It is defined in
+#   dlc/dlc028_la_resistance/gfx/entities/_LaR_units_vehicles.asset
+# and its mesh GER_armored_car_1_mesh lives in
+#   dlc/dlc028_la_resistance/gfx/models/vehicles/GER_armored_car_1.mesh
+#
+# There is NO armoured car model anywhere in the base game - vanilla's own
+# armored_car_entity is just clone = "USA_mechanized_entity". So this is the
+# only way to get a real armoured car, and it is the mod's ONLY DLC dependency.
+#
+# The file is REFERENCED, never copied - copying DLC assets into a mod would
+# hand paid content to people who have not bought it.
+#
+# WITHOUT LA RESISTANCE
+#   error.log: 'Entity ... does not exist', and the vehicle simply does not
+#   draw - the riders walk on their own. Nothing crashes.
+#
+# TO MAKE THIS DLC-FREE AGAIN - in the six entities below replace
+#     GER_armored_car_0_entity      (Sd.Kfz. 222, La Resistance)
+#   with
+#     GER_mechanized_vehicle_0_entity   (Sd.Kfz. 251, base game)
+############################################################################
+
+# Armoured Car Ranger - Sd.Kfz. 251 with the commando riders.
+
+entity = {
+	name = "BIU_armored_car_ranger_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_armored_car_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_ranger_rider_entity" }
+}
+
+entity = {
+	name = "BIU_armored_car_ranger_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_armored_car_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_ranger_rider_2_entity" }
+}
+
+entity = {
+	name = "BIU_armored_car_ranger_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_armored_car_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_ranger_rider_3_entity" }
+}
+
+
+# Armoured Car Mountaineer - Sd.Kfz. 251 with the Gebirgsjaeger riders.
+
+entity = {
+	name = "BIU_armored_car_mountaineer_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_armored_car_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_mountaineer_rider_entity" }
+}
+
+entity = {
+	name = "BIU_armored_car_mountaineer_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_armored_car_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_mountaineer_rider_2_entity" }
+}
+
+entity = {
+	name = "BIU_armored_car_mountaineer_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "GER_armored_car_0_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_mountaineer_rider_3_entity" }
+}
+
+
+############################################################################
+# TANK-CARRYING INFANTRY - the battalion now shows its tank
+#
+# motorized_frame_mesh + a tank in the "vehicle" slot + our men in the
+# "infantry" slot. Tank entities are base game and tagless:
+#   light_armor_entity / medium_armor_entity / heavy_armor_entity
+# (units_tanks.asset:542 / 582 / 625). There is no generic MODERN tank in the
+# game, so BIU_modern_tank_infantry borrows the heavy hull.
+#
+# NOTE: vanilla only ever puts trucks and halftracks in a "vehicle" attach,
+# never a tank. The mechanism is identical, but if a tank ends up mis-scaled
+# just point these sprites back at plain `infantry` in common/units/.
+############################################################################
+
+# BIU_tank_ranger - light tank + commandos
+
+entity = {
+	name = "BIU_tank_ranger_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_ranger_rider_entity" }
+}
+
+entity = {
+	name = "BIU_tank_ranger_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_ranger_rider_2_entity" }
+}
+
+entity = {
+	name = "BIU_tank_ranger_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_ranger_rider_3_entity" }
+}
+
+
+# BIU_tank_mountaineer - light tank + Gebirgsjaeger
+
+entity = {
+	name = "BIU_tank_mountaineer_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_mountaineer_rider_entity" }
+}
+
+entity = {
+	name = "BIU_tank_mountaineer_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_mountaineer_rider_2_entity" }
+}
+
+entity = {
+	name = "BIU_tank_mountaineer_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_mountaineer_rider_3_entity" }
+}
+
+
+# BIU_light_tank_infantry - light tank + light infantry
+
+entity = {
+	name = "BIU_light_tank_infantry_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_light_infantry_entity" }
+}
+
+entity = {
+	name = "BIU_light_tank_infantry_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_light_infantry_2_entity" }
+}
+
+entity = {
+	name = "BIU_light_tank_infantry_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_light_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_light_infantry_3_entity" }
+}
+
+
+# BIU_medium_tank_infantry - medium tank + heavy infantry
+
+entity = {
+	name = "BIU_medium_tank_infantry_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_medium_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_entity" }
+}
+
+entity = {
+	name = "BIU_medium_tank_infantry_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_medium_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_2_entity" }
+}
+
+entity = {
+	name = "BIU_medium_tank_infantry_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_medium_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_3_entity" }
+}
+
+
+# BIU_heavy_tank_infantry - heavy tank + heavy infantry
+
+entity = {
+	name = "BIU_heavy_tank_infantry_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_heavy_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_entity" }
+}
+
+entity = {
+	name = "BIU_heavy_tank_infantry_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_heavy_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_2_entity" }
+}
+
+entity = {
+	name = "BIU_heavy_tank_infantry_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_heavy_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_3_entity" }
+}
+
+
+# BIU_modern_tank_infantry - heavy hull - no generic modern tank exists
+
+entity = {
+	name = "BIU_modern_tank_infantry_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_heavy_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_entity" }
+}
+
+entity = {
+	name = "BIU_modern_tank_infantry_2_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_heavy_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_2_entity" }
+}
+
+entity = {
+	name = "BIU_modern_tank_infantry_3_entity"
+	pdxmesh = "motorized_frame_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "move"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = "vehicle"			vehicle = "BIU_skin_tank_heavy_entity" }
+	attach = { 	name = "infantry"			infantry = "BIU_heavy_infantry_3_entity" }
+}
+
+
+############################################################################
+# TANKS SCALED FOR THE FRAME
+#
+# Copies of the vanilla tank entities (units_tanks.asset) with scale forced to
+# 0.6 - the size vanilla uses for anything riding in a motorized_frame_mesh:
+#   generic_motorized_vehicle_entity  0.6   truck
+#   SOV_mechanized_vehicle_entity     0.6   halftrack
+#   the riders                        0.8
+# The stock tanks are 0.8 (light) and 1.0 (medium/heavy) because they are
+# normally the entire model, which made them dwarf the squad.
+# Mesh, animations, particles and sounds are unchanged.
+############################################################################
+
+entity = {
+	name = "BIU_skin_tank_light_entity"
+	pdxmesh = "GER_tank_light_mesh"
+	
+	state = { name = "idle"				animation = "idle"   animation_blend_time = 0.3 }
+	state = { name = "move"				animation = "move"   animation_blend_time = 0.3 
+		event = { time = 0 node="exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_light_move" } }
+	}
+	state = { name = "retreat"				animation = "move"   animation_blend_time = 0.3 
+		event = { time = 0 node="exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_light_move" } }
+	}
+	state = { name = "attack"			animation = "attack" animation_blend_time = 0.3 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = light_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = light_armour_fire } } 
+	}
+	state = { name = "defend"			animation = "attack" animation_blend_time = 0.3 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = light_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = light_armour_fire } } 
+	}
+	state = { name = "support_attack"	animation = "attack" animation_blend_time = 0.3  
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = light_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = light_armour_fire } } 
+	}
+	state = { name = "training"				animation = "idle" 			animation_blend_time = 0.3 animation_speed = 1.0
+		event = { time = 0 node="exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes }
+	}
+	
+	scale = 1.0
+
+	game_data = {
+		texture_anim_speed = 0.5
+	}
+}
+
+entity = {
+	name = "BIU_skin_tank_medium_entity"
+	pdxmesh = "GER_tank_light_mesh"
+	
+	state = { name = "idle"				animation = "idle"   animation_blend_time = 0.3 }
+	state = { name = "move"				animation = "move"   animation_blend_time = 0.3 
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat"				animation = "move"   animation_blend_time = 0.3 
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack"			animation = "attack" animation_blend_time = 0.3 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = medium_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = medium_armour_fire } } 
+	}
+	state = { name = "defend"			animation = "attack" animation_blend_time = 0.3 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = medium_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = medium_armour_fire } } 
+	}
+	state = { name = "support_attack"	animation = "attack" animation_blend_time = 0.3  
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = medium_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = medium_armour_fire } } 
+	}
+	state = { name = "training"				animation = "idle" 			animation_blend_time = 0.3 animation_speed = 1.0
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes }
+	}
+	
+	scale = 1.0
+
+	game_data = {
+		texture_anim_speed = 0.5
+	}
+}
+
+entity = {
+	name = "BIU_skin_tank_heavy_entity"
+	pdxmesh = "GER_tank_light_mesh"
+	
+	state = { name = "idle"				animation = "idle"   animation_blend_time = 0.3 }
+	state = { name = "move"				animation = "move"   animation_blend_time = 0.3 
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat"				animation = "move"   animation_blend_time = 0.3 
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes } 
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle"  keep_particle = no trigger_once = yes}
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack"			animation = "attack" animation_blend_time = 0.3 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } } 
+	}
+	state = { name = "defend"			animation = "attack" animation_blend_time = 0.3 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } } 
+	}
+	state = { name = "support_attack"	animation = "attack" animation_blend_time = 0.3  
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } } 
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle"  keep_particle = yes sound = { soundeffect = heavy_armour_fire } } 
+	}
+	state = { name = "training"				animation = "idle" 			animation_blend_time = 0.3 animation_speed = 1.0
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle"  keep_particle = no trigger_once = yes }
+	}
+	
+	scale = 1.0
+
+	game_data = {
+		texture_anim_speed = 0.5
+	}
+}
+
+
+############################################################################
+# MOUNTAIN ANTI-AIR - frame + gun + crew, the way vanilla does it
+#
+# artillery_entity (units_artillery.asset) is frame_artillery_mesh with an
+# "artillery" attach for the gun and an "infantry" attach for the crew.
+# GER_anti_air_entity is built identically - the game ships exactly one gun
+# model, artillery_gun_entity, and both artillery and AA use it.
+#
+# These used to point pdxmesh straight at the crew mesh with no gun attached,
+# so the battalion drew three riflemen and no weapon.
+############################################################################
+
+entity = {
+	name = "BIU_mountain_anti_air_entity"
+	pdxmesh = "frame_artillery_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = artillery			artillery = "artillery_gun_entity" }
+	attach = { 	name = infantry				infantry = "BIU_gun_crew_entity" }
+}
+
+entity = {
+	name = "BIU_mountain_anti_air_2_entity"
+	pdxmesh = "frame_artillery_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = artillery			artillery = "artillery_gun_entity" }
+	attach = { 	name = infantry				infantry = "BIU_gun_crew_2_entity" }
+}
+
+entity = {
+	name = "BIU_mountain_anti_air_3_entity"
+	pdxmesh = "frame_artillery_mesh"
+	state = { name = "idle"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "retreat"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "training"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "death"			animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "move"				animation = "idle"		animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "attack"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "defend"			animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	state = { name = "support_attack"	animation = "attack"	animation_blend_time = 0.3 animation_speed = 1.0 }
+	scale = 1.0
+
+	attach = { 	name = artillery			artillery = "artillery_gun_entity" }
+	attach = { 	name = infantry				infantry = "BIU_gun_crew_3_entity" }
+}
+

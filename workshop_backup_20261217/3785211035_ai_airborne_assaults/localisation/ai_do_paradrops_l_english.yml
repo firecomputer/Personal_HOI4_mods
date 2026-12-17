@@ -1,0 +1,12 @@
+﻿l_english:
+ai_paradrop_decisions: "AI do Paradrops"
+ai_paradrop_decisions_desc: "AI Paradrops: [?global.var_test_ai_do_paradrops]\n\nGER Paradrops: [?global.var_test_ai_do_paradrops_GER]\nJAP Paradrops: [?global.var_test_ai_do_paradrops_JAP]\nSOV Paradrops: [?global.var_test_ai_do_paradrops_SOV]\nENG Paradrops: [?global.var_test_ai_do_paradrops_ENG]\nUSA Paradrops: [?global.var_test_ai_do_paradrops_USA]\nITA Paradrops: [?global.var_test_ai_do_paradrops_ITA]"
+cf_ai_do_paradrops: "Conducted a Paradrop Operation in the last 90 days"
+
+ai_paradrops.1.t: "Enemy Airborne Assault in [?global.ai_paradrop_state_id.GetName]!"
+ai_paradrops.1.d: "Enemy paratroopers have launched an airborne assault against [?global.ai_paradrop_state_id.GetName] on [?global.date.GetDateStringNoHourLong]. Hostile forces are descending behind our lines and attempting to seize strategically important positions. Local forces have been ordered to respond immediately."
+ai_paradrops.1.a: "They must be stopped!"
+
+#ai_paradrops.1.t: "Paradrop at [?FROM.controller.GetName]"
+#ai_paradrops.1.d: "Attack on [?global.ai_paradrop_state_id.GetName] at [?global.date.GetDateString]\nAtacker: [ROOT.GetName]\n\nState:[?global.ai_paradrop_state_id.GetName]"
+#ai_paradrops.1.a: "OK"

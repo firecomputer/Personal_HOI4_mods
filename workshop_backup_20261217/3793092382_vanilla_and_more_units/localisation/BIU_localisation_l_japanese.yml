@@ -1,0 +1,16 @@
+﻿l_japanese:
+ BIU_light_infantry: "軽装歩兵大隊"
+ BIU_heavy_infantry: "重装歩兵大隊"
+ BIU_garrison_infantry: "警備隊"
+ BIU_home_guard_infantry: "郷土防衛隊"
+
+ BIU_light_tank_infantry: "軽戦車付き歩兵"
+ BIU_medium_tank_infantry: "中戦車付き歩兵"
+ BIU_heavy_tank_infantry: "重戦車付き歩兵"
+ BIU_modern_tank_infantry: "現代戦車付き歩兵"
+
+ BIU_forward_hq: "前線司令部"
+ BIU_semi_armored_forward_hq: "半装甲化司令部"
+ BIU_armored_forward_hq: "装甲化司令部"
+ BIU_reserve_infantry: "予備兵力"
+ BIU_service_company: "軽支援中隊"

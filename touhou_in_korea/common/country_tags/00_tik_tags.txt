@@ -1,0 +1,3 @@
+JSN = "countries/JSN - Joseon.txt"
+TIK = "countries/TIK - Korea.txt"
+KOR = "countries/KOR - North Korea.txt"

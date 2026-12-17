@@ -1,0 +1,16 @@
+﻿l_russian:
+ BIU_light_infantry: "Батальон лёгкой пехоты"
+ BIU_heavy_infantry: "Батальон тяжёлой пехоты"
+ BIU_garrison_infantry: "Гарнизонный батальон"
+ BIU_home_guard_infantry: "Батальон территориальной обороны"
+
+ BIU_light_tank_infantry: "Пехота с лёгкими танками"
+ BIU_medium_tank_infantry: "Пехота с средними танками"
+ BIU_heavy_tank_infantry: "Пехота с тяжёлыми танками"
+ BIU_modern_tank_infantry: "Пехота с современными танками"
+
+ BIU_forward_hq: "Передовой штаб"
+ BIU_semi_armored_forward_hq: "Полубронированный штаб"
+ BIU_armored_forward_hq: "Бронированный штаб"
+ BIU_reserve_infantry: "Кадровый резерв"
+ BIU_service_company: "Рота лёгкой поддержки"

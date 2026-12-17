@@ -1,0 +1,282 @@
+﻿characters = {
+
+	TIK_remilia_scarlet = {
+		name = TIK_remilia_scarlet
+		portraits = { civilian = { large = "gfx/leaders/TIK/Portrait_TIK_remilia_scarlet.dds" small = "GFX_idea_TIK_remilia_scarlet" } army = { large = "gfx/leaders/TIK/Portrait_TIK_remilia_scarlet.dds" small = "GFX_idea_TIK_remilia_scarlet" } }
+		field_marshal = {
+			traits = { organizer aggressive_assaulter }
+			skill = 2
+			attack_skill = 11
+			defense_skill = 7
+			planning_skill = 7
+			logistics_skill = 5
+			legacy_id = -1
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			traits = { }
+			id = -1
+		}
+	}
+
+	TIK_remilia_army_chief = {
+		name = TIK_remilia_scarlet_chief
+		portraits = { civilian = { small = "GFX_idea_TIK_remilia_scarlet" } army = { large = "gfx/leaders/TIK/Portrait_TIK_remilia_scarlet.dds" small = "GFX_idea_TIK_remilia_scarlet" } }
+		advisor = {
+			slot = army_chief
+			idea_token = TIK_remilia_scarlet_chief
+			allowed = { original_tag = TIK }
+			traits = { army_chief_offensive_3 }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_flandre_scarlet = {
+		name = TIK_flandre_scarlet
+		portraits = { civilian = { small = "GFX_idea_TIK_flandre_scarlet" } army = { large = "gfx/leaders/TIK/Portrait_TIK_flandre_scarlet.dds" small = "GFX_idea_TIK_flandre_scarlet" } }
+		field_marshal = {
+			traits = { organizer }
+			skill = 3
+			attack_skill = 11
+			defense_skill = 3
+			planning_skill = 9
+			logistics_skill = 9
+			legacy_id = -1
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TIK_flandre_scarlet_air
+			allowed = { original_tag = TIK }
+			traits = { air_chief_reform_3 }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_flandre_scarlet_theorist = {
+		name = TIK_flandre_scarlet
+		portraits = { civilian = { small = "GFX_idea_TIK_flandre_scarlet" } }
+		advisor = {
+			cost = 200
+			slot = theorist
+			idea_token = TIK_flandre_scarlet_theorist
+			ledger = army
+			allowed = { original_tag = TIK }
+			traits = { blitzkrieg_theorist }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_hong_meiling = {
+		name = TIK_hong_meiling
+		portraits = { army = { large = "gfx/leaders/TIK/Portrait_TIK_hong_meiling.dds" small = "GFX_idea_TIK_hong_meiling" } }
+		advisor = {
+			slot = high_command
+			idea_token = TIK_hong_meiling_commando
+			allowed = { original_tag = TIK }
+			traits = { army_commando_3 }
+			ai_will_do = { base = 1 }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer commando armor_officer }
+			skill = 1
+			attack_skill = 9
+			defense_skill = 9
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	TIK_hong_meiling_armor = {
+		name = TIK_hong_meiling
+		portraits = { army = { small = "GFX_idea_TIK_hong_meiling" } }
+		advisor = {
+			slot = high_command
+			idea_token = TIK_hong_meiling_armor
+			allowed = { original_tag = TIK }
+			traits = { army_armored_3 }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_koakuma = {
+		name = TIK_koakuma
+		portraits = { army = { large = "gfx/leaders/TIK/Portrait_TIK_koakuma.dds" small = "GFX_idea_TIK_koakuma" } }
+		advisor = {
+			slot = navy_chief
+			idea_token = TIK_koakuma_navy
+			allowed = { original_tag = TIK }
+			traits = { navy_chief_commerce_raiding_3 }
+			ai_will_do = { base = 1 }
+		}
+		corps_commander = {
+			traits = { infantry_officer commando }
+			skill = 1
+			attack_skill = 7
+			defense_skill = 5
+			planning_skill = 6
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+
+	TIK_koakuma_infantry = {
+		name = TIK_koakuma
+		portraits = { army = { small = "GFX_idea_TIK_koakuma" } }
+		advisor = {
+			slot = high_command
+			idea_token = TIK_koakuma_infantry
+			allowed = { original_tag = TIK }
+			traits = { army_infantry_3 }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_patchouli_knowledge = {
+		name = TIK_patchouli_knowledge
+		portraits = { civilian = { small = "GFX_idea_TIK_patchouli_knowledge" } army = { large = "gfx/leaders/TIK/Portrait_TIK_patchouli_knowledge.dds" small = "GFX_idea_TIK_patchouli_knowledge" } }
+		corps_commander = {
+			traits = { trickster organizer }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 12
+			logistics_skill = 10
+			legacy_id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TIK_patchouli_knowledge_minister
+			allowed = { original_tag = TIK }
+			traits = { TIK_patchouli_research_minister }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_patchouli_naval = {
+		name = TIK_patchouli_knowledge
+		portraits = { civilian = { small = "GFX_idea_TIK_patchouli_knowledge" } }
+		advisor = {
+			slot = high_command
+			idea_token = TIK_patchouli_naval_aviation
+			allowed = { original_tag = TIK }
+			traits = { navy_chief_naval_aviation_3 }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_patchouli_theorist = {
+		name = TIK_patchouli_knowledge
+		portraits = { civilian = { small = "GFX_idea_TIK_patchouli_knowledge" } }
+		advisor = {
+			cost = 200
+			slot = theorist
+			idea_token = TIK_patchouli_air_theorist
+			ledger = air
+			allowed = { original_tag = TIK }
+			traits = { air_warfare_theorist }
+			ai_will_do = { base = 1 }
+		}
+	}
+	TIK_sakuya_izayoi = {
+		name = TIK_sakuya_izayoi
+		portraits = { army = { large = "gfx/leaders/TIK/Portrait_TIK_sakuya_izayoi.dds" small = "GFX_idea_TIK_sakuya_izayoi" } }
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 12
+			defense_skill = 11
+			planning_skill = 8
+			logistics_skill = 5
+			legacy_id = -1
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TIK_sakuya_mobility
+			allowed = { original_tag = TIK }
+			traits = { army_armored_3 }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_letty_whiterock = {
+		name = TIK_letty_whiterock
+		portraits = { army = { large = "gfx/leaders/TIK/Portrait_TIK_letty_whiterock.dds" small = "GFX_idea_TIK_letty_whiterock" } }
+		corps_commander = {
+			traits = { winter_specialist hill_fighter adaptable }
+			skill = 1
+			attack_skill = 10
+			defense_skill = 9
+			planning_skill = 8
+			logistics_skill = 7
+			legacy_id = -1
+		}
+	}
+
+	TIK_hinanawi_tenshi = {
+		name = TIK_hinanawi_tenshi
+		portraits = { civilian = { small = "GFX_idea_TIK_hinanawi_tenshi" } army = { large = "gfx/leaders/TIK/Portrait_TIK_hinanawi_tenshi.dds" small = "GFX_idea_TIK_hinanawi_tenshi" } }
+		corps_commander = {
+			skill = 1
+			attack_skill = 15
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 5
+			legacy_id = -1
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			traits = { TIK_hinanawi_tenshi_minister }
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TIK_hinanawi_tenshi_minister
+			allowed = { original_tag = TIK }
+			traits = { TIK_hinanawi_tenshi_minister }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_matara_okina = {
+		name = TIK_matara_okina
+		portraits = { civilian = { small = "GFX_idea_TIK_matara_okina" } army = { large = "gfx/leaders/TIK/Portrait_TIK_matara_okina.dds" small = "GFX_idea_TIK_matara_okina" } }
+		corps_commander = {
+			skill = 2
+			attack_skill = 10
+			defense_skill = 10
+			planning_skill = 10
+			logistics_skill = 10
+			legacy_id = -1
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TIK_matara_okina_infantry
+			allowed = { original_tag = TIK }
+			traits = { army_infantry_3 }
+			ai_will_do = { base = 1 }
+		}
+	}
+
+	TIK_reisen_udongein_inaba = {
+		name = TIK_reisen_udongein_inaba
+		portraits = { civilian = { small = "GFX_idea_TIK_reisen_udongein_inaba" } army = { large = "gfx/leaders/TIK/Portrait_TIK_reisen_udongein_inaba.dds" small = "GFX_idea_TIK_reisen_udongein_inaba" } }
+		corps_commander = {
+			skill = 3
+			attack_skill = 12
+			defense_skill = 12
+			planning_skill = 12
+			logistics_skill = 12
+			legacy_id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TIK_reisen_udongein_inaba_minister
+			allowed = { original_tag = TIK }
+			traits = { TIK_reisen_udongein_inaba_minister }
+			ai_will_do = { base = 1 }
+		}
+	}
+}

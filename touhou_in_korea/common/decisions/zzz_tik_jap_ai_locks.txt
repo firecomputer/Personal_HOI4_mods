@@ -1,0 +1,568 @@
+political_actions = {
+	JAP_sue_for_peace_CHI = {
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		priority = 10
+
+		available = {
+			FROM = { 
+				surrender_progress < 0.2 # if they are losing, lets not allow it
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_sue_for_peace_TT
+				# South Korea
+				525 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1029 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1031 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1030 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				# North Korea
+				527 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1028 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				NOT = {
+					any_of = {
+						array = CHI.core_states
+						var:v = {
+							NOT = {
+								state = 524
+							}
+							controller = {
+								OR = {
+									tag = JAP
+									AND = {
+										is_subject_of = JAP
+										OR = {
+											tag = MEN
+											tag = MAN
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				MAN = {
+					OR = {
+						exists = no
+						NOT = {
+							is_subject_of = JAP
+						}
+						has_capitulated = yes
+					}
+				}
+			}
+		}
+
+		target_array = enemies
+
+		target_root_trigger = {
+			NOT = { has_country_flag = JAP_offered_china_white_peace_flag }
+			is_subject = no
+			any_enemy_country = {
+				is_literally_china = yes
+			}
+		}
+		
+		target_trigger = {
+			#Target is FROM
+			FROM = {
+				tag = event_target:WTT_current_china_leader
+				has_war_with = ROOT
+			}
+		}
+
+		visible = {
+			FROM = { 
+				exists = yes 
+				is_subject = no
+			}
+		}
+
+		cost = 0
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				factor = 0
+				TIK = { exists = yes }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = JAP_offered_china_white_peace_flag
+			event_target:WTT_current_china_leader = {
+				country_event = { 
+					id = wtt_japan.126 
+					days = 1 
+				}
+			}
+		}
+	}
+
+	JAP_sue_for_peace_MAN = {
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		priority = 15
+
+		available = {
+			FROM = { 
+				surrender_progress < 0.2 # if they are losing, lets not allow it
+			}
+			custom_trigger_tooltip = {
+				tooltip = JAP_sue_for_peace_TT
+				# South Korea
+				525 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1029 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1031 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1030 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				# North Korea
+				527 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				1028 = {
+					is_controlled_by_ROOT_or_ally = no
+				}
+				NOT = {
+					any_of = {
+						array = CHI.core_states
+						var:v = {
+							NOT = {
+								state = 524
+							}
+							controller = {
+								OR = {
+									tag = JAP
+									AND = {
+										is_subject_of = JAP
+										tag = MEN
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+
+		target_trigger = {
+			#Target is FROM
+			FROM = {
+				tag = MAN
+				has_war_with = ROOT
+			}
+		}
+
+		visible = {
+			FROM = { 
+				exists = yes 
+				is_subject = no
+			}
+			is_subject = no
+			has_war_with = FROM
+		}
+
+		cost = 0
+
+		fire_only_once = yes
+
+		ai_will_do = {
+		
+			base = 500
+
+			modifier = {
+				factor = 0
+				TIK = { exists = yes }
+			}
+
+			modifier = {
+				factor = 0
+				casualties_inflicted_by = {
+					opponent = MAN
+					thousands < 10
+				}
+			}
+
+			modifier = {
+				factor = 0
+				has_country_flag = JAP_dont_surrender_instantly_lock 
+			}
+		}
+
+		complete_effect = {
+			MAN = {
+				country_event = { id = wtt_japan.129 days = 1 }
+			}
+		}
+	}
+
+	# Sueing for peace from being nuked, only available for a non-hist Japan 
+	JAP_sue_for_peace_nuke = {
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		priority = 25
+
+		available = {
+			has_global_flag = JAP_nuke_1
+			has_global_flag = JAP_nuke_2
+			has_navy_size = { size < 40 }
+			NOT = {
+				controls_state = 526
+				controls_state = 645
+			}
+		}
+
+		visible = {
+			has_war = yes
+			has_global_flag = JAP_nuke_1
+			JAP = {
+				OR = {
+					has_completed_focus = JAP_the_crysanthemum_throne
+					NOT = {
+						has_completed_focus = JAP_sea_purge_the_kodoha_faction
+					}
+				}
+			}
+		}
+
+		cost = 0
+
+		days_remove = -1
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = {
+			JAP = {
+				country_event = { id = wtt_japan.130 }
+			}
+		}
+	}
+
+	# Sueing for peace from being nuked, only available for a non-hist Japan mission
+	JAP_sue_for_peace_nuke_mission = {
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		priority = 30
+
+		available = {
+			has_global_flag = JAP_nuke_1
+			has_global_flag = JAP_nuke_2
+			has_navy_size = { size < 40 }
+			NOT = {
+				controls_state = 526
+				controls_state = 645
+			}
+		}
+
+		visible = {
+			has_war = yes
+			has_global_flag = JAP_nuke_1
+			JAP = {
+				OR = {
+					has_completed_focus = JAP_the_crysanthemum_throne
+					NOT = {
+						has_completed_focus = JAP_sea_purge_the_kodoha_faction
+					}
+				}
+			}
+		}
+
+		cost = 0
+
+		days_remove = -1
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = {
+			JAP = {
+				country_event = { id = wtt_japan.131 }
+			}
+		}
+	}
+}
+
+JAP_colonial_independence = {
+	JAP_return_manchuria = {
+
+		icon = generic_independence
+
+		allowed = {
+			original_tag = JAP
+		}
+
+		visible = {
+		
+			has_completed_focus = JAP_liberate_manchuria
+			
+			609 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			610 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			716 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			715 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			328 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			717 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			714 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			761 = {
+				owner = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+		}
+
+		available = {
+			is_faction_leader = yes
+			609 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			610 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			716 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			715 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			328 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			717 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			714 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+			761 = {
+				is_fully_controlled_by = controller
+				CONTROLLER = {
+					OR = {
+						is_puppet_of = JAP
+						original_tag = JAP
+					}
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+
+		modifier = {
+
+		}
+
+		days_remove = 0
+		days_re_enable = 0
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				TIK = { exists = yes }
+			}
+		}
+
+		complete_effect = {
+			IF = {
+				limit = {
+					country_exists = event_target:WTT_current_china_leader
+				}
+				event_target:WTT_current_china_leader = { 
+					transfer_state = 609
+					transfer_state = 610
+					transfer_state = 716
+					transfer_state = 715
+					transfer_state = 328
+					transfer_state = 717
+					transfer_state = 714
+					transfer_state = 761
+					transfer_state = 745
+					country_event = { id = wtt_japan.101 days = 1 }
+					custom_effect_tooltip = JAP_liberate_manchuria_alliance_tt
+				}
+			}
+			IF = {
+				limit = {
+					country_exists = event_target:WTT_communist_china
+					NOT = { country_exists = event_target:WTT_current_china_leader }
+				}
+				event_target:WTT_communist_china = { 
+					transfer_state = 609
+					transfer_state = 610
+					transfer_state = 716
+					transfer_state = 715
+					transfer_state = 328
+					transfer_state = 717
+					transfer_state = 714
+					transfer_state = 761
+					transfer_state = 745
+					country_event = { id = wtt_japan.101 days = 1 }
+				}
+			}
+			IF = {
+				limit = {
+					NOT = { country_exists = event_target:WTT_communist_china }
+					NOT = { country_exists = event_target:WTT_current_china_leader }
+				}
+				random_other_country = {
+					limit = {
+						OR = {
+							original_tag = GXC
+							original_tag = YUN
+							original_tag = XSM
+							original_tag = SIK
+							original_tag = SHX
+							original_tag = MEN
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+						}
+					}
+					transfer_state = 609
+					transfer_state = 610
+					transfer_state = 716
+					transfer_state = 715
+					transfer_state = 328
+					transfer_state = 717
+					transfer_state = 714
+					transfer_state = 761
+					transfer_state = 745
+					country_event = { id = wtt_japan.101 days = 1 }
+					custom_effect_tooltip = JAP_liberate_manchuria_alliance_tt
+				}
+			}
+		}
+	}
+}

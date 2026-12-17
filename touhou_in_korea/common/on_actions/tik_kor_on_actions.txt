@@ -1,0 +1,122 @@
+on_actions = {
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { original_tag = KOR }
+					FROM = { original_tag = TIK }
+				}
+				FROM = {
+					set_country_flag = KOR_destroyed_by_tik
+				}
+			}
+		}
+	}
+
+	on_monthly_KOR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = KOR_kim_route_active
+					date > 1936.4.30
+					NOT = { has_country_flag = KOR_purge_stage_2 }
+				}
+				set_country_flag = KOR_purge_stage_2
+				add_ideas = KOR_purge_crisis_2
+			}
+			if = {
+				limit = {
+					has_country_flag = KOR_kim_route_active
+					date > 1936.12.31
+					NOT = { has_country_flag = KOR_purge_stage_3 }
+				}
+				set_country_flag = KOR_purge_stage_3
+				add_ideas = KOR_purge_crisis_3
+			}
+			if = {
+				limit = {
+					has_country_flag = KOR_kim_route_active
+					date > 1937.6.30
+					NOT = { has_country_flag = KOR_purge_stage_4 }
+				}
+				set_country_flag = KOR_purge_stage_4
+				add_ideas = KOR_purge_crisis_4
+			}
+			if = {
+				limit = {
+					has_country_flag = KOR_kim_route_active
+					date > 1938.2.28
+					NOT = { has_country_flag = KOR_purge_stage_5 }
+				}
+				set_country_flag = KOR_purge_stage_5
+				add_ideas = KOR_purge_crisis_5
+			}
+			if = {
+				limit = {
+					has_country_flag = KOR_kim_route_active
+					has_country_flag = KOR_kim_attack_tik_prepared
+					date > 1938.8.31
+					NOT = { has_country_flag = KOR_kim_declare_war_on_tik }
+					NOT = { has_war_with = TIK }
+				}
+				set_country_flag = KOR_kim_declare_war_on_tik
+				declare_war_on = {
+					target = TIK
+					type = annex_everything
+				}
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			# Prevent vanilla China-return paths from pulling these states away from TIK.
+			if = {
+				limit = {
+					TIK = { exists = yes }
+					NOT = { TIK = { has_country_flag = tikkor_faction_created } }
+					ROOT = { is_literally_china = yes }
+					FROM.FROM = {
+						OR = {
+							state = 609
+							state = 610
+							state = 716
+							state = 715
+							state = 328
+							state = 717
+							state = 714
+							state = 761
+							state = 745
+						}
+					}
+				}
+				FROM.FROM = {
+					transfer_state_to = TIK
+				}
+			}
+			# After TIK integrates Manchuria, these states are treated as locked to TIK.
+			if = {
+				limit = {
+					TIK = { has_country_flag = tik_manchuria_locked }
+					ROOT = { NOT = { tag = TIK } }
+					FROM.FROM = {
+						OR = {
+							state = 609
+							state = 610
+							state = 716
+							state = 715
+							state = 328
+							state = 717
+							state = 714
+							state = 761
+							state = 745
+						}
+					}
+				}
+				FROM.FROM = {
+					transfer_state_to = TIK
+				}
+			}
+		}
+	}
+}
