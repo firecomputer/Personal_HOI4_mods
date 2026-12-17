@@ -1,0 +1,729 @@
+###########################################
+# Friendly Stalin - scripted effects
+###########################################
+
+############ 인민의 신임 (트리별 국가정신, 해금형) ############
+# 핵심 중점마다 해당 트리 국가정신에 새 항목 +8% 추가. 변수는 0에서 시작(0이면 표시 안 됨).
+# 사면 이벤트 '실용 우선' 보너스(+5%)도 같은 변수에 더하므로 add_to_variable 사용.
+
+SOV_FS_trust_industry_refresh_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_trust_industry_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_FS_trust_industry_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+SOV_FS_trust_party_refresh_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_trust_party_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_FS_trust_party_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+SOV_FS_trust_army_refresh_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_trust_army_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_FS_trust_army_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+SOV_FS_trust_people_refresh_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_trust_people_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_FS_trust_people_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+SOV_FS_trust_fyp2_effect = { # 2차 5개년 계획 완수
+	custom_effect_tooltip = SOV_FS_trust_fyp2_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_i_effgain = 0.08 }
+		SOV_FS_trust_industry_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_fyp3_effect = { # 3차 5개년 계획
+	custom_effect_tooltip = SOV_FS_trust_fyp3_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_i_starteff = 0.08 }
+		SOV_FS_trust_industry_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_heavy_effect = { # 중공업 인민위원부 재편
+	custom_effect_tooltip = SOV_FS_trust_heavy_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_i_res = 0.08 }
+		SOV_FS_trust_industry_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_modern_effect = { # 산업 현대화
+	custom_effect_tooltip = SOV_FS_trust_modern_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_i_lack = -0.08 }
+		SOV_FS_trust_industry_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_arms_effect = { # 무기 생산으로의 전환
+	custom_effect_tooltip = SOV_FS_trust_arms_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_i_fuel = 0.08 }
+		SOV_FS_trust_industry_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_lines_effect = { # 생산 라인 최적화
+	custom_effect_tooltip = SOV_FS_trust_lines_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_i_airdmg = -0.08 }
+		SOV_FS_trust_industry_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_fyp4_effect = { # 4차 5개년 계획
+	custom_effect_tooltip = SOV_FS_trust_fyp4_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_i_repair = 0.08 }
+		SOV_FS_trust_industry_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_nature_effect = { # 자연 개조 (한 번만)
+	if = {
+		limit = { NOT = { has_country_flag = SOV_FS_trust_nature_flag } }
+		set_country_flag = SOV_FS_trust_nature_flag
+		custom_effect_tooltip = SOV_FS_trust_nature_tt
+		hidden_effect = {
+			add_to_variable = { SOV_FS_i_infra = 0.08 }
+			SOV_FS_trust_industry_refresh_effect = yes
+		}
+	}
+}
+
+SOV_FS_trust_oldbol_effect = { # 구 볼셰비키와 화해
+	custom_effect_tooltip = SOV_FS_trust_oldbol_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_stab = 0.08 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_leftop_effect = { # 좌익 반대파 사면
+	custom_effect_tooltip = SOV_FS_trust_leftop_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_advisor = -0.08 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_officers_effect = { # 장교단 복권
+	custom_effect_tooltip = SOV_FS_trust_officers_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_cp = 0.08 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_bukharin_effect = { # 부하린 노선 수용
+	custom_effect_tooltip = SOV_FS_trust_bukharin_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_drift = 0.08 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_cult_effect = { # 스탈린 개인숭배
+	custom_effect_tooltip = SOV_FS_trust_cult_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_ws = 0.08 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_leader_effect = { # 당과 인민의 영도자
+	custom_effect_tooltip = SOV_FS_trust_leader_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_garrison = -0.08 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_communism_effect = { # 공산주의 사회 구축
+	custom_effect_tooltip = SOV_FS_trust_communism_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_compliance = 0.08 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_mobplan_effect = { # 동원 계획 강화
+	custom_effect_tooltip = SOV_FS_trust_mobplan_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_a_mob = 0.08 }
+		SOV_FS_trust_army_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_rehab_effect = { # 재건된 군대
+	custom_effect_tooltip = SOV_FS_trust_rehab_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_a_xp = 0.08 }
+		SOV_FS_trust_army_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_reorg_effect = { # 군대 재편성
+	custom_effect_tooltip = SOV_FS_trust_reorg_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_a_plan = 0.08 }
+		SOV_FS_trust_army_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_adapt_effect = { # 유연한 군대
+	custom_effect_tooltip = SOV_FS_trust_adapt_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_a_attr = -0.08 }
+		SOV_FS_trust_army_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_lessons_effect = { # 전쟁의 교훈
+	custom_effect_tooltip = SOV_FS_trust_lessons_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_a_winter = -0.08 }
+		SOV_FS_trust_army_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_commissar_effect = { # 정치지도원 조직 유지 / 군종 신부단 / 군 정치 고문 (한 번만)
+	if = {
+		limit = { NOT = { has_country_flag = SOV_FS_trust_commissar_flag } }
+		set_country_flag = SOV_FS_trust_commissar_flag
+		custom_effect_tooltip = SOV_FS_trust_commissar_tt
+		hidden_effect = {
+			add_to_variable = { SOV_FS_a_fuel = -0.08 }
+			SOV_FS_trust_army_refresh_effect = yes
+		}
+	}
+}
+
+SOV_FS_trust_glory_effect = { # 붉은 군대의 영광 (한 번만)
+	if = {
+		limit = { NOT = { has_country_flag = SOV_FS_trust_glory_flag } }
+		set_country_flag = SOV_FS_trust_glory_flag
+		custom_effect_tooltip = SOV_FS_trust_glory_tt
+		hidden_effect = {
+			add_to_variable = { SOV_FS_a_train = -0.08 }
+			SOV_FS_trust_army_refresh_effect = yes
+		}
+	}
+}
+
+SOV_FS_trust_heroism_effect = { # 긍정적 영웅주의
+	custom_effect_tooltip = SOV_FS_trust_heroism_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_h_pop = 0.08 }
+		add_to_variable = { SOV_FS_h_consc = 0.08 }
+		SOV_FS_trust_people_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_stakhanov_effect = { # 스타하노프 운동 재개
+	custom_effect_tooltip = SOV_FS_trust_stakhanov_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_h_rail = 0.08 }
+		add_to_variable = { SOV_FS_h_node = 0.08 }
+		SOV_FS_trust_people_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_warheroes_effect = { # 전쟁영웅
+	custom_effect_tooltip = SOV_FS_trust_warheroes_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_h_unitxp = 0.08 }
+		add_to_variable = { SOV_FS_h_mintrain = 0.08 }
+		SOV_FS_trust_people_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_patriarch_effect = { # 전러시아의 총대주교
+	custom_effect_tooltip = SOV_FS_trust_patriarch_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_h_resist = -0.08 }
+		add_to_variable = { SOV_FS_h_intel = 0.08 }
+		SOV_FS_trust_people_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_left_bonus_effect = { # 좌익: 당 - 전쟁 지지도
+	custom_effect_tooltip = SOV_FS_trust_left_bonus_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_ws = 0.05 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_right_bonus_effect = { # 우익: 당 - 안정도
+	custom_effect_tooltip = SOV_FS_trust_right_bonus_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_p_stab = 0.05 }
+		SOV_FS_trust_party_refresh_effect = yes
+	}
+}
+
+SOV_FS_trust_army_bonus_effect = { # 장교단/백군/망명자: 군 - 육군 경험치
+	custom_effect_tooltip = SOV_FS_trust_army_bonus_tt
+	hidden_effect = {
+		add_to_variable = { SOV_FS_a_xp = 0.05 }
+		SOV_FS_trust_army_refresh_effect = yes
+	}
+}
+
+############ 느슨한 당 (디버프) ############
+# 화해 중점 4개(구 볼셰비키/좌익 반대파/장교단/부하린) 완료마다 단계 완화, 4번째에 제거.
+#            공장출력 건설 조직력 인력 연구 정치력
+# 시작          -35  -30   -20  -20  -20   -30
+# 1단계         -25  -20   -15  -15  -15   -20
+# 2단계         -15  -10   -10  -10  -10   -10
+# 3단계          -5   -5    -5   -5   -5    -5
+# 4단계        제거
+SOV_FS_mandate_init_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = SOV_FS_initialized_flag } }
+		set_country_flag = SOV_FS_initialized_flag
+		if = {
+			limit = { date < 1937.1.1 }
+			set_variable = { SOV_FS_reconcile_count = 0 }
+			set_variable = { SOV_FS_d_ind = -0.35 }
+			set_variable = { SOV_FS_d_bld = -0.30 }
+			set_variable = { SOV_FS_d_org = -0.20 }
+			set_variable = { SOV_FS_d_mp = -0.20 }
+			set_variable = { SOV_FS_d_res = -0.20 }
+			set_variable = { SOV_FS_d_pp = -0.30 }
+			add_dynamic_modifier = { modifier = SOV_FS_loose_party_dynamic_modifier }
+			# 대숙청기 공장 점유: 민간공장 24개
+			set_variable = { SOV_FS_reserved_civ = 24 }
+			add_dynamic_modifier = { modifier = SOV_FS_purge_reserved_dynamic_modifier }
+			# 2차 5개년 시작 변수 악화 (바닐라 -0.15). 2차 계획 완료 시 복구.
+			set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = -0.25 }
+			set_country_flag = SOV_FS_fyp_worsened_flag
+		}
+		else = { # 1939 북마크: 느슨한 당 없이 시작
+			set_variable = { SOV_FS_reconcile_count = 4 }
+			add_ideas = SOV_FS_united_party
+		}
+		set_variable = { SOV_FS_wp_arms_speed = 0 }
+		set_variable = { SOV_FS_wp_max_eff = 0 }
+		set_variable = { SOV_FS_wp_line_change = 0 }
+		set_variable = { SOV_FS_wp_conscription = 0 }
+		set_variable = { SOV_FS_wp_consumer_goods = 0 }
+		set_variable = { SOV_FS_wp_building_speed = 0 }
+		set_variable = { SOV_FS_wp_rail = 0 }
+		set_variable = { SOV_FS_wp_node = 0 }
+		set_variable = { SOV_FS_wp_refit = 0 }
+		set_variable = { SOV_FS_wp_upgrade_xp = 0 }
+		set_variable = { SOV_FS_wp_truck_attrition = 0 }
+	}
+}
+
+# 화해 중점 4개가 호출
+SOV_FS_loose_party_step_effect = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_FS_loose_party_dynamic_modifier } }
+		if = {
+			limit = { check_variable = { SOV_FS_reconcile_count < 1 } }
+			custom_effect_tooltip = SOV_FS_loose_party_step1_tt
+		}
+		else_if = {
+			limit = { check_variable = { SOV_FS_reconcile_count < 2 } }
+			custom_effect_tooltip = SOV_FS_loose_party_step2_tt
+		}
+		else_if = {
+			limit = { check_variable = { SOV_FS_reconcile_count < 3 } }
+			custom_effect_tooltip = SOV_FS_loose_party_step3_tt
+		}
+		else = {
+			custom_effect_tooltip = SOV_FS_loose_party_step4_tt
+		}
+		hidden_effect = {
+			add_to_variable = { SOV_FS_reconcile_count = 1 }
+			if = {
+				limit = { check_variable = { SOV_FS_reconcile_count = 1 } }
+				set_variable = { SOV_FS_d_ind = -0.25 }
+				set_variable = { SOV_FS_d_bld = -0.20 }
+				set_variable = { SOV_FS_d_org = -0.15 }
+				set_variable = { SOV_FS_d_mp = -0.15 }
+				set_variable = { SOV_FS_d_res = -0.15 }
+				set_variable = { SOV_FS_d_pp = -0.20 }
+			}
+			else_if = {
+				limit = { check_variable = { SOV_FS_reconcile_count = 2 } }
+				set_variable = { SOV_FS_d_ind = -0.15 }
+				set_variable = { SOV_FS_d_bld = -0.10 }
+				set_variable = { SOV_FS_d_org = -0.10 }
+				set_variable = { SOV_FS_d_mp = -0.10 }
+				set_variable = { SOV_FS_d_res = -0.10 }
+				set_variable = { SOV_FS_d_pp = -0.10 }
+			}
+			else_if = {
+				limit = { check_variable = { SOV_FS_reconcile_count = 3 } }
+				set_variable = { SOV_FS_d_ind = -0.05 }
+				set_variable = { SOV_FS_d_bld = -0.05 }
+				set_variable = { SOV_FS_d_org = -0.05 }
+				set_variable = { SOV_FS_d_mp = -0.05 }
+				set_variable = { SOV_FS_d_res = -0.05 }
+				set_variable = { SOV_FS_d_pp = -0.05 }
+			}
+			else = {
+				remove_dynamic_modifier = { modifier = SOV_FS_loose_party_dynamic_modifier }
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+############ 2차 5개년 시작 변수 복구 ############
+SOV_FS_restore_fyp_start_vars_effect = {
+	if = {
+		limit = { has_country_flag = SOV_FS_fyp_worsened_flag }
+		clr_country_flag = SOV_FS_fyp_worsened_flag
+		custom_effect_tooltip = SOV_FS_restore_fyp_start_vars_tt
+		hidden_effect = {
+			set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = -0.15 }
+		}
+	}
+}
+
+############ 3차 5개년 민수+군수 동시 진행 ############
+SOV_FS_third_fyp_both_check_effect = {
+	if = {
+		limit = {
+			has_completed_focus = SOV_reorganize_the_pc_of_heavy_industry
+			has_completed_focus = SOV_shift_to_armaments_production
+		}
+		custom_effect_tooltip = SOV_FS_third_fyp_both_tt
+		hidden_effect = {
+			# 군수 국가정신만 남김 (바닐라 코드 호환)
+			if = {
+				limit = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } }
+				remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
+			}
+			if = {
+				limit = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } }
+				remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
+			}
+			if = {
+				limit = { has_government = communism }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } }
+					add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } }
+					add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+				}
+			}
+			add_dynamic_modifier = { modifier = SOV_FS_third_fyp_civilian_extra_dynamic_modifier }
+		}
+	}
+}
+
+SOV_FS_remove_third_fyp_extra_effect = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_FS_third_fyp_civilian_extra_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_FS_third_fyp_civilian_extra_dynamic_modifier }
+	}
+}
+
+############ 공장 지급 ############
+SOV_FS_add_civ_factory_effect = {
+	random_owned_controlled_state = {
+		limit = {
+			free_building_slots = {
+				building = industrial_complex
+				size > 0
+				include_locked = yes
+			}
+		}
+		prioritize = { 572 217 219 }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = industrial_complex
+			level = 1
+			instant_build = yes
+		}
+	}
+}
+
+SOV_FS_add_mil_factory_effect = {
+	random_owned_controlled_state = {
+		limit = {
+			free_building_slots = {
+				building = arms_factory
+				size > 0
+				include_locked = yes
+			}
+		}
+		prioritize = { 572 217 219 }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = arms_factory
+			level = 1
+			instant_build = yes
+		}
+	}
+}
+
+############ 사면 ############
+# 인물 스코프에서 호출
+SOV_FS_amnesty_character_effect = {
+	clr_character_flag = SOV_imprisoned_flag
+	clr_character_flag = SOV_exiled_flag
+	clr_character_flag = SOV_exiled_army_leader
+	clr_character_flag = SOV_targeted_for_purge_flag
+	set_character_flag = SOV_safe_from_purge_flag
+	set_character_flag = SOV_FS_amnestied_flag
+}
+
+############ 복권된 장교단 ############
+SOV_FS_officers_add_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_officers_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_FS_officers_dynamic_modifier }
+	}
+}
+SOV_FS_officers_conspiracy_effect = { # 군사 음모
+	custom_effect_tooltip = SOV_FS_officers_conspiracy_tt
+	hidden_effect = {
+		SOV_FS_officers_add_effect = yes
+		add_to_variable = { SOV_FS_off_planning = 0.10 }
+		add_to_variable = { SOV_FS_off_initiative = 0.10 }
+		force_update_dynamic_modifier = yes
+	}
+}
+SOV_FS_officers_white_effect = { # 백군 장교 사면
+	custom_effect_tooltip = SOV_FS_officers_white_tt
+	hidden_effect = {
+		SOV_FS_officers_add_effect = yes
+		add_to_variable = { SOV_FS_off_def_lvl = 1 }
+		add_to_variable = { SOV_FS_off_cost = -0.25 }
+		force_update_dynamic_modifier = yes
+	}
+}
+SOV_FS_officers_one_army_effect = { # 하나의 러시아 군대
+	custom_effect_tooltip = SOV_FS_officers_one_army_tt
+	hidden_effect = {
+		SOV_FS_officers_add_effect = yes
+		add_to_variable = { SOV_FS_off_plan_lvl = 1 }
+		add_to_variable = { SOV_FS_off_promote = -0.25 }
+		add_to_variable = { SOV_FS_off_field_promo = -0.25 }
+		force_update_dynamic_modifier = yes
+	}
+}
+SOV_FS_officers_wounded_effect = { # 장교단 이벤트 '실용 우선'
+	custom_effect_tooltip = SOV_FS_officers_wounded_tt
+	hidden_effect = {
+		SOV_FS_officers_add_effect = yes
+		add_to_variable = { SOV_FS_off_wounded = -0.25 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+############ 열린 당 ############
+# 지노비예프 / 트로츠키주의 센터 / 우익 블록 / 뱀의 머리 / 토론의 자유: 각 1/5
+SOV_FS_open_party_step_effect = {
+	custom_effect_tooltip = SOV_FS_open_party_step_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_open_party_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = SOV_FS_open_party_dynamic_modifier }
+		}
+		add_to_variable = { SOV_FS_op_sci_res = 0.02 }
+		add_to_variable = { SOV_FS_op_sci_xp = 0.04 }
+		add_to_variable = { SOV_FS_op_res = 0.02 }
+		add_to_variable = { SOV_FS_op_subversion = -0.06 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+############ 망명자 네트워크 ############
+SOV_FS_emigres_add_effect = {
+	custom_effect_tooltip = SOV_FS_emigres_add_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_emigres_dynamic_modifier } } }
+			set_variable = { SOV_FS_em_operative_slot = 1 }
+			add_dynamic_modifier = { modifier = SOV_FS_emigres_dynamic_modifier }
+		}
+	}
+}
+SOV_FS_emigres_extra_slot_effect = { # 망명 인사 이벤트 '실용 우선'
+	custom_effect_tooltip = SOV_FS_emigres_extra_slot_tt
+	hidden_effect = {
+		set_variable = { SOV_FS_em_operative_slot = 2 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+############ 우랄 산업기지 (주 스코프) ############
+# 플래그: tankograd(572), wide(우랄 4개 주), full(전체 효과)
+SOV_FS_ural_refresh_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				AND = {
+					state = 572
+					ROOT = { has_country_flag = SOV_FS_ural_tankograd_flag }
+				}
+				AND = {
+					OR = { state = 572 state = 573 state = 582 state = 653 }
+					ROOT = { has_country_flag = SOV_FS_ural_wide_flag }
+				}
+			}
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = SOV_FS_ural_base_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = SOV_FS_ural_base_dynamic_modifier }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = SOV_FS_ural_full_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = SOV_FS_ural_full_dynamic_modifier }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = SOV_FS_ural_full_flag } }
+			add_dynamic_modifier = { modifier = SOV_FS_ural_full_dynamic_modifier }
+		}
+		else = {
+			add_dynamic_modifier = { modifier = SOV_FS_ural_base_dynamic_modifier }
+		}
+	}
+}
+SOV_FS_ural_tankograd_effect = {
+	custom_effect_tooltip = SOV_FS_ural_tankograd_tt
+	hidden_effect = {
+		set_country_flag = SOV_FS_ural_tankograd_flag
+		SOV_FS_ural_refresh_effect = yes
+	}
+}
+SOV_FS_ural_wide_effect = { # 우랄 개발
+	custom_effect_tooltip = SOV_FS_ural_wide_tt
+	hidden_effect = {
+		set_country_flag = SOV_FS_ural_wide_flag
+		SOV_FS_ural_refresh_effect = yes
+	}
+}
+SOV_FS_ural_full_effect = { # 산업 우랄 이전
+	custom_effect_tooltip = SOV_FS_ural_full_tt
+	hidden_effect = {
+		set_country_flag = SOV_FS_ural_wide_flag
+		set_country_flag = SOV_FS_ural_full_flag
+		SOV_FS_ural_refresh_effect = yes
+	}
+}
+
+############ 대조국전쟁 ############
+# 모스크바 방어 / 전쟁의 교훈: 각 절반. 방어 전쟁 중에만 활성.
+SOV_FS_gpw_step_effect = {
+	custom_effect_tooltip = SOV_FS_gpw_step_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_great_patriotic_war_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = SOV_FS_great_patriotic_war_dynamic_modifier }
+		}
+		add_to_variable = { SOV_FS_gpw_core_attack = 0.05 }
+		add_to_variable = { SOV_FS_gpw_core_supply = -0.125 }
+		add_to_variable = { SOV_FS_gpw_trickleback = 0.05 }
+		add_to_variable = { SOV_FS_gpw_ws_damage = -0.125 }
+		add_to_variable = { SOV_FS_gpw_low_org = -0.075 }
+		add_to_variable = { SOV_FS_gpw_retreat = 0.075 }
+		add_to_variable = { SOV_FS_gpw_capture = 0.025 }
+		add_to_variable = { SOV_FS_gpw_bunker = 0.05 }
+		add_to_variable = { SOV_FS_gpw_reinforce = 0.025 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+############ 빨치산 운동 ############
+SOV_FS_partisans_effect = {
+	custom_effect_tooltip = SOV_FS_partisans_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_partisans_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = SOV_FS_partisans_dynamic_modifier }
+		}
+	}
+}
+
+############ 초토화 (주 스코프) ############
+# 소련 핵심 주 전체. 소련이 통제하는 동안 그 주에서 싸우는 적에게 페널티.
+SOV_FS_scorched_earth_effect = {
+	custom_effect_tooltip = SOV_FS_scorched_earth_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				NOT = { has_dynamic_modifier = { modifier = SOV_FS_scorched_earth_dynamic_modifier } }
+			}
+			add_dynamic_modifier = { modifier = SOV_FS_scorched_earth_dynamic_modifier }
+		}
+	}
+}
+
+############ 전시 국민경제 계획 확장 ############
+SOV_FS_armor_production_step_effect = {
+	if = {
+		limit = { has_idea = SOV_FS_armor_production_2 }
+		swap_ideas = { remove_idea = SOV_FS_armor_production_2 add_idea = SOV_FS_armor_production_3 }
+	}
+	else_if = {
+		limit = { has_idea = SOV_FS_armor_production_1 }
+		swap_ideas = { remove_idea = SOV_FS_armor_production_1 add_idea = SOV_FS_armor_production_2 }
+	}
+	else_if = {
+		limit = { NOT = { has_idea = SOV_FS_armor_production_3 } }
+		add_ideas = SOV_FS_armor_production_1
+	}
+}
+
+############ 대숙청기 공장 점유 ############
+# 1936 시작 시 민간공장 24개 점유 (SOV_FS_mandate_init_effect). 대숙청 중점 4개가 6개씩 해제.
+# 반대파 루트는 해제 수단 없음 (의도된 설계).
+SOV_FS_purge_release_step_effect = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_FS_purge_reserved_dynamic_modifier } }
+		custom_effect_tooltip = SOV_FS_purge_release_6_tt
+		if = { # 마지막 해제 단계: 대숙청 완료 보상
+			limit = { check_variable = { SOV_FS_reserved_civ < 7 } }
+			add_offsite_building = { type = industrial_complex level = 6 }
+			add_ideas = SOV_FS_united_party
+		}
+		hidden_effect = {
+			add_to_variable = { SOV_FS_reserved_civ = -6 }
+			if = {
+				limit = { check_variable = { SOV_FS_reserved_civ < 1 } }
+				set_variable = { SOV_FS_reserved_civ = 0 }
+				remove_dynamic_modifier = { modifier = SOV_FS_purge_reserved_dynamic_modifier }
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+############ 스탈린 후반 루트 성과 ############
+# 각 중점은 SOV_FS_sl_* 변수를 더한 뒤 이 효과를 호출
+SOV_FS_stalin_late_refresh_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FS_stalin_late_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_FS_stalin_late_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}

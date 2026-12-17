@@ -1,0 +1,107 @@
+diff_strong_ai_generic_gm = {
+	# fightyness
+	dig_in_speed_factor = -0.25
+	planning_speed = -0.25
+	supply_consumption_factor = 0.25
+	army_morale_factor = -0.15
+	land_reinforce_rate = -0.02
+
+	# defensivness
+	army_core_attack_factor = -0.15
+	army_core_defence_factor = -0.15
+
+	attrition = 0.075
+
+	# production/research
+	production_factory_max_efficiency_factor = -0.15
+	production_factory_efficiency_gain_factor = -0.25
+	industrial_capacity_dockyard = -0.2
+	political_power_factor = -0.25
+	research_speed_factor = -0.1
+	production_lack_of_resource_penalty_factor = 0.3
+
+	# fuel
+	army_fuel_consumption_factor = 0.40
+	air_fuel_consumption_factor = 0.40
+ 	navy_fuel_consumption_factor = 0.40
+
+	# xp gain
+	experience_gain_air_factor = -0.25
+	experience_gain_army_factor = -0.25
+	experience_gain_navy_factor = -0.25
+	air_mission_xp_gain_factor = -0.25
+	experience_gain_army_unit_factor = -0.10
+	experience_gain_navy_unit_factor = -0.10
+}
+
+# 바닐라 diff_strong_ai_generic 의 약 2배 수준. 슬라이더 최대(multiplier = 2.0)에서
+# 대략 바닐라 4배가 되도록 맞춘 값이다. 예전 값은 gm_static_modifiers.txt.bak 참고.
+diff_strong_ai_generic_gm_10 = {
+	# fightyness
+	dig_in_speed_factor = 0.5
+	planning_speed = 0.5
+	supply_consumption_factor = -0.30
+	army_morale_factor = 0.3
+	land_reinforce_rate = 0.04
+
+	# defensivness
+	army_core_attack_factor = 0.3
+	army_core_defence_factor = 0.3
+
+	attrition = -0.15
+
+	# production/research
+	production_factory_max_efficiency_factor = 0.3
+	production_factory_efficiency_gain_factor = 0.5
+	industrial_capacity_dockyard = 0.4
+	political_power_factor = 0.5
+	research_speed_factor = 0.3
+	production_lack_of_resource_penalty_factor = -0.6
+
+	# fuel
+	army_fuel_consumption_factor = -0.50
+	air_fuel_consumption_factor = -0.50
+ 	navy_fuel_consumption_factor = -0.50
+
+	# xp gain
+	experience_gain_air_factor = 0.5
+	experience_gain_army_factor = 0.5
+	experience_gain_navy_factor = 0.5
+	air_mission_xp_gain_factor = 0.5
+	experience_gain_army_unit_factor = 0.20
+	experience_gain_navy_unit_factor = 0.20
+
+	# manpower / industry
+	conscription_factor = 0.25
+	industrial_capacity_factory = 0.25
+	production_speed_buildings_factor = 0.3
+
+	# air / navy
+	air_superiority_efficiency = 0.25
+	air_cas_efficiency = 0.25
+	air_strategic_bomber_bombing_factor = 0.25
+	air_range_factor = 0.25
+	navy_max_range_factor = 0.25
+	naval_invasion_prep_days = -2
+
+	# army
+	training_time_army_factor = -0.25
+	army_org_factor = 0.20
+	max_planning_factor = 0.25
+
+	# doctrine mastery
+	land_mastery_gain_factor = 0.5
+	air_mastery_gain_factor = 0.5
+	naval_mastery_gain_factor = 0.5
+	special_forces_mastery_gain_factor = 0.5
+
+	# diplomacy
+	generate_wargoal_tension = -0.30
+	justify_war_goal_time = -0.35
+
+	# energy / MIO / special projects
+	energy_gain_factor = 0.25
+	military_industrial_organization_funds_gain = 0.5
+	special_project_speed_factor = 0.3
+	production_speed_facility_factor = 0.3
+}

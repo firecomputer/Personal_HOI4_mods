@@ -1,0 +1,351 @@
+add_namespace = b45
+
+# Weekly postwar tick (ROOT = the country).
+country_event = {
+    id = b45.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = { limit = { b45_system_enabled = yes } b45_country_tick_effect = yes }
+    }
+}
+
+country_event = {
+    id = b45.2
+    title = b45.2.t
+    desc = b45.2.d
+    picture = GFX_report_event_generic_construction_site
+    is_triggered_only = yes
+    trigger = { is_ai = no has_country_flag = b45_postwar_done }
+    option = { name = b45.2.a }
+}
+
+country_event = {
+    id = b45.3
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = { b45_system_enabled = yes has_country_flag = b45_postwar_done }
+            b45_monthly_independence_effect = yes
+        }
+    }
+}
+
+country_event = {
+    id = b45.4
+    title = b45.4.t
+    desc = b45.4.d
+    picture = GFX_report_event_worker_protests
+    is_triggered_only = yes
+    trigger = { is_ai = no }
+    option = { name = b45.4.a }
+}
+
+# Burden recalculation where ROOT must be the country (startup, war/peace hooks, new countries).
+country_event = {
+    id = b45.5
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = { limit = { exists = yes } b45_update_military_burden_effect = yes }
+    }
+}
+
+country_event = {
+    id = b45.10
+    title = b45.10.t
+    desc = b45.10.d
+    picture = GFX_report_event_worker_protests
+    is_triggered_only = yes
+    trigger = {
+        has_war = no
+        check_variable = { b45_independence_desire > 99.99 }
+        has_country_flag = b45_repression_used
+        NOT = { has_country_flag = b45_uprising_cooldown }
+        b45_has_release_candidate = yes
+    }
+    immediate = { b45_independence_uprising_effect = yes }
+    option = { name = b45.10.a }
+}
+
+# Faction request: ROOT = protector, FROM = requesting country.
+country_event = {
+    id = b45.20
+    title = b45.20.t
+    desc = b45.20.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    trigger = {
+        is_faction_leader = yes
+        has_war = no
+        FROM = {
+            exists = yes
+            has_war = no
+            is_subject = no
+            is_in_faction = no
+            has_government = ROOT
+        }
+    }
+    option = {
+        name = b45.20.a
+        ai_chance = { factor = 90 }
+        add_to_faction = FROM
+        FROM = { set_country_flag = { flag = b45_faction_change_cooldown days = 1095 } }
+    }
+    option = { name = b45.20.b ai_chance = { factor = 10 } }
+}
+
+# Preventive war follow-up for AI after the wargoal is justified.
+country_event = {
+    id = b45.21
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = {
+                is_ai = yes
+                has_war = no
+                has_variable = b45_preventive_war_target
+                has_wargoal_against = var:b45_preventive_war_target
+                can_declare_war_on = var:b45_preventive_war_target
+                var:b45_preventive_war_target = {
+                    exists = yes
+                    has_war = no
+                    is_neighbor_of = ROOT
+                    NOT = { is_in_faction_with = ROOT }
+                    NOT = { is_subject_of = ROOT }
+                    NOT = { has_government = ROOT }
+                }
+            }
+            declare_war_on = { target = var:b45_preventive_war_target type = puppet_wargoal_focus }
+        }
+        clear_variable = b45_preventive_war_target
+    }
+}
+
+# Repeating diplomacy decisions: reset after the cycle cooldown.
+country_event = {
+    id = b45.22
+    hidden = yes
+    is_triggered_only = yes
+    immediate = { b45_reset_diplomacy_cycle_effect = yes }
+}
+
+# Fallback equipment sale offer. ROOT = buyer, FROM = seller.
+country_event = {
+    id = b45.30
+    title = b45.30.t
+    desc = b45.30.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    option = {
+        name = b45.30.a
+        trigger = {
+            OR = {
+                AND = { FROM = { check_variable = { b45_sale_type = 1 } } has_political_power > 49.99 }
+                AND = { FROM = { NOT = { check_variable = { b45_sale_type = 1 } } } has_political_power > 39.99 }
+            }
+        }
+        ai_chance = {
+            base = 10
+            modifier = {
+                add = 80
+                OR = {
+                    AND = { FROM = { check_variable = { b45_sale_type = 1 } } NOT = { has_equipment = { infantry_equipment > 1999 } } }
+                    AND = { FROM = { check_variable = { b45_sale_type = 2 } } NOT = { has_equipment = { support_equipment > 299 } } }
+                    AND = { FROM = { check_variable = { b45_sale_type = 3 } } NOT = { has_equipment = { artillery_equipment > 299 } } }
+                }
+            }
+        }
+        b45_settle_equipment_sale_effect = yes
+    }
+    option = {
+        name = b45.30.b
+        ai_chance = { base = 20 }
+        FROM = {
+            clr_country_flag = b45_arms_sale_pending
+            country_event = { id = b45.32 hours = 1 }
+        }
+    }
+}
+
+country_event = {
+    id = b45.31
+    title = b45.31.t
+    desc = b45.31.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    trigger = { is_ai = no }
+    option = { name = b45.31.a }
+}
+
+country_event = {
+    id = b45.32
+    title = b45.32.t
+    desc = b45.32.d
+    picture = GFX_report_event_generic_sign_treaty1
+    is_triggered_only = yes
+    trigger = { is_ai = no }
+    option = { name = b45.32.a }
+}
+
+###########################################################################
+# Test entry points (debug only). They reuse the real effects and skip date waits.
+###########################################################################
+country_event = {
+    id = b45.900
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_global_flag = b45_test_mode
+        every_country = {
+            limit = { exists = yes }
+            country_event = { id = b45.1 hours = 1 }
+        }
+        log = "B45: test mode enabled; postwar entry queued for all countries (no assets are removed)."
+    }
+}
+country_event = {
+    id = b45.901
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        clr_global_flag = b45_test_mode
+        log = "B45: test mode disabled."
+    }
+}
+
+# Asset-preservation smoke test: postwar entry, mission expiry and repeated entry
+# must not change factories, divisions, ships or stockpiles.
+country_event = {
+    id = b45.920
+    hidden = yes
+    is_triggered_only = yes
+    trigger = { is_ai = no has_war = no }
+    immediate = {
+        clr_country_flag = b45_smoke_failed
+        set_variable = { b45_test_factories = num_of_owned_factories }
+        set_variable = { b45_test_civ = num_of_civilian_factories }
+        set_variable = { b45_test_divisions = num_divisions }
+        set_variable = { b45_test_ships = num_ships_with_type@destroyer }
+        add_to_variable = { b45_test_ships = num_ships_with_type@capital }
+        set_variable = { b45_test_rifles = num_equipment@infantry_equipment }
+        set_variable = { b45_test_field_rifles = num_equipment_in_armies@infantry_equipment }
+
+        b45_enter_postwar_effect = yes
+        b45_enter_postwar_effect = yes
+        set_variable = { b45_demobilization_days_left = 1 }
+        b45_demobilization_progress_effect = yes
+        b45_demobilization_progress_effect = yes
+
+        set_temp_variable = { b45_test_ships_after = num_ships_with_type@destroyer }
+        add_to_temp_variable = { b45_test_ships_after = num_ships_with_type@capital }
+        if = {
+            limit = {
+                OR = {
+                    NOT = { has_country_flag = b45_postwar_done }
+                    NOT = { check_variable = { var = num_of_owned_factories value = b45_test_factories compare = equals } }
+                    NOT = { check_variable = { var = num_of_civilian_factories value = b45_test_civ compare = equals } }
+                    NOT = { check_variable = { var = num_divisions value = b45_test_divisions compare = equals } }
+                    NOT = { check_variable = { var = b45_test_ships_after value = b45_test_ships compare = equals } }
+                    NOT = { check_variable = { var = num_equipment@infantry_equipment value = b45_test_rifles compare = equals } }
+                    NOT = { check_variable = { var = num_equipment_in_armies@infantry_equipment value = b45_test_field_rifles compare = equals } }
+                }
+            }
+            set_country_flag = b45_smoke_failed
+            log = "B45 FAIL: postwar entry/expiry changed assets in [ROOT.GetTag]."
+        }
+        if = {
+            limit = {
+                NOT = { has_country_flag = b45_demobilization_expired }
+                NOT = { has_country_flag = b45_demobilization_finished }
+            }
+            set_country_flag = b45_smoke_failed
+            log = "B45 FAIL: mission neither expired nor finished in [ROOT.GetTag]."
+        }
+
+        b45_update_military_burden_effect = yes
+        if = {
+            limit = {
+                OR = {
+                    NOT = { has_dynamic_modifier = { modifier = b45_military_burden } }
+                    check_variable = { b45_army_capacity < 12 }
+                    check_variable = { b45_navy_capacity < 10 }
+                    check_variable = { b45_army_excess < 0 }
+                    check_variable = { b45_navy_excess < 0 }
+                    check_variable = { b45_burden_construction < -0.40 }
+                    check_variable = { b45_burden_slots < -0.25 }
+                    check_variable = { b45_burden_factory < -0.40 }
+                    check_variable = { b45_burden_dockyard < -0.40 }
+                }
+            }
+            set_country_flag = b45_smoke_failed
+            log = "B45 FAIL: burden bounds in [ROOT.GetTag]."
+        }
+
+        set_variable = { b45_independence_desire = 101 }
+        b45_update_pressure_effect = yes
+        if = {
+            limit = { NOT = { check_variable = { b45_independence_desire = 100 } } }
+            set_country_flag = b45_smoke_failed
+            log = "B45 FAIL: upper independence clamp."
+        }
+        set_variable = { b45_independence_desire = -1 }
+        b45_update_pressure_effect = yes
+        if = {
+            limit = { NOT = { check_variable = { b45_independence_desire = 0 } } }
+            set_country_flag = b45_smoke_failed
+            log = "B45 FAIL: lower independence clamp."
+        }
+        if = {
+            limit = { NOT = { has_country_flag = b45_smoke_failed } }
+            log = "B45 PASS: assets preserved, burden bounded, independence clamped in [ROOT.GetTag]. army=[?b45_army_size]/[?b45_army_capacity] navy=[?b45_navy_size]/[?b45_navy_capacity] burden=[?b45_total_burden]"
+        }
+        country_event = { id = b45.921 days = 1 }
+    }
+}
+
+# Delayed recheck: nothing was removed by later pulses either.
+country_event = {
+    id = b45.921
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = {
+                check_variable = { var = num_of_owned_factories value = b45_test_factories compare = equals }
+                check_variable = { var = num_divisions value = b45_test_divisions compare = greater_than_or_equals }
+            }
+            log = "B45 PASS: factories and divisions unchanged after one day in [ROOT.GetTag]."
+        }
+        else = {
+            set_country_flag = b45_smoke_failed
+            log = "B45 FAIL: factories or divisions dropped one day after postwar entry in [ROOT.GetTag]."
+        }
+    }
+}
+
+# Conversion test: same reserve/finish effects as the decision, without the 30-day wait.
+country_event = {
+    id = b45.930
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        set_temp_variable = { b45_total_before = num_of_owned_factories }
+        set_temp_variable = { b45_mil_before = num_of_military_factories }
+        b45_reserve_conversion_effect = yes
+        b45_finish_conversion_effect = yes
+        if = {
+            limit = {
+                check_variable = { var = num_of_owned_factories value = b45_total_before compare = equals }
+                NOT = { has_country_flag = b45_conversion_active }
+                NOT = { has_variable = b45_conversion_state }
+            }
+            log = "B45 PASS: conversion kept total factories ([?b45_total_before]); military [?b45_mil_before] -> [?num_of_military_factories] in [ROOT.GetTag]."
+        }
+        else = {
+            log = "B45 FAIL: conversion changed total factories or left a reservation in [ROOT.GetTag]."
+        }
+    }
+}

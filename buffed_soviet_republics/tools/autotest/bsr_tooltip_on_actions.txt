@@ -1,0 +1,9 @@
+# AUTOTEST ONLY (tooltip GUI test) - SOV gets the republic tree so the player can hover it.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = { load_focus_tree = { tree = BSR_republic_focus } }
+			log = "BSR_TEST startup"
+		}
+	}
+}

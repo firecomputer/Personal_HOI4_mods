@@ -1,0 +1,463 @@
+###########################################################
+# Immersive Diplomacy - debug / self-test effects
+# Shared by debug decisions and tools/autotest.
+###########################################################
+
+# M4 liking self-test. ROOT = tester country. Results: id_st_1..8 (1 = pass),
+# id_st_size0 / id_st_size1 (record count before/after, should match).
+id_like_selftest_effect = {
+		clear_variable = id_st_b
+		clear_variable = id_st_c
+		random_country = {
+			limit = { exists = yes NOT = { tag = ROOT } NOT = { ROOT = { has_variable = id_like@PREV } } }
+			ROOT = { set_variable = { id_st_b = PREV } }
+		}
+		set_variable = { id_st_size0 = id_like_list^num }
+		set_variable = { id_st_1 = 0 } set_variable = { id_st_2 = 0 } set_variable = { id_st_3 = 0 } set_variable = { id_st_4 = 0 }
+		set_variable = { id_st_5 = 0 } set_variable = { id_st_6 = 0 } set_variable = { id_st_7 = 0 } set_variable = { id_st_8 = 0 }
+
+		var:id_st_b = { ROOT = {
+			# 4: missing record reads 0
+			if = { limit = { check_variable = { id_like@PREV = 0 } } set_variable = { id_st_4 = 1 } }
+			# 1: create
+			set_temp_variable = { id_like_delta = 20 }
+			id_like_change = yes
+			if = {
+				limit = {
+					check_variable = { id_like@PREV = 20 }
+					is_in_array = { id_like_list = PREV }
+				}
+				set_variable = { id_st_1 = 1 }
+			}
+			# 2: clamp
+			set_temp_variable = { id_like_delta = 150 }
+			id_like_change = yes
+			if = { limit = { check_variable = { id_like@PREV = 100 } } set_variable = { id_st_2 = 1 } }
+			# 3: back to neutral deletes the record
+			set_temp_variable = { id_like_delta = -100 }
+			id_like_change = yes
+			if = {
+				limit = {
+					NOT = { has_variable = id_like@PREV }
+					NOT = { is_in_array = { id_like_list = PREV } }
+				}
+				set_variable = { id_st_3 = 1 }
+			}
+			# 8: capped gain (59 +2 -> 61, then blocked at cap 60)
+			set_temp_variable = { id_like_delta = 59 }
+			id_like_change = yes
+			set_temp_variable = { id_like_delta = 2 }
+			set_temp_variable = { id_like_cap = 60 }
+			id_like_gain_capped = yes
+			id_like_gain_capped = yes
+			if = { limit = { check_variable = { id_like@PREV = 61 } } set_variable = { id_st_8 = 1 } }
+			# 5 setup: +3
+			set_variable = { id_like@PREV = 3 }
+		} }
+		# C picked after B has a record, so it cannot be B
+		random_country = {
+			limit = { exists = yes NOT = { tag = ROOT } NOT = { ROOT = { has_variable = id_like@PREV } } }
+			ROOT = { set_variable = { id_st_c = PREV } }
+		}
+		var:id_st_c = { ROOT = {
+			# 6 setup: -3 (grudge)
+			set_temp_variable = { id_like_delta = -3 }
+			id_like_change = yes
+		} }
+		id_like_decay_all = yes
+		var:id_st_b = { ROOT = {
+			set_temp_variable = { id_st_after1 = id_like@PREV }
+		} }
+		id_like_decay_all = yes
+		var:id_st_b = { ROOT = {
+			# 5: 3 -> 1 -> deleted
+			if = {
+				limit = {
+					check_variable = { id_st_after1 = 1 }
+					NOT = { has_variable = id_like@PREV }
+					NOT = { is_in_array = { id_like_list = PREV } }
+				}
+				set_variable = { id_st_5 = 1 }
+			}
+		} }
+		var:id_st_c = { ROOT = {
+			# 6: -3 -> -2 -> -1 (slower than positive)
+			if = { limit = { check_variable = { id_like@PREV = -1 } } set_variable = { id_st_6 = 1 } }
+			# 7: war declared handler (C attacks us): at least -40
+			id_like_on_war_declared = yes
+			if = { limit = { check_variable = { id_like@PREV < -40 } } set_variable = { id_st_7 = 1 } }
+			id_like_clear = yes
+		} }
+		var:id_st_b = { ROOT = {
+			if = { limit = { has_variable = id_like@PREV } id_like_clear = yes }
+		} }
+		set_variable = { id_st_size1 = id_like_list^num }
+}
+
+# Writes the self-test results to game.log.
+id_like_selftest_log = {
+	log = "ID_TEST like_selftest [?id_st_1] [?id_st_2] [?id_st_3] [?id_st_4] [?id_st_5] [?id_st_6] [?id_st_7] [?id_st_8] size [?id_st_size0] -> [?id_st_size1]"
+}
+
+# M5 balance/threat self-test. ROOT = tester. Uses 1936 tags (GER FRA ENG LUX BEL POR ETH HUN).
+# Results id_m5_1..9: 1 = pass, 0 = fail, 2 = skipped (tag/state missing).
+# Threat convention: B = { A = { effect } } runs with THIS = A, PREV = B.
+id_balance_selftest_effect = {
+	id_refresh_majors_list = yes
+	id_balance_refresh_now = yes
+	set_variable = { id_m5_1 = 2 } set_variable = { id_m5_2 = 2 } set_variable = { id_m5_3 = 2 }
+	set_variable = { id_m5_4 = 2 } set_variable = { id_m5_5 = 2 } set_variable = { id_m5_6 = 2 }
+	set_variable = { id_m5_7 = 2 } set_variable = { id_m5_8 = 2 } set_variable = { id_m5_9 = 2 }
+	# 1: major -> minor not evaluated
+	if = {
+		limit = { GER = { exists = yes } LUX = { exists = yes } }
+		set_variable = { id_m5_1 = 0 }
+		LUX = { GER = { id_calc_threat = yes } }
+		set_variable = { id_m5_t1 = id_threat }
+		if = { limit = { check_variable = { id_threat = 0 } } set_variable = { id_m5_1 = 1 } }
+		# 2: minor -> major evaluated
+		set_variable = { id_m5_2 = 0 }
+		GER = { LUX = { id_calc_threat = yes } }
+		set_variable = { id_m5_t2 = id_threat }
+		if = { limit = { check_variable = { id_threat > 0 } } set_variable = { id_m5_2 = 1 } }
+	}
+	# 3: minor -> minor, not bordering: 0
+	if = {
+		limit = { POR = { exists = yes } LUX = { exists = yes } }
+		set_variable = { id_m5_3 = 0 }
+		POR = { LUX = { id_calc_threat = yes } }
+		if = { limit = { check_variable = { id_threat = 0 } } set_variable = { id_m5_3 = 1 } }
+	}
+	# 4: minor -> minor, bordering: > 0
+	if = {
+		limit = { BEL = { exists = yes } LUX = { exists = yes } }
+		set_variable = { id_m5_4 = 0 }
+		BEL = { LUX = { id_calc_threat = yes } }
+		set_variable = { id_m5_t4 = id_threat }
+		if = { limit = { check_variable = { id_threat > 0 } } set_variable = { id_m5_4 = 1 } }
+	}
+	# 5: major -> major bordering: >= 25 (proximity alone)
+	if = {
+		limit = { GER = { exists = yes } FRA = { exists = yes } }
+		set_variable = { id_m5_5 = 0 }
+		GER = { FRA = { id_calc_threat = yes } }
+		set_variable = { id_m5_t5 = id_threat }
+		if = { limit = { check_variable = { id_threat > 24.9 } } set_variable = { id_m5_5 = 1 } }
+	}
+	# 6: liking the (major) leader raises fit by 2 x liking (POR -> ENG +50).
+	#    Also proves every_faction_member includes the leader.
+	if = {
+		limit = {
+			POR = { exists = yes is_in_faction = no }
+			ENG = { is_faction_leader = yes }
+		}
+		set_variable = { id_m5_6 = 0 }
+		ENG = { POR = { id_calc_faction_fit = yes } }
+		set_temp_variable = { id_m5_f0 = id_fit }
+		ENG = { POR = {
+			set_temp_variable = { id_like_delta = 50 }
+			id_like_change = yes
+		} }
+		ENG = { POR = { id_calc_faction_fit = yes } }
+		set_temp_variable = { id_m5_f1 = id_fit }
+		ENG = { POR = {
+			set_temp_variable = { id_like_delta = -50 }
+			id_like_change = yes
+		} }
+		set_variable = { id_m5_fit0 = id_m5_f0 }
+		set_variable = { id_m5_fit1 = id_m5_f1 }
+		subtract_from_temp_variable = { id_m5_f1 = id_m5_f0 }
+		if = {
+			limit = {
+				check_variable = { id_m5_f1 > 99.9 }
+				check_variable = { id_m5_f1 < 100.1 }
+			}
+			set_variable = { id_m5_6 = 1 }
+		}
+	}
+	# 7: war-entry risk: ETH (at war with ITA in 1936) is a risk for ENG; BEL is not
+	if = {
+		limit = { ETH = { has_war_with = ITA } ENG = { NOT = { has_war_with = ITA } } }
+		set_variable = { id_m5_7 = 0 }
+		set_temp_variable = { id_wr_l = ENG }
+		set_temp_variable = { id_m5_a = 0 }
+		set_temp_variable = { id_m5_b = 0 }
+		ETH = { ENG = { if = { limit = { id_join_war_risk = yes } set_temp_variable = { id_m5_a = 1 } } } }
+		BEL = { ENG = { if = { limit = { id_join_war_risk = yes } set_temp_variable = { id_m5_b = 1 } } } }
+		if = {
+			limit = {
+				check_variable = { id_m5_a = 1 }
+				check_variable = { id_m5_b = 0 }
+			}
+			set_variable = { id_m5_7 = 1 }
+		}
+	}
+	# 8: acceptance: same ideology ~0.9 (ENG <- BEL), different ~0.45 (ENG <- HUN)
+	if = {
+		limit = {
+			BEL = { exists = yes has_government = democratic }
+			HUN = { exists = yes NOT = { has_government = democratic } }
+			ENG = { has_government = democratic }
+		}
+		set_variable = { id_m5_8 = 0 }
+		BEL = { ENG = { id_calc_accept_chance = yes } }
+		set_variable = { id_m5_acc_same = id_acc_chance }
+		HUN = { ENG = { id_calc_accept_chance = yes } }
+		set_variable = { id_m5_acc_diff = id_acc_chance }
+		if = {
+			limit = {
+				check_variable = { id_m5_acc_same > 0.8 }
+				check_variable = { id_m5_acc_diff > 0.3 }
+				check_variable = { id_m5_acc_diff < 0.6 }
+			}
+			set_variable = { id_m5_8 = 1 }
+		}
+	}
+	# 9: refresh: world power, leaders array, faction power sums members
+	set_variable = { id_m5_9 = 0 }
+	if = {
+		limit = {
+			check_variable = { global.id_world_pow > 100 }
+			check_variable = { global.id_fac_leaders^num > 0 }
+			ENG = {
+				is_faction_leader = yes
+				is_in_array = { global.id_fac_leaders = THIS }
+				check_variable = { id_fpow > id_pow }
+			}
+		}
+		set_variable = { id_m5_9 = 1 }
+	}
+}
+
+id_balance_selftest_log = {
+	log = "ID_TEST balance_selftest [?id_m5_1] [?id_m5_2] [?id_m5_3] [?id_m5_4] [?id_m5_5] [?id_m5_6] [?id_m5_7] [?id_m5_8] [?id_m5_9] | t(LUX->GER) [?id_m5_t2] t(BEL->LUX) [?id_m5_t4] t(GER->FRA) [?id_m5_t5] fit [?id_m5_fit0]->[?id_m5_fit1] acc [?id_m5_acc_same]/[?id_m5_acc_diff]"
+	log = "ID_TEST balance world [?global.id_world_pow] top [?global.id_top_bloc.GetTag] [?global.id_top_pow] share [?global.id_top_share] second [?global.id_second_pow] has_hegemon [?global.id_has_hegemon] leaders [?global.id_fac_leaders^num]"
+}
+
+# Writes the world faction picture to game.log (autotest / debug).
+id_balance_log_world = {
+	id_balance_refresh_now = yes
+	id_balance_selftest_log_world = yes
+}
+
+id_balance_selftest_log_world = {
+	if = {
+		limit = { has_variable = global.id_hegemon }
+		log = "ID_TEST hegemon [?global.id_hegemon.GetTag]"
+	}
+	log = "ID_TEST world pow [?global.id_world_pow] top [?global.id_top_bloc.GetTag] share [?global.id_top_share] second [?global.id_second_pow] has_hegemon [?global.id_has_hegemon] hegemon_changes [?global.id_stat_hegemon_changes] joins [?global.id_stat_joins] rejects [?global.id_stat_rejects] requests [?global.id_stat_requests] leaves [?global.id_stat_leaves] creates [?global.id_stat_creates] subject_moves [?global.id_stat_subject_moves]"
+	for_each_scope_loop = {
+		array = global.id_fac_leaders
+		log = "ID_TEST faction [?THIS.GetTag] members [?THIS.num_faction_members] fpow [?THIS.id_fpow]"
+	}
+	every_country = {
+		limit = { is_major = yes }
+		log = "ID_TEST major [?THIS.GetTag] pow [?THIS.id_pow] bloc [?THIS.id_bloc_pow] nofac [?THIS.id_nofac_months]"
+	}
+}
+
+# ROOT = viewer. Copies the balance picture into ROOT variables for id_debug.8.
+id_debug_balance_fill = {
+	set_variable = { id_dbg_world = global.id_world_pow }
+	set_variable = { id_dbg_share = global.id_top_share }
+	multiply_variable = { id_dbg_share = 100 }
+	set_variable = { id_dbg_top = global.id_top_bloc }
+	clear_variable = id_dbg_heg
+	if = {
+		limit = { has_variable = global.id_hegemon }
+		set_variable = { id_dbg_heg = global.id_hegemon }
+	}
+	set_variable = { id_dbg_leaders = global.id_fac_leaders^num }
+	GER = { set_temp_variable = { id_t = id_bloc_pow } if = { limit = { is_in_faction = yes is_faction_leader = no } set_temp_variable = { id_t = -1 } } }
+	set_variable = { id_dbg_b_GER = id_t }
+	ENG = { set_temp_variable = { id_t = id_bloc_pow } if = { limit = { is_in_faction = yes is_faction_leader = no } set_temp_variable = { id_t = -1 } } }
+	set_variable = { id_dbg_b_ENG = id_t }
+	FRA = { set_temp_variable = { id_t = id_bloc_pow } if = { limit = { is_in_faction = yes is_faction_leader = no } set_temp_variable = { id_t = -1 } } }
+	set_variable = { id_dbg_b_FRA = id_t }
+	ITA = { set_temp_variable = { id_t = id_bloc_pow } if = { limit = { is_in_faction = yes is_faction_leader = no } set_temp_variable = { id_t = -1 } } }
+	set_variable = { id_dbg_b_ITA = id_t }
+	JAP = { set_temp_variable = { id_t = id_bloc_pow } if = { limit = { is_in_faction = yes is_faction_leader = no } set_temp_variable = { id_t = -1 } } }
+	set_variable = { id_dbg_b_JAP = id_t }
+	SOV = { set_temp_variable = { id_t = id_bloc_pow } if = { limit = { is_in_faction = yes is_faction_leader = no } set_temp_variable = { id_t = -1 } } }
+	set_variable = { id_dbg_b_SOV = id_t }
+	USA = { set_temp_variable = { id_t = id_bloc_pow } if = { limit = { is_in_faction = yes is_faction_leader = no } set_temp_variable = { id_t = -1 } } }
+	set_variable = { id_dbg_b_USA = id_t }
+	# our view: threat toward the top bloc and the hegemon
+	set_variable = { id_dbg_th_top = 0 }
+	var:id_dbg_top = { ROOT = { id_calc_threat = yes } }
+	set_variable = { id_dbg_th_top = id_threat }
+	set_variable = { id_dbg_fit = 0 }
+	if = {
+		limit = { has_variable = id_last_fit }
+		set_variable = { id_dbg_fit = id_last_fit }
+	}
+}
+
+# M6 drift / wargoal self-test. ROOT = tester. Uses 1936 tags (POR ENG GER USA LUX BEL FRA).
+# Results id_m6_1..8: 1 = pass, 0 = fail, 2 = skipped. Test liking records are removed;
+# POR's popularity change from check 2 is reverted; GER keeps one test wargoal (LUX or BEL).
+id_m6_selftest_effect = {
+	id_refresh_majors_list = yes
+	id_balance_refresh_now = yes
+	set_variable = { id_m6_1 = 2 } set_variable = { id_m6_2 = 2 } set_variable = { id_m6_3 = 2 } set_variable = { id_m6_4 = 2 }
+	set_variable = { id_m6_5 = 2 } set_variable = { id_m6_6 = 2 } set_variable = { id_m6_7 = 2 } set_variable = { id_m6_8 = 2 }
+	# 1: ideology codes
+	if = {
+		limit = { ENG = { has_government = democratic } GER = { has_government = fascism } }
+		set_variable = { id_m6_1 = 0 }
+		ENG = { id_gov_code = yes }
+		set_temp_variable = { id_t_a = id_gov }
+		GER = { id_gov_code = yes }
+		if = { limit = { check_variable = { id_t_a = 1 } check_variable = { id_gov = 3 } } set_variable = { id_m6_1 = 1 } }
+	}
+	if = {
+		limit = {
+			POR = { exists = yes NOT = { has_government = democratic } NOT = { has_government = fascism } }
+			ENG = { has_government = democratic }
+			GER = { has_government = fascism }
+			USA = { exists = yes }
+		}
+		# 2: liked neighbour-continent major pulls its ideology (POR -> ENG +60 = +2% democratic, applied)
+		set_variable = { id_m6_2 = 0 }
+		ENG = { POR = { set_temp_variable = { id_like_delta = 60 } id_like_change = yes } }
+		POR = {
+			set_temp_variable = { id_t_p0 = party_popularity@democratic }
+			id_drift_begin = yes
+			ENG = { POR = { id_drift_pair = yes } }
+			id_drift_resolve = yes
+			id_drift_apply = yes
+			set_temp_variable = { id_t_p1 = party_popularity@democratic }
+		}
+		set_variable = { id_m6_p0 = id_t_p0 }
+		set_variable = { id_m6_p1 = id_t_p1 }
+		if = {
+			limit = {
+				check_variable = { id_dr_d1 > 0.0199 }
+				check_variable = { id_dr_d1 < 0.0201 }
+				check_variable = { id_t_p1 > id_t_p0 }
+			}
+			set_variable = { id_m6_2 = 1 }
+		}
+		POR = {
+			set_temp_variable = { id_t_back = id_t_p0 }
+			subtract_from_temp_variable = { id_t_back = id_t_p1 }
+			add_popularity = { ideology = democratic popularity = var:id_t_back }
+		}
+		# 3: far major without influence does nothing (POR -> USA +60)
+		set_variable = { id_m6_3 = 0 }
+		USA = { POR = { set_temp_variable = { id_like_delta = 60 } id_like_change = yes } }
+		POR = {
+			id_drift_begin = yes
+			USA = { POR = { id_drift_pair = yes } }
+		}
+		if = { limit = { check_variable = { id_dr_d1 = 0 } } set_variable = { id_m6_3 = 1 } }
+		USA = { POR = { id_like_clear = yes } }
+		# 4: hated major pushed down, liked major's ideology benefits (POR -> GER -60, POR -> ENG +60)
+		set_variable = { id_m6_4 = 0 }
+		GER = { POR = { set_temp_variable = { id_like_delta = -60 } id_like_change = yes } }
+		POR = {
+			id_drift_begin = yes
+			ENG = { POR = { id_drift_pair = yes } }
+			GER = { POR = { id_drift_pair = yes } }
+			id_drift_resolve = yes
+		}
+		set_variable = { id_m6_ben4 = id_dr_ben }
+		set_variable = { id_m6_d3 = id_dr_d3 }
+		if = {
+			limit = {
+				check_variable = { id_dr_d3 < -0.0199 }
+				check_variable = { id_dr_ben = 1 }
+				check_variable = { id_dr_d1 > 0.0299 }
+			}
+			set_variable = { id_m6_4 = 1 }
+		}
+		# 5: hated major alone: beneficiary is the largest local party, never fascism
+		set_variable = { id_m6_5 = 0 }
+		POR = {
+			id_drift_begin = yes
+			GER = { POR = { id_drift_pair = yes } }
+			id_drift_resolve = yes
+		}
+		set_variable = { id_m6_ben5 = id_dr_ben }
+		if = {
+			limit = {
+				check_variable = { id_dr_ben > 0 }
+				NOT = { check_variable = { id_dr_ben = 3 } }
+			}
+			set_variable = { id_m6_5 = 1 }
+		}
+		ENG = { POR = { id_like_clear = yes } }
+		GER = { POR = { id_like_clear = yes } }
+	}
+	# 6: target filter: LUX ok for GER; an ENG faction mate / subject is never a target
+	if = {
+		limit = { GER = { exists = yes } LUX = { exists = yes } ENG = { is_faction_leader = yes } }
+		set_variable = { id_m6_6 = 0 }
+		set_temp_variable = { id_t_a = 0 }
+		set_temp_variable = { id_t_b = 0 }
+		LUX = { GER = { if = { limit = { id_wargoal_target_ok = yes } set_temp_variable = { id_t_a = 1 } } } }
+		ENG = {
+			every_country = {
+				limit = { is_in_faction_with = PREV NOT = { tag = PREV } }
+				PREV = { if = { limit = { id_wargoal_target_ok = yes } set_temp_variable = { id_t_b = 1 } } }
+			}
+			every_country = {
+				limit = { is_subject_of = PREV }
+				PREV = { if = { limit = { id_wargoal_target_ok = yes } set_temp_variable = { id_t_b = 1 } } }
+			}
+		}
+		if = { limit = { check_variable = { id_t_a = 1 } check_variable = { id_t_b = 0 } } set_variable = { id_m6_6 = 1 } }
+	}
+	# 7: score: grudge -60 on a minor >= 50, untouched neighbour major (FRA) < 50
+	if = {
+		limit = { GER = { exists = yes } LUX = { exists = yes } FRA = { exists = yes } }
+		set_variable = { id_m6_7 = 0 }
+		LUX = { GER = { set_temp_variable = { id_like_delta = -60 } id_like_change = yes } }
+		LUX = { GER = { id_calc_wargoal_score = yes } }
+		set_variable = { id_m6_s_lux = id_wg_score }
+		FRA = { GER = { id_calc_wargoal_score = yes } }
+		set_variable = { id_m6_s_fra = id_wg_score }
+		if = {
+			limit = {
+				check_variable = { id_m6_s_lux > 49.99 }
+				check_variable = { id_m6_s_fra < 50 }
+			}
+			set_variable = { id_m6_7 = 1 }
+		}
+	}
+	# 8: grant + no duplicate: GER hates LUX and BEL; two evaluations give exactly one wargoal
+	if = {
+		limit = {
+			GER = { NOT = { has_wargoal_against = LUX } NOT = { has_wargoal_against = BEL } }
+			BEL = { exists = yes }
+			LUX = { exists = yes }
+		}
+		set_variable = { id_m6_8 = 0 }
+		BEL = { GER = { set_temp_variable = { id_like_delta = -60 } id_like_change = yes } }
+		GER = {
+			clr_country_flag = id_wargoal_cooldown
+			id_wargoal_eval = yes
+			id_wargoal_eval = yes
+		}
+		set_temp_variable = { id_t_n = 0 }
+		if = { limit = { GER = { has_wargoal_against = LUX } } add_to_temp_variable = { id_t_n = 1 } }
+		if = { limit = { GER = { has_wargoal_against = BEL } } add_to_temp_variable = { id_t_n = 1 } }
+		set_variable = { id_m6_wg_n = id_t_n }
+		if = {
+			limit = {
+				check_variable = { id_t_n = 1 }
+				GER = { has_country_flag = id_wargoal_cooldown }
+			}
+			set_variable = { id_m6_8 = 1 }
+		}
+		BEL = { GER = { id_like_clear = yes } }
+	}
+	if = {
+		limit = { GER = { has_variable = id_like@LUX } }
+		LUX = { GER = { id_like_clear = yes } }
+	}
+}
+
+id_m6_selftest_log = {
+	log = "ID_TEST m6_selftest [?id_m6_1] [?id_m6_2] [?id_m6_3] [?id_m6_4] [?id_m6_5] [?id_m6_6] [?id_m6_7] [?id_m6_8] | POR dem [?id_m6_p0] -> [?id_m6_p1] fas_d [?id_m6_d3] ben [?id_m6_ben4]/[?id_m6_ben5] score LUX [?id_m6_s_lux] FRA [?id_m6_s_fra] wargoals [?id_m6_wg_n]"
+}

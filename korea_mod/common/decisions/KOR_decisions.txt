@@ -1,0 +1,958 @@
+# 생성기 출력 - 직접 수정 금지 (tools/focus_gen/gen.py write_decisions)
+
+KOR_postwar_politics = {
+	KOR_promote_democracy = {
+		icon = generic_political_rally
+		cost = 50
+		allowed = { original_tag = KOR }
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = { democratic < 0.9 }
+		complete_effect = {
+			add_popularity = { ideology = democratic popularity = 0.01 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_political_power < 150 }
+		}
+	}
+}
+
+KOR_research_centers = {
+	KOR_rc_gyeonggi = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeonggi_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_gangwon = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gangwon_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_chungbuk = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_chungbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_chungnam = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_chungnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_jeonbuk = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jeonbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_jeonnam = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jeonnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_gyeongbuk = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeongbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_gyeongnam = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeongnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_jeju = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jeju_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_gyeonggi_north = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeonggi_north_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_hwanghae = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_hwanghae_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_pyeongnam = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_pyeongnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_pyeongbuk = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_pyeongbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_jagang = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jagang_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_hamnam = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_hamnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_ryanggang = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_ryanggang_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_hambuk = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_hambuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_rc_gangwon_north = {
+		icon = generic_research
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gangwon_north_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_rc_tt
+			hidden_effect = {
+				add_to_variable = { KOR_research_center_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+KOR_saemaul_movement = {
+	KOR_saemaul_gyeonggi = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeonggi_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_gangwon = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gangwon_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_chungbuk = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_chungbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_chungnam = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_chungnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_jeonbuk = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jeonbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_jeonnam = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jeonnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_gyeongbuk = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeongbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_gyeongnam = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeongnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_jeju = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jeju_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_gyeonggi_north = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gyeonggi_north_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_hwanghae = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_hwanghae_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_pyeongnam = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_pyeongnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_pyeongbuk = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_pyeongbuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_jagang = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_jagang_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_hamnam = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_hamnam_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_ryanggang = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_ryanggang_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_hambuk = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_hambuk_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	KOR_saemaul_gangwon_north = {
+		icon = generic_industry
+		allowed = { original_tag = KOR }
+		fire_only_once = yes
+		visible = { has_completed_focus = KOR_proclaim_unified_government }
+		available = {
+			has_completed_focus = KOR_proclaim_unified_government
+			has_completed_focus = KOR_reg_gangwon_north_secure
+		}
+		custom_cost_trigger = {
+			has_political_power > 49.99
+			command_power > 14.99
+		}
+		custom_cost_text = KOR_decision_cost_regional
+		complete_effect = {
+			add_political_power = -50
+			add_command_power = -15
+			custom_effect_tooltip = KOR_saemaul_tt
+			hidden_effect = {
+				add_to_variable = { KOR_saemaul_count = 1 }
+				KOR_refresh_regional_programs = yes
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

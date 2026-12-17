@@ -1,0 +1,9 @@
+﻿l_english:
+ hb_protracted_war:0 "War of Endurance"
+ hb_protracted_war_desc:0 "The Red Army draws on reserves and wartime industry to recover from losses and hold the front."
+ hb_occupied_resistance:0 "Resistance Behind the Front"
+ hb_occupied_resistance_desc:0 "Partisan networks make the occupation of Soviet territory increasingly costly."
+ hard_barbarossa.1.t:0 "Partisan Networks Mobilize"
+ hard_barbarossa.1.d:0 "As the front recedes, partisan networks intensify attacks in Soviet core states under direct German occupation where resistance is already active."
+ hard_barbarossa.1.a:0 "Keep the networks supplied"
+ hb_city_loss_mobilization:0 "Wartime Mobilization after City Losses"

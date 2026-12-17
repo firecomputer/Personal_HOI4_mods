@@ -1,0 +1,50 @@
+id_debug_category = {
+	icon = generic_research
+
+	visible = {
+		is_ai = no
+		OR = {
+			is_debug = yes
+			has_global_flag = id_debug_enabled
+		}
+	}
+}
+
+id_crisis_category = {
+	icon = generic_police_action
+
+	visible = {
+		has_variable = id_crisis
+		OR = {
+			check_variable = { id_crisis > 0.99 }
+			check_variable = { id_crisis_tier > 0 }
+		}
+	}
+}
+
+id_demob_category = {
+	icon = generic_industry
+
+	visible = {
+		check_variable = { id_demob_active = 1 }
+	}
+}
+
+id_unify_category = {
+	icon = generic_political_discourse
+
+	visible = {
+		is_ai = no
+		is_subject = no
+		any_core_state = { NOT = { is_owned_by = ROOT } }
+	}
+}
+
+id_resist_category = {
+	icon = generic_police_action
+
+	visible = {
+		has_country_flag = id_resist_any
+	}
+}
+

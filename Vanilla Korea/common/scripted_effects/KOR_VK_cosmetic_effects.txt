@@ -1,0 +1,38 @@
+# Map color per ruling ideology via cosmetic tags (colors in common/countries/cosmetic.txt).
+# Democratic = no cosmetic tag (colors.txt KOR). Other mods' KOR cosmetic tags are left alone.
+KOR_VK_update_cosmetic = {
+	if = {
+		limit = {
+			tag = KOR
+			OR = {
+				has_cosmetic_tag = KOR_VK_COM
+				has_cosmetic_tag = KOR_VK_FAS
+				has_cosmetic_tag = KOR_VK_NEU
+				NOT = { has_cosmetic_tag = KOR_chousen_tag }
+			}
+		}
+		if = {
+			limit = { has_government = communism NOT = { has_cosmetic_tag = KOR_VK_COM } }
+			set_cosmetic_tag = KOR_VK_COM
+		}
+		else_if = {
+			limit = { has_government = fascism NOT = { has_cosmetic_tag = KOR_VK_FAS } }
+			set_cosmetic_tag = KOR_VK_FAS
+		}
+		else_if = {
+			limit = { has_government = neutrality NOT = { has_cosmetic_tag = KOR_VK_NEU } }
+			set_cosmetic_tag = KOR_VK_NEU
+		}
+		else_if = {
+			limit = {
+				has_government = democratic
+				OR = {
+					has_cosmetic_tag = KOR_VK_COM
+					has_cosmetic_tag = KOR_VK_FAS
+					has_cosmetic_tag = KOR_VK_NEU
+				}
+			}
+			drop_cosmetic_tag = yes
+		}
+	}
+}

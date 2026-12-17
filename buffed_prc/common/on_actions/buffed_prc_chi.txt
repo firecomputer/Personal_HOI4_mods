@@ -1,0 +1,21 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = CHI
+						original_tag = GXC
+						original_tag = MAN
+						original_tag = MEN
+						original_tag = SHX
+						original_tag = SIK
+						original_tag = XSM
+						original_tag = YUN
+					}
+				}
+				add_ideas = { buffed_chi_overextended_command }
+			}
+		}
+	}
+}

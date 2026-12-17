@@ -1,0 +1,75 @@
+KOR_VK_clear_industrial_reform = {
+	remove_ideas = KOR_VK_industrial_reform_1936
+	remove_ideas = KOR_VK_industrial_reform_1938
+	remove_ideas = KOR_VK_industrial_reform_1939
+	remove_ideas = KOR_VK_industrial_reform_1941
+	remove_ideas = KOR_VK_industrial_reform_1943
+}
+
+# Called in the released or existing Korean country's scope.
+KOR_VK_apply_balance = {
+	if = {
+		limit = { original_tag = KOR exists = yes }
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_officer_corps } }
+			add_ideas = KOR_VK_officer_corps
+		}
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_reconstruction_will } }
+			add_ideas = KOR_VK_reconstruction_will
+		}
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_support_integration } }
+			add_ideas = KOR_VK_support_integration
+		}
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_national_resistance } }
+			add_ideas = KOR_VK_national_resistance
+		}
+		if = {
+			limit = { NOT = { has_tech = KOR_VK_support_org_bonus } }
+			set_technology = { KOR_VK_support_org_bonus = 1 popup = no }
+		}
+
+		# Replace the current phase only when the calendar crosses a boundary.
+		if = {
+			limit = { date > 1942.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1943 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1943
+			}
+		}
+		else_if = {
+			limit = { date > 1940.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1941 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1941
+			}
+		}
+		else_if = {
+			limit = { date > 1938.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1939 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1939
+			}
+		}
+		else_if = {
+			limit = { date > 1937.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1938 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1938
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1936 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1936
+			}
+		}
+	}
+}

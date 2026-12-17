@@ -1,0 +1,228 @@
+###########################################
+# 공화국 공업화 (사용자 지정값, 2026-12-04)
+# 제2차 5개년 계획 중점 이후, 공화국당 정치력 90 / 민간공장 4 + 군수공장 4 / 3회
+# 공장은 그 공화국 핵심 주 가운데 소련이 소유·통제한 주에 즉시 건설 (공유 슬롯을 같이 추가)
+###########################################
+
+SOV_FYW_republic_industrialization = {
+
+	SOV_FYW_republic_industry_UKR = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_UKR < 3 }
+			any_owned_state = {
+				is_core_of = UKR
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_UKR = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_UKR_tt
+			hidden_effect = { SOV_FYW_republic_build_UKR = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_BLR = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_BLR < 3 }
+			any_owned_state = {
+				is_core_of = BLR
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_BLR = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_BLR_tt
+			hidden_effect = { SOV_FYW_republic_build_BLR = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_GEO = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_GEO < 3 }
+			any_owned_state = {
+				is_core_of = GEO
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_GEO = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_GEO_tt
+			hidden_effect = { SOV_FYW_republic_build_GEO = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_AZR = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_AZR < 3 }
+			any_owned_state = {
+				is_core_of = AZR
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_AZR = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_AZR_tt
+			hidden_effect = { SOV_FYW_republic_build_AZR = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_ARM = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_ARM < 3 }
+			any_owned_state = {
+				is_core_of = ARM
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_ARM = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_ARM_tt
+			hidden_effect = { SOV_FYW_republic_build_ARM = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_KAZ = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_KAZ < 3 }
+			any_owned_state = {
+				is_core_of = KAZ
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_KAZ = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_KAZ_tt
+			hidden_effect = { SOV_FYW_republic_build_KAZ = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_UZB = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_UZB < 3 }
+			any_owned_state = {
+				is_core_of = UZB
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_UZB = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_UZB_tt
+			hidden_effect = { SOV_FYW_republic_build_UZB = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_TMS = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_TMS < 3 }
+			any_owned_state = {
+				is_core_of = TMS
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_TMS = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_TMS_tt
+			hidden_effect = { SOV_FYW_republic_build_TMS = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_KYR = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_KYR < 3 }
+			any_owned_state = {
+				is_core_of = KYR
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_KYR = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_KYR_tt
+			hidden_effect = { SOV_FYW_republic_build_KYR = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_republic_industry_TAJ = {
+		icon = GFX_decision_generic_construction
+		cost = 90
+		fire_only_once = no
+
+		available = {
+			check_variable = { SOV_FYW_republic_industry_TAJ < 3 }
+			any_owned_state = {
+				is_core_of = TAJ
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { SOV_FYW_republic_industry_TAJ = 1 }
+			custom_effect_tooltip = SOV_FYW_republic_industry_TAJ_tt
+			hidden_effect = { SOV_FYW_republic_build_TAJ = yes }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+}

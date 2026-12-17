@@ -1,0 +1,156 @@
+###########################################################
+# Immersive Diplomacy - on_actions (M1-M6)
+# No on_daily, no nested every_country (PLAN §9.1).
+###########################################################
+
+on_actions = {
+	on_startup = {
+		effect = {
+			set_global_flag = id_mod_loaded
+		}
+	}
+
+	# ROOT = country (runs once per country per month)
+	on_monthly = {
+		effect = {
+			# Sparse liking (M4): majors-only monthly sources + quarterly decay.
+			if = {
+				limit = { exists = yes }
+				id_monthly_relation_update = yes
+				# M5: balance of power + faction choices (reads liking)
+				id_monthly_faction_update = yes
+				# M6: war justification after faction moves (PLAN §7)
+				id_monthly_wargoal_update = yes
+				# 0.7.2: wars between countries that share a major enemy end
+				id_common_enemy_truce = yes
+			}
+			# Subjects do not accumulate crisis; they are a pressure source.
+			if = {
+				limit = {
+					exists = yes
+					is_subject = no
+				}
+				id_monthly_crisis_update = yes
+				# after crisis: uses id_crisis_in_core_pop for the division floor
+				id_monthly_demob_update = yes
+				# 0.7.7: unification demands
+				id_monthly_unify_update = yes
+			}
+			# A country that became a subject keeps no crisis tier.
+			else_if = {
+				limit = { has_variable = id_crisis }
+				id_remove_crisis_tier_ideas = yes
+				if = {
+					limit = { has_idea = id_crisis_tier_0 }
+					remove_ideas = id_crisis_tier_0
+				}
+				clear_variable = id_crisis
+				clear_variable = id_crisis_tier
+				clear_variable = id_crisis_target
+			}
+			# Subjects do not run demobilization.
+			if = {
+				limit = {
+					is_subject = yes
+					OR = {
+						has_variable = id_demob_active
+						has_variable = id_demob_war_months
+					}
+				}
+				id_clear_demob_state = yes
+			}
+		}
+	}
+
+	# --- 0.7.4 historical faction lock: vanilla join paths ---
+	# FROM = the country that joins along with the creator
+	on_create_faction = {
+		effect = { FROM = { id_faction_lock_check_soon = yes } }
+	}
+	# FROM = country getting invited (also fires for add_to_faction)
+	on_offer_join_faction = {
+		effect = { FROM = { id_faction_lock_check_soon = yes } }
+	}
+	# ROOT = joining country, FROM = faction leader (join requests)
+	on_join_faction = {
+		effect = { id_faction_lock_check_soon = yes }
+	}
+
+	# --- M4 liking sources (handlers in id_relation_effects.txt) ---
+
+	# ROOT = attacker, FROM = target
+	on_declare_war = {
+		effect = {
+			FROM = { id_like_on_war_declared = yes }
+			# M5: aggression record (tension contribution proxy) and emergency re-evaluation
+			add_to_variable = { id_aggr = 10 }
+			clamp_variable = { var = id_aggr max = 50 }
+			FROM = { clr_country_flag = id_faction_eval_cd }
+			# 0.7.1 demobilization peace pressure, next day (war list is settled then)
+			if = {
+				limit = { check_variable = { id_demob_active = 1 } }
+				country_event = { id = id_demob.8 days = 1 }
+			}
+			FROM = {
+				if = {
+					limit = { check_variable = { id_demob_active = 1 } }
+					country_event = { id = id_demob.8 days = 1 }
+				}
+			}
+			every_country = {
+				limit = {
+					is_in_faction_with = FROM
+					NOT = { tag = FROM }
+					NOT = { tag = ROOT }
+				}
+				ROOT = { PREV = { id_like_on_member_attacked = yes } }
+			}
+		}
+	}
+
+	# ROOT = caller, FROM = country that accepted the call to arms
+	on_call_allies = {
+		effect = {
+			FROM = { ROOT = { id_like_on_call_answered = yes } }
+		}
+	}
+
+	# ROOT = sender, FROM = receiver
+	on_send_volunteers = {
+		effect = {
+			FROM = { id_like_on_volunteers = yes }
+		}
+	}
+
+	# ROOT = attacking side, FROM = defending side (fires per country pair).
+	# FROM entering the war against ROOT's side for a country it guaranteed.
+	on_war_relation_added = {
+		effect = {
+			# 0.7.2 war order for the common-enemy truce, then a check next day
+			id_record_war_relation = yes
+			# 0.7.2 common-enemy truce, next day (one pending check per country)
+			if = {
+				limit = { NOT = { has_country_flag = id_truce_pending } }
+				set_country_flag = { flag = id_truce_pending days = 1 value = 1 }
+				country_event = { id = id_truce.2 days = 1 }
+			}
+			FROM = {
+				if = {
+					limit = { NOT = { has_country_flag = id_truce_pending } }
+					set_country_flag = { flag = id_truce_pending days = 1 value = 1 }
+					country_event = { id = id_truce.2 days = 1 }
+				}
+			}
+			ROOT = {
+				every_enemy_country = {
+					limit = {
+						NOT = { tag = FROM }
+						FROM = { has_guaranteed = PREV }
+					}
+					FROM = { PREV = { id_like_on_guarantee_honoured = yes } }
+				}
+			}
+		}
+	}
+}
+

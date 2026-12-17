@@ -1,0 +1,86 @@
+###########################################################
+# Immersive Diplomacy - regional resistance (0.7.7, DECISION-038)
+#
+# At crisis tier 3+ a controlled state with resistance flares up:
+#   state flag id_resist_hot (365 days), resistance +15,
+#   resistance target +10 for 365 days.
+# The controller answers with a state-targeted decision:
+#   id_resist_negotiate  PP, compliance growth up and resistance target up (180 days)
+#   id_resist_crackdown  compliance -15; 180 days: resistance target -5%,
+#                        garrison need +15%, resistance damage to garrison +50%
+# AI: no decision, always crackdown 14 days later (hidden id_resist.2).
+# Country flags: id_resist_cd (cooldown), id_resist_any (a flared state may exist).
+# Country variable id_resist_state = last flared state (event text).
+###########################################################
+
+@ID_RESIST_CHANCE_T3 = 0.10
+@ID_RESIST_CHANCE_T4 = 0.20
+@ID_RESIST_COOLDOWN = 120
+@ID_RESIST_CRACKDOWN_DAYS = 180
+
+# Monthly, ROOT = THIS = independent country (after the crisis update).
+id_roll_resistance_flare = {
+	if = {
+		limit = {
+			check_variable = { id_crisis_tier > 2 }
+			NOT = { has_country_flag = id_resist_cd }
+			any_controlled_state = {
+				has_resistance = yes
+				NOT = { has_state_flag = id_resist_hot }
+			}
+		}
+		set_temp_variable = { id_rs_chance = @ID_RESIST_CHANCE_T3 }
+		if = {
+			limit = { check_variable = { id_crisis_tier = 4 } }
+			set_temp_variable = { id_rs_chance = @ID_RESIST_CHANCE_T4 }
+		}
+		set_temp_variable_to_random = id_rs_roll
+		if = {
+			limit = { check_variable = { id_rs_roll < id_rs_chance } }
+			id_resistance_flare = yes
+		}
+	}
+}
+
+# THIS = controller. Picks one state and flares it (also used by tests).
+id_resistance_flare = {
+	clear_variable = id_resist_state
+	random_controlled_state = {
+		limit = {
+			has_resistance = yes
+			NOT = { has_state_flag = id_resist_hot }
+		}
+		set_state_flag = { flag = id_resist_hot days = 365 value = 1 }
+		add_resistance = 15
+		add_resistance_target = { amount = 10 days = 365 }
+		PREV = { set_variable = { id_resist_state = PREV } }
+	}
+	if = {
+		limit = { has_variable = id_resist_state }
+		set_country_flag = { flag = id_resist_cd days = @ID_RESIST_COOLDOWN value = 1 }
+		set_country_flag = { flag = id_resist_any days = 365 value = 1 }
+		add_to_variable = { global.id_stat_resist_flares = 1 }
+		if = {
+			limit = { has_global_flag = id_autotest }
+			log = "ID_TEST resist_flare [?THIS.GetTag] [?id_resist_state]"
+		}
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = id_resist.1 }
+		}
+		else = {
+			# AI always cracks down (state-target decisions are not used by the AI)
+			country_event = { id = id_resist.2 days = 14 }
+		}
+	}
+}
+
+# THIS = state. Forced suppression (decision and AI).
+id_resist_crackdown_effect = {
+	clr_state_flag = id_resist_hot
+	add_compliance = -15
+	# 0.8.0: no direct resistance cut; a short lower target, but the garrison
+	# carries the cost (more troops needed, more losses)
+	add_dynamic_modifier = { modifier = id_resist_crackdown_mod days = @ID_RESIST_CRACKDOWN_DAYS }
+	add_to_variable = { global.id_stat_resist_crackdown = 1 }
+}

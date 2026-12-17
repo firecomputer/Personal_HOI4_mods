@@ -1,0 +1,25 @@
+### Listenbourg 동적 모디파이어
+###
+### 주의: 이 모디파이어는 MAX_SHARED_SLOTS 를 우회하지 못한다. 실측으로 확인했다.
+### 여기서 4,000 슬롯을 만들어도 define 이 25 면 결과는 25개다.
+### 그래서 400공장은 슬롯이 아니라 "주 개수"로 푼다 — 탄누 투바를 12개 주로 쪼갰다.
+###
+### 현재 역할은 보조다. 실제 슬롯은 중점의 add_extra_state_shared_building_slots 가 주고,
+### 이 모디파이어는 같은 값을 주 화면에 툴팁으로 노출한다.
+###   local_building_slots        — 변수 LSB_heartland_slots (정수 가산, 합계 59)
+###   local_building_slots_factor — 변수 LSB_heartland_slots_factor (퍼센트, 합계 +1.51)
+###
+### 두 변수는 본토 12개 주(329, 1082~1092) 각각의 스코프에 따로 저장된다.
+### 초기화는 common/on_actions/lsb_on_actions.txt 의 on_startup 에서
+### every_owned_state + LSB_is_home_state 로 일괄 처리한다.
+### 산업 중점이 같은 루프로 add_to_variable 해서 키운다.
+### 국가정신 LSB_industry_1~5 의 global_building_slots_factor 가 여기에 곱연산으로 더해진다.
+
+LSB_industrial_heartland = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_production_bonus
+
+	local_building_slots = LSB_heartland_slots
+	local_building_slots_factor = LSB_heartland_slots_factor
+}

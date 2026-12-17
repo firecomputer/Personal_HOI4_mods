@@ -1,0 +1,390 @@
+control_puppet_ai_category = {
+	ROOT_hide_puppet_ai_decisions = {
+		icon = generic_operation
+		cost = 0
+		fire_only_once = no
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = ROOT_hide_puppet_ai_decisions_flag
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	ROOT_show_puppet_ai_decisions = {
+		icon = generic_operation
+		cost = 0
+		fire_only_once = no
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+		}
+
+		complete_effect = {
+			clr_country_flag = ROOT_hide_puppet_ai_decisions_flag
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	ai_puppet_favor_armor = {
+		icon = generic_tank
+		cost = 0
+		fire_only_once = no
+		target_array = subjects
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			any_subject_country = {
+				is_ai = yes
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_armor
+				}
+			}
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_armor
+				}
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				pab_clear_ai_directives = yes
+				add_ideas = pab_ai_favor_armor
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	ai_puppet_favor_aviation = {
+		icon = generic_air
+		cost = 0
+		fire_only_once = no
+		target_array = subjects
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			any_subject_country = {
+				is_ai = yes
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_aviation
+				}
+			}
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_aviation
+				}
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				pab_clear_ai_directives = yes
+				add_ideas = pab_ai_favor_aviation
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	ai_puppet_favor_naval = {
+		icon = generic_naval
+		cost = 0
+		fire_only_once = no
+		target_array = subjects
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			any_subject_country = {
+				is_ai = yes
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_naval
+				}
+			}
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_naval
+				}
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				pab_clear_ai_directives = yes
+				add_ideas = pab_ai_favor_naval
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	ai_puppet_favor_defense = {
+		icon = generic_shovels
+		cost = 0
+		fire_only_once = no
+		target_array = subjects
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			any_subject_country = {
+				is_ai = yes
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_defense
+				}
+			}
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_defense
+				}
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				pab_clear_ai_directives = yes
+				add_ideas = pab_ai_favor_defense
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	ai_puppet_favor_production = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		target_array = subjects
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			any_subject_country = {
+				is_ai = yes
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_production
+				}
+			}
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				NOT = {
+					has_idea = pab_ai_favor_production
+				}
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				pab_clear_ai_directives = yes
+				add_ideas = pab_ai_favor_production
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 300
+				player_effects_is_locked_ai = yes
+				FROM = {
+					NOT = {
+						OR = {
+							has_idea = pab_ai_favor_armor
+							has_idea = pab_ai_favor_aviation
+							has_idea = pab_ai_favor_naval
+							has_idea = pab_ai_favor_defense
+							has_idea = pab_ai_favor_production
+							has_idea = pab_ai_favor_infantry
+							has_idea = pab_ai_favor_offense
+						}
+					}
+				}
+			}
+		}
+	}
+
+	drop_ai_puppet_directive = {
+		icon = generic_operation
+		cost = 0
+		fire_only_once = no
+		target_array = subjects
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			any_subject_country = {
+				is_ai = yes
+				OR = {
+					has_idea = pab_ai_favor_armor
+					has_idea = pab_ai_favor_aviation
+					has_idea = pab_ai_favor_naval
+					has_idea = pab_ai_favor_defense
+					has_idea = pab_ai_favor_production
+					has_idea = pab_ai_favor_infantry
+					has_idea = pab_ai_favor_offense
+				}
+			}
+		}
+
+		target_trigger = {
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				OR = {
+					has_idea = pab_ai_favor_armor
+					has_idea = pab_ai_favor_aviation
+					has_idea = pab_ai_favor_naval
+					has_idea = pab_ai_favor_defense
+					has_idea = pab_ai_favor_production
+					has_idea = pab_ai_favor_infantry
+					has_idea = pab_ai_favor_offense
+				}
+			}
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			NOT = {
+				has_country_flag = ROOT_hide_puppet_ai_decisions_flag
+			}
+			FROM = {
+				is_ai = yes
+				is_subject_of = ROOT
+				OR = {
+					has_idea = pab_ai_favor_armor
+					has_idea = pab_ai_favor_aviation
+					has_idea = pab_ai_favor_naval
+					has_idea = pab_ai_favor_defense
+					has_idea = pab_ai_favor_production
+					has_idea = pab_ai_favor_infantry
+					has_idea = pab_ai_favor_offense
+				}
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				pab_clear_ai_directives = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

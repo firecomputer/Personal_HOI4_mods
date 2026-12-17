@@ -1,0 +1,200 @@
+bpc_PRC_production = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = equipment_production_factor id = infantry value = 40 }
+ ai_strategy = { type = equipment_production_factor id = support value = 20 }
+ ai_strategy = { type = equipment_production_factor id = artillery value = 10 }
+ ai_strategy = { type = equipment_production_min_factories_archetype id = train_equipment value = 1 }
+ ai_strategy = { type = equipment_production_min_factories_archetype id = motorized_equipment value = 2 }
+ ai_strategy = { type = min_wanted_supply_trains value = 20 }
+ ai_strategy = { type = min_wanted_supply_trucks value = 400 }
+}
+# Vanilla PRC_focus_militias_early_game gives militias role_ratio 300 until 1944.
+# Match it for infantry so AI PRC builds both 14-battalion templates.
+bpc_PRC_infantry_role = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes date < 1944.1.1 }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = role_ratio id = infantry value = 300 }
+}
+bpc_JAP_production = {
+ allowed = { original_tag = JAP }
+ enable = { has_global_flag = bpc_enabled is_ai = yes any_enemy_country = { bpc_chinese_country = yes } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = equipment_production_factor id = infantry value = 30 }
+ ai_strategy = { type = equipment_production_factor id = support value = 20 }
+ ai_strategy = { type = equipment_production_factor id = artillery value = 30 }
+ ai_strategy = { type = equipment_production_factor id = cas value = 20 }
+}
+
+bpc_unify_CHI = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no CHI = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = CHI value = 200 }
+ ai_strategy = { type = prepare_for_war id = CHI value = 200 }
+ ai_strategy = { type = declare_war id = CHI value = 100 }
+}
+bpc_unify_SHX = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no SHX = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = SHX value = 200 }
+ ai_strategy = { type = prepare_for_war id = SHX value = 200 }
+ ai_strategy = { type = declare_war id = SHX value = 100 }
+}
+bpc_unify_XSM = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no XSM = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = XSM value = 200 }
+ ai_strategy = { type = prepare_for_war id = XSM value = 200 }
+ ai_strategy = { type = declare_war id = XSM value = 100 }
+}
+bpc_unify_SIK = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no SIK = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = SIK value = 200 }
+ ai_strategy = { type = prepare_for_war id = SIK value = 200 }
+ ai_strategy = { type = declare_war id = SIK value = 100 }
+}
+bpc_unify_YUN = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no YUN = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = YUN value = 200 }
+ ai_strategy = { type = prepare_for_war id = YUN value = 200 }
+ ai_strategy = { type = declare_war id = YUN value = 100 }
+}
+bpc_unify_GXC = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no GXC = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = GXC value = 200 }
+ ai_strategy = { type = prepare_for_war id = GXC value = 200 }
+ ai_strategy = { type = declare_war id = GXC value = 100 }
+}
+bpc_unify_MAN = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no MAN = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = MAN value = 200 }
+ ai_strategy = { type = prepare_for_war id = MAN value = 200 }
+ ai_strategy = { type = declare_war id = MAN value = 100 }
+}
+bpc_unify_MEN = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no MEN = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = MEN value = 200 }
+ ai_strategy = { type = prepare_for_war id = MEN value = 200 }
+ ai_strategy = { type = declare_war id = MEN value = 100 }
+}
+bpc_unify_RNG = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no RNG = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = RNG value = 200 }
+ ai_strategy = { type = prepare_for_war id = RNG value = 200 }
+ ai_strategy = { type = declare_war id = RNG value = 100 }
+}
+bpc_unify_HBC = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no HBC = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = HBC value = 200 }
+ ai_strategy = { type = prepare_for_war id = HBC value = 200 }
+ ai_strategy = { type = declare_war id = HBC value = 100 }
+}
+bpc_unify_SND = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no SND = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = SND value = 200 }
+ ai_strategy = { type = prepare_for_war id = SND value = 200 }
+ ai_strategy = { type = declare_war id = SND value = 100 }
+}
+bpc_unify_SIC = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no SIC = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = SIC value = 200 }
+ ai_strategy = { type = prepare_for_war id = SIC value = 200 }
+ ai_strategy = { type = declare_war id = SIC value = 100 }
+}
+bpc_unify_GDC = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no GDC = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = GDC value = 200 }
+ ai_strategy = { type = prepare_for_war id = GDC value = 200 }
+ ai_strategy = { type = declare_war id = GDC value = 100 }
+}
+bpc_unify_XIC = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no XIC = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = XIC value = 200 }
+ ai_strategy = { type = prepare_for_war id = XIC value = 200 }
+ ai_strategy = { type = declare_war id = XIC value = 100 }
+}
+bpc_PRC_front = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes has_war_with = JAP }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = front_unit_request country_trigger = { OR = { tag = JAP is_subject_of = JAP } } value = 40 }
+ ai_strategy = { type = front_control country_trigger = { OR = { tag = JAP is_subject_of = JAP } } priority = 50 ordertype = front execution_type = balanced }
+}
+bpc_JAP_front = {
+ allowed = { original_tag = JAP }
+ enable = { has_global_flag = bpc_enabled is_ai = yes any_enemy_country = { bpc_chinese_country = yes } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = front_unit_request country_trigger = { bpc_chinese_country = yes } value = 40 }
+ ai_strategy = { type = front_control country_trigger = { bpc_chinese_country = yes } priority = 50 ordertype = front execution_type = balanced }
+ ai_strategy = { type = force_concentration_target_weight country_trigger = { bpc_chinese_country = yes } value = 50 }
+}
+bpc_loyalty = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes has_country_flag = bpc_subordination is_subject_of = SOV bpc_soviet_valid = yes }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = befriend id = SOV value = 200 }
+ ai_strategy = { type = alliance id = SOV value = 200 }
+}
+
+
+
+
+bpc_unify_NXM = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no NXM = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = NXM value = 200 }
+ ai_strategy = { type = prepare_for_war id = NXM value = 200 }
+ ai_strategy = { type = declare_war id = NXM value = 100 }
+}
+bpc_unify_KHM = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no KHM = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = KHM value = 200 }
+ ai_strategy = { type = prepare_for_war id = KHM value = 200 }
+ ai_strategy = { type = declare_war id = KHM value = 100 }
+}
+bpc_unify_GSM = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no GSM = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = GSM value = 200 }
+ ai_strategy = { type = prepare_for_war id = GSM value = 200 }
+ ai_strategy = { type = declare_war id = GSM value = 100 }
+}
+bpc_unify_KUM = {
+ allowed = { original_tag = PRC }
+ enable = { has_global_flag = bpc_enabled is_ai = yes is_subject = no KUM = { exists = yes has_country_flag = bpc_current_target has_country_flag = bpc_refused } }
+ abort_when_not_enabled = yes
+ ai_strategy = { type = conquer id = KUM value = 200 }
+ ai_strategy = { type = prepare_for_war id = KUM value = 200 }
+ ai_strategy = { type = declare_war id = KUM value = 100 }
+}

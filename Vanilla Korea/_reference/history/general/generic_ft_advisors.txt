@@ -1,0 +1,90 @@
+﻿# Generic advisor template, scoped to Korea
+KOR = {
+	#generic political advisors
+	generate_character = {
+		token_base = generic_democratic_advisor_1 # token will be TAG_token_base
+		advisor = {
+			slot = political_advisor
+			traits = { generic_ft_liberal_politician }
+			available = { 
+				OR = {
+					has_country_leader_ideology = liberalism
+					AND = {
+						has_war = yes
+						has_completed_focus = form_war_cabinet_focus
+					}
+				}
+			}
+		}
+		portraits = { 
+			army = { small = GFX_idea_generic_captain_of_industry }
+		}
+	}
+	generate_character = {
+		token_base = generic_democratic_advisor_2 # token will be TAG_token_base
+		advisor = {
+			slot = political_advisor
+			traits = { generic_ft_socialism_politician }
+			available = { 
+				OR = {
+					has_country_leader_ideology = socialism
+					AND = {
+						has_war = yes
+						has_completed_focus = form_war_cabinet_focus
+					}
+				}
+			}
+		}
+		portraits = { 
+			army = { small = GFX_idea_generic_fortification_engineer }
+		}
+	}
+	generate_character = {
+		token_base = generic_democratic_advisor_3 # token will be TAG_token_base
+		advisor = {
+			slot = political_advisor
+			traits = { generic_ft_conserative_politician }
+			available = { 
+				OR = {
+					has_country_leader_ideology = conservatism
+					AND = {
+						has_war = yes
+						has_completed_focus = form_war_cabinet_focus
+					}
+				}
+			}
+		}
+		portraits = { 
+			army = { small = GFX_idea_generic_war_industrialist }
+		}
+	}
+	generate_character = {
+		token_base = generic_radical_advisor # token will be TAG_token_base
+		advisor = {
+			slot = political_advisor
+			traits = { generic_ft_radical_politician }
+			available = { 
+				has_completed_focus = radicalism_focus
+			}
+		}
+		portraits = { 
+			army = { small = GFX_idea_generic_army_log }
+		}
+	}
+	generate_character = {
+		token_base = generic_neutral_advisor # token will be TAG_token_base
+		advisor = {
+			slot = political_advisor
+			traits = { generic_ft_neutral_politician }
+			available = { 
+				OR = {
+					has_completed_focus = maintain_regime_focus
+					has_completed_focus = authoritarian_regime_focus
+				}
+			}
+		}
+		portraits = { 
+			army = { small = GFX_idea_generic_army_chief_def }
+		}
+	}
+}

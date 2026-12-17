@@ -1,0 +1,418 @@
+all_in_strategy_category = {
+
+	all_in_political = {
+		icon = generic_political_discourse
+		priority = 60
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_political_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_industry = {
+		icon = generic_industry
+		priority = 59
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_industry_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_construction = {
+		icon = generic_construction
+		priority = 58
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_construction_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_army_xp = {
+		icon = generic_army_support
+		priority = 57
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_army_xp_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_air_xp = {
+		icon = generic_air
+		priority = 56
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_air_xp_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_navy_xp = {
+		icon = generic_naval
+		priority = 55
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_navy_xp_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_dockyard = {
+		icon = generic_naval
+		priority = 54
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_dockyard_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_stability = {
+		icon = generic_political_discourse
+		priority = 53
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_stability_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_war_support = {
+		icon = generic_political_rally
+		priority = 52
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_war_support_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_research = {
+		icon = generic_research
+		priority = 61
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_research_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_mobilization = {
+		icon = generic_train
+		priority = 51
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_mobilization_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_army_combat = {
+		icon = generic_military
+		priority = 50
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_army_combat_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_resources = {
+		icon = generic_forestry
+		priority = 49
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_resources_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_fuel = {
+		icon = oil
+		priority = 48
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_fuel_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_intel = {
+		icon = generic_intelligence_operation
+		priority = 47
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = all_in_choice_made }
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = all_in_intel_idea
+			set_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	all_in_cancel = {
+		icon = generic_decision
+		priority = 100
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+			has_country_flag = all_in_choice_made
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			all_in_clear_ideas = yes
+			clr_country_flag = all_in_choice_made
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

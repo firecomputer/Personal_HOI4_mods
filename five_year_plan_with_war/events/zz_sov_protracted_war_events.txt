@@ -1,0 +1,16 @@
+###########################################
+# 유격대 봉기 알림 이벤트 (hard_barbarossa 에서 이식, 수치 동일 / 이 모드에서는 미검증)
+# hard_barbarossa 모드와 동시에 켜면 효과가 두 번 들어간다.
+###########################################
+
+add_namespace = sov_fyw_war
+
+country_event = {
+	id = sov_fyw_war.1
+	title = sov_fyw_war.1.t
+	desc = sov_fyw_war.1.d
+	is_triggered_only = yes
+	fire_only_once = no
+
+	option = { name = sov_fyw_war.1.a }
+}

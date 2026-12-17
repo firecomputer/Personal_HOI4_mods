@@ -1,0 +1,24 @@
+on_actions = {
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = { tag = SOV FROM = { tag = GER } }
+				hb_update_soviet_war_spirits = yes
+			}
+			else_if = {
+				limit = { tag = GER FROM = { tag = SOV } }
+				FROM = { hb_update_soviet_war_spirits = yes }
+			}
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			hb_update_soviet_war_spirits = yes
+			if = {
+				limit = { has_idea = hb_protracted_war }
+				hb_check_resistance_milestones = yes
+				hb_check_city_losses = yes
+			}
+		}
+	}
+}

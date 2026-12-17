@@ -1,0 +1,16 @@
+on_actions = {
+	on_monthly = {
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = generic_ft_template_fix_applied }
+					num_of_divisions < 1
+				}
+				country_event = {
+					id = generic_ft_division_fix.1
+				}
+			}
+		}
+	}
+}

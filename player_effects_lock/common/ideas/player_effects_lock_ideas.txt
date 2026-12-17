@@ -1,0 +1,10 @@
+ideas = {
+	country = {
+		player_effects_lock_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			picture = FRA_scw_intervention_nationalists_focus
+		}
+	}
+}
+

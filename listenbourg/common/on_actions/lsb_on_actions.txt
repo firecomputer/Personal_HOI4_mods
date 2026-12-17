@@ -1,0 +1,25 @@
+### Listenbourg on_actions
+###
+### 크즐 산업지대(LSB_industrial_heartland) 주 모디파이어를 게임 시작 시
+### 본토 12개 주(329, 1082~1092) 전부에 붙인다.
+### 중점이 아니라 on_startup 에서 붙이는 이유: 중점 순서와 무관하게 변수 저장소가
+### 항상 존재해야 add_to_variable 이 누락 없이 쌓이기 때문이다.
+###
+### 주의: on_startup 의 루트는 국가 스코프가 아니다. 바닐라도 전부 태그로 한 번 들어간 뒤
+### 상태를 잡는다 (02_dod_on_actions.txt 의 YUG = { ... } 참고).
+### 최상위에서 바로 329 = { ... } 를 쓰면 스코프가 잡히지 않고 조용히 무시된다.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			LSB = {
+				every_owned_state = {
+					limit = { LSB_is_home_state = yes }
+					set_variable = { LSB_heartland_slots = 0 }
+					set_variable = { LSB_heartland_slots_factor = 0 }
+					add_dynamic_modifier = { modifier = LSB_industrial_heartland }
+				}
+			}
+		}
+	}
+}

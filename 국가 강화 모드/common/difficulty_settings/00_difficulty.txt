@@ -1,0 +1,50 @@
+difficulty_settings = {
+	difficulty_setting = {
+		key = "custom_diff_strong_ger"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { GER }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_ita"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { ITA }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_sov"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { SOV }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_fra"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { FRA }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_eng"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { ENG }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_usa"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { USA }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_jap"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { JAP }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_chi"
+		modifier = diff_strong_ai_generic_gm_2
+		countries = { CHI PRC }
+		multiplier = 1.0
+	}
+}

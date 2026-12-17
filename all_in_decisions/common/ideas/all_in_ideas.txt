@@ -1,0 +1,356 @@
+ideas = {
+	country = {
+		all_in_political_idea = {
+			picture = generic_political_support
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.50
+
+				industrial_capacity_factory = -0.07
+				industrial_capacity_dockyard = -0.07
+				production_speed_buildings_factor = -0.07
+				consumer_goods_factor = 0.07
+				experience_gain_army_factor = -0.07
+			}
+		}
+
+		all_in_industry_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.50
+				industrial_capacity_dockyard = 0.50
+
+				political_power_factor = -0.07
+				production_speed_buildings_factor = -0.07
+				consumer_goods_factor = 0.07
+				experience_gain_army_factor = -0.07
+			}
+		}
+
+		all_in_construction_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.50
+				consumer_goods_factor = -0.25
+
+				political_power_factor = -0.07
+				industrial_capacity_factory = -0.07
+				industrial_capacity_dockyard = -0.07
+				experience_gain_air_factor = -0.07
+			}
+		}
+
+		all_in_army_xp_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_army_factor = 1.00
+
+				political_power_factor = -0.07
+				experience_gain_air_factor = -0.07
+				experience_gain_navy_factor = -0.07
+			}
+		}
+
+		all_in_air_xp_idea = {
+			picture = generic_air_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_air_factor = 0.50
+
+				industrial_capacity_factory = -0.07
+				industrial_capacity_dockyard = -0.07
+				experience_gain_army_factor = -0.07
+				experience_gain_navy_factor = -0.07
+			}
+		}
+
+		all_in_navy_xp_idea = {
+			picture = generic_navy_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				experience_gain_navy_factor = 1.00
+
+				production_speed_buildings_factor = -0.07
+				consumer_goods_factor = 0.07
+				experience_gain_army_factor = -0.07
+				experience_gain_air_factor = -0.07
+			}
+		}
+
+		all_in_dockyard_idea = {
+			picture = generic_navy_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_dockyard = 1.00
+
+				political_power_factor = -0.07
+				industrial_capacity_factory = -0.07
+				production_speed_buildings_factor = -0.07
+				experience_gain_air_factor = -0.07
+			}
+		}
+
+		all_in_stability_idea = {
+			picture = generic_political_support
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = 0.005
+
+				political_power_factor = -0.07
+				industrial_capacity_factory = -0.07
+				industrial_capacity_dockyard = -0.07
+				experience_gain_army_factor = -0.07
+			}
+		}
+
+		all_in_war_support_idea = {
+			picture = generic_war_preparation
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly = 0.005
+
+				political_power_factor = -0.07
+				production_speed_buildings_factor = -0.07
+				consumer_goods_factor = 0.07
+				experience_gain_air_factor = -0.07
+			}
+		}
+
+		all_in_research_idea = {
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.50
+
+				political_power_factor = -0.07
+				industrial_capacity_factory = -0.07
+				industrial_capacity_dockyard = -0.07
+				consumer_goods_factor = 0.07
+			}
+		}
+
+		all_in_mobilization_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				mobilization_speed = 0.50
+				training_time_army_factor = -0.25
+
+				political_power_factor = -0.07
+				industrial_capacity_factory = -0.07
+				production_speed_buildings_factor = -0.07
+				experience_gain_navy_factor = -0.07
+			}
+		}
+
+		all_in_army_combat_idea = {
+			picture = generic_morale_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.125
+				army_defence_factor = 0.125
+				army_org_factor = 0.125
+				army_morale_factor = 0.125
+
+				political_power_factor = -0.07
+				industrial_capacity_dockyard = -0.07
+				experience_gain_air_factor = -0.07
+				experience_gain_navy_factor = -0.07
+			}
+		}
+
+		all_in_resources_idea = {
+			picture = generic_exploit_mines
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 0.50
+
+				political_power_factor = -0.07
+				production_speed_buildings_factor = -0.07
+				consumer_goods_factor = 0.07
+				experience_gain_army_factor = -0.07
+			}
+		}
+
+		all_in_fuel_idea = {
+			picture = generic_fuel_reserves
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fuel_gain_factor = 0.50
+				max_fuel_factor = 0.50
+
+				political_power_factor = -0.07
+				industrial_capacity_factory = -0.07
+				consumer_goods_factor = 0.07
+				experience_gain_army_factor = -0.07
+			}
+		}
+
+		all_in_intel_idea = {
+			picture = generic_intel_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				encryption_factor = 0.50
+				decryption_factor = 0.50
+
+				political_power_factor = -0.07
+				industrial_capacity_factory = -0.07
+				industrial_capacity_dockyard = -0.07
+				experience_gain_army_factor = -0.07
+			}
+		}
+	}
+}

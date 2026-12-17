@@ -1,0 +1,41 @@
+rlpv_vichy_category = {
+	rlpv_return_land_to_vichy = {
+		icon = generic_political_actions
+		allowed = { original_tag = GER }
+
+		visible = {
+			any_country = { rlpv_valid_vichy = yes }
+		}
+
+		available = {
+			has_capitulated = no
+			any_state = { rlpv_state_returnable_to_vichy = yes }
+		}
+
+		cost = 50
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = {
+			random_country = {
+				limit = { rlpv_valid_vichy = yes }
+				save_event_target_as = rlpv_vichy
+			}
+			every_state = {
+				limit = { rlpv_state_returnable_to_vichy = yes }
+				event_target:rlpv_vichy = { transfer_state = PREV }
+			}
+			if = {
+				limit = { event_target:rlpv_vichy = { is_subject = no } }
+				puppet = event_target:rlpv_vichy
+				set_autonomy = {
+					target = event_target:rlpv_vichy
+					autonomy_state = autonomy_collaboration_government
+				}
+			}
+		}
+	}
+}

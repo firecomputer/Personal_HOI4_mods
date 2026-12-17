@@ -1,0 +1,29 @@
+# Political-branch decision categories (tools/focus_gen/parts/political.txt)
+KOR_nation_building = {
+	icon = generic_form_nation
+	allowed = { original_tag = KOR }
+	visible = { has_completed_focus = KOR_take_over_gg }
+}
+
+KOR_emergency_powers = {
+	icon = generic_prepare_civil_war
+	allowed = { original_tag = KOR }
+	visible = { has_completed_focus = KOR_fas_emergency_powers }
+}
+
+KOR_occupation_policy = {
+	icon = generic_operation
+	allowed = { original_tag = KOR }
+	visible = {
+		OR = {
+			has_completed_focus = KOR_fas_imperial_subjects
+			has_completed_focus = KOR_fas_military_government
+		}
+	}
+}
+
+KOR_revolution_export = {
+	icon = generic_political_discourse
+	allowed = { original_tag = KOR }
+	visible = { has_completed_focus = KOR_com_export_revolution }
+}

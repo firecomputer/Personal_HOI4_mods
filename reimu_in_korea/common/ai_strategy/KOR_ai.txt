@@ -1,0 +1,69 @@
+###########################################################
+# KOR AI: 북한과의 전쟁을 실제로 수행하게 한다.
+# (통일은 KOR_proclaim_unified_government의 annex_country로 처리)
+###########################################################
+
+KOR_conquer_the_north = {
+	allowed = {
+		original_tag = KOR
+	}
+	enable = {
+		country_exists = KPR
+	}
+	abort = {
+		NOT = { country_exists = KPR }
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = KPR
+		value = 250
+	}
+}
+
+KOR_korean_war_front = {
+	allowed = {
+		original_tag = KOR
+	}
+	enable = {
+		has_war_with = KPR
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = KPR
+		ratio = 0.0
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}
+
+###########################################################
+# KPR AI: 장비가 부족해도 사단을 계속 훈련하게 한다.
+###########################################################
+
+KPR_build_the_peoples_army = {
+	allowed = {
+		original_tag = KPR
+	}
+	enable = {
+		always = yes
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = force_build_armies
+		value = 100
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = infantry
+		value = 6
+	}
+}

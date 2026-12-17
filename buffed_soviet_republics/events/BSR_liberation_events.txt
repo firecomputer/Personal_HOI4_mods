@@ -1,0 +1,23 @@
+# 1936.1.2: the USSR releases its union republics as puppets.
+# Fired from on_startup (common/on_actions/BSR_on_actions.txt) with a 1-day delay.
+add_namespace = BSR_lib
+
+country_event = {
+	id = BSR_lib.1
+	title = BSR_lib.1.t
+	desc = BSR_lib.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	trigger = {
+		tag = SOV
+		date < 1936.1.3
+		NOT = { has_global_flag = BSR_republics_released }
+	}
+
+	option = {
+		name = BSR_lib.1.a
+		set_global_flag = BSR_republics_released
+		BSR_release_all_republics = yes
+	}
+}

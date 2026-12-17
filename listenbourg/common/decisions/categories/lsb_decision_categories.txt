@@ -1,0 +1,25 @@
+lsb_mobilization_category = {
+	icon = generic_political_actions
+	priority = 100
+
+	allowed = {
+		original_tag = LSB
+	}
+
+	visible = {
+		has_completed_focus = LSB_the_nation_in_arms
+	}
+}
+
+lsb_prospecting_category = {
+	icon = generic_prospect_for_resources
+	priority = 90
+
+	allowed = {
+		original_tag = LSB
+	}
+
+	visible = {
+		has_completed_focus = LSB_chromium_expansion
+	}
+}

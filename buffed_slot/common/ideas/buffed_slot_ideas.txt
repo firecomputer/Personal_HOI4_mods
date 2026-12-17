@@ -1,0 +1,46 @@
+ideas = {
+	country = {
+		buffed_slot_player_bonus = {
+			picture = generic_production_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				# Slots = (state category base + 2) * (1 + 49) = 50 per base slot step.
+				# wasteland/enclave 100, pastoral 150, rural 200, town 300,
+				# city 400, large city 500, metropolis+ 600 (MAX_SHARED_SLOTS cap).
+				global_building_slots = 2
+				global_building_slots_factor = 49.0
+			}
+		}
+
+		buffed_slot_ai_limit = {
+			picture = generic_local_self_management
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				# The largest vanilla scripted state reaches roughly 69 slots.
+				# A 65% reduction keeps it around or below the old 25-slot ceiling.
+				global_building_slots_factor = -0.65
+			}
+		}
+
+		buffed_slot_ally_relief = {
+			picture = generic_production_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				# Offsets most, but not all, of the AI slot restriction.
+				global_building_slots_factor = 0.50
+			}
+		}
+	}
+}

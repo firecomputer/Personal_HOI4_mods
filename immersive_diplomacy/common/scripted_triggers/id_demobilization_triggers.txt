@@ -1,0 +1,147 @@
+###########################################################
+# Immersive Diplomacy - post-war demobilization triggers (M3, PLAN §6)
+# THIS = country for all triggers.
+###########################################################
+
+# Conscription law above peacetime target (limited_conscription).
+# Country-specific law variants are not detected (COMPATIBILITY.md).
+id_demob_conscription_above_peace = {
+	OR = {
+		has_idea = extensive_conscription
+		has_idea = service_by_requirement
+		has_idea = all_adults_serve
+		has_idea = scraping_the_barrel
+	}
+}
+
+# Economy law above peacetime target (civilian_economy).
+id_demob_economy_above_peace = {
+	OR = {
+		has_idea = low_economic_mobilisation
+		has_idea = partial_economic_mobilisation
+		has_idea = war_economy
+		has_idea = tot_economic_mobilisation
+		has_idea = totaler_krieg_economy
+	}
+}
+
+# Military factories above floor: max(3, core population (k) / 8000), absolute (0.8.0)
+# (0.7.1; was 0.5 x civilian factories, which barely moved big industrial states).
+# Floor fixed at cycle start (id_demob_fac_floor); before a cycle the crisis core
+# population is used. Fallback 5.
+id_demob_factories_above_floor = {
+	num_of_military_factories > 3
+	hidden_trigger = {
+		set_temp_variable = { id_demob_mil_floor = 3 }
+		if = {
+			limit = { has_variable = id_demob_fac_floor }
+			set_temp_variable = { id_demob_mil_floor = id_demob_fac_floor }
+		}
+		else_if = {
+			limit = { has_variable = id_crisis_in_core_pop }
+			set_temp_variable = { id_demob_mil_floor = id_crisis_in_core_pop }
+			divide_temp_variable = { id_demob_mil_floor = 8000 }
+			clamp_temp_variable = { var = id_demob_mil_floor min = 3 }
+		}
+	}
+	check_variable = { num_of_military_factories > id_demob_mil_floor }
+	any_owned_state = {
+		is_controlled_by = PREV
+		arms_factory > 0
+	}
+}
+
+# Divisions above floor: max(6, core population (k) / 2000).
+# Floor is measured at cycle start (id_demob_div_floor, id_start_demob_cycle).
+# Before a cycle (start check) the crisis core population is used; on_monthly
+# runs the crisis update first, so it exists there. Fallback 6.
+id_demob_divisions_above_floor = {
+	hidden_trigger = {
+		set_temp_variable = { id_demob_div_floor_t = 6 }
+		if = {
+			limit = { has_variable = id_demob_div_floor }
+			set_temp_variable = { id_demob_div_floor_t = id_demob_div_floor }
+		}
+		else_if = {
+			limit = { has_variable = id_crisis_in_core_pop }
+			set_temp_variable = { id_demob_div_floor_t = id_crisis_in_core_pop }
+			divide_temp_variable = { id_demob_div_floor_t = 2000 }
+			clamp_temp_variable = { var = id_demob_div_floor_t min = 6 }
+		}
+	}
+	check_variable = { num_divisions > id_demob_div_floor_t }
+}
+
+# 0.8.0: infantry equipment stock above floor (cycle value id_demob_eq_floor,
+# else division floor x 1500 from the crisis core population, min 6 x 1500).
+id_demob_equipment_above_floor = {
+	hidden_trigger = {
+		set_temp_variable = { id_demob_eq_floor_c = 9000 }
+		if = {
+			limit = { has_variable = id_demob_eq_floor }
+			set_temp_variable = { id_demob_eq_floor_c = id_demob_eq_floor }
+		}
+		else_if = {
+			limit = { has_variable = id_crisis_in_core_pop }
+			set_temp_variable = { id_demob_eq_floor_c = id_crisis_in_core_pop }
+			divide_temp_variable = { id_demob_eq_floor_c = 2000 }
+			clamp_temp_variable = { var = id_demob_eq_floor_c min = 6 }
+			multiply_temp_variable = { id_demob_eq_floor_c = 1500 }
+		}
+	}
+	check_variable = { num_equipment@infantry_equipment > id_demob_eq_floor_c }
+}
+
+# Anything left to demobilize. 0.8.0: equipment above its floor counts too.
+id_demob_has_work = {
+	OR = {
+		id_demob_equipment_above_floor = yes
+		id_demob_conscription_above_peace = yes
+		id_demob_economy_above_peace = yes
+		id_demob_factories_above_floor = yes
+		id_demob_divisions_above_floor = yes
+	}
+}
+
+# Pause condition: we are attacked (defensive local war) or a neighbouring
+# major is aggressive. Our own offensive war on minors does NOT pause, so
+# declaring war on a minor cannot dodge demobilization (PLAN §6.3 boundary).
+# Placeholder until M5 threat: M5 replaces only this trigger.
+id_demob_threat_pause = {
+	OR = {
+		has_defensive_war = yes
+		any_neighbor_country = {
+			is_major = yes
+			NOT = { is_in_faction_with = ROOT }
+			NOT = { is_subject_of = ROOT }
+			NOT = { ROOT = { is_subject_of = PREV } }
+			OR = {
+				has_offensive_war = yes
+				has_wargoal_against = ROOT
+				is_justifying_wargoal_against = ROOT
+			}
+		}
+	}
+}
+
+# 0.7.6. THIS = enemy E of demobilizing country D (temp id_dm_d = D).
+# yes = no ally of D (faction member, overlord, subject) is at war with E,
+# so a white peace between D and E sticks (no call-to-arms loop).
+# 0.7.7: subjects and allies that are demobilizing themselves do not count: they make peace
+# with E too, so nobody is left to call D back. A war declared by one member of
+# an all-demobilizing faction therefore ends for everyone.
+id_demob_enemy_is_own_war = {
+	NOT = {
+		any_enemy_country = {
+			NOT = { tag = var:id_dm_d }
+			NOT = { check_variable = { id_demob_active = 1 } }
+			# subjects never demobilize and follow their overlord's wars
+			is_subject = no
+			OR = {
+				is_in_faction_with = var:id_dm_d
+				is_subject_of = var:id_dm_d
+				var:id_dm_d = { is_subject_of = PREV }
+			}
+		}
+	}
+}

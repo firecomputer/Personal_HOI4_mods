@@ -1,0 +1,11 @@
+SOV_FYW_late_growth = {
+	picture = generic_economy
+	allowed = { original_tag = SOV }
+	visible = {
+		OR = {
+			has_completed_focus = SOV_fourth_five_year_plan
+			has_completed_focus = SOV_lessons_of_war
+		}
+	}
+	priority = 50
+}

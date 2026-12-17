@@ -1,0 +1,179 @@
+ideas = {
+	country = {
+		buffed_bombing_enhanced_strategic_destruction = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				# Match the vanilla five-step country-strengthening benchmark.
+				army_defence_factor = 0.50
+
+				# Construction technologies and the Continuous Repair focus can add up
+				# to +100% repair speed, so this must be stronger than the old -70%.
+				industry_repair_factor = -1.50
+				# BASE_FACTORY_REPAIR grants free daily repair independently of
+				# civilian factories assigned to the repair queue.
+				industry_free_repair_factor = -1.00
+				# Counter dispersed industry, blackout measures, and similar factory
+				# bombing protection without changing state AA effectiveness.
+				industry_air_damage_factor = 1.00
+			}
+		}
+	}
+
+	hidden_ideas = {
+		buffed_bombing_player_bonus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				# The mothership is a separate large-aircraft archetype in all setups.
+				mothership_equipment = {
+					air_range = 0.50
+					instant = yes
+				}
+
+				# Equipment parts of the fully unlocked Battlefield Support and
+				# Strategic Destruction air grand doctrines (vanilla
+				# common/doctrines/grand_doctrines/air_grand_doctrines.txt).
+				fighter = {
+					air_agility = 0.10
+					instant = yes
+				}
+				heavy_fighter = {
+					air_agility = 0.10
+					instant = yes
+				}
+				cas = {
+					air_agility = 0.20
+					instant = yes
+				}
+				tactical_bomber = {
+					air_bombing = 0.10
+					instant = yes
+				}
+
+				# Direct strategic-bomber equipment bonuses from all strategic-bomber
+				# choices in the vanilla Heavy Aircraft subdoctrine track. The values
+				# are summed in the same way as the grand-doctrine bonuses above.
+				strategic_bomber = {
+					# Carpet Bombing (0.20) + Heavy Aircraft Focus (0.10)
+					air_bombing = 0.30
+					# Make strategic bombers cheaper to field in the numbers required
+					# for a sustained strategic bombing campaign.
+					build_cost_ic = -0.20
+					# Deep Air Raids (0.10) + Heavy Aircraft Focus (0.10)
+					air_range = 0.20
+					# Flying Fortresses
+					air_defence = 0.10
+					air_agility = 0.10
+					# Carpet Bombing (0.05) + Flying Fortresses (0.10)
+					air_attack = 0.15
+					instant = yes
+				}
+			}
+
+			modifier = {
+				# Base mod bonuses plus the summed country modifiers of the
+				# fully unlocked Battlefield Support and Strategic Destruction
+				# air grand doctrines (base effects + all four milestones).
+				# 1.00 mod + 0.40 strategic destruction + 0.15 battlefield support
+				# + 0.45 from the Heavy Aircraft subdoctrines
+				air_strategic_bomber_bombing_factor = 2.00
+				# 0.10 mod + 0.20 battlefield support
+				air_cas_present_factor = 0.30
+				air_range_factor = 0.10
+				# Improve extraction from resources controlled by the player.
+				local_resources_factor = 0.20
+
+				# Strategic Destruction
+				air_escort_efficiency = 0.25
+				air_intercept_efficiency = 0.20
+				air_nav_efficiency = 0.15
+				# 0.25 strategic destruction + 0.45 Heavy Aircraft subdoctrines
+				air_strategic_bomber_defence_factor = 0.70
+
+				# Heavy Aircraft subdoctrines: Night Bombing and Carpet Bombing.
+				air_strategic_bomber_night_penalty = -0.25
+				strategic_bomb_visibility = -0.15
+
+				# Battlefield Support
+				air_cas_efficiency = 0.20
+				air_superiority_detect_factor = 0.15
+				air_ace_generation_chance_factor = 0.15
+
+				# Shared by both doctrines (0.15 + 0.15, 0.05 + 0.10)
+				army_bonus_air_superiority_factor = 0.30
+				air_mission_xp_gain_factor = 0.15
+
+				air_interception_detect_factor = 0.10
+			}
+		}
+
+		# By Blood Alone plane-designer archetypes. Kept separate from the
+		# legacy strategic_bomber type so the range bonus cannot stack twice.
+		buffed_bombing_large_airframe_bonus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				large_plane_airframe = {
+					air_range = 0.50
+					instant = yes
+				}
+				large_plane_maritime_patrol_plane_airframe = {
+					air_range = 0.50
+					instant = yes
+				}
+				strat_bomber_intercontinental_equipment = {
+					air_range = 0.50
+					instant = yes
+				}
+			}
+		}
+
+		# Non-BBA strategic bombers use equipment types rather than the plane
+		# designer. This also covers the intercontinental strategic bomber.
+		buffed_bombing_legacy_strategic_bomber_bonus = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				strategic_bomber = {
+					air_range = 0.50
+					instant = yes
+				}
+			}
+		}
+	}
+}

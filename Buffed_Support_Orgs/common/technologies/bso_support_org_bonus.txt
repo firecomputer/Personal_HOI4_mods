@@ -1,0 +1,14 @@
+technologies = {
+	bso_player_support_org_bonus = {
+		# Hidden bonus: it is granted by bso_on_actions.txt and cannot be researched.
+		allow = {
+			always = no
+		}
+
+		# Infantry has 60 base organisation. Adding 60 guarantees that even
+		# zero-organisation support companies no longer lower division org.
+		category_support_battalions = {
+			max_organisation = 60
+		}
+	}
+}

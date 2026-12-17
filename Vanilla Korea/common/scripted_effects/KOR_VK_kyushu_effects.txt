@@ -1,0 +1,62 @@
+# Kyushu under Korean rule (cores from KOR_fas_cross_the_strait).
+# Unlike Manchuria, raised victory points last only while KOR owns the state, so a Japanese
+# reconquest restores the vanilla values (Sasebo/Tsushima back to 0) instead of inflating Japan.
+# ROOT/THIS = KOR (called from on_weekly_KOR).
+KOR_VK_update_kyushu = {
+	528 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_kyu_korean } }
+			set_state_flag = KOR_VK_kyu_korean
+			set_state_name = KOR_VK_STATE_528
+			set_victory_points = { province = 1025 value = 15 }
+			set_victory_points = { province = 9950 value = 20 }
+			set_victory_points = { province = 7110 value = 20 }
+			set_victory_points = { province = 11925 value = 10 }
+			set_victory_points = { province = 1158 value = 10 }
+			set_victory_points = { province = 10011 value = 10 }
+			set_province_name = { id = 1025 name = KOR_VK_VP_1025 }
+			set_province_name = { id = 9950 name = KOR_VK_VP_9950 }
+			set_province_name = { id = 7110 name = KOR_VK_VP_7110 }
+			set_province_name = { id = 11925 name = KOR_VK_VP_11925 }
+			set_province_name = { id = 1158 name = KOR_VK_VP_1158 }
+			set_province_name = { id = 10011 name = KOR_VK_VP_10011 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_kyu_korean }
+			clr_state_flag = KOR_VK_kyu_korean
+			reset_state_name = yes
+			set_victory_points = { province = 1025 value = 10 }
+			set_victory_points = { province = 9950 value = 15 }
+			set_victory_points = { province = 7110 value = 5 }
+			set_victory_points = { province = 11925 value = 5 }
+			set_victory_points = { province = 1158 value = 0 }
+			set_victory_points = { province = 10011 value = 0 }
+			reset_province_name = 1025
+			reset_province_name = 9950
+			reset_province_name = 7110
+			reset_province_name = 11925
+			reset_province_name = 1158
+			reset_province_name = 10011
+		}
+	}
+	1018 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_kyu_korean } }
+			set_state_flag = KOR_VK_kyu_korean
+			set_state_name = KOR_VK_STATE_1018
+			set_victory_points = { province = 4102 value = 15 }
+			set_victory_points = { province = 1020 value = 5 }
+			set_province_name = { id = 4102 name = KOR_VK_VP_4102 }
+			set_province_name = { id = 1020 name = KOR_VK_VP_1020 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_kyu_korean }
+			clr_state_flag = KOR_VK_kyu_korean
+			reset_state_name = yes
+			set_victory_points = { province = 4102 value = 15 }
+			set_victory_points = { province = 1020 value = 2 }
+			reset_province_name = 4102
+			reset_province_name = 1020
+		}
+	}
+}

@@ -1,0 +1,426 @@
+ideas = {
+	country = {
+		FRA_f5hf_rearmament_1 = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.05
+				production_factory_efficiency_gain_factor = 0.10
+				political_power_gain = 0.15
+			}
+		}
+
+		FRA_f5hf_rearmament_2 = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.10
+				production_factory_efficiency_gain_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				army_org_factor = 0.05
+				political_power_gain = 0.20
+			}
+		}
+
+		FRA_f5hf_rearmament_3 = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.15
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_max_efficiency_factor = 0.10
+				army_org_factor = 0.10
+				army_defence_factor = 0.10
+				experience_gain_army_factor = 0.25
+				political_power_gain = 0.25
+			}
+		}
+
+		FRA_f5hf_industry_0 = {
+			picture = generic_local_self_management
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = -0.15
+				production_speed_arms_factory_factor = -0.15
+				industrial_capacity_factory = -0.10
+				industrial_capacity_dockyard = -0.10
+				production_factory_efficiency_gain_factor = -0.10
+				research_speed_factor = -0.05
+			}
+		}
+
+		FRA_f5hf_industry_1 = {
+			picture = generic_local_self_management
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = -0.05
+				production_speed_arms_factory_factor = -0.05
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = -0.05
+			}
+		}
+
+		FRA_f5hf_industry_2 = {
+			picture = generic_central_management
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				research_speed_factor = 0.05
+			}
+		}
+
+		FRA_f5hf_industry_3 = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.20
+				production_speed_arms_factory_factor = 0.20
+				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
+				production_factory_efficiency_gain_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				research_speed_factor = 0.10
+			}
+		}
+
+		FRA_f5hf_industry_4 = {
+			picture = generic_production_bonus
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.25
+				production_speed_arms_factory_factor = 0.25
+				industrial_capacity_factory = 0.20
+				industrial_capacity_dockyard = 0.15
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_max_efficiency_factor = 0.10
+				research_speed_factor = 0.15
+			}
+		}
+
+		FRA_f5hf_blum_viollette_reforms = {
+			picture = generic_manpower_bonus
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				conscription = 0.01
+			}
+		}
+
+		FRA_f5hf_expanded_citizenship = {
+			picture = generic_army_war_college
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.15
+				non_core_manpower = 0.07
+			}
+		}
+
+		FRA_f5hf_france_undividable = {
+			picture = FRA_undividable
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				has_capitulated = yes
+			}
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.30
+				non_core_manpower = 0.17
+			}
+		}
+		FRA_f5hf_diplomatic_freedom = {
+			picture = generic_foreign_capital
+			allowed = {
+				original_tag = FRA
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				join_faction_tension = -1.0
+				guarantee_tension = -1.0
+				lend_lease_tension = -1.0
+				send_volunteers_tension = -1.0
+				generate_wargoal_tension = -1.0
+				justify_war_goal_time = -0.5
+				annex_cost_factor = -0.5
+				puppet_cost_factor = -0.5
+				send_volunteer_size = 5
+				opinion_gain_monthly_factor = 0.5
+			}
+		}
+
+		# Date-driven national recovery. Only one of these ideas should exist at a time.
+		FRA_f5hf_state_in_suspension = {
+			picture = generic_disjointed_gov
+			allowed = { original_tag = FRA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.90
+				stability_factor = -0.40
+				war_support_factor = -0.60
+				consumer_goods_factor = 0.60
+				production_speed_industrial_complex_factor = -0.75
+				production_speed_arms_factory_factor = -0.75
+				production_speed_dockyard_factor = -0.75
+				production_speed_bunker_factor = 0.25
+				industrial_capacity_factory = -0.65
+				industrial_capacity_dockyard = -0.65
+				production_factory_efficiency_gain_factor = -0.80
+				research_speed_factor = -0.40
+				conscription_factor = -0.85
+				army_org_factor = -0.35
+				army_attack_factor = -0.30
+				planning_speed = -0.70
+				command_power_gain_mult = -0.80
+				experience_gain_army_factor = -0.75
+				experience_gain_navy_factor = -0.75
+				experience_gain_air_factor = -0.75
+				surrender_limit = -0.15
+			}
+		}
+
+		FRA_f5hf_awakening_republic = {
+			picture = generic_economic_recovery
+			allowed = { original_tag = FRA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				consumer_goods_factor = 0.15
+				production_speed_industrial_complex_factor = -0.20
+				production_speed_arms_factory_factor = -0.20
+				industrial_capacity_factory = -0.10
+				research_speed_factor = -0.10
+				army_attack_factor = -0.10
+				planning_speed = -0.15
+				mobilization_speed = 0.50
+				army_defence_factor = 0.15
+				dig_in_speed_factor = 0.30
+				army_morale_factor = 0.10
+				equipment_capture_factor = 0.10
+			}
+		}
+
+		FRA_f5hf_republic_restarted = {
+			picture = generic_production_bonus
+			allowed = { original_tag = FRA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.25
+				stability_factor = 0.15
+				war_support_factor = 0.20
+				production_speed_industrial_complex_factor = 0.30
+				production_speed_arms_factory_factor = 0.30
+				industrial_capacity_factory = 0.25
+				production_factory_efficiency_gain_factor = 0.35
+				research_speed_factor = 0.15
+				army_org_factor = 0.10
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				planning_speed = 0.30
+				supply_consumption_factor = -0.10
+				training_time_factor = -0.20
+			}
+		}
+
+		FRA_f5hf_lost_years_reclaimed = {
+			picture = generic_research_bonus
+			allowed = { original_tag = FRA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.50
+				consumer_goods_factor = -0.20
+				production_speed_industrial_complex_factor = 1.00
+				production_speed_arms_factory_factor = 1.00
+				production_speed_dockyard_factor = 1.00
+				industrial_capacity_factory = 0.60
+				industrial_capacity_dockyard = 0.40
+				production_factory_efficiency_gain_factor = 1.00
+				production_factory_max_efficiency_factor = 0.20
+				production_lack_of_resource_penalty_factor = -0.50
+				research_speed_factor = 0.50
+				army_org_factor = 0.20
+				army_attack_factor = 0.20
+				army_defence_factor = 0.20
+			}
+		}
+
+		FRA_f5hf_sun_of_europe = {
+			picture = generic_production_bonus
+			allowed = { original_tag = FRA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 1.00
+				stability_factor = 0.30
+				war_support_factor = 0.30
+				consumer_goods_factor = -0.35
+				production_speed_industrial_complex_factor = 1.50
+				production_speed_arms_factory_factor = 1.50
+				production_speed_dockyard_factor = 1.50
+				industrial_capacity_factory = 1.00
+				industrial_capacity_dockyard = 1.00
+				production_factory_efficiency_gain_factor = 1.50
+				production_factory_max_efficiency_factor = 0.40
+				research_speed_factor = 0.50
+				conscription_factor = 0.80
+				army_org_factor = 0.25
+				army_attack_factor = 0.35
+				army_defence_factor = 0.35
+				planning_speed = 1.00
+				max_planning = 0.50
+				supply_consumption_factor = -0.40
+				fuel_consumption_factor = -0.35
+				army_speed_factor = 0.15
+				air_mission_efficiency = 0.35
+				navy_org_factor = 0.35
+				naval_coordination = 0.40
+			}
+		}
+
+		FRA_f5hf_france_as_a_concept = {
+			picture = generic_research_bonus
+			allowed = { original_tag = FRA }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 3.00
+				stability_factor = 1.00
+				war_support_factor = 1.00
+				consumer_goods_factor = -1.00
+				production_speed_industrial_complex_factor = 5.00
+				production_speed_arms_factory_factor = 5.00
+				production_speed_dockyard_factor = 5.00
+				industrial_capacity_factory = 3.00
+				industrial_capacity_dockyard = 3.00
+				production_factory_efficiency_gain_factor = 5.00
+				production_factory_max_efficiency_factor = 1.00
+				production_lack_of_resource_penalty_factor = -1.00
+				research_speed_factor = 2.00
+				conscription_factor = 2.00
+				army_org_factor = 0.50
+				army_attack_factor = 1.00
+				army_defence_factor = 1.00
+				planning_speed = 3.00
+				max_planning = 1.00
+				supply_consumption_factor = -0.80
+				fuel_consumption_factor = -0.80
+				army_speed_factor = 0.30
+				army_morale_factor = 1.00
+				equipment_capture_factor = 1.00
+				surrender_limit = 1.00
+				air_mission_efficiency = 1.00
+				navy_org_factor = 1.00
+				naval_coordination = 1.00
+				nuclear_production_factor = 5.00
+			}
+		}
+	}
+}

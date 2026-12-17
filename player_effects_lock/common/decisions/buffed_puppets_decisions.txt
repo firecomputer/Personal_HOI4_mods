@@ -1,0 +1,402 @@
+buffed_puppets_decision_category = {
+	# A manual fallback for subject relationships created by focuses or events
+	# that do not fire the usual puppet/autonomy on-actions.
+	buffed_puppets_buff_subject = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+
+		allowed = {
+			always = yes
+		}
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		# FROM is the country displayed as this targeted decision's subject.
+		target_trigger = {
+			FROM = {
+				is_subject_of = ROOT
+				buffed_puppets_has_any_buff = no
+			}
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		available = {
+			FROM = {
+				is_subject_of = ROOT
+				buffed_puppets_has_any_buff = no
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = buffed_puppets_buff_subject_tt
+
+			hidden_effect = {
+				# The decision only opens the choice event, so the manual path
+				# offers the same options as the automatic one.
+				#
+				# It goes through the hidden relay buffed_puppets.2 rather than
+				# firing buffed_puppets.1 directly. A decision's effects run
+				# rooted on the overlord, so an event fired anywhere inside them
+				# arrives with the overlord as its FROM, and buffed_puppets.1
+				# expects FROM to be the subject. The relay is fired at the
+				# subject, which then fires the real event from its own scope.
+				FROM = {
+					country_event = {
+						id = buffed_puppets.2
+					}
+				}
+
+				clr_country_flag = buffed_puppets_recent_buff_prompt@FROM
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# Complete a prepared integration without using the globally-scoped
+	# autonomy PP costs. The explicit transfer pass preserves every branch of
+	# the subject's armed forces, its stockpile, and its unit leaders; the
+	# annex_country option remains enabled as a land-unit safety net.
+	buffed_puppets_annex_subject = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = no
+
+		allowed = {
+			always = yes
+		}
+
+		target_root_trigger = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = ROOT
+				buffed_puppets_has_annexation_preparation = yes
+			}
+		}
+
+		visible = {
+			FROM = {
+				is_subject_of = ROOT
+				buffed_puppets_has_annexation_preparation = yes
+			}
+		}
+
+		available = {
+			FROM = {
+				is_subject_of = ROOT
+				buffed_puppets_has_annexation_preparation = yes
+
+				custom_trigger_tooltip = {
+					tooltip = buffed_puppets_annex_subject_ready_tt
+					NOT = {
+						has_country_flag = buffed_puppets_annexation_preparation_delay
+					}
+				}
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = buffed_puppets_annex_subject_effect_tt
+
+			hidden_effect = {
+				# Each completed prepared annexation permanently grows the
+				# overlord's accumulated resource, manpower, and factory access.
+				buffed_puppets_add_annexation_growth_bonus = yes
+
+				FROM = {
+					transfer_units_fraction = {
+						target = ROOT
+						size = 1
+						stockpile_ratio = 1
+						army_ratio = 1
+						navy_ratio = 1
+						air_ratio = 1
+					}
+				}
+
+				add_ideas = buffed_puppets_annexation_compliance
+
+				annex_country = {
+					target = FROM
+					transfer_troops = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# A deliberately slow, repeatable player investment. Political power is
+	# paid when work begins; the permanent efficiency increase is awarded only
+	# after the full 180-day administration programme finishes.
+	buffed_puppets_expand_resource_rebalancing = {
+		icon = generic_prospect_for_resources
+		cost = 100
+		fire_only_once = no
+		days_remove = 180
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			any_subject_country = {
+				always = yes
+			}
+		}
+
+		available = {
+			any_subject_country = {
+				always = yes
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = buffed_puppets_expand_resource_rebalancing_started_tt
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = buffed_puppets_expand_resource_rebalancing_effect_tt
+
+			hidden_effect = {
+				buffed_puppets_add_resource_efficiency_investment = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+
+	# Repeatable manpower and factory programmes cost exactly half as much and
+	# take exactly half as long as the resource-efficiency programme above.
+	buffed_puppets_expand_manpower_administration = {
+		icon = generic_army_support
+		cost = 50
+		fire_only_once = no
+		days_remove = 90
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			any_subject_country = {
+				always = yes
+			}
+		}
+
+		available = {
+			any_subject_country = {
+				always = yes
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = buffed_puppets_expand_manpower_administration_started_tt
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = buffed_puppets_expand_manpower_administration_effect_tt
+
+			hidden_effect = {
+				buffed_puppets_add_manpower_administration_investment = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+
+	buffed_puppets_expand_factory_administration = {
+		icon = generic_industry
+		cost = 50
+		fire_only_once = no
+		days_remove = 90
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+			any_subject_country = {
+				always = yes
+			}
+		}
+
+		available = {
+			any_subject_country = {
+				always = yes
+			}
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = buffed_puppets_expand_factory_administration_started_tt
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = buffed_puppets_expand_factory_administration_effect_tt
+
+			hidden_effect = {
+				buffed_puppets_add_factory_administration_investment = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+
+}
+
+# This decision is taken by the subject itself. Keeping it in a separate
+# category lets AI subjects use it without exposing the overlord-only manual
+# management decisions above to AI control.
+buffed_puppets_subject_development_category = {
+	buffed_puppets_develop_capital_resources = {
+		icon = generic_prospect_for_resources
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 300
+
+		# A country may become a subject after game start, so the one-time
+		# allowed check must not depend on its current autonomy relationship.
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_subject = yes
+			buffed_puppets_has_any_buff = yes
+		}
+
+		available = {
+			is_subject = yes
+			buffed_puppets_has_any_buff = yes
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = buffed_puppets_develop_capital_resources_tt
+
+			hidden_effect = {
+				add_to_variable = {
+					var = buffed_puppets_uncommon_resource_development_cycle
+					value = 1
+				}
+				add_to_variable = {
+					var = buffed_puppets_rare_resource_development_cycle
+					value = 1
+				}
+
+				# Common resources: every 300-day development cycle. This is
+				# one tenth of the old +5 every 30 days.
+				capital_scope = {
+					add_resource = {
+						type = aluminium
+						amount = 5
+					}
+					add_resource = {
+						type = steel
+						amount = 5
+					}
+					add_resource = {
+						type = coal
+						amount = 5
+					}
+				}
+
+				# Uncommon resources: every second cycle (600 days), exactly
+				# one twentieth of their former development rate.
+				if = {
+					limit = {
+						check_variable = {
+							var = buffed_puppets_uncommon_resource_development_cycle
+							value = 2
+							compare = greater_than_or_equals
+						}
+					}
+
+					capital_scope = {
+						add_resource = {
+							type = oil
+							amount = 5
+						}
+						add_resource = {
+							type = tungsten
+							amount = 5
+						}
+					}
+
+					set_variable = {
+						var = buffed_puppets_uncommon_resource_development_cycle
+						value = 0
+					}
+				}
+
+				# The rarest resources: every fourth cycle (1,200 days), one
+				# fortieth of the previous rate. Reset only after all tiers pay.
+				if = {
+					limit = {
+						check_variable = {
+							var = buffed_puppets_rare_resource_development_cycle
+							value = 4
+							compare = greater_than_or_equals
+						}
+					}
+
+					capital_scope = {
+						add_resource = {
+							type = rubber
+							amount = 5
+						}
+						add_resource = {
+							type = chromium
+							amount = 5
+						}
+					}
+
+					set_variable = {
+						var = buffed_puppets_rare_resource_development_cycle
+						value = 0
+					}
+				}
+			}
+		}
+
+		# Vanilla treats scores around 100-300 as high-priority decisions.
+		# This makes an eligible AI subject take the decision whenever it can
+		# afford the 25 PP cost, then repeat after the 300-day cooldown.
+		ai_will_do = {
+			base = 300
+		}
+	}
+}

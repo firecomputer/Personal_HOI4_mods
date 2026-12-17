@@ -1,0 +1,632 @@
+# ACA automatic construction queue controller.
+#
+# Monthly refreshes calculate finite-horizon civilian routes for every eligible
+# state. Daily checks only refresh live slots/levels and queue the next physical
+# step. The hard queue ceiling is construction lines + one reserve item across
+# every ACA-tracked mode. A mode switch therefore fills only genuinely vacant
+# lines (plus a missing reserve), instead of stacking a second full queue.
+
+zsgs_ip_refresh_auto_capacity = {
+	set_variable = { zsgs_ip_auto_usable_civs = zsgs_ip_auto_available_civs }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_usable_civs value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_auto_usable_civs = 0 }
+	}
+
+	set_variable = { zsgs_ip_auto_line_count = 0 }
+	set_temp_variable = { zsgs_ip_auto_line_civs_remaining = zsgs_ip_auto_usable_civs }
+	while_loop_effect = {
+		limit = { check_variable = { var = zsgs_ip_auto_line_civs_remaining value = 0 compare = greater_than } }
+		add_to_variable = { zsgs_ip_auto_line_count = 1 }
+		subtract_from_temp_variable = { zsgs_ip_auto_line_civs_remaining = 15 }
+	}
+
+	# Keep infrastructure to roughly one third of real construction lines while
+	# always reserving at least one line for factories. floor((lines + 1) / 3)
+	# gives 0/1/1/1/2/2/2... for 1/2/3/4/5/6/7... lines.
+	set_variable = { zsgs_ip_auto_max_infra_lines = 0 }
+	set_temp_variable = { zsgs_ip_auto_infra_cap_counter = zsgs_ip_auto_line_count }
+	add_to_temp_variable = { zsgs_ip_auto_infra_cap_counter = 1 }
+	while_loop_effect = {
+		limit = { check_variable = { var = zsgs_ip_auto_infra_cap_counter value = 2 compare = greater_than } }
+		add_to_variable = { zsgs_ip_auto_max_infra_lines = 1 }
+		subtract_from_temp_variable = { zsgs_ip_auto_infra_cap_counter = 3 }
+	}
+	set_temp_variable = { zsgs_ip_auto_factory_line_reserve = zsgs_ip_auto_line_count }
+	subtract_from_temp_variable = { zsgs_ip_auto_factory_line_reserve = 1 }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_max_infra_lines value = zsgs_ip_auto_factory_line_reserve compare = greater_than } }
+		set_variable = { zsgs_ip_auto_max_infra_lines = zsgs_ip_auto_factory_line_reserve }
+	}
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_max_infra_lines value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_auto_max_infra_lines = 0 }
+	}
+
+	set_variable = { zsgs_ip_auto_daily_output = zsgs_ip_auto_usable_civs }
+	multiply_variable = { zsgs_ip_auto_daily_output = zsgs_ip_per_civ_daily_output }
+}
+
+zsgs_ip_prepare_auto_queue_limits = {
+	set_variable = { zsgs_ip_auto_reserve_buildings = 0 }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_line_count value = 0 compare = greater_than } }
+		set_variable = { zsgs_ip_auto_reserve_buildings = 1 }
+	}
+	set_variable = { zsgs_ip_auto_queue_building_limit = zsgs_ip_auto_line_count }
+	add_to_variable = { zsgs_ip_auto_queue_building_limit = zsgs_ip_auto_reserve_buildings }
+	set_variable = { zsgs_ip_auto_queue_capacity_remaining = zsgs_ip_auto_queue_building_limit }
+	# Old-mode projects still consume real construction capacity. Count every
+	# ACA-tracked building here; the mode-aware state trigger remains responsible
+	# for allowing a different building type in a state when a real vacancy exists.
+	subtract_from_variable = { zsgs_ip_auto_queue_capacity_remaining = zsgs_ip_auto_tracked_buildings }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_queue_capacity_remaining value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_auto_queue_capacity_remaining = 0 }
+	}
+}
+
+# Lightweight live refresh. Buffs and horizon route values stay cached for the
+# 30-day cycle, while slots and completed infrastructure are checked every day.
+zsgs_ip_refresh_cached_auto_state_availability = {
+	every_owned_state = {
+		limit = {
+			is_owned_and_controlled_by = ROOT
+			is_core_of = ROOT
+			zsgs_ip_snapshot_state = yes
+		}
+		zsgs_ip_capture_current_slots = yes
+		zsgs_ip_count_effective_infrastructure = yes
+	}
+}
+
+# Calculate the next single building for one state.
+# priority 2 = unfinished committed civilian route
+# priority 0 = every new route or direct factory, compared by horizon value
+zsgs_ip_calculate_auto_candidate_score = {
+	set_variable = { zsgs_ip_auto_candidate_valid = 0 }
+	set_variable = { zsgs_ip_auto_candidate_direct = 0 }
+	set_variable = { zsgs_ip_auto_candidate_factories = 0 }
+	set_variable = { zsgs_ip_auto_candidate_target = zsgs_ip_effective_infra }
+	set_variable = { zsgs_ip_auto_candidate_package_work = 0 }
+	set_variable = { zsgs_ip_auto_candidate_value = 0 }
+	set_variable = { zsgs_ip_auto_candidate_priority = 0 }
+	set_variable = { zsgs_ip_auto_candidate_staged_infra = 0 }
+	set_variable = { zsgs_ip_auto_candidate_commitment_target = 0 }
+	set_variable = { zsgs_ip_auto_candidate_commitment_factories = 0 }
+
+	# A fully paid route can be released before this state is evaluated again.
+	if = {
+		limit = {
+			has_state_flag = zsgs_ip_auto_route_active
+			check_variable = { var = zsgs_ip_auto_route_factories_remaining value = 1 compare = less_than }
+			NOT = { check_variable = { var = zsgs_ip_auto_route_target value = zsgs_ip_effective_infra compare = greater_than } }
+		}
+		zsgs_ip_clear_auto_route_commitment = yes
+	}
+
+	if = {
+		limit = { ROOT = { has_country_flag = zsgs_ip_mode_mil } }
+		set_temp_variable = { zsgs_ip_auto_factory_speed_factor = zsgs_ip_mil_total_speed }
+		add_to_temp_variable = { zsgs_ip_auto_factory_speed_factor = 1 }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_auto_factory_speed_factor value = 0.01 compare = less_than } }
+			set_temp_variable = { zsgs_ip_auto_factory_speed_factor = 0.01 }
+		}
+		set_temp_variable = { zsgs_ip_auto_factory_multiplier = zsgs_ip_effective_infra }
+		multiply_temp_variable = { zsgs_ip_auto_factory_multiplier = 0.2 }
+		add_to_temp_variable = { zsgs_ip_auto_factory_multiplier = 1 }
+		set_temp_variable = { zsgs_ip_auto_per_factory_work = 7200 }
+		divide_temp_variable = { zsgs_ip_auto_per_factory_work = zsgs_ip_auto_factory_speed_factor }
+		divide_temp_variable = { zsgs_ip_auto_per_factory_work = zsgs_ip_auto_factory_multiplier }
+		set_variable = { zsgs_ip_auto_candidate_per_factory_work = zsgs_ip_auto_per_factory_work }
+		set_variable = { zsgs_ip_auto_candidate_package_work = zsgs_ip_auto_per_factory_work }
+		set_variable = { zsgs_ip_auto_candidate_value = 1000000 }
+		subtract_from_variable = { zsgs_ip_auto_candidate_value = zsgs_ip_auto_per_factory_work }
+		set_variable = { zsgs_ip_auto_candidate_factories = 1 }
+		set_variable = { zsgs_ip_auto_candidate_direct = 1 }
+		set_variable = { zsgs_ip_auto_candidate_valid = 1 }
+	}
+	else = {
+		set_temp_variable = { zsgs_ip_auto_factory_speed_factor = zsgs_ip_civ_total_speed }
+		add_to_temp_variable = { zsgs_ip_auto_factory_speed_factor = 1 }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_auto_factory_speed_factor value = 0.01 compare = less_than } }
+			set_temp_variable = { zsgs_ip_auto_factory_speed_factor = 0.01 }
+		}
+
+		if = {
+			limit = { has_state_flag = zsgs_ip_auto_route_active }
+			set_variable = { zsgs_ip_auto_candidate_priority = 2 }
+			set_variable = { zsgs_ip_auto_candidate_value = 2000000 }
+			subtract_from_variable = { zsgs_ip_auto_candidate_value = zsgs_ip_auto_route_days_remaining }
+
+			if = {
+				limit = {
+					NOT = { has_state_flag = zsgs_ip_no_auto_infra }
+					check_variable = { var = zsgs_ip_auto_route_target value = zsgs_ip_effective_infra compare = greater_than }
+					ROOT = { check_variable = { var = zsgs_ip_auto_active_infra_lines value = zsgs_ip_auto_max_infra_lines compare = less_than } }
+					free_building_slots = { building = infrastructure size > 0 }
+				}
+				set_variable = { zsgs_ip_auto_candidate_target = zsgs_ip_effective_infra }
+				add_to_variable = { zsgs_ip_auto_candidate_target = 1 }
+				set_variable = { zsgs_ip_auto_candidate_commitment_target = zsgs_ip_auto_route_target }
+				set_variable = { zsgs_ip_auto_candidate_commitment_factories = zsgs_ip_auto_route_factories_remaining }
+				set_variable = { zsgs_ip_auto_candidate_staged_infra = 1 }
+			}
+			else_if = {
+				limit = {
+					check_variable = { var = zsgs_ip_auto_route_factories_remaining value = 0 compare = greater_than }
+					NOT = { check_variable = { var = zsgs_ip_auto_route_target value = zsgs_ip_effective_infra compare = greater_than } }
+					check_variable = { var = zsgs_ip_current_slots value = 0 compare = greater_than }
+				}
+				set_variable = { zsgs_ip_auto_candidate_factories = 1 }
+				set_variable = { zsgs_ip_auto_candidate_direct = 1 }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { has_state_flag = zsgs_ip_no_auto_infra }
+				check_variable = { var = zsgs_ip_auto_plan_target value = zsgs_ip_effective_infra compare = greater_than }
+				check_variable = { var = zsgs_ip_auto_plan_payback_factories value = 0 compare = greater_than }
+				ROOT = { check_variable = { var = zsgs_ip_auto_active_infra_lines value = zsgs_ip_auto_max_infra_lines compare = less_than } }
+				free_building_slots = { building = infrastructure size > 0 }
+			}
+			set_variable = { zsgs_ip_auto_candidate_priority = 0 }
+			set_variable = { zsgs_ip_auto_candidate_target = zsgs_ip_effective_infra }
+			add_to_variable = { zsgs_ip_auto_candidate_target = 1 }
+			set_variable = { zsgs_ip_auto_candidate_commitment_target = zsgs_ip_auto_plan_target }
+			set_variable = { zsgs_ip_auto_candidate_commitment_factories = zsgs_ip_auto_plan_payback_factories }
+			set_variable = { zsgs_ip_auto_candidate_staged_infra = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { var = zsgs_ip_current_slots value = 0 compare = greater_than } }
+			set_variable = { zsgs_ip_auto_candidate_priority = 0 }
+			set_variable = { zsgs_ip_auto_candidate_factories = 1 }
+			set_variable = { zsgs_ip_auto_candidate_direct = 1 }
+		}
+
+		# Nationwide selection is choosing the next construction action, not an
+		# entire state's lifetime output. Raw route totals made a state with four
+		# mediocre slots beat a faster state with three slots. Rank every unstarted
+		# civilian candidate by the next direct factory's horizon contribution,
+		# then add only the infrastructure route's gain averaged across the slots
+		# that create it. This preserves genuinely profitable infrastructure while
+		# removing the free-slot-count bias from A/B state comparisons.
+		if = {
+			limit = { NOT = { has_state_flag = zsgs_ip_auto_route_active } }
+			set_variable = { zsgs_ip_auto_candidate_value = ROOT.zsgs_ip_auto_horizon_days }
+			subtract_from_variable = { zsgs_ip_auto_candidate_value = zsgs_ip_auto_plan_direct_first_factory_days }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_auto_candidate_value value = 0 compare = less_than } }
+				set_variable = { zsgs_ip_auto_candidate_value = 0 }
+			}
+			if = {
+				limit = {
+					check_variable = { var = zsgs_ip_auto_candidate_staged_infra value = 0 compare = greater_than }
+					check_variable = { var = zsgs_ip_auto_plan_slots value = 0 compare = greater_than }
+				}
+				set_temp_variable = { zsgs_ip_auto_gain_per_slot = zsgs_ip_auto_plan_gain }
+				divide_temp_variable = { zsgs_ip_auto_gain_per_slot = zsgs_ip_auto_plan_slots }
+				add_to_variable = { zsgs_ip_auto_candidate_value = zsgs_ip_auto_gain_per_slot }
+			}
+		}
+
+		if = {
+			limit = { check_variable = { var = zsgs_ip_auto_candidate_staged_infra value = 0 compare = greater_than } }
+			set_temp_variable = { zsgs_ip_auto_infra_speed_factor = zsgs_ip_infra_total_speed }
+			add_to_temp_variable = { zsgs_ip_auto_infra_speed_factor = 1 }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_auto_infra_speed_factor value = 0.01 compare = less_than } }
+				set_temp_variable = { zsgs_ip_auto_infra_speed_factor = 0.01 }
+			}
+			set_temp_variable = { zsgs_ip_auto_infra_multiplier = zsgs_ip_effective_infra }
+			multiply_temp_variable = { zsgs_ip_auto_infra_multiplier = 0.2 }
+			add_to_temp_variable = { zsgs_ip_auto_infra_multiplier = 1 }
+			set_temp_variable = { zsgs_ip_auto_infra_work = 6000 }
+			divide_temp_variable = { zsgs_ip_auto_infra_work = zsgs_ip_auto_infra_speed_factor }
+			divide_temp_variable = { zsgs_ip_auto_infra_work = zsgs_ip_auto_infra_multiplier }
+			set_variable = { zsgs_ip_auto_candidate_package_work = zsgs_ip_auto_infra_work }
+			set_variable = { zsgs_ip_auto_candidate_valid = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { var = zsgs_ip_auto_candidate_factories value = 0 compare = greater_than } }
+			set_temp_variable = { zsgs_ip_auto_factory_multiplier = zsgs_ip_effective_infra }
+			multiply_temp_variable = { zsgs_ip_auto_factory_multiplier = 0.2 }
+			add_to_temp_variable = { zsgs_ip_auto_factory_multiplier = 1 }
+			set_temp_variable = { zsgs_ip_auto_per_factory_work = 10800 }
+			divide_temp_variable = { zsgs_ip_auto_per_factory_work = zsgs_ip_auto_factory_speed_factor }
+			divide_temp_variable = { zsgs_ip_auto_per_factory_work = zsgs_ip_auto_factory_multiplier }
+			set_variable = { zsgs_ip_auto_candidate_per_factory_work = zsgs_ip_auto_per_factory_work }
+			set_variable = { zsgs_ip_auto_candidate_package_work = zsgs_ip_auto_per_factory_work }
+			set_variable = { zsgs_ip_auto_candidate_valid = 1 }
+		}
+	}
+}
+
+zsgs_ip_select_best_auto_candidate = {
+	clear_array = zsgs_ip_auto_best_state_array
+	set_variable = { zsgs_ip_auto_best_priority = -1 }
+	set_variable = { zsgs_ip_auto_best_value = -1 }
+	set_variable = { zsgs_ip_auto_best_factories = 0 }
+	set_variable = { zsgs_ip_auto_best_slots = 0 }
+
+	every_owned_state = {
+		limit = {
+			is_owned_and_controlled_by = ROOT
+			is_core_of = ROOT
+			zsgs_ip_snapshot_state = yes
+			zsgs_ip_auto_current_mode_state_open = yes
+			OR = {
+				check_variable = { var = zsgs_ip_current_slots value = 0 compare = greater_than }
+				AND = {
+					ROOT = {
+						has_country_flag = zsgs_ip_mode_civ
+						has_country_flag = zsgs_ip_auto_horizon_long
+					}
+					check_variable = { var = zsgs_ip_projected_slots value = 0 compare = greater_than }
+					OR = {
+						AND = {
+							has_state_flag = zsgs_ip_auto_route_active
+							check_variable = { var = zsgs_ip_auto_route_target value = zsgs_ip_effective_infra compare = greater_than }
+						}
+						check_variable = { var = zsgs_ip_auto_plan_target value = zsgs_ip_effective_infra compare = greater_than }
+					}
+				}
+			}
+		}
+		zsgs_ip_calculate_auto_candidate_score = yes
+		if = {
+			limit = {
+				check_variable = { var = zsgs_ip_auto_candidate_valid value = 1 compare = equals }
+				OR = {
+					check_variable = { var = zsgs_ip_auto_candidate_priority value = ROOT.zsgs_ip_auto_best_priority compare = greater_than }
+					AND = {
+						check_variable = { var = zsgs_ip_auto_candidate_priority value = ROOT.zsgs_ip_auto_best_priority compare = equals }
+						OR = {
+							check_variable = { var = zsgs_ip_auto_candidate_value value = ROOT.zsgs_ip_auto_best_value compare = greater_than }
+							AND = {
+								check_variable = { var = zsgs_ip_auto_candidate_value value = ROOT.zsgs_ip_auto_best_value compare = equals }
+								OR = {
+									check_variable = { var = zsgs_ip_auto_candidate_factories value = ROOT.zsgs_ip_auto_best_factories compare = greater_than }
+									AND = {
+										check_variable = { var = zsgs_ip_auto_candidate_factories value = ROOT.zsgs_ip_auto_best_factories compare = equals }
+										check_variable = { var = zsgs_ip_current_slots value = ROOT.zsgs_ip_auto_best_slots compare = greater_than }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			ROOT = {
+				set_variable = { zsgs_ip_auto_best_priority = PREV.zsgs_ip_auto_candidate_priority }
+				set_variable = { zsgs_ip_auto_best_value = PREV.zsgs_ip_auto_candidate_value }
+				set_variable = { zsgs_ip_auto_best_factories = PREV.zsgs_ip_auto_candidate_factories }
+				set_variable = { zsgs_ip_auto_best_slots = PREV.zsgs_ip_current_slots }
+				clear_array = zsgs_ip_auto_best_state_array
+				add_to_array = { zsgs_ip_auto_best_state_array = PREV }
+			}
+		}
+	}
+}
+
+# State scope. Sets zsgs_ip_auto_factory_type: 0 = none, 1 = civilian, 2 = arms.
+# Civilian modes queue arms factories while the ACA queue's arms share stays at
+# or below ROOT.zsgs_ip_mix_mil_ratio percent: (mil + 1) * 100 <= ratio * (civ + mil + 1).
+# Each type checks its own slot cap and falls back to the other type in civilian
+# modes with a non-zero ratio, so a capped state does not stall the refill.
+zsgs_ip_choose_auto_factory_type = {
+	set_variable = { zsgs_ip_auto_factory_type = 0 }
+	set_temp_variable = { zsgs_ip_want_mil = 0 }
+	if = {
+		limit = { ROOT = { has_country_flag = zsgs_ip_mode_mil } }
+		set_temp_variable = { zsgs_ip_want_mil = 1 }
+	}
+	else_if = {
+		limit = { ROOT = { check_variable = { var = zsgs_ip_mix_mil_ratio value = 0 compare = greater_than } } }
+		set_temp_variable = { zsgs_ip_mix_lhs = ROOT.zsgs_ip_auto_tracked_mil_buildings }
+		add_to_temp_variable = { zsgs_ip_mix_lhs = 1 }
+		multiply_temp_variable = { zsgs_ip_mix_lhs = 100 }
+		set_temp_variable = { zsgs_ip_mix_rhs = ROOT.zsgs_ip_auto_tracked_civ_buildings }
+		add_to_temp_variable = { zsgs_ip_mix_rhs = ROOT.zsgs_ip_auto_tracked_mil_buildings }
+		add_to_temp_variable = { zsgs_ip_mix_rhs = 1 }
+		multiply_temp_variable = { zsgs_ip_mix_rhs = ROOT.zsgs_ip_mix_mil_ratio }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_mix_lhs value = zsgs_ip_mix_rhs compare = less_than_or_equals } }
+			set_temp_variable = { zsgs_ip_want_mil = 1 }
+		}
+	}
+
+	if = {
+		limit = {
+			check_variable = { var = zsgs_ip_want_mil value = 1 compare = equals }
+			free_building_slots = { building = arms_factory size > 0 include_locked = no }
+		}
+		set_variable = { zsgs_ip_auto_factory_type = 2 }
+	}
+	else_if = {
+		limit = {
+			ROOT = { has_country_flag = zsgs_ip_mode_civ }
+			free_building_slots = { building = industrial_complex size > 0 include_locked = no }
+		}
+		set_variable = { zsgs_ip_auto_factory_type = 1 }
+	}
+	else_if = {
+		limit = {
+			ROOT = {
+				has_country_flag = zsgs_ip_mode_civ
+				check_variable = { var = zsgs_ip_mix_mil_ratio value = 0 compare = greater_than }
+			}
+			free_building_slots = { building = arms_factory size > 0 include_locked = no }
+		}
+		set_variable = { zsgs_ip_auto_factory_type = 2 }
+	}
+}
+
+zsgs_ip_execute_automatic_package = {
+	if = {
+		limit = {
+			is_owned_and_controlled_by = ROOT
+			is_core_of = ROOT
+			zsgs_ip_auto_current_mode_state_open = yes
+		}
+		zsgs_ip_capture_current_slots = yes
+		zsgs_ip_count_effective_infrastructure = yes
+		set_variable = { zsgs_ip_last_queued_infra = 0 }
+		set_variable = { zsgs_ip_last_queued_factories = 0 }
+		set_variable = { zsgs_ip_last_queued_work = 0 }
+
+		if = {
+			limit = {
+				check_variable = { var = zsgs_ip_auto_candidate_staged_infra value = 0 compare = greater_than }
+				NOT = { has_state_flag = zsgs_ip_no_auto_infra }
+				check_variable = { var = zsgs_ip_auto_candidate_target value = zsgs_ip_effective_infra compare = greater_than }
+				free_building_slots = { building = infrastructure size > 0 }
+			}
+			add_building_construction = { type = infrastructure level = 1 instant_build = no }
+			set_variable = { zsgs_ip_last_queued_infra = 1 }
+			set_variable = { zsgs_ip_last_queued_work = zsgs_ip_auto_candidate_package_work }
+			add_to_variable = { zsgs_ip_tracked_infra_outstanding = 1 }
+			clr_state_flag = zsgs_ip_auto_factory_due_after_infra
+
+			if = {
+				limit = {
+					NOT = { has_state_flag = zsgs_ip_auto_route_active }
+					check_variable = { var = zsgs_ip_auto_candidate_commitment_target value = zsgs_ip_effective_infra compare = greater_than }
+					check_variable = { var = zsgs_ip_auto_candidate_commitment_factories value = 0 compare = greater_than }
+				}
+				set_state_flag = zsgs_ip_auto_route_active
+				set_variable = { zsgs_ip_auto_route_target = zsgs_ip_auto_candidate_commitment_target }
+				set_variable = { zsgs_ip_auto_route_factories_remaining = zsgs_ip_auto_candidate_commitment_factories }
+				set_variable = { zsgs_ip_auto_route_days_remaining = ROOT.zsgs_ip_auto_horizon_days }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = zsgs_ip_auto_candidate_factories value = 0 compare = greater_than }
+				check_variable = { var = zsgs_ip_current_slots value = 0 compare = greater_than }
+			}
+			zsgs_ip_choose_auto_factory_type = yes
+			if = {
+				limit = { check_variable = { var = zsgs_ip_auto_factory_type value = 1 compare = equals } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = no }
+				add_to_variable = { zsgs_ip_tracked_civ_outstanding = 1 }
+				ROOT = { add_to_variable = { zsgs_ip_auto_tracked_civ_buildings = 1 } }
+			}
+			else_if = {
+				limit = { check_variable = { var = zsgs_ip_auto_factory_type value = 2 compare = equals } }
+				add_building_construction = { type = arms_factory level = 1 instant_build = no }
+				add_to_variable = { zsgs_ip_tracked_mil_outstanding = 1 }
+				ROOT = { add_to_variable = { zsgs_ip_auto_tracked_mil_buildings = 1 } }
+			}
+			if = {
+				limit = { check_variable = { var = zsgs_ip_auto_factory_type value = 0 compare = greater_than } }
+				set_variable = { zsgs_ip_last_queued_factories = 1 }
+				set_variable = { zsgs_ip_last_queued_work = zsgs_ip_auto_candidate_per_factory_work }
+				add_to_variable = { zsgs_ip_tracked_factory_outstanding = 1 }
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = zsgs_ip_last_queued_infra value = 0 compare = greater_than }
+					check_variable = { var = zsgs_ip_last_queued_factories value = 0 compare = greater_than }
+				}
+			}
+			set_state_flag = zsgs_ip_package_queued
+			ROOT = { set_country_flag = zsgs_ip_has_tracked_construction }
+		}
+	}
+}
+
+zsgs_ip_queue_one_best_auto_candidate = {
+	clr_country_flag = zsgs_ip_auto_candidate_queued
+	zsgs_ip_select_best_auto_candidate = yes
+	for_each_scope_loop = {
+		array = zsgs_ip_auto_best_state_array
+		zsgs_ip_execute_automatic_package = yes
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = zsgs_ip_last_queued_infra value = 0 compare = greater_than }
+					check_variable = { var = zsgs_ip_last_queued_factories value = 0 compare = greater_than }
+				}
+			}
+			ROOT = {
+				set_country_flag = zsgs_ip_auto_candidate_queued
+				add_to_variable = { zsgs_ip_auto_last_queued_states = 1 }
+				add_to_variable = { zsgs_ip_auto_last_queued_factories = PREV.zsgs_ip_last_queued_factories }
+				add_to_variable = { zsgs_ip_auto_last_queued_infra = PREV.zsgs_ip_last_queued_infra }
+				add_to_variable = { zsgs_ip_auto_active_lines = 1 }
+				add_to_variable = { zsgs_ip_auto_tracked_buildings = 1 }
+				add_to_variable = { zsgs_ip_auto_current_mode_tracked_buildings = 1 }
+				subtract_from_variable = { zsgs_ip_auto_queue_capacity_remaining = 1 }
+				subtract_from_variable = { zsgs_ip_auto_spare_lines = 1 }
+				if = {
+					limit = { PREV = { check_variable = { var = zsgs_ip_last_queued_infra value = 0 compare = greater_than } } }
+					add_to_variable = { zsgs_ip_auto_active_infra_lines = 1 }
+				}
+			}
+		}
+	}
+	clear_array = zsgs_ip_auto_best_state_array
+}
+
+zsgs_ip_audit_auto_lines = {
+	set_variable = { zsgs_ip_auto_active_lines = 0 }
+	set_variable = { zsgs_ip_auto_active_infra_lines = 0 }
+	set_variable = { zsgs_ip_auto_active_routes = 0 }
+	set_variable = { zsgs_ip_auto_tracked_buildings = 0 }
+	set_variable = { zsgs_ip_auto_tracked_civ_buildings = 0 }
+	set_variable = { zsgs_ip_auto_tracked_mil_buildings = 0 }
+	set_variable = { zsgs_ip_auto_tracked_infra_buildings = 0 }
+	every_owned_state = {
+		zsgs_ip_reconcile_tracked_construction = yes
+		if = {
+			limit = { has_state_flag = zsgs_ip_auto_route_active }
+			ROOT = { add_to_variable = { zsgs_ip_auto_active_routes = 1 } }
+		}
+		if = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				is_core_of = ROOT
+				check_variable = { var = zsgs_ip_tracked_infra_outstanding value = 0 compare = greater_than }
+			}
+			ROOT = {
+				add_to_variable = { zsgs_ip_auto_active_lines = 1 }
+				add_to_variable = { zsgs_ip_auto_active_infra_lines = 1 }
+				add_to_variable = { zsgs_ip_auto_tracked_buildings = PREV.zsgs_ip_tracked_infra_outstanding }
+				add_to_variable = { zsgs_ip_auto_tracked_infra_buildings = PREV.zsgs_ip_tracked_infra_outstanding }
+			}
+		}
+		if = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				is_core_of = ROOT
+				check_variable = { var = zsgs_ip_tracked_civ_outstanding value = 0 compare = greater_than }
+			}
+			ROOT = {
+				add_to_variable = { zsgs_ip_auto_active_lines = 1 }
+				add_to_variable = { zsgs_ip_auto_tracked_buildings = PREV.zsgs_ip_tracked_civ_outstanding }
+				add_to_variable = { zsgs_ip_auto_tracked_civ_buildings = PREV.zsgs_ip_tracked_civ_outstanding }
+			}
+		}
+		if = {
+			limit = {
+				is_owned_and_controlled_by = ROOT
+				is_core_of = ROOT
+				check_variable = { var = zsgs_ip_tracked_mil_outstanding value = 0 compare = greater_than }
+			}
+			ROOT = {
+				add_to_variable = { zsgs_ip_auto_active_lines = 1 }
+				add_to_variable = { zsgs_ip_auto_tracked_buildings = PREV.zsgs_ip_tracked_mil_outstanding }
+				add_to_variable = { zsgs_ip_auto_tracked_mil_buildings = PREV.zsgs_ip_tracked_mil_outstanding }
+			}
+		}
+	}
+	# Civilian modes own their mixed arms factories; a switch from military mode
+	# releases military tracking first, so any tracked arms here are mix output.
+	set_variable = { zsgs_ip_auto_current_mode_tracked_buildings = zsgs_ip_auto_tracked_civ_buildings }
+	add_to_variable = { zsgs_ip_auto_current_mode_tracked_buildings = zsgs_ip_auto_tracked_infra_buildings }
+	add_to_variable = { zsgs_ip_auto_current_mode_tracked_buildings = zsgs_ip_auto_tracked_mil_buildings }
+	if = {
+		limit = { has_country_flag = zsgs_ip_mode_mil }
+		set_variable = { zsgs_ip_auto_current_mode_tracked_buildings = zsgs_ip_auto_tracked_mil_buildings }
+	}
+	set_variable = { zsgs_ip_auto_other_mode_tracked_buildings = zsgs_ip_auto_tracked_buildings }
+	subtract_from_variable = { zsgs_ip_auto_other_mode_tracked_buildings = zsgs_ip_auto_current_mode_tracked_buildings }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_other_mode_tracked_buildings value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_auto_other_mode_tracked_buildings = 0 }
+	}
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_active_lines value = 1 compare = less_than } }
+		clr_country_flag = zsgs_ip_has_tracked_construction
+	}
+	else = { set_country_flag = zsgs_ip_has_tracked_construction }
+	set_variable = { zsgs_ip_auto_spare_lines = zsgs_ip_auto_line_count }
+	subtract_from_variable = { zsgs_ip_auto_spare_lines = zsgs_ip_auto_active_lines }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_spare_lines value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_auto_spare_lines = 0 }
+	}
+}
+
+zsgs_ip_run_daily_spare_line_refill = {
+	set_variable = { zsgs_ip_auto_available_civs = num_of_civilian_factories_available_for_projects }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_auto_available_civs value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_auto_available_civs = 0 }
+	}
+	set_variable = { zsgs_ip_energy_ratio = energy_ratio }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_energy_ratio value = 1 compare = greater_than } }
+		set_variable = { zsgs_ip_energy_ratio = 1 }
+	}
+	if = {
+		limit = { check_variable = { var = zsgs_ip_energy_ratio value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_energy_ratio = 0 }
+	}
+	set_variable = { zsgs_ip_per_civ_daily_output = zsgs_ip_energy_ratio }
+	add_to_variable = { zsgs_ip_per_civ_daily_output = 4 }
+	zsgs_ip_refresh_auto_capacity = yes
+	zsgs_ip_audit_auto_lines = yes
+	# One-time upgraded-save recovery for stale opposite-mode counters that may
+	# predate the every-switch handoff behavior.
+	if = {
+		limit = { NOT = { has_country_flag = zsgs_ip_auto_tracking_handoff_migrated } }
+		if = {
+			limit = {
+				check_variable = { var = zsgs_ip_auto_other_mode_tracked_buildings value = 0 compare = greater_than }
+				has_country_flag = zsgs_ip_mode_civ
+			}
+			zsgs_ip_release_military_tracking = yes
+			zsgs_ip_audit_auto_lines = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = zsgs_ip_auto_other_mode_tracked_buildings value = 0 compare = greater_than }
+				has_country_flag = zsgs_ip_mode_mil
+			}
+			zsgs_ip_release_civilian_tracking = yes
+			zsgs_ip_audit_auto_lines = yes
+		}
+		set_country_flag = zsgs_ip_auto_tracking_handoff_migrated
+	}
+	zsgs_ip_prepare_auto_queue_limits = yes
+	zsgs_ip_refresh_cached_auto_state_availability = yes
+	set_variable = { zsgs_ip_auto_last_queued_states = 0 }
+	set_variable = { zsgs_ip_auto_last_queued_factories = 0 }
+	set_variable = { zsgs_ip_auto_last_queued_infra = 0 }
+	set_variable = { zsgs_ip_auto_daily_refill_iterations = 0 }
+	clr_country_flag = zsgs_ip_auto_no_candidate
+	while_loop_effect = {
+		limit = {
+			check_variable = { var = zsgs_ip_auto_queue_capacity_remaining value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_auto_daily_refill_iterations value = 72 compare = less_than }
+			NOT = { has_country_flag = zsgs_ip_auto_no_candidate }
+		}
+		zsgs_ip_queue_one_best_auto_candidate = yes
+		if = {
+			limit = { NOT = { has_country_flag = zsgs_ip_auto_candidate_queued } }
+			set_country_flag = zsgs_ip_auto_no_candidate
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_auto_spare_lines value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_auto_spare_lines = 0 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_auto_queue_capacity_remaining value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_auto_queue_capacity_remaining = 0 }
+		}
+		add_to_variable = { zsgs_ip_auto_daily_refill_iterations = 1 }
+	}
+	clr_country_flag = zsgs_ip_auto_candidate_queued
+	clr_country_flag = zsgs_ip_auto_no_candidate
+}
+
+zsgs_ip_run_rolling_auto_queue = {
+	zsgs_ip_run_daily_spare_line_refill = yes
+}

@@ -1,0 +1,7 @@
+﻿l_korean:
+ CG_player_commander_growth: "지휘관 성장 강화"
+ CG_player_commander_growth_desc: "플레이어 국가의 지휘관은 더 빨리 성장합니다.\n§Y지휘관 경험치 획득§! §G+100%§!\n§Y지형 특성 경험치 획득§! §G+150%§!\n§Y신규 육군 지휘관§! 시작 레벨 §G+2§!, 공격/방어/계획/병참 §G+1§!\n§Y신규 해군 지휘관§! 시작 레벨 §G+1§!, 공격/방어/기동/협동 §G+1§!\n시작 레벨 보너스는 §R새로 생성되는 지휘관§!에게만 적용됩니다."
+ CG_fighting_with_enough_units: "최소 §H10§!개 사단을 통제 중"
+ CG_fighting_with_enough_units_field_marshal: "최소 §H40§!개 사단을 통제 중"
+ CG_leading_army_group_units: "최소 §H20§!개 사단으로 구성된 군집단을 지휘 중"
+ CG_leading_army_group_units_field_marshal: "최소 §H20§!개 사단으로 구성된 군집단을 지휘 중"

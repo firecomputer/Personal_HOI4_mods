@@ -1,0 +1,26 @@
+###########################################
+# 스탈린 체제의 완성 (friendly_stalin 에서 이식, 수치 동일 / 이 모드에서는 미검증)
+# 대숙청 이후 스탈린 노선 중점이 SOV_FYW_sl_* 변수를 더한 뒤 SOV_FYW_stalin_late_refresh_effect 호출
+###########################################
+
+SOV_FYW_stalin_late_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_fourth_five_year_plan
+
+	army_attack_factor = SOV_FYW_sl_attack
+	army_defence_factor = SOV_FYW_sl_defence
+	max_planning_factor = SOV_FYW_sl_planning
+	command_power_gain_mult = SOV_FYW_sl_command
+	army_org_factor = SOV_FYW_sl_org
+	conscription = SOV_FYW_sl_conscription
+	industrial_capacity_factory = SOV_FYW_sl_ind
+	production_speed_buildings_factor = SOV_FYW_sl_bld
+	production_factory_max_efficiency_factor = SOV_FYW_sl_maxeff
+	production_factory_efficiency_gain_factor = SOV_FYW_sl_effgain
+	consumer_goods_factor = SOV_FYW_sl_consumer
+	research_speed_factor = SOV_FYW_sl_research
+	special_project_speed_factor = SOV_FYW_sl_special
+	stability_factor = SOV_FYW_sl_stability
+	war_support_factor = SOV_FYW_sl_war_support
+}

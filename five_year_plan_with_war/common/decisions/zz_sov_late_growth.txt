@@ -1,0 +1,66 @@
+###########################################
+# 후반 성장 디시전 (사용자 지정값, 2026-12-09)
+# 1단계는 중점 완료 시 즉시. 디시전 실행 후 180일이 지나면 1단계 상승, 곧바로 다음 단계 실행 가능. 6단계 완성.
+# 4차 5개년 계획: 정치력 90 / 전쟁의 교훈: 지휘력 15
+###########################################
+
+SOV_FYW_late_growth = {
+
+	SOV_FYW_fourth_plan_step = {
+		icon = GFX_decision_generic_industry
+		cost = 90
+		fire_only_once = no
+		days_remove = 180
+
+		visible = {
+			has_completed_focus = SOV_fourth_five_year_plan
+			check_variable = { SOV_FYW_fourth_plan_step < 6 }
+		}
+
+		available = {
+			has_completed_focus = SOV_fourth_five_year_plan
+			check_variable = { SOV_FYW_fourth_plan_step < 6 }
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_FYW_late_growth_delay_tt
+		}
+
+		remove_effect = {
+			SOV_FYW_fourth_plan_step_effect = yes
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	SOV_FYW_war_lessons_step = {
+		icon = GFX_decision_generic_military
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = decision_cost_CP_15
+		fire_only_once = no
+		days_remove = 180
+
+		visible = {
+			has_completed_focus = SOV_lessons_of_war
+			check_variable = { SOV_FYW_war_lessons_step < 6 }
+		}
+
+		available = {
+			has_completed_focus = SOV_lessons_of_war
+			check_variable = { SOV_FYW_war_lessons_step < 6 }
+		}
+
+		complete_effect = {
+			add_command_power = -15
+			custom_effect_tooltip = SOV_FYW_late_growth_delay_tt
+		}
+
+		remove_effect = {
+			SOV_FYW_war_lessons_step_effect = yes
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+}

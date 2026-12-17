@@ -1,0 +1,8 @@
+# 한국 선전포고 이벤트 대상 조건 (scope: 선전포고국)
+KOR_ww_can_declare = {
+	country_exists = KOR
+	NOT = { tag = KOR }
+	NOT = { is_subject_of = KOR }
+	NOT = { is_in_faction_with = KOR }
+	NOT = { has_war_with = KOR }
+}

@@ -1,0 +1,19 @@
+###########################################################
+# Immersive Diplomacy - regional resistance (0.7.7, DECISION-038)
+###########################################################
+
+# Propaganda and negotiation: compliance grows faster for a while, but the
+# promises raise expectations (higher resistance target) for the same time.
+id_resist_negotiated = {
+	icon = GFX_modifiers_FIN_weapon_caches
+	compliance_growth = 0.5
+	resistance_target = 0.15
+}
+
+# Forced suppression (0.8.0): target slightly lower for a while, garrison pays for it.
+id_resist_crackdown_mod = {
+	icon = GFX_modifiers_FIN_weapon_caches
+	resistance_target = -0.05
+	required_garrison_factor = 0.15
+	resistance_damage_to_garrison = 0.5
+}

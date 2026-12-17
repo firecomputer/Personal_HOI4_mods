@@ -1,0 +1,17 @@
+player_effects_lock_category = {
+	icon = generic_propaganda
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		OR = {
+			is_ai = no
+			has_country_flag = player_effects_locked
+		}
+	}
+
+	priority = 200
+}
+

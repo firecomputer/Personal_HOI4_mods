@@ -1,0 +1,6 @@
+on_actions = {
+ on_startup = { effect = {
+  log = "BPCTEST INFO startup"
+  PRC = { country_event = { id = bpc_test.1 days = 3 } }
+ } }
+}

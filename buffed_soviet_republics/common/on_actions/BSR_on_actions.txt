@@ -1,0 +1,41 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# 1936.1.2: the USSR releases the union republics as puppets
+			if = {
+				limit = { date < 1936.1.2 country_exists = SOV }
+				SOV = { country_event = { id = BSR_lib.1 days = 1 } }
+			}
+			every_country = {
+				limit = { BSR_is_soviet_republic = yes }
+				BSR_apply_republic = yes
+			}
+		}
+	}
+	# ROOT = released country
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = { BSR_is_soviet_republic = yes }
+				BSR_apply_republic = yes
+			}
+		}
+	}
+	on_release_as_free = {
+		effect = {
+			if = {
+				limit = { BSR_is_soviet_republic = yes }
+				BSR_apply_republic = yes
+			}
+		}
+	}
+	# ROOT = country; population focus bonus decline (see BSR_update_pop_decline)
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { BSR_is_soviet_republic = yes }
+				BSR_update_pop_decline = yes
+			}
+		}
+	}
+}

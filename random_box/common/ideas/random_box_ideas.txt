@@ -1,0 +1,722 @@
+ideas = {
+	country = {
+		rb_infrastructure = {
+			picture = generic_build_infrastructure
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.25
+				production_speed_rail_way_factor = 0.25
+				production_speed_supply_node_factor = 0.25
+			}
+		}
+		rb_officer_training = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_gain_army = 0.15
+				experience_gain_air = 0.15
+				experience_gain_navy = 0.15
+			}
+		}
+		rb_command_reform = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				command_power_gain_mult = 0.2
+				max_command_power = 20
+			}
+		}
+		rb_personnel_reform = {
+			picture = generic_commission
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.25
+				army_chief_cost_factor = -0.25
+				navy_chief_cost_factor = -0.25
+				air_chief_cost_factor = -0.25
+				high_command_cost_factor = -0.25
+				theorist_cost_factor = -0.25
+			}
+		}
+		rb_diplomatic_offensive = {
+			picture = generic_flexible_foreign_policy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = -0.25
+				generate_wargoal_tension = -0.25
+				improve_relations_maintain_cost_factor = -0.25
+			}
+		}
+		rb_ideological_defense = {
+			picture = generic_neutrality_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.25
+				party_popularity_stability_factor = 0.1
+				stability_weekly = 0.001
+			}
+		}
+		rb_equipment_refit = {
+			picture = generic_license_production
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				equipment_conversion_speed = 0.25
+				equipment_capture_factor = 0.05
+				refit_speed = 0.25
+				refit_ic_cost = -0.15
+			}
+		}
+		rb_admin_streamline = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+			}
+		}
+		rb_production_learning = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.2
+				production_factory_start_efficiency_factor = 0.1
+			}
+		}
+		rb_line_retooling = {
+			picture = generic_central_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				line_change_production_efficiency_factor = 0.25
+				production_lack_of_resource_penalty_factor = -0.25
+			}
+		}
+		rb_trade_network = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.25
+				opinion_gain_monthly_factor = 0.25
+			}
+		}
+		rb_military_works = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_air_base_factor = 0.25
+				production_speed_naval_base_factor = 0.25
+				production_speed_radar_station_factor = 0.25
+				production_speed_anti_air_building_factor = 0.25
+				production_speed_bunker_factor = 0.25
+				production_speed_coastal_bunker_factor = 0.25
+			}
+		}
+		rb_fuel_infrastructure = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_fuel_silo_factor = 0.25
+				production_speed_synthetic_refinery_factor = 0.25
+			}
+		}
+		rb_field_manuals = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_gain_army_factor = 0.15
+				experience_gain_air_factor = 0.15
+				experience_gain_navy_factor = 0.15
+				air_training_xp_gain_factor = 0.15
+				air_accidents_factor = -0.25
+			}
+		}
+		rb_command_staff = {
+			picture = generic_army_problems
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_leader_cost_factor = -0.25
+				unit_leader_as_advisor_cp_cost_factor = -0.25
+				army_leader_start_level = 1
+				navy_leader_start_level = 1
+			}
+		}
+		rb_volunteer_corps = {
+			picture = generic_volunteer_expedition_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				send_volunteer_size = 1
+				send_volunteers_tension = -0.25
+				lend_lease_tension = -0.25
+				guarantee_tension = -0.25
+			}
+		}
+		rb_intelligence = {
+			picture = generic_spy_intel
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				encryption_factor = 0.15
+				decryption_factor = 0.15
+				foreign_subversive_activites = -0.25
+			}
+		}
+		rb_occupation_policy = {
+			picture = generic_secret_police
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				resistance_growth = -0.2
+				compliance_growth = 0.15
+				required_garrison_factor = -0.15
+			}
+		}
+		rb_special_projects = {
+			picture = generic_rocket_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_project_speed_factor = 0.15
+			}
+		}
+
+		# ---- generated permanent ideas ----
+		rb_p23 = {
+			picture = generic_flexible_foreign_policy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { enemy_justify_war_goal_time = 0.5 }
+		}
+		rb_p205 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { conscription_factor = 0.5 }
+		}
+		rb_p206 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { max_planning = 0.2 }
+		}
+		rb_p207 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { non_core_manpower = 0.5 }
+		}
+		rb_p209 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { weekly_manpower = 1000 }
+		}
+		rb_p210 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { production_lack_of_resource_penalty_factor = -0.5 }
+		}
+		rb_p211 = {
+			picture = generic_flexible_foreign_policy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { starting_compliance = 0.25 compliance_growth = 0.25 }
+		}
+		rb_p212 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { out_of_supply_factor = -0.5 }
+		}
+		rb_p213 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { winter_attrition_factor = -0.75 heat_attrition_factor = -0.75 }
+		}
+		rb_p214 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { max_command_power = 50 command_power_gain = 0.25 }
+		}
+		rb_p216 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { experience_loss_factor = -0.5 }
+		}
+		rb_p217 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_attack_factor = 0.3 }
+		}
+		rb_p218 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_defence_factor = 0.3 }
+		}
+		rb_p219 = {
+			picture = generic_air_fighter
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_attack_factor = 0.3 }
+		}
+		rb_p220 = {
+			picture = generic_air_interception
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_defence_factor = 0.3 }
+		}
+		rb_p221 = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_range_factor = 0.5 }
+		}
+		rb_p222 = {
+			picture = generic_aircraft_support
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { ground_attack_factor = 0.15 }
+		}
+		rb_p223 = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_strategic_bomber_bombing_factor = 0.5 }
+		}
+		rb_p224 = {
+			picture = generic_aircraft_support
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_bonus_air_superiority_factor = 0.15 }
+		}
+		rb_p225 = {
+			picture = generic_aircraft_support
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_cas_present_factor = 0.15 }
+		}
+		rb_p226 = {
+			picture = generic_air_research
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_accidents_factor = -0.5 }
+		}
+		rb_p227 = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_weather_penalty = -0.45 }
+		}
+		rb_p228 = {
+			picture = generic_air_fighter
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { air_ace_generation_chance_factor = 0.3 }
+		}
+		rb_p229 = {
+			picture = generic_anti_air
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { navy_anti_air_attack_factor = 0.5 }
+		}
+		rb_p230 = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { naval_critical_score_chance_factor = 0.3 }
+		}
+		rb_p231 = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { naval_damage_factor = 0.3 }
+		}
+		rb_p232 = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { naval_defense_factor = 0.3 }
+		}
+		rb_p233 = {
+			picture = generic_radar
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { naval_detection = 0.3 }
+		}
+		rb_p234 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_org_factor = 0.5 }
+		}
+		rb_p235 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_org_regain = 0.3 }
+		}
+		rb_p236 = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_strength_factor = 0.5 }
+		}
+		rb_p237 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = 0.3 }
+		}
+		rb_p238 = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { production_factory_max_efficiency_factor = 0.3 }
+		}
+		rb_p239 = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { production_factory_efficiency_gain_factor = 0.5 }
+		}
+		rb_p105 = {
+			picture = generic_build_infrastructure
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { global_building_slots = 1 }
+		}
+		rb_p110 = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { production_oil_factor = 1.0 }
+		}
+		rb_p111 = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { base_fuel_gain_factor = 1.0 }
+		}
+		rb_p116 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { monthly_population = 1.5 }
+		}
+		rb_p117 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { casualty_trickleback = 0.5 }
+		}
+		rb_p118 = {
+			picture = generic_license_production
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { equipment_capture = 0.25 }
+		}
+		rb_p123 = {
+			picture = generic_spy_intel
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { operative_slot = 1 }
+		}
+		rb_p125 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { no_supply_grace = 168 }
+		}
+		rb_p126 = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { naval_ship_recovery_chance = 0.3 }
+		}
+		rb_p127 = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { naval_invasion_prep_speed = 1.0 }
+		}
+		rb_p128 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { enemy_local_supplies = -0.2 }
+		}
+		rb_p129 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { enemy_attrition = 0.25 }
+		}
+		rb_p138 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { special_forces_cap = 0.1 special_forces_cap_flat = 6 }
+		}
+		rb_p140 = {
+			picture = generic_flexible_foreign_policy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { resource_trade_cost_bonus_per_factory = 3 }
+		}
+		rb_p141 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { max_dig_in = 10 }
+		}
+		rb_p142 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { offensive_war_stability_factor = 0.5 }
+		}
+		rb_p143 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { weekly_casualties_war_support = 0.005 }
+		}
+		rb_p144 = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { country_resource_oil = 20 }
+		}
+		rb_p145 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { country_resource_coal = 50 }
+		}
+		rb_p146 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { country_resource_rubber = 20 }
+		}
+		rb_p147 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { max_command_power = 50 }
+		}
+		rb_p148 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { command_power_gain = 0.25 }
+		}
+		rb_p149 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { supply_consumption_factor = -0.25 }
+		}
+		rb_p150 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { truck_attrition_factor = -0.5 }
+		}
+		rb_p151 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { enemy_truck_attrition_factor = 0.5 }
+		}
+		rb_p152 = {
+			picture = generic_build_infrastructure
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { supply_node_range = 0.25 }
+		}
+		rb_p153 = {
+			picture = generic_fuel_reserves
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_fuel_consumption_factor = -0.5 }
+		}
+		rb_p154 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { industry_air_damage_factor = -0.5 }
+		}
+		rb_p155 = {
+			picture = generic_build_infrastructure
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { production_speed_infrastructure_factor = 0.5 production_speed_rail_way_factor = 0.5 production_speed_supply_node_factor = 0.5 }
+		}
+		rb_p156 = {
+			picture = generic_build_infrastructure
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { global_building_slots_factor = 0.2 }
+		}
+		rb_p157 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { river_crossing_factor = -0.4 }
+		}
+		rb_p158 = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { amphibious_invasion_defence = 0.5 }
+		}
+		rb_p159 = {
+			picture = generic_flexible_foreign_policy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { send_volunteer_size = 4 send_volunteer_divisions_required = -0.75 }
+		}
+		rb_p160 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { research_sharing_per_country_bonus = 0.15 }
+		}
+		rb_p161 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { promote_cost_factor = -0.5 army_leader_cost_factor = -0.5 }
+		}
+		rb_p162 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { acclimatization_cold_climate_gain_factor = 0.25 acclimatization_hot_climate_gain_factor = 0.25 }
+		}
+		rb_p163 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { attrition = -0.1 }
+		}
+		rb_p164 = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { experience_gain_army = 0.5 }
+		}
+		# ---- end generated ----
+	}
+}

@@ -1,0 +1,44 @@
+division_template = {
+	name = "조선인민군 보병사단"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		infantry = { x = 3 y = 0 }
+		infantry = { x = 3 y = 1 }
+		infantry = { x = 3 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "제1보병사단"
+		division_template = "조선인민군 보병사단"
+		location = 4052
+		start_experience_factor = 0.05 start_equipment_factor = 1.0
+	}
+	division = {
+		name = "제2보병사단"
+		division_template = "조선인민군 보병사단"
+		location = 4052
+		start_experience_factor = 0.05 start_equipment_factor = 1.0
+	}
+	division = {
+		name = "제3보병사단"
+		division_template = "조선인민군 보병사단"
+		location = 11835
+		start_experience_factor = 0.05 start_equipment_factor = 1.0
+	}
+	division = { name = "제4보병사단" division_template = "조선인민군 보병사단" location = 978 start_experience_factor = 0.05 start_equipment_factor = 1.0 }
+	division = { name = "제5보병사단" division_template = "조선인민군 보병사단" location = 1003 start_experience_factor = 0.05 start_equipment_factor = 1.0 }
+	division = { name = "제6보병사단" division_template = "조선인민군 보병사단" location = 4107 start_experience_factor = 0.05 start_equipment_factor = 1.0 }
+	division = { name = "제7보병사단" division_template = "조선인민군 보병사단" location = 848 start_experience_factor = 0.05 start_equipment_factor = 1.0 }
+	division = { name = "제8보병사단" division_template = "조선인민군 보병사단" location = 6928 start_experience_factor = 0.05 start_equipment_factor = 1.0 }
+	division = { name = "제9보병사단" division_template = "조선인민군 보병사단" location = 4052 start_experience_factor = 0.05 start_equipment_factor = 1.0 }
+}

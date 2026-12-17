@@ -1,0 +1,12 @@
+﻿l_korean:
+ BAI_war_of_exhaustion:0 "강력하지만 소모적인 군대"
+ BAI_war_of_exhaustion_desc:0 "강력한 공격과 방어, 높은 HP를 갖지만 보급을 더 소비하고 숙련병과 장비를 빠르게 잃는다. 높은 HP는 전투 손실을 억제하지만, 손실 및 자원 부족 불이익은 장기전의 보충을 어렵게 만든다. 플레이어와 동맹·종속 관계가 아닌 AI 국가에만 적용된다."
+ BAI_allied_ai_attrition:0 "아군 AI 소모"
+ BAI_allied_ai_attrition_desc:0 "플레이어와 동맹·종속 관계인 AI 국가의 사단 손실이 증가한다."
+ BAI_player_army_buff:0 "플레이어 군대 강화"
+ BAI_player_army_buff_desc:0 "조직력, 사단 내구도, 충원율과 우선권이 증가하고 손실과 전장 너비가 감소한다. 플레이어 국가에만 적용된다."
+ BAI_exploitation_occupation:0 "점령지 착취"
+ BAI_surrender_limit:0 "총력 항전"
+ BAI_surrender_limit_desc:0 "핵심 승점을 전부 빼앗기기 전까지 항복하지 않는다. 모든 국가에 적용된다."
+ BAI_ethiopia_surrender_limit:0 "취약한 제국"
+ BAI_ethiopia_surrender_limit_desc:0 "총력 항전을 상쇄하고도 남아 항복 한계치가 바닐라보다 낮아진다. 에티오피아의 중점·이벤트가 항복 진행도를 읽으므로 에티오피아에만 적용된다."

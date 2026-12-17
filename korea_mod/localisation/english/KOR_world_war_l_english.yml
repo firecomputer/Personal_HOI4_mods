@@ -1,0 +1,11 @@
+﻿l_english:
+ CHI_popular_support:0 "Popular Support"
+ CHI_popular_support_desc:0 "The National Revolutionary Army lacks the strength to attack, but endless manpower and the people's support let it endure any assault."
+ PRC_all_china_support:0 "Support of All China"
+ PRC_all_china_support_desc:0 "Backed by the whole Chinese people, the People's Army fights on stubbornly with little supply."
+ kor_ww.1.t:0 "War Against [From.GetName]"
+ kor_ww.1.d:0 "The young Korean state of [From.GetNameDef] is upsetting the order of East Asia. We can tolerate it no longer and declare war on [From.GetNameDef]."
+ kor_ww.1.a:0 "To war!"
+ kor_ww.2.t:0 "[From.GetName] Declares War"
+ kor_ww.2.d:0 "[From.GetNameDef] has declared war on us. A new front has opened."
+ kor_ww.2.a:0 "We will fight!"

@@ -1,0 +1,143 @@
+add_namespace = investment_decisions
+
+# Industry milestone 4: debt cleared
+country_event = {
+	id = investment_decisions.1
+	title = investment_decisions.1.t
+	desc = investment_decisions.1.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.1.a
+		add_offsite_building = { type = industrial_complex level = 2 }
+		modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 }
+	}
+}
+
+# Industry milestone 6
+country_event = {
+	id = investment_decisions.2
+	title = investment_decisions.2.t
+	desc = investment_decisions.2.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.2.a
+		custom_effect_tooltip = investment_decisions_offmap_rubber_10_tt
+		hidden_effect = {
+			add_to_variable = { investment_decisions_offmap_rubber = 10 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# Industry milestone 8
+country_event = {
+	id = investment_decisions.3
+	title = investment_decisions.3.t
+	desc = investment_decisions.3.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.3.a
+		add_offsite_building = { type = industrial_complex level = 3 }
+		custom_effect_tooltip = investment_decisions_offmap_oil_10_tt
+		hidden_effect = {
+			add_to_variable = { investment_decisions_offmap_oil = 10 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# Industry milestone 10: completed
+country_event = {
+	id = investment_decisions.4
+	title = investment_decisions.4.t
+	desc = investment_decisions.4.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.4.a
+		add_offsite_building = { type = industrial_complex level = 5 }
+		modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 }
+		custom_effect_tooltip = investment_decisions_offmap_rubber_10_tt
+		hidden_effect = {
+			add_to_variable = { investment_decisions_offmap_rubber = 10 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# Navy milestone 4: debt cleared
+country_event = {
+	id = investment_decisions.11
+	title = investment_decisions.11.t
+	desc = investment_decisions.11.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.11.a
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+}
+
+# Navy milestone 6
+country_event = {
+	id = investment_decisions.12
+	title = investment_decisions.12.t
+	desc = investment_decisions.12.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.12.a
+		custom_effect_tooltip = investment_decisions_naval_offmap_oil_12_tt
+		hidden_effect = {
+			add_to_variable = { investment_decisions_naval_offmap_oil = 12 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# Navy milestone 8
+country_event = {
+	id = investment_decisions.13
+	title = investment_decisions.13.t
+	desc = investment_decisions.13.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.13.a
+		add_offsite_building = { type = dockyard level = 3 }
+		custom_effect_tooltip = investment_decisions_naval_offmap_steel_12_tt
+		hidden_effect = {
+			add_to_variable = { investment_decisions_naval_offmap_steel = 12 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+# Navy milestone 10: completed
+country_event = {
+	id = investment_decisions.14
+	title = investment_decisions.14.t
+	desc = investment_decisions.14.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = investment_decisions.14.a
+		add_offsite_building = { type = dockyard level = 5 }
+		custom_effect_tooltip = investment_decisions_naval_offmap_oil_12_tt
+		hidden_effect = {
+			add_to_variable = { investment_decisions_naval_offmap_oil = 12 }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}

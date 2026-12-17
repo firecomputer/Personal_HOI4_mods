@@ -1,0 +1,7 @@
+buffed_bombing_industrial_expansion_category = {
+	icon = GFX_decision_category_generic_industry
+
+	visible = {
+		player_effects_is_human_or_locked = yes
+	}
+}

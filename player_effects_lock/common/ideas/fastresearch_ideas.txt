@@ -1,0 +1,55 @@
+ideas = {		
+
+	country = {
+
+		fast_research_idea_50 = {
+			allowed = {
+				OR = {
+					is_ai = no
+					has_country_flag = player_effects_locked
+				}
+			}
+			picture = FRA_scw_intervention_nationalists_focus
+			modifier = { research_speed_factor = 0.5 }
+		}
+
+		fast_research_idea_100 = {
+			allowed = {
+				OR = {
+					is_ai = no
+					has_country_flag = player_effects_locked
+				}
+			}
+			picture = FRA_scw_intervention_nationalists_focus
+			modifier = { research_speed_factor = 1.0 }
+		}
+
+		fast_research = {
+			allowed = {always = no}
+			allowed_civil_war = {always = yes}
+			picture = FRA_scw_intervention_nationalists_focus			
+			modifier = {research_speed_factor = 2.0}
+		}
+
+		fast_research2 = {
+			allowed = {always = no}
+			allowed_civil_war = {always = yes}
+			picture = FRA_scw_intervention_nationalists_focus			
+			modifier = {research_speed_factor = 10.0}
+		}
+
+		fast_research3 = {
+			allowed = {always = no}
+			allowed_civil_war = {always = yes}
+			picture = FRA_scw_intervention_nationalists_focus			
+			modifier = {research_speed_factor = 30.0}
+		}
+
+		fast_research4 = {
+			allowed = {always = no}
+			allowed_civil_war = {always = yes}
+			picture = FRA_scw_intervention_nationalists_focus			
+			modifier = {research_speed_factor = 50.0}
+		}
+	}
+}

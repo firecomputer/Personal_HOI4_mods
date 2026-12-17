@@ -1,0 +1,287 @@
+bpc_restore_subordination = {
+ if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } } leave_faction = yes }
+ SOV = {
+  set_autonomy = { target = PRC autonomy_state = autonomy_puppet freedom_level = 0 end_wars = no end_civil_wars = no }
+  if = { limit = { is_in_faction = yes } faction_leader = { add_to_faction = PRC } }
+ }
+}
+bpc_monthly = {
+ bpc_korea_renounce_cores = yes
+ # Vanilla JAP_sue_for_peace_CHI only offers peace to the national leader; hand that role to PRC once CHI is gone.
+ if = {
+  limit = { NOT = { country_exists = CHI } NOT = { country_exists = event_target:WTT_current_china_leader } }
+  clear_global_event_target = WTT_current_china_leader
+  save_global_event_target_as = WTT_current_china_leader
+ }
+ if = {
+  limit = { has_country_flag = bpc_fought_japan NOT = { has_war_with = JAP } bpc_japan_expelled = yes }
+  set_country_flag = bpc_victory
+ }
+ if = {
+  limit = { is_ai = yes has_country_flag = bpc_victory bpc_unified = yes bpc_soviet_valid = yes NOT = { has_country_flag = bpc_subordination } }
+  country_event = { id = bpc.2 }
+ }
+ if = {
+  limit = { is_ai = yes has_country_flag = bpc_subordination bpc_soviet_valid = yes }
+  if = {
+   limit = { OR = { NOT = { is_subject_of = SOV } compare_autonomy_state > autonomy_puppet } }
+   bpc_restore_subordination = yes
+  }
+ }
+ # Clear a resolved or vanished pending demand (refusers keep their target flag) before selecting another country.
+ if = {
+  limit = { has_country_flag = bpc_active_demand NOT = { any_country = { has_country_flag = bpc_current_target NOT = { has_country_flag = bpc_refused } } } }
+  clr_country_flag = bpc_active_demand
+ }
+ # From 1941, while not at war with Japan. One demand per month; a refusal does not hold the queue. CHI is asked last.
+ if = {
+  limit = { bpc_can_issue_demand = yes NOT = { has_country_flag = bpc_active_demand } }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } SHX = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   SHX = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } XSM = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   XSM = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } NXM = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   NXM = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } SIK = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   SIK = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } YUN = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   YUN = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } GXC = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   GXC = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } MAN = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   MAN = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } MEN = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   MEN = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } RNG = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   RNG = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } HBC = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   HBC = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } SND = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   SND = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } SIC = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   SIC = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } GDC = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   GDC = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } XIC = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   XIC = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } KHM = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   KHM = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } GSM = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   GSM = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } KUM = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   KUM = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+  if = {
+   limit = { NOT = { has_country_flag = bpc_active_demand } CHI = { bpc_can_receive_demand = yes } }
+   set_country_flag = bpc_active_demand
+   CHI = { set_country_flag = bpc_demand_sent set_country_flag = bpc_current_target country_event = { id = bpc.1 } }
+  }
+ }
+}
+# PRC renounces its cores on any state Korea owns. Runs before the unification check.
+bpc_korea_renounce_cores = {
+ if = {
+  limit = { country_exists = KOR }
+  every_state = { limit = { is_owned_by = KOR is_core_of = PRC } remove_core_of = PRC }
+ }
+}
+# JAP asks PRC for Taiwan once their war is over; PRC always cedes it (bpc.5).
+bpc_japan_taiwan_demand = {
+ if = {
+  limit = {
+   country_exists = PRC
+   NOT = { has_war_with = PRC }
+   PRC = { has_country_flag = bpc_fought_japan owns_state = 524 NOT = { has_country_flag = bpc_taiwan_demand_pending } }
+  }
+  PRC = { set_country_flag = bpc_taiwan_demand_pending country_event = { id = bpc.5 } }
+ }
+}
+# 1936 starting industry for the Shaanbei base area (halved). Fits town slot caps without extra slots.
+bpc_startup_buildings = {
+ 1046 = {
+  add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+ }
+ 622 = {
+  add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+ }
+}
+# 1936 Japanese home industry: 12 civilian + 13 military. Extra slots match the added factories.
+bpc_japan_startup_buildings = {
+ 282 = {
+  add_extra_state_shared_building_slots = 6
+  add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+ }
+ 531 = {
+  add_extra_state_shared_building_slots = 5
+  add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+ }
+ 532 = {
+  add_extra_state_shared_building_slots = 4
+  add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+ }
+ 529 = {
+  add_extra_state_shared_building_slots = 3
+  add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+ }
+ 534 = {
+  add_extra_state_shared_building_slots = 3
+  add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+ }
+ 535 = {
+  add_extra_state_shared_building_slots = 2
+  add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+ }
+ 528 = {
+  add_extra_state_shared_building_slots = 2
+  add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+  add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+ }
+}
+# From 1940.1.1, all of Tibet becomes CHI and PRC cores. Runs once from any monthly hook.
+bpc_tibet_cores = {
+ if = {
+  limit = { date > 1939.12.31 NOT = { has_global_flag = bpc_tibet_cores_done } }
+  set_global_flag = bpc_tibet_cores_done
+  every_state = { limit = { bpc_tibet_state = yes } add_core_of = CHI add_core_of = PRC }
+  if = { limit = { country_exists = PRC } PRC = { country_event = { id = bpc.4 } } }
+  if = { limit = { country_exists = CHI } CHI = { country_event = { id = bpc.4 } } }
+ }
+}
+# Core-state defence tier by surrender progress (12 tiers: >15%, then every 5% up to >70%); only one tier at a time, steps down as progress recovers.
+# From 1939, only while at war with Japan. Removed for good once that war ends.
+bpc_war_of_resistance_update = {
+ if = {
+  limit = { has_idea = bpc_war_of_resistance NOT = { has_war_with = JAP } }
+  remove_ideas = bpc_war_of_resistance
+  set_country_flag = bpc_war_of_resistance_spent
+ }
+ else_if = {
+  limit = { date > 1938.12.31 has_war_with = JAP NOT = { has_idea = bpc_war_of_resistance has_country_flag = bpc_war_of_resistance_spent } }
+  add_ideas = bpc_war_of_resistance
+ }
+}
+# Tier uses the higher of PRC's and CHI's surrender progress (CHI ignored while at war with PRC).
+# From the first war with Japan, while it lasts. Removed for good once that war ends.
+bpc_war_industry_update = {
+ if = {
+  limit = { has_idea = bpc_war_industry NOT = { has_war_with = JAP } }
+  remove_ideas = bpc_war_industry
+  set_country_flag = bpc_war_industry_spent
+ }
+ else_if = {
+  limit = { has_war_with = JAP NOT = { has_idea = bpc_war_industry has_country_flag = bpc_war_industry_spent } }
+  add_ideas = bpc_war_industry
+ }
+}
+bpc_core_last_stand_update = {
+ if = {
+  limit = { OR = { surrender_progress > 0.7 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.7 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_12 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 } add_ideas = bpc_core_last_stand_12 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.65 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.65 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_11 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_11 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.6 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.6 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_10 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_10 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.55 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.55 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_9 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_9 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.5 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.5 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_8 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_8 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.45 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.45 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_7 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_7 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.4 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.4 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_6 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_6 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.35 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.35 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_5 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_5 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.3 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.3 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_4 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_4 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.25 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.25 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_3 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_3 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.2 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.2 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_2 } } remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_2 }
+ }
+ else_if = {
+  limit = { OR = { surrender_progress > 0.15 CHI = { exists = yes NOT = { has_war_with = PRC } surrender_progress > 0.15 } } }
+  if = { limit = { NOT = { has_idea = bpc_core_last_stand_1 } } remove_ideas = { bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 } add_ideas = bpc_core_last_stand_1 }
+ }
+ else_if = {
+  limit = { OR = { has_idea = bpc_core_last_stand_1 has_idea = bpc_core_last_stand_2 has_idea = bpc_core_last_stand_3 has_idea = bpc_core_last_stand_4 has_idea = bpc_core_last_stand_5 has_idea = bpc_core_last_stand_6 has_idea = bpc_core_last_stand_7 has_idea = bpc_core_last_stand_8 has_idea = bpc_core_last_stand_9 has_idea = bpc_core_last_stand_10 has_idea = bpc_core_last_stand_11 has_idea = bpc_core_last_stand_12 } }
+  remove_ideas = { bpc_core_last_stand_1 bpc_core_last_stand_2 bpc_core_last_stand_3 bpc_core_last_stand_4 bpc_core_last_stand_5 bpc_core_last_stand_6 bpc_core_last_stand_7 bpc_core_last_stand_8 bpc_core_last_stand_9 bpc_core_last_stand_10 bpc_core_last_stand_11 bpc_core_last_stand_12 }
+ }
+}

@@ -1,0 +1,375 @@
+# Political-branch ideas (hand-maintained). Focuses: tools/focus_gen/parts/political.txt
+ideas = {
+	country = {
+		KOR_colonial_legacy_1 = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				stability_factor = -0.1
+				political_power_factor = -0.2
+				production_speed_buildings_factor = -0.1
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		KOR_colonial_legacy_2 = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				stability_factor = -0.05
+				political_power_factor = -0.1
+				production_speed_buildings_factor = -0.05
+			}
+		}
+
+		KOR_hangul_education_1 = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_research_bonus
+			modifier = {
+				research_speed_factor = 0.02
+			}
+		}
+
+		KOR_hangul_education_2 = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_research_bonus
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		KOR_clean_bureaucracy = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		# 반민족행위 처벌 / 부일 관료 숙청: the administration loses its experienced staff
+		KOR_administrative_paralysis = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.30
+				production_speed_buildings_factor = -0.20
+				production_factory_efficiency_gain_factor = -0.20
+				research_speed_factor = -0.05
+			}
+		}
+
+		# 친일 관료 유임: experienced officials and colonial police kept in post
+		KOR_collaborator_officials = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_secret_police
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				political_power_factor = 0.10
+				required_garrison_factor = -0.10
+				stability_factor = -0.03
+			}
+		}
+
+		KOR_vested_property = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		KOR_land_reform_paid = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		KOR_land_reform_free = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_manpower_bonus
+			modifier = {
+				conscription_factor = 0.1
+				monthly_population = 0.1
+			}
+		}
+
+		KOR_national_army = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_army_war_college
+			modifier = {
+				army_org_factor = 0.05
+				land_reinforce_rate = 0.02
+				training_time_army_factor = -0.1
+			}
+		}
+
+		KOR_fas_mobilization = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_fascism_drift_bonus
+			modifier = {
+				conscription = 0.02
+				command_power_gain_mult = 0.1
+			}
+		}
+
+		KOR_emergency_production = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				industrial_capacity_factory = 0.1
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		KOR_fas_investiture = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_fascism_drift_2
+			modifier = {
+				puppet_cost_factor = -0.3
+				annex_cost_factor = -0.15
+			}
+		}
+
+		KOR_fas_revenge_on_japan = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			targeted_modifier = {
+				tag = JAP
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.1
+			}
+		}
+
+		KOR_fas_imperial_subjects = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+				compliance_growth = 0.15
+				resistance_target = -0.15
+				required_garrison_factor = -0.15
+			}
+		}
+
+		KOR_fas_imperial_diplomacy = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_fascism_drift_2
+			modifier = {
+				justify_war_goal_time = -0.5
+				generate_wargoal_tension = -0.5
+			}
+		}
+
+		KOR_fas_military_government = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_secret_police
+			modifier = {
+				required_garrison_factor = -0.25
+				resistance_damage_to_garrison = -0.25
+			}
+		}
+
+		KOR_fas_spoils_economy = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				equipment_capture_factor = 0.2
+				equipment_conversion_speed = 0.5
+			}
+		}
+
+		KOR_fas_universal_conscription = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_manpower_bonus
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				training_time_army_factor = -0.15
+			}
+		}
+
+		KOR_fas_shock_troops = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			modifier = {
+				special_forces_cap = 0.25
+				army_org_factor = 0.03
+			}
+		}
+
+		KOR_fas_empire_imperial = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_fascism_drift_2
+			modifier = {
+				compliance_growth = 0.05
+				political_power_factor = 0.1
+				research_speed_factor = 0.03
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		KOR_fas_empire_military = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_fascism_drift_2
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		KOR_com_peoples_committees = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				political_power_gain = 0.05
+				communism_drift = 0.05
+			}
+		}
+
+		KOR_com_partisan_tradition = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_communist_army
+			modifier = {
+				attrition = -0.05
+				army_org_factor = 0.03
+			}
+		}
+
+		KOR_com_guerrilla_war = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_communist_army
+			modifier = {
+				resistance_growth_on_our_occupied_states = 0.25
+			}
+		}
+
+		KOR_com_self_reliance = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_exploit_mines
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.15
+				local_resources_factor = 0.05
+			}
+		}
+
+		KOR_com_workers_councils = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_goods_red_bonus
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		KOR_com_state_partisan = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_communist_army
+			modifier = {
+				army_defence_factor = 0.05
+				attrition = -0.05
+			}
+		}
+
+		KOR_com_state_workers = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				research_speed_factor = 0.03
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		KOR_com_export_revolution = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				communism_drift = 0.05
+				political_power_gain = 0.15
+				army_morale_factor = 0.05
+			}
+		}
+
+		# 굴종 (subject only): negative autonomy_gain keeps pushing autonomy down
+		KOR_sub_subservience_1 = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_neutrality_drift_bonus
+			modifier = {
+				autonomy_gain = -1
+				political_power_gain = 0.15
+				stability_factor = 0.05
+			}
+		}
+
+		KOR_sub_subservience_2 = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+				autonomy_gain = -2
+				political_power_gain = 0.25
+				stability_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+
+		KOR_sub_volunteer_army = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_manpower_bonus
+			modifier = {
+				conscription = 0.01
+				training_time_factor = -0.10
+			}
+		}
+
+		KOR_sub_economic_integration = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				consumer_goods_factor = -0.02
+			}
+		}
+
+	}
+}

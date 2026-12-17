@@ -1,0 +1,120 @@
+# Diplomacy tree (tools/focus_gen/parts/diplomacy.txt KOR_dip_*): territorial demands.
+
+# Scope: state. Make it a KOR core and strip every other country's core from it.
+KOR_dip_secure_state = {
+	add_core_of = KOR
+	every_country = {
+		limit = {
+			NOT = { tag = KOR }
+			PREV = { is_core_of = PREV }
+		}
+		PREV = { remove_core_of = PREV }
+	}
+}
+
+# Scope: KOR. States of the region KOR already owns are secured at once; every other
+# owner gets KOR_VK_dip.1 (FROM = KOR).
+KOR_dip_demand_south_manchuria = {
+	set_country_flag = { flag = KOR_dip_pending_south_manchuria days = 7 value = 1 }
+	if = {
+		limit = { any_owned_state = { KOR_dip_south_manchuria_state = yes } }
+		every_owned_state = {
+			limit = { KOR_dip_south_manchuria_state = yes }
+			KOR_dip_secure_state = yes
+		}
+		set_country_flag = KOR_dip_secured_south_manchuria
+	}
+	every_country = {
+		limit = {
+			NOT = { tag = ROOT }
+			any_owned_state = { KOR_dip_south_manchuria_state = yes }
+		}
+		country_event = { id = KOR_VK_dip.1 days = 1 }
+	}
+}
+
+# Scope: KOR. States of the region KOR already owns are secured at once; every other
+# owner gets KOR_VK_dip.2 (FROM = KOR).
+KOR_dip_demand_outer_manchuria = {
+	set_country_flag = { flag = KOR_dip_pending_outer_manchuria days = 7 value = 1 }
+	if = {
+		limit = { any_owned_state = { KOR_dip_outer_manchuria_state = yes } }
+		every_owned_state = {
+			limit = { KOR_dip_outer_manchuria_state = yes }
+			KOR_dip_secure_state = yes
+		}
+		set_country_flag = KOR_dip_secured_outer_manchuria
+	}
+	every_country = {
+		limit = {
+			NOT = { tag = ROOT }
+			any_owned_state = { KOR_dip_outer_manchuria_state = yes }
+		}
+		country_event = { id = KOR_VK_dip.2 days = 1 }
+	}
+}
+
+# Scope: KOR. States of the region KOR already owns are secured at once; every other
+# owner gets KOR_VK_dip.3 (FROM = KOR).
+KOR_dip_demand_kyushu = {
+	set_country_flag = { flag = KOR_dip_pending_kyushu days = 7 value = 1 }
+	if = {
+		limit = { any_owned_state = { KOR_dip_kyushu_state = yes } }
+		every_owned_state = {
+			limit = { KOR_dip_kyushu_state = yes }
+			KOR_dip_secure_state = yes
+		}
+		set_country_flag = KOR_dip_secured_kyushu
+	}
+	every_country = {
+		limit = {
+			NOT = { tag = ROOT }
+			any_owned_state = { KOR_dip_kyushu_state = yes }
+		}
+		country_event = { id = KOR_VK_dip.3 days = 1 }
+	}
+}
+
+# Overlord grants (KOR_dip_overlord_grants decisions). Scope: overlord (ROOT).
+# Every region state not yet Korean goes to KOR: KOR core added, PRC/CHI/JAP cores removed (other cores kept).
+
+# Scope: state.
+KOR_dip_grant_secure_state = {
+	add_core_of = KOR
+	remove_core_of = PRC
+	remove_core_of = CHI
+	remove_core_of = JAP
+}
+KOR_dip_grant_south_manchuria = {
+	every_state = {
+		limit = { KOR_dip_south_manchuria_state = yes NOT = { is_owned_by = KOR } }
+		KOR_dip_grant_secure_state = yes
+		KOR = { transfer_state = PREV }
+	}
+	KOR = {
+		set_country_flag = KOR_dip_secured_south_manchuria
+		country_event = { id = KOR_VK_dip.4 }
+	}
+}
+KOR_dip_grant_outer_manchuria = {
+	every_state = {
+		limit = { KOR_dip_outer_manchuria_state = yes NOT = { is_owned_by = KOR } }
+		KOR_dip_grant_secure_state = yes
+		KOR = { transfer_state = PREV }
+	}
+	KOR = {
+		set_country_flag = KOR_dip_secured_outer_manchuria
+		country_event = { id = KOR_VK_dip.4 }
+	}
+}
+KOR_dip_grant_kyushu = {
+	every_state = {
+		limit = { KOR_dip_kyushu_state = yes NOT = { is_owned_by = KOR } }
+		KOR_dip_grant_secure_state = yes
+		KOR = { transfer_state = PREV }
+	}
+	KOR = {
+		set_country_flag = KOR_dip_secured_kyushu
+		country_event = { id = KOR_VK_dip.4 }
+	}
+}

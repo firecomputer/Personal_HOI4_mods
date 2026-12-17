@@ -1,0 +1,93 @@
+add_namespace = bed
+
+country_event = {
+	id = bed.1
+	title = bed.1.t
+	desc = bed.1.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+
+	option = {
+		name = bed.1.a
+		available = { has_political_power > 59 }
+		add_political_power = -60
+		add_to_variable = { bed_pressure = -15 }
+		clamp_variable = { var = bed_pressure min = 0 }
+		bed_update_pressure_idea = yes
+		ai_chance = { factor = 80 }
+	}
+	option = {
+		name = bed.1.b
+		add_timed_idea = { idea = bed_work_stoppage days = 30 }
+		ai_chance = { factor = 20 }
+	}
+	option = {
+		name = bed.1.c
+		available = { has_political_power > 99 }
+		add_political_power = -100
+		add_to_variable = { bed_pressure = -35 }
+		clamp_variable = { var = bed_pressure min = 0 }
+		bed_update_pressure_idea = yes
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = bed.2
+	title = bed.2.t
+	desc = bed.2.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = bed.2.a
+		if = { limit = { has_idea = bed_deflation } remove_ideas = bed_deflation }
+		add_timed_idea = { idea = bed_deflation days = 90 }
+		add_to_variable = { bed_inflation = -5 }
+		clamp_variable = { var = bed_inflation min = 0 }
+		bed_update_pressure_target = yes
+	}
+}
+
+country_event = {
+	id = bed.3
+	title = bed.3.t
+	desc = bed.3.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = bed.3.a
+		add_to_variable = { bed_inflation = 3 }
+		clamp_variable = { var = bed_inflation max = 50 }
+		bed_update_pressure_target = yes
+	}
+}
+
+country_event = {
+	id = bed.4
+	title = bed.4.t
+	desc = bed.4.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	option = {
+		name = bed.4.a
+		add_to_variable = { bed_inflation = 10 }
+		clamp_variable = { var = bed_inflation max = 50 }
+		add_to_variable = { bed_pressure = 15 }
+		clamp_variable = { var = bed_pressure max = 100 }
+		bed_update_pressure_target = yes
+		bed_update_pressure_idea = yes
+	}
+}
+
+country_event = {
+	id = bed.5
+	title = bed.5.t
+	desc = bed.5.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = bed.5.a
+		if = { limit = { has_idea = bed_economic_boom } remove_ideas = bed_economic_boom }
+		add_timed_idea = { idea = bed_economic_boom days = 360 }
+	}
+}

@@ -1,0 +1,19 @@
+# 생성기 출력 - 직접 수정 금지 (tools/focus_gen/gen.py write_decisions)
+
+KOR_postwar_politics = {
+	icon = generic_democracy
+	allowed = { original_tag = KOR }
+	visible = { has_completed_focus = KOR_proclaim_unified_government }
+}
+
+KOR_research_centers = {
+	icon = generic_research
+	allowed = { original_tag = KOR }
+	visible = { has_completed_focus = KOR_proclaim_unified_government }
+}
+
+KOR_saemaul_movement = {
+	icon = generic_economy
+	allowed = { original_tag = KOR }
+	visible = { has_completed_focus = KOR_proclaim_unified_government }
+}

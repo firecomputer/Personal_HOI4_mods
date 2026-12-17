@@ -1,0 +1,118 @@
+add_namespace = bpc_test
+# 1936.1.3: unify China in one go, proclaim the People's Republic, mark the war with Japan as fought.
+country_event = {
+ id = bpc_test.1 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { is_ai = yes } log = "BPCTEST PASS setup_PRC_is_ai" }
+ else = { log = "BPCTEST FAIL setup_PRC_is_ai" }
+
+ if = { limit = { bpc_soviet_valid = yes } log = "BPCTEST PASS setup_soviet_valid" }
+ else = { log = "BPCTEST FAIL setup_soviet_valid" }
+
+  every_country = { limit = { bpc_chinese_country = yes NOT = { tag = PRC } } log = "BPCTEST INFO setup annex [This.GetTag]" PRC = { annex_country = { target = PREV transfer_troops = yes } } }
+  complete_national_focus = PRC_the_peoples_republic
+  set_country_flag = bpc_fought_japan
+  country_event = { id = bpc_test.2 days = 1 }
+ }
+}
+country_event = {
+ id = bpc_test.2 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { NOT = { any_country = { bpc_chinese_country = yes NOT = { tag = PRC } } } } log = "BPCTEST PASS setup_no_other_chinese_tags" }
+ else = { log = "BPCTEST FAIL setup_no_other_chinese_tags" }
+
+ if = { limit = { has_completed_focus = PRC_the_peoples_republic } log = "BPCTEST PASS setup_focus_completed" }
+ else = { log = "BPCTEST FAIL setup_focus_completed" }
+
+ if = { limit = { bpc_unified = yes } log = "BPCTEST PASS setup_unified" }
+ else = { log = "BPCTEST FAIL setup_unified" }
+
+ if = { limit = { bpc_japan_expelled = yes } log = "BPCTEST PASS setup_japan_expelled" }
+ else = { log = "BPCTEST FAIL setup_japan_expelled" }
+
+ if = { limit = { is_subject = no NOT = { has_country_flag = bpc_subordination } } log = "BPCTEST PASS setup_not_subordinated_yet" }
+ else = { log = "BPCTEST FAIL setup_not_subordinated_yet" }
+
+  log = "BPCTEST INFO setup PRC states=[?num_owned_states] divisions=[?num_divisions]"
+  country_event = { id = bpc_test.3 days = 34 }
+ }
+}
+# 1936.2.8: first monthly pulse (2.1) should grant victory and fire bpc.2.
+country_event = {
+ id = bpc_test.3 hidden = yes is_triggered_only = yes
+ immediate = {
+  log = "BPCTEST INFO feb PRC overlord=[This.Overlord.GetTag]"
+  if = { limit = { is_subject = no } log = "BPCTEST INFO feb PRC independent" }
+  if = { limit = { is_subject_of = SOV NOT = { compare_autonomy_state > autonomy_puppet } } log = "BPCTEST INFO feb PRC SOV puppet (autonomy <= puppet)" }
+  if = { limit = { is_subject_of = SOV compare_autonomy_state > autonomy_puppet } log = "BPCTEST INFO feb PRC SOV subject above puppet" }
+
+ if = { limit = { has_country_flag = bpc_victory } log = "BPCTEST PASS victory_flag_set" }
+ else = { log = "BPCTEST FAIL victory_flag_set" }
+
+ if = { limit = { has_country_flag = bpc_subordination } log = "BPCTEST PASS subordination_flag_set" }
+ else = { log = "BPCTEST FAIL subordination_flag_set" }
+
+ if = { limit = { has_idea = bpc_moscow_order } log = "BPCTEST PASS moscow_order_idea" }
+ else = { log = "BPCTEST FAIL moscow_order_idea" }
+
+ if = { limit = { is_subject_of = SOV NOT = { compare_autonomy_state > autonomy_puppet } } log = "BPCTEST PASS PRC_is_SOV_puppet" }
+ else = { log = "BPCTEST FAIL PRC_is_SOV_puppet" }
+
+  # Fixture: break free.
+  SOV = { end_puppet = PRC }
+  country_event = { id = bpc_test.4 days = 1 }
+ }
+}
+country_event = {
+ id = bpc_test.4 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { is_subject = no } log = "BPCTEST PASS fixture_PRC_released" }
+ else = { log = "BPCTEST FAIL fixture_PRC_released" }
+
+  country_event = { id = bpc_test.5 days = 28 }
+ }
+}
+# 1936.3.8: March pulse should restore the puppet.
+country_event = {
+ id = bpc_test.5 hidden = yes is_triggered_only = yes
+ immediate = {
+  log = "BPCTEST INFO mar PRC overlord=[This.Overlord.GetTag]"
+  if = { limit = { is_subject = no } log = "BPCTEST INFO mar PRC independent" }
+  if = { limit = { is_subject_of = SOV NOT = { compare_autonomy_state > autonomy_puppet } } log = "BPCTEST INFO mar PRC SOV puppet (autonomy <= puppet)" }
+  if = { limit = { is_subject_of = SOV compare_autonomy_state > autonomy_puppet } log = "BPCTEST INFO mar PRC SOV subject above puppet" }
+
+ if = { limit = { is_subject_of = SOV NOT = { compare_autonomy_state > autonomy_puppet } } log = "BPCTEST PASS restored_after_independence" }
+ else = { log = "BPCTEST FAIL restored_after_independence" }
+
+  # Fixture: raise autonomy above puppet.
+  SOV = { set_autonomy = { target = PRC autonomy_state = autonomy_dominion } }
+  country_event = { id = bpc_test.6 days = 1 }
+ }
+}
+country_event = {
+ id = bpc_test.6 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { is_subject_of = SOV compare_autonomy_state > autonomy_puppet } log = "BPCTEST PASS fixture_PRC_dominion" }
+ else = { log = "BPCTEST FAIL fixture_PRC_dominion" }
+
+  country_event = { id = bpc_test.7 days = 30 }
+ }
+}
+# 1936.4.8: April pulse should push autonomy back to puppet.
+country_event = {
+ id = bpc_test.7 hidden = yes is_triggered_only = yes
+ immediate = {
+  log = "BPCTEST INFO apr PRC overlord=[This.Overlord.GetTag]"
+  if = { limit = { is_subject = no } log = "BPCTEST INFO apr PRC independent" }
+  if = { limit = { is_subject_of = SOV NOT = { compare_autonomy_state > autonomy_puppet } } log = "BPCTEST INFO apr PRC SOV puppet (autonomy <= puppet)" }
+  if = { limit = { is_subject_of = SOV compare_autonomy_state > autonomy_puppet } log = "BPCTEST INFO apr PRC SOV subject above puppet" }
+
+ if = { limit = { is_subject_of = SOV NOT = { compare_autonomy_state > autonomy_puppet } } log = "BPCTEST PASS restored_after_autonomy_raise" }
+ else = { log = "BPCTEST FAIL restored_after_autonomy_raise" }
+
+ if = { limit = { has_country_flag = bpc_subordination has_idea = bpc_moscow_order } log = "BPCTEST PASS bpc2_fired_once" }
+ else = { log = "BPCTEST FAIL bpc2_fired_once" }
+
+  log = "BPCTEST DONE"
+ }
+}

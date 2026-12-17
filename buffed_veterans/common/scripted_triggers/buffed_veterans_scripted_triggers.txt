@@ -1,0 +1,8 @@
+# Human player, or a country kept as "player" by Player Effects Lock
+# (flag only, so this mod does not depend on that mod being loaded).
+buffed_veterans_is_player_country = {
+	OR = {
+		is_ai = no
+		has_country_flag = player_effects_locked
+	}
+}

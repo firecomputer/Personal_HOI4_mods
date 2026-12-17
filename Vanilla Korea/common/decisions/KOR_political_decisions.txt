@@ -1,0 +1,169 @@
+# Political-branch decisions: political power is spent here for tangible effects.
+
+KOR_nation_building = {
+
+	# 적산 기업 정리 - KOR_take_over_gg
+	KOR_vested_property = {
+		icon = generic_industry
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 180
+		available = {
+			NOT = { has_idea = KOR_vested_property }
+		}
+		complete_effect = {
+			add_timed_idea = { idea = KOR_vested_property days = 180 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# 부일 관료 숙청 - only after KOR_retain_officials
+	KOR_purge_collaborators = {
+		icon = generic_civil_support
+		cost = 150
+		fire_only_once = yes
+		visible = {
+			has_idea = KOR_collaborator_officials
+		}
+		available = {
+			has_stability > 0.5
+		}
+		complete_effect = {
+			add_stability = -0.05
+			swap_ideas = { remove_idea = KOR_collaborator_officials add_idea = KOR_clean_bureaucracy }
+			add_timed_idea = { idea = KOR_administrative_paralysis days = 180 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+KOR_emergency_powers = {
+
+	# 비상 징집령
+	KOR_emergency_conscription = {
+		icon = generic_army_support
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 180
+		available = { has_war = yes }
+		complete_effect = {
+			add_manpower = 30000
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# 전시 증산령
+	KOR_emergency_production_decision = {
+		icon = generic_industry
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 240
+		available = {
+			has_war = yes
+			NOT = { has_idea = KOR_emergency_production }
+		}
+		complete_effect = {
+			add_timed_idea = { idea = KOR_emergency_production days = 120 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# 물자 총동원
+	KOR_emergency_requisition = {
+		icon = generic_military
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 120
+		available = { has_war = yes }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 150 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+KOR_occupation_policy = {
+
+	# 황민 교화 - route A (KOR_fas_imperial_subjects)
+	KOR_imperial_education = {
+		icon = generic_civil_support
+		cost = 25
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		fire_only_once = no
+		visible = {
+			has_completed_focus = KOR_fas_imperial_subjects
+		}
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				NOT = { is_core_of = ROOT }
+				NOT = { is_owned_by = ROOT }
+			}
+		}
+		available = {
+			FROM = { NOT = { has_state_flag = KOR_occupation_measure } }
+		}
+		complete_effect = {
+			FROM = {
+				add_compliance = 10
+				set_state_flag = { flag = KOR_occupation_measure days = 180 value = 1 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# 점령지 징발 - route B (KOR_fas_military_government)
+	KOR_requisition_state = {
+		icon = generic_army_support
+		cost = 25
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		fire_only_once = no
+		visible = {
+			has_completed_focus = KOR_fas_military_government
+		}
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				NOT = { is_core_of = ROOT }
+				NOT = { is_owned_by = ROOT }
+			}
+		}
+		available = {
+			FROM = { NOT = { has_state_flag = KOR_occupation_measure } }
+		}
+		complete_effect = {
+			add_manpower = 8000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 300 }
+			FROM = {
+				add_resistance = 10
+				set_state_flag = { flag = KOR_occupation_measure days = 180 value = 1 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+KOR_revolution_export = {
+
+	# 혁명 지원 - KOR_com_export_revolution
+	KOR_support_revolution = {
+		icon = generic_political_discourse
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 60
+		targets = { JAP CHI MAN SIK TIB GER ITA ENG FRA USA }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { has_government = communism }
+			}
+		}
+		complete_effect = {
+			FROM = { add_popularity = { ideology = communism popularity = 0.03 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

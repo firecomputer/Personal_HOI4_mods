@@ -1,0 +1,103 @@
+###########################################################
+# 열강의 대한 선전포고 일정 (분단 한국 시나리오 전용)
+# 선전포고는 주간 처리이므로 해당 날짜 후 최대 7일 이내 발동
+###########################################################
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = KPR }
+				set_global_flag = KOR_divided_scenario
+				CHI = { add_ideas = CHI_popular_support }
+				PRC = { add_ideas = PRC_all_china_support }
+				if = {
+					limit = { date > 1939.12.31 }
+					KPR = { add_ideas = KPR_conscription_exhaustion }
+				}
+			}
+		}
+	}
+
+	on_daily_KPR = {
+		effect = {
+			if = {
+				limit = { date > 1939.12.31 NOT = { has_idea = KPR_conscription_exhaustion } }
+				add_ideas = KPR_conscription_exhaustion
+			}
+		}
+	}
+
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = { has_global_flag = KOR_divided_scenario }
+				if = {
+					limit = { date > 1939.12.31 country_exists = KPR KPR = { NOT = { has_idea = KPR_conscription_exhaustion } } }
+					KPR = { add_ideas = KPR_conscription_exhaustion }
+				}
+
+				# 1939.11 일본
+				if = {
+					limit = { date > 1939.10.31 NOT = { has_global_flag = KOR_ww_wave_1 } }
+					set_global_flag = KOR_ww_wave_1
+					every_country = {
+						limit = { tag = JAP KOR_ww_can_declare = yes }
+						country_event = kor_ww.1
+					}
+				}
+				# 1940.1.1 중화민국·중공·신장
+				if = {
+					limit = { date > 1939.12.31 NOT = { has_global_flag = KOR_ww_wave_2 } }
+					set_global_flag = KOR_ww_wave_2
+					every_country = {
+						limit = {
+							OR = { tag = CHI tag = PRC tag = SIK }
+							KOR_ww_can_declare = yes
+						}
+						country_event = kor_ww.1
+					}
+				}
+				# 1940.3 티베트 (선전포고 후 국공합작 가입)
+				if = {
+					limit = { date > 1940.2.28 NOT = { has_global_flag = KOR_ww_wave_3 } }
+					set_global_flag = KOR_ww_wave_3
+					every_country = {
+						limit = { tag = TIB KOR_ww_can_declare = yes }
+						country_event = kor_ww.1
+					}
+				}
+				# 1942.6 소련
+				if = {
+					limit = { date > 1942.5.31 NOT = { has_global_flag = KOR_ww_wave_4 } }
+					set_global_flag = KOR_ww_wave_4
+					every_country = {
+						limit = { tag = SOV KOR_ww_can_declare = yes }
+						country_event = kor_ww.1
+					}
+				}
+				# 1943.12 독일
+				if = {
+					limit = { date > 1943.11.30 NOT = { has_global_flag = KOR_ww_wave_5 } }
+					set_global_flag = KOR_ww_wave_5
+					every_country = {
+						limit = { tag = GER KOR_ww_can_declare = yes }
+						country_event = kor_ww.1
+					}
+				}
+				# 1944.12 영국·미국·프랑스·이탈리아
+				if = {
+					limit = { date > 1944.11.30 NOT = { has_global_flag = KOR_ww_wave_6 } }
+					set_global_flag = KOR_ww_wave_6
+					every_country = {
+						limit = {
+							OR = { tag = ENG tag = USA tag = FRA tag = ITA }
+							KOR_ww_can_declare = yes
+						}
+						country_event = kor_ww.1
+					}
+				}
+			}
+		}
+	}
+}

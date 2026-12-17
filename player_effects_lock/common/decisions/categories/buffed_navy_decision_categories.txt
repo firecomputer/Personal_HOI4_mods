@@ -1,0 +1,10 @@
+BN_naval_investment_category = {
+	icon = GFX_decision_category_generic_naval
+
+	visible = {
+		player_effects_is_human_or_locked = yes
+	}
+
+	visible_when_empty = no
+	priority = 20
+}

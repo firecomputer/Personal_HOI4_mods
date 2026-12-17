@@ -1,0 +1,49 @@
+investment_decisions_industrial_category = {
+	investment_decisions_expand_industry = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			is_ai = no
+			check_variable = { investment_decisions_industry_count < 10 }
+		}
+		available = {
+			is_ai = no
+			check_variable = { investment_decisions_industry_count < 10 }
+		}
+		cost = 50
+		days_remove = 240
+		fire_only_once = no
+
+		remove_effect = {
+			custom_effect_tooltip = investment_decisions_expand_industry_tt
+			hidden_effect = { investment_decisions_complete_industry = yes }
+		}
+
+		cancel_trigger = { is_ai = yes }
+		ai_will_do = { base = 0 }
+	}
+}
+
+investment_decisions_naval_category = {
+	investment_decisions_expand_navy = {
+		icon = GFX_decision_generic_naval
+		visible = {
+			is_ai = no
+			check_variable = { investment_decisions_navy_count < 10 }
+		}
+		available = {
+			is_ai = no
+			check_variable = { investment_decisions_navy_count < 10 }
+		}
+		cost = 50
+		days_remove = 240
+		fire_only_once = no
+
+		remove_effect = {
+			custom_effect_tooltip = investment_decisions_expand_navy_tt
+			hidden_effect = { investment_decisions_complete_navy = yes }
+		}
+
+		cancel_trigger = { is_ai = yes }
+		ai_will_do = { base = 0 }
+	}
+}

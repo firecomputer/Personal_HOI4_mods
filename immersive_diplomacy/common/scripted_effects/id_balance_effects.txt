@@ -1,0 +1,825 @@
+###########################################################
+# Immersive Diplomacy - balance of power, threat, faction choice (M5, PLAN §2.3, §3)
+#
+# Engine faction effects only through id_faction_effects.txt (adapter).
+#
+# Monthly world refresh (once per month, first country pulse):
+#   id_pow          country power = factories + divisions / 2 (min 1)
+#   id_cont         capital continent id (1 eu, 2 na, 3 sa, 4 au, 5 af, 6 as, 7 me)
+#   id_fpow         faction leaders: sum of members' id_pow
+#   id_bloc_pow     blocs (faction leaders, lone majors): bloc power
+#   global.id_fac_leaders   array of faction leaders
+#   global.id_world_pow, global.id_top_bloc, global.id_top_share, global.id_second_pow
+#   global.id_hegemon       top bloc when share >= 0.33 and >= 1.6 x the second bloc
+#
+# Threat (temp, never stored): THIS = A evaluator, PREV = B target -> temp id_threat 0..100
+#   0 unless id_threat_applicable (Minor->Major, Major->Major, bordering Minor->Minor)
+#   power share  40 * powB / (powA + powB)
+#   proximity    +25 bordering, else +10 same continent
+#   hostility    +40 at war, else +25 B holds/justifies a wargoal on A
+#   aggression   + B's id_aggr (10 per war declared, -10%/month, cap 30 here)
+#   tension      +5 / +10 / +15 at world tension > 25 / 50 / 75 %
+#   ideology     +10 different government
+#
+# Faction fit (temp): THIS = candidate C, PREV = leader L -> temp id_fit
+#   sum over members M != C:  (like C->M - threat C->M / 2) x (2 major, 1 minor)
+#   + opinion C->L / 5
+#   + protection: max threat C->X over majors X outside the faction / 2,
+#     only if the faction's power >= half of X's bloc power
+#   - 10 if L leads the hegemon bloc (bandwagon / bloat brake)
+#
+# Working values (PLAN §12, 0.7.5): minor joins at fit >= 10, leader accepts with
+# 90% same ideology / 60% otherwise (+ leader liking / 200, x0.5 if a major outside
+# the faction targets the candidate). Never accepts a candidate at war with someone
+# the faction is not already fighting (factionless minor vs minor wars stay local).
+# Failure cooldown 90 days, no interest 30 days, after a join/leave 180 days.
+# Major grace 6 months. Members (quarterly, member and leader at peace):
+# minors switch to a faction that fits 40+ better, else leave at fit < -20
+# (0 in the hegemon faction); majors see id_member_faction_leave_check.
+###########################################################
+
+@ID_MAJOR_LEAVE_FIT = 15          # 0.7.1 major member leaves (no hegemon) below this fit
+@ID_MAJOR_LEAVE_FIT_HEGEMON = 30  # 0.7.1 major member of the hegemon faction leaves below this
+@ID_MAJOR_JOIN_POW_SHARE = 0.3
+@ID_MINOR_JOIN_FIT = 9.99         # 0.7.5 minor asks to join at fit >= 10 (was 25)
+@ID_ACCEPT_OTHER_IDEOLOGY = 0.6   # 0.7.5 leader acceptance, different ideology (was 0.45)
+@ID_MINOR_LEAVE_FIT = -20         # 0.7.5 minor member leaves below this (was -60)
+@ID_MINOR_LEAVE_FIT_HEGEMON = 0   # 0.7.5 minor member of the hegemon faction (was -30)
+@ID_SWITCH_MARGIN = 40            # 0.7.5 minor switches when another faction fits this much better    # 0.7.1 factionless major joins a counter-faction only if weaker than this x hegemon bloc
+
+# --- world refresh ---------------------------------------------------------
+
+# THIS: country. Capital continent as a number.
+id_set_continent = {
+	set_variable = { id_cont = 0 }
+	if = { limit = { capital_scope = { is_on_continent = europe } } set_variable = { id_cont = 1 } }
+	else_if = { limit = { capital_scope = { is_on_continent = north_america } } set_variable = { id_cont = 2 } }
+	else_if = { limit = { capital_scope = { is_on_continent = south_america } } set_variable = { id_cont = 3 } }
+	else_if = { limit = { capital_scope = { is_on_continent = australia } } set_variable = { id_cont = 4 } }
+	else_if = { limit = { capital_scope = { is_on_continent = africa } } set_variable = { id_cont = 5 } }
+	else_if = { limit = { capital_scope = { is_on_continent = asia } } set_variable = { id_cont = 6 } }
+	else_if = { limit = { capital_scope = { is_on_continent = middle_east } } set_variable = { id_cont = 7 } }
+}
+
+# Any scope. Rebuilds the world power picture at most once every 25 days.
+id_balance_refresh = {
+	if = {
+		limit = { NOT = { has_global_flag = id_balance_fresh } }
+		id_balance_refresh_now = yes
+	}
+}
+
+id_balance_refresh_now = {
+	set_global_flag = { flag = id_balance_fresh days = 25 value = 1 }
+	set_variable = { global.id_world_pow = 0 }
+	clear_array = global.id_fac_leaders
+	every_country = {
+		limit = { exists = yes }
+		set_variable = { id_pow = num_of_factories }
+		set_temp_variable = { id_rf_div = num_divisions }
+		multiply_temp_variable = { id_rf_div = 0.5 }
+		add_to_variable = { id_pow = id_rf_div }
+		clamp_variable = { var = id_pow min = 1 }
+		add_to_variable = { global.id_world_pow = id_pow }
+		id_set_continent = yes
+		clear_variable = id_fpow
+		clear_variable = id_bloc_pow
+		# aggression record fades 10% a month
+		if = {
+			limit = { has_variable = id_aggr }
+			multiply_variable = { id_aggr = 0.9 }
+			if = {
+				limit = { check_variable = { id_aggr < 1 } }
+				clear_variable = id_aggr
+			}
+		}
+	}
+	every_country = {
+		limit = {
+			exists = yes
+			is_faction_leader = yes
+		}
+		add_to_array = { global.id_fac_leaders = THIS }
+		set_variable = { id_fpow = 0 }
+		every_faction_member = {
+			set_temp_variable = { id_rf_p = id_pow }
+			PREV = { add_to_variable = { id_fpow = id_rf_p } }
+		}
+		# leader counted at least once even if every_faction_member skips it
+		if = {
+			limit = { check_variable = { id_fpow < id_pow } }
+			set_variable = { id_fpow = id_pow }
+		}
+	}
+	# blocs: faction leaders + lone independent majors
+	set_variable = { global.id_top_pow = 0 }
+	set_variable = { global.id_second_pow = 0 }
+	clear_variable = global.id_top_bloc
+	every_country = {
+		limit = {
+			exists = yes
+			OR = {
+				is_faction_leader = yes
+				AND = {
+					is_major = yes
+					is_subject = no
+					is_in_faction = no
+				}
+			}
+		}
+		set_temp_variable = { id_rf_b = id_pow }
+		if = {
+			limit = { is_faction_leader = yes }
+			set_temp_variable = { id_rf_b = id_fpow }
+		}
+		set_variable = { id_bloc_pow = id_rf_b }
+		if = {
+			limit = { check_variable = { id_rf_b > global.id_top_pow } }
+			set_variable = { global.id_second_pow = global.id_top_pow }
+			set_variable = { global.id_top_pow = id_rf_b }
+			set_variable = { global.id_top_bloc = THIS }
+		}
+		else_if = {
+			limit = { check_variable = { id_rf_b > global.id_second_pow } }
+			set_variable = { global.id_second_pow = id_rf_b }
+		}
+	}
+	set_variable = { global.id_top_share = global.id_top_pow }
+	divide_variable = { var = global.id_top_share value = global.id_world_pow }
+	set_temp_variable = { id_rf_lead = global.id_second_pow }
+	multiply_temp_variable = { id_rf_lead = 1.6 }
+	set_temp_variable = { id_rf_had = 0 }
+	if = {
+		limit = { has_variable = global.id_hegemon }
+		set_temp_variable = { id_rf_had = 1 }
+		set_temp_variable = { id_rf_old = global.id_hegemon }
+	}
+	if = {
+		limit = {
+			has_variable = global.id_top_bloc
+			check_variable = { global.id_top_share > 0.329 }
+			check_variable = { global.id_top_pow > id_rf_lead }
+		}
+		set_variable = { global.id_hegemon = global.id_top_bloc }
+	}
+	else = {
+		clear_variable = global.id_hegemon
+	}
+	set_variable = { global.id_has_hegemon = 0 }
+	if = {
+		limit = { has_variable = global.id_hegemon }
+		set_variable = { global.id_has_hegemon = 1 }
+	}
+	# hegemony changed: emergency re-evaluation for everyone waiting (PLAN §3.2 step 7)
+	set_temp_variable = { id_rf_changed = 0 }
+	if = {
+		limit = {
+			check_variable = { id_rf_had = 0 }
+			has_variable = global.id_hegemon
+		}
+		set_temp_variable = { id_rf_changed = 1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { id_rf_had = 1 }
+			NOT = { has_variable = global.id_hegemon }
+		}
+		set_temp_variable = { id_rf_changed = 1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { id_rf_had = 1 }
+			NOT = { check_variable = { global.id_hegemon = id_rf_old } }
+		}
+		set_temp_variable = { id_rf_changed = 1 }
+	}
+	if = {
+		limit = { check_variable = { id_rf_changed = 1 } }
+		add_to_variable = { global.id_stat_hegemon_changes = 1 }
+		every_country = {
+			limit = { has_country_flag = id_faction_eval_cd }
+			clr_country_flag = id_faction_eval_cd
+		}
+	}
+}
+
+# --- threat ----------------------------------------------------------------
+
+# THIS = A (evaluator), PREV = B (target). Result: temp id_threat (0..100).
+id_calc_threat = {
+	set_temp_variable = { id_threat = 0 }
+	if = {
+		limit = { id_threat_applicable = yes }
+		PREV = {
+			set_temp_variable = { id_th_b = id_pow }
+			set_temp_variable = { id_th_cont = id_cont }
+			set_temp_variable = { id_th_aggr = id_aggr }
+		}
+		set_temp_variable = { id_th_sum = id_pow }
+		add_to_temp_variable = { id_th_sum = id_th_b }
+		clamp_temp_variable = { var = id_th_sum min = 1 }
+		# power share 0..40
+		set_temp_variable = { id_threat = id_th_b }
+		divide_temp_variable = { id_threat = id_th_sum }
+		multiply_temp_variable = { id_threat = 40 }
+		# proximity
+		if = {
+			limit = { is_neighbor_of = PREV }
+			add_to_temp_variable = { id_threat = 25 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { id_cont > 0 }
+				check_variable = { id_cont = id_th_cont }
+			}
+			add_to_temp_variable = { id_threat = 10 }
+		}
+		# hostility
+		if = {
+			limit = { has_war_with = PREV }
+			add_to_temp_variable = { id_threat = 40 }
+		}
+		else_if = {
+			limit = {
+				PREV = {
+					OR = {
+						has_wargoal_against = PREV
+						is_justifying_wargoal_against = PREV
+					}
+				}
+			}
+			add_to_temp_variable = { id_threat = 25 }
+		}
+		# aggression record (tension contribution proxy, PLAN §2.3)
+		clamp_temp_variable = { var = id_th_aggr min = 0 max = 30 }
+		add_to_temp_variable = { id_threat = id_th_aggr }
+		# world tension
+		if = {
+			limit = { threat > 0.75 }
+			add_to_temp_variable = { id_threat = 15 }
+		}
+		else_if = {
+			limit = { threat > 0.5 }
+			add_to_temp_variable = { id_threat = 10 }
+		}
+		else_if = {
+			limit = { threat > 0.25 }
+			add_to_temp_variable = { id_threat = 5 }
+		}
+		# ideology
+		if = {
+			limit = { NOT = { has_government = PREV } }
+			add_to_temp_variable = { id_threat = 10 }
+		}
+		clamp_temp_variable = { var = id_threat min = 0 max = 100 }
+	}
+}
+
+# --- faction fit -----------------------------------------------------------
+
+# THIS = candidate C, PREV = faction leader L. Result: temp id_fit.
+id_calc_faction_fit = {
+	set_temp_variable = { id_fit = 0 }
+	set_temp_variable = { id_ff_c = THIS }
+	set_temp_variable = { id_ff_l = PREV }
+	PREV = {
+		set_temp_variable = { id_ff_fpow = id_fpow }
+		every_faction_member = {
+			# THIS = M
+			set_temp_variable = { id_ff_w = 1 }
+			if = {
+				limit = { is_major = yes }
+				set_temp_variable = { id_ff_w = 2 }
+			}
+			var:id_ff_c = {
+				# THIS = C, PREV = M
+				if = {
+					limit = { NOT = { tag = PREV } }
+					set_temp_variable = { id_ff_m = id_like@PREV }
+					id_calc_threat = yes
+					multiply_temp_variable = { id_threat = 0.5 }
+					subtract_from_temp_variable = { id_ff_m = id_threat }
+					multiply_temp_variable = { id_ff_m = id_ff_w }
+					add_to_temp_variable = { id_fit = id_ff_m }
+				}
+			}
+		}
+	}
+	# vanilla opinion towards the leader (secondary, PLAN §3.2 step 4)
+	set_temp_variable = { id_ff_op = opinion@PREV }
+	divide_temp_variable = { id_ff_op = 5 }
+	add_to_temp_variable = { id_fit = id_ff_op }
+	# protection against the scariest outside major
+	set_temp_variable = { id_ff_ext = 0 }
+	for_each_scope_loop = {
+		array = global.id_majors
+		# THIS = X
+		if = {
+			limit = {
+				exists = yes
+				NOT = { tag = var:id_ff_c }
+				NOT = { tag = var:id_ff_l }
+				NOT = { is_in_faction_with = var:id_ff_l }
+			}
+			set_temp_variable = { id_ff_xpow = id_pow }
+			if = {
+				limit = { is_in_faction = yes }
+				every_country = {
+					limit = {
+						is_faction_leader = yes
+						is_in_faction_with = PREV
+					}
+					set_temp_variable = { id_ff_xpow = id_fpow }
+				}
+			}
+			multiply_temp_variable = { id_ff_xpow = 0.5 }
+			if = {
+				limit = { check_variable = { id_ff_fpow > id_ff_xpow } }
+				var:id_ff_c = {
+					# THIS = C, PREV = X
+					id_calc_threat = yes
+					if = {
+						limit = { check_variable = { id_threat > id_ff_ext } }
+						set_temp_variable = { id_ff_ext = id_threat }
+					}
+				}
+			}
+		}
+	}
+	multiply_temp_variable = { id_ff_ext = 0.5 }
+	add_to_temp_variable = { id_fit = id_ff_ext }
+	if = {
+		limit = {
+			has_variable = global.id_hegemon
+			check_variable = { global.id_hegemon = id_ff_l }
+		}
+		add_to_temp_variable = { id_fit = -10 }
+	}
+}
+
+# --- leader acceptance -----------------------------------------------------
+
+# THIS = leader L, PREV = candidate C. Result: temp id_acc_chance (0 = refuse).
+id_calc_accept_chance = {
+	set_temp_variable = { id_acc_chance = 0 }
+	set_temp_variable = { id_wr_l = THIS }
+	if = {
+		limit = { NOT = { id_join_war_risk = yes } }
+		set_temp_variable = { id_acc_chance = @ID_ACCEPT_OTHER_IDEOLOGY }
+		if = {
+			limit = { has_government = PREV }
+			set_temp_variable = { id_acc_chance = 0.9 }
+		}
+		set_temp_variable = { id_acc_like = id_like@PREV }
+		divide_temp_variable = { id_acc_like = 200 }
+		add_to_temp_variable = { id_acc_chance = id_acc_like }
+		# a major outside the faction is coming for the candidate
+		if = {
+			limit = {
+				PREV = {
+					any_country = {
+						is_major = yes
+						NOT = { is_in_faction_with = var:id_wr_l }
+						NOT = { has_war_with = var:id_wr_l }
+						OR = {
+							has_wargoal_against = PREV
+							is_justifying_wargoal_against = PREV
+						}
+					}
+				}
+			}
+			multiply_temp_variable = { id_acc_chance = 0.5 }
+		}
+		if = {
+			limit = { check_variable = { id_like@PREV < -20 } }
+			set_temp_variable = { id_acc_chance = 0 }
+		}
+		clamp_temp_variable = { var = id_acc_chance min = 0 max = 1 }
+	}
+}
+
+# --- minor joins (PLAN §3.2) -----------------------------------------------
+
+# THIS = AI independent minor without a faction. Picks the best faction and asks its leader.
+id_minor_faction_eval = {
+	set_temp_variable = { id_me_best = -1000 }
+	clear_variable = id_me_best_l
+	for_each_scope_loop = {
+		array = global.id_fac_leaders
+		# THIS = L, PREV = C
+		if = {
+			limit = {
+				exists = yes
+				is_faction_leader = yes
+				NOT = { has_war_with = PREV }
+				NOT = { any_allied_country = { has_war_with = PREV } }
+			}
+			PREV = {
+				# THIS = C, PREV = L
+				id_calc_faction_fit = yes
+				if = {
+					limit = { check_variable = { id_fit > id_me_best } }
+					set_temp_variable = { id_me_best = id_fit }
+					set_variable = { id_me_best_l = PREV }
+				}
+			}
+		}
+	}
+	set_variable = { id_last_fit = id_me_best }
+	if = {
+		limit = {
+			has_variable = id_me_best_l
+			check_variable = { id_me_best > @ID_MINOR_JOIN_FIT }
+		}
+		add_to_variable = { global.id_stat_requests = 1 }
+		var:id_me_best_l = {
+			# THIS = L, PREV = C
+			if = {
+				limit = { is_ai = no }
+				PREV = { set_country_flag = { flag = id_faction_eval_cd days = 90 value = 1 } }
+				set_variable = { id_join_req = PREV }
+				country_event = { id = id_faction.1 days = 1 }
+			}
+			else = {
+				id_calc_accept_chance = yes
+				set_temp_variable_to_random = id_me_roll
+				if = {
+					limit = { check_variable = { id_me_roll < id_acc_chance } }
+					id_faction_add_member = yes
+				}
+				else = {
+					add_to_variable = { global.id_stat_rejects = 1 }
+					PREV = { set_country_flag = { flag = id_faction_eval_cd days = 90 value = 1 } }
+				}
+			}
+		}
+	}
+	else = {
+		set_country_flag = { flag = id_faction_eval_cd days = 30 value = 1 }
+	}
+}
+
+# --- majors must belong to a faction (PLAN §3.1) ---------------------------
+
+# THIS = AI independent major without a faction (monthly).
+# temp id_mf_now = 1 skips the grace period (debug).
+id_major_faction_check = {
+	add_to_variable = { id_nofac_months = 1 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { id_nofac_months > 5 }
+				check_variable = { id_mf_now = 1 }
+				has_country_flag = id_fac_found_pending
+			}
+			NOT = { has_country_flag = id_recent_faction_action }
+		}
+		clear_variable = id_mf_target
+		# a single dominant bloc exists and it is not us: look for a counter-faction.
+		# 0.7.1: only a weak major joins one (power < 0.3 x hegemon bloc); a major
+		# that just left a faction founds its own (id_fac_found_pending).
+		set_temp_variable = { id_mf_weak = 0 }
+		if = {
+			limit = { has_variable = global.id_hegemon }
+			var:global.id_hegemon = { set_temp_variable = { id_mf_hpow = id_bloc_pow } }
+			multiply_temp_variable = { id_mf_hpow = @ID_MAJOR_JOIN_POW_SHARE }
+			if = {
+				limit = { check_variable = { id_pow < id_mf_hpow } }
+				set_temp_variable = { id_mf_weak = 1 }
+			}
+		}
+		if = {
+			limit = {
+				has_variable = global.id_hegemon
+				NOT = { check_variable = { global.id_hegemon = THIS } }
+				check_variable = { id_mf_weak = 1 }
+				NOT = { has_country_flag = id_fac_found_pending }
+			}
+			set_temp_variable = { id_mf_best = -1000 }
+			for_each_scope_loop = {
+				array = global.id_fac_leaders
+				# THIS = L, PREV = M
+				set_temp_variable = { id_wr_l = THIS }
+				if = {
+					limit = {
+						exists = yes
+						is_faction_leader = yes
+						NOT = { check_variable = { global.id_hegemon = THIS } }
+						NOT = { is_in_faction_with = var:global.id_hegemon }
+						NOT = { has_war_with = PREV }
+						NOT = { any_allied_country = { has_war_with = PREV } }
+						NOT = { id_join_war_risk = yes }
+					}
+					PREV = {
+						id_calc_faction_fit = yes
+						if = {
+							limit = {
+								check_variable = { id_fit > -0.01 }
+								check_variable = { id_fit > id_mf_best }
+							}
+							set_temp_variable = { id_mf_best = id_fit }
+							set_variable = { id_mf_target = PREV }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = id_mf_target }
+			var:id_mf_target = {
+				# THIS = L, PREV = M
+				if = {
+					limit = { is_ai = no }
+					PREV = { set_country_flag = { flag = id_recent_faction_action days = 60 value = 1 } }
+					set_variable = { id_join_req = PREV }
+					country_event = { id = id_faction.1 days = 1 }
+				}
+				else = {
+					id_faction_add_member = yes
+				}
+			}
+		}
+		else = {
+			id_create_own_faction = yes
+			clr_country_flag = id_fac_found_pending
+			add_to_variable = { global.id_stat_creates = 1 }
+			if = {
+				limit = { has_global_flag = id_autotest }
+				log = "ID_TEST create [?THIS.GetTag]"
+			}
+		}
+	}
+}
+
+# --- leaving (PLAN §3.4) ---------------------------------------------------
+
+# THIS = AI member (not leader, not subject, at peace). Leaves when the faction is a bad fit.
+# Minors: only while the whole faction is at peace, fit < -60 (-30 in the hegemon faction).
+# Majors (0.7.1): a major is a would-be faction leader, so it stays only while the
+# alliance is worth it. Needs only itself and the leader at peace (a member's war
+# somewhere no longer locks it in forever).
+#   outside hegemon exists      : fit < -60 (stay together against it)
+#   our faction is the hegemon  : fit < @ID_MAJOR_LEAVE_FIT_HEGEMON
+#   no hegemon                  : fit < @ID_MAJOR_LEAVE_FIT
+# Wartime liking (+1/month, cap 40) fades by 2 a quarter, so post-war blocs
+# split a few years after the war unless liking is kept up.
+id_member_faction_leave_check = {
+	set_temp_variable = { id_lv_major = 0 }
+	if = {
+		limit = { is_major = yes }
+		set_temp_variable = { id_lv_major = 1 }
+	}
+	set_temp_variable = { id_sw_done = 0 }
+	for_each_scope_loop = {
+		array = global.id_fac_leaders
+		# THIS = L, PREV = C. 0.7.5: member and leader at peace is enough for
+		# everyone (a war elsewhere in the faction no longer locks members in).
+		if = {
+			limit = {
+				check_variable = { id_sw_done = 0 }
+				is_in_faction_with = PREV
+				has_war = no
+			}
+			PREV = {
+				# THIS = C, PREV = L
+				id_calc_faction_fit = yes
+				set_variable = { id_last_fit = id_fit }
+				set_temp_variable = { id_lv_fit = id_fit }
+				# 4. minors: a clearly better faction first (switch, not just leave)
+				if = {
+					limit = { check_variable = { id_lv_major = 0 } }
+					set_temp_variable = { id_sw_cur = id_lv_fit }
+					id_member_faction_switch_check = yes
+				}
+				if = {
+					limit = { check_variable = { id_sw_done = 0 } }
+					set_temp_variable = { id_lv_limit = @ID_MINOR_LEAVE_FIT }
+					if = {
+						limit = {
+							has_variable = global.id_hegemon
+							check_variable = { global.id_hegemon = PREV }
+						}
+						set_temp_variable = { id_lv_limit = @ID_MINOR_LEAVE_FIT_HEGEMON }
+						if = {
+							limit = { check_variable = { id_lv_major = 1 } }
+							set_temp_variable = { id_lv_limit = @ID_MAJOR_LEAVE_FIT_HEGEMON }
+						}
+					}
+					else_if = {
+						limit = { check_variable = { id_lv_major = 1 } }
+						# majors: stay together against an outside hegemon
+						set_temp_variable = { id_lv_limit = @ID_MAJOR_LEAVE_FIT }
+						if = {
+							limit = { has_variable = global.id_hegemon }
+							set_temp_variable = { id_lv_limit = -60 }
+						}
+					}
+					if = {
+						limit = { check_variable = { id_lv_fit < id_lv_limit } }
+						set_temp_variable = { id_fit = id_lv_fit }
+						id_faction_leave = yes
+						set_temp_variable = { id_sw_done = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 0.7.5. THIS = AI minor member C (not leader), temp id_sw_cur = fit for its
+# current faction. Asks the best other faction (leader at peace, not at war with C)
+# when it fits @ID_SWITCH_MARGIN better and at least the join threshold.
+# AI leader: acceptance roll, on success leave + join at once (never left
+# factionless by a failed switch). Player leader: request event id_faction.1.
+# Result: temp id_sw_done = 1 if C switched or asked.
+id_member_faction_switch_check = {
+	set_temp_variable = { id_sw_best = -1000 }
+	clear_variable = id_sw_target
+	for_each_scope_loop = {
+		array = global.id_fac_leaders
+		# THIS = L2, PREV = C
+		if = {
+			limit = {
+				exists = yes
+				is_faction_leader = yes
+				NOT = { is_in_faction_with = PREV }
+				has_war = no
+				NOT = { has_war_with = PREV }
+			}
+			PREV = {
+				id_calc_faction_fit = yes
+				if = {
+					limit = { check_variable = { id_fit > id_sw_best } }
+					set_temp_variable = { id_sw_best = id_fit }
+					set_variable = { id_sw_target = PREV }
+				}
+			}
+		}
+	}
+	set_temp_variable = { id_sw_need = id_sw_cur }
+	add_to_temp_variable = { id_sw_need = @ID_SWITCH_MARGIN }
+	if = {
+		limit = {
+			has_variable = id_sw_target
+			check_variable = { id_sw_best > id_sw_need }
+			check_variable = { id_sw_best > @ID_MINOR_JOIN_FIT }
+			NOT = { id_faction_join_locked = yes }
+		}
+		set_temp_variable = { id_sw_done = 1 }
+		var:id_sw_target = {
+			# THIS = L2, PREV = C
+			if = {
+				limit = { is_ai = no }
+				set_variable = { id_join_req = PREV }
+				country_event = { id = id_faction.1 days = 1 }
+				PREV = { set_country_flag = { flag = id_recent_faction_action days = 90 value = 1 } }
+			}
+			else = {
+				id_calc_accept_chance = yes
+				set_temp_variable_to_random = id_sw_roll
+				if = {
+					limit = { check_variable = { id_sw_roll < id_acc_chance } }
+					id_faction_switch = yes
+				}
+				else = {
+					add_to_variable = { global.id_stat_rejects = 1 }
+					PREV = { set_country_flag = { flag = id_recent_faction_action days = 90 value = 1 } }
+				}
+			}
+		}
+	}
+	clear_variable = id_sw_target
+}
+
+# --- subjects follow the overlord (PLAN §3.3) ------------------------------
+
+# THIS = AI subject S. Moves into the overlord's faction, or out of a foreign one.
+id_subject_faction_sync = {
+	set_temp_variable = { id_ss_s = THIS }
+	overlord = {
+		# THIS = O
+		if = {
+			limit = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = var:id_ss_s }
+			}
+			every_country = {
+				limit = {
+					is_faction_leader = yes
+					is_in_faction_with = PREV
+				}
+				# THIS = L
+				if = {
+					limit = {
+						NOT = { has_war_with = var:id_ss_s }
+						NOT = { any_allied_country = { has_war_with = var:id_ss_s } }
+					}
+					var:id_ss_s = {
+						if = {
+							limit = { is_in_faction = yes }
+							set_country_flag = leave_faction_happily_flag
+							leave_faction = yes
+							clr_country_flag = leave_faction_happily_flag
+						}
+					}
+					add_to_faction = var:id_ss_s
+					add_to_variable = { global.id_stat_subject_moves = 1 }
+					if = {
+						limit = { has_global_flag = id_autotest }
+						log = "ID_TEST subject_move -> [?THIS.GetTag]"
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_in_faction = no
+				var:id_ss_s = {
+					is_in_faction = yes
+					is_faction_leader = no
+					has_war = no
+				}
+			}
+			var:id_ss_s = {
+				set_country_flag = leave_faction_happily_flag
+				leave_faction = yes
+				clr_country_flag = leave_faction_happily_flag
+			}
+			add_to_variable = { global.id_stat_subject_moves = 1 }
+		}
+	}
+}
+
+# --- monthly entry point ---------------------------------------------------
+
+# ROOT = country (on_monthly). Order: refresh -> subjects -> majors -> minors -> members.
+id_monthly_faction_update = {
+	id_refresh_majors_list = yes
+	id_balance_refresh = yes
+
+	if = {
+		limit = { is_in_faction = yes }
+		clear_variable = id_nofac_months
+	}
+
+	# 0.7.4 historical lock: monthly safety net for vanilla join paths
+	id_faction_lock_enforce = yes
+
+	if = {
+		limit = {
+			is_ai = yes
+			has_capitulated = no
+		}
+		# subjects follow the overlord, never decide alone
+		if = {
+			limit = { is_subject = yes }
+			id_subject_faction_sync = yes
+		}
+		else_if = {
+			limit = {
+				is_major = yes
+				is_in_faction = no
+			}
+			id_major_faction_check = yes
+		}
+		# minors look for a faction monthly; cooldown flags space the attempts
+		else_if = {
+			limit = {
+				is_in_faction = no
+				is_major = no
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = id_faction_eval_cd }
+					NOT = { has_country_flag = id_recent_faction_action }
+					# 0.7.3 historical lock: no requests at all (no player event spam)
+					NOT = { id_faction_join_locked = yes }
+				}
+				id_minor_faction_eval = yes
+			}
+		}
+		# members reconsider quarterly, staggered per country
+		else_if = {
+			limit = { is_faction_leader = no }
+			if = {
+				limit = { NOT = { has_variable = id_fac_tick } }
+				set_temp_variable_to_random = id_fac_r
+				multiply_temp_variable = { id_fac_r = 2.99 }
+				round_temp_variable = id_fac_r
+				set_variable = { id_fac_tick = id_fac_r }
+			}
+			add_to_variable = { id_fac_tick = 1 }
+			if = {
+				limit = { check_variable = { id_fac_tick > 2 } }
+				set_variable = { id_fac_tick = 0 }
+				if = {
+					limit = {
+						has_war = no
+						NOT = { has_country_flag = id_recent_faction_action }
+					}
+					id_member_faction_leave_check = yes
+				}
+			}
+		}
+	}
+}

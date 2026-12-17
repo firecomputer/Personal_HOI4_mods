@@ -1,0 +1,343 @@
+# AUTOTEST ONLY - copied into events/ by tools/autotest.sh and removed after.
+add_namespace = bsr_autotest
+
+# Day 3: republics released, puppets of SOV, tree/spirits/army/megalopolis
+country_event = {
+	id = bsr_autotest.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = { limit = { country_exists = UKR }
+			UKR = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_UKR_breadbasket has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS UKR divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL UKR divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_UKR_breadbasket } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL UKR does not exist" }
+		if = { limit = { country_exists = BLR }
+			BLR = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_BLR_forest_partisans has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS BLR divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL BLR divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_BLR_forest_partisans } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL BLR does not exist" }
+		if = { limit = { country_exists = GEO }
+			GEO = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_GEO_caucasus_highlanders has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS GEO divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL GEO divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_GEO_caucasus_highlanders } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL GEO does not exist" }
+		if = { limit = { country_exists = AZR }
+			AZR = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_AZR_baku_oil has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS AZR divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL AZR divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_AZR_baku_oil } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL AZR does not exist" }
+		if = { limit = { country_exists = ARM }
+			ARM = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_ARM_master_craftsmen has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS ARM divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL ARM divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_ARM_master_craftsmen } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL ARM does not exist" }
+		if = { limit = { country_exists = KAZ }
+			KAZ = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_KAZ_great_steppe has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS KAZ divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL KAZ divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_KAZ_great_steppe } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL KAZ does not exist" }
+		if = { limit = { country_exists = UZB }
+			UZB = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_UZB_white_gold has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS UZB divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL UZB divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_UZB_white_gold } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL UZB does not exist" }
+		if = { limit = { country_exists = TMS }
+			TMS = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_TMS_karakum_nomads has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS TMS divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL TMS divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_TMS_karakum_nomads } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL TMS does not exist" }
+		if = { limit = { country_exists = KYR }
+			KYR = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_KYR_tian_shan has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS KYR divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL KYR divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_KYR_tian_shan } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL KYR does not exist" }
+		if = { limit = { country_exists = TAJ }
+			TAJ = {
+				set_variable = { bsr_t_div = num_divisions }
+				set_variable = { bsr_t_civ = num_of_civilian_factories }
+				set_variable = { bsr_t_states = num_of_controlled_states }
+				if = { limit = { is_puppet_of = SOV has_focus_tree = BSR_republic_focus has_idea = BSR_union_republic has_idea = BSR_TAJ_pamir has_country_flag = BSR_army_given num_divisions > 0 all_owned_state = { has_state_category = megalopolis } }
+					log = "BSR_TEST PASS TAJ divisions=[?bsr_t_div] civ=[?bsr_t_civ] states=[?bsr_t_states]"
+				}
+				else = {
+					log = "BSR_TEST FAIL TAJ divisions=[?bsr_t_div] states=[?bsr_t_states]"
+					if = { limit = { NOT = { is_puppet_of = SOV } } log = "BSR_TEST FAIL   not puppet" }
+					if = { limit = { NOT = { has_focus_tree = BSR_republic_focus } } log = "BSR_TEST FAIL   no focus tree" }
+					if = { limit = { NOT = { has_idea = BSR_TAJ_pamir } } log = "BSR_TEST FAIL   no tag spirit" }
+					if = { limit = { NOT = { has_idea = BSR_union_republic } } log = "BSR_TEST FAIL   no common spirit" }
+					if = { limit = { num_divisions < 1 } log = "BSR_TEST FAIL   no divisions" }
+					if = { limit = { any_owned_state = { NOT = { has_state_category = megalopolis } } } log = "BSR_TEST FAIL   non-megalopolis state" }
+				}
+			}
+		}
+		else = { log = "BSR_TEST FAIL TAJ does not exist" }
+		SOV = {
+			set_variable = { bsr_t_civ = num_of_civilian_factories }
+			set_variable = { bsr_t_mil = num_of_military_factories }
+			set_variable = { bsr_t_dock = num_of_naval_factories }
+			log = "BSR_TEST SOV before civ=[?bsr_t_civ] mil=[?bsr_t_mil] dock=[?bsr_t_dock]"
+		}
+		UKR = { set_variable = { bsr_t_aut = autonomy_ratio } log = "BSR_TEST UKR autonomy before [?bsr_t_aut]" }
+	}
+}
+
+# Day 4: UKR completes every focus (runs every completion_reward)
+country_event = {
+	id = bsr_autotest.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		UKR = {
+			complete_national_focus = BSR_industrial_effort
+			complete_national_focus = BSR_political_effort
+			complete_national_focus = BSR_construction_1
+			complete_national_focus = BSR_construction_2
+			complete_national_focus = BSR_construction_3
+			complete_national_focus = BSR_construction_4
+			complete_national_focus = BSR_construction_5
+			complete_national_focus = BSR_construction_6
+			complete_national_focus = BSR_construction_7
+			complete_national_focus = BSR_construction_8
+			complete_national_focus = BSR_construction_9
+			complete_national_focus = BSR_construction_10
+			complete_national_focus = BSR_construction_11
+			complete_national_focus = BSR_construction_12
+			complete_national_focus = BSR_production_1
+			complete_national_focus = BSR_production_2
+			complete_national_focus = BSR_production_3
+			complete_national_focus = BSR_production_4
+			complete_national_focus = BSR_production_5
+			complete_national_focus = BSR_production_6
+			complete_national_focus = BSR_production_7
+			complete_national_focus = BSR_production_8
+			complete_national_focus = BSR_production_9
+			complete_national_focus = BSR_production_10
+			complete_national_focus = BSR_production_11
+			complete_national_focus = BSR_production_12
+			complete_national_focus = BSR_infrastructure_1
+			complete_national_focus = BSR_infrastructure_2
+			complete_national_focus = BSR_infrastructure_3
+			complete_national_focus = BSR_infrastructure_4
+			complete_national_focus = BSR_infrastructure_5
+			complete_national_focus = BSR_infrastructure_6
+			complete_national_focus = BSR_infrastructure_7
+			complete_national_focus = BSR_industrial_policy_1
+			complete_national_focus = BSR_industrial_policy_2
+			complete_national_focus = BSR_industrial_policy_3
+			complete_national_focus = BSR_industrial_policy_4
+			complete_national_focus = BSR_industrial_policy_5
+			complete_national_focus = BSR_industrial_policy_6
+			complete_national_focus = BSR_population_1
+			complete_national_focus = BSR_population_2
+			complete_national_focus = BSR_population_3
+			complete_national_focus = BSR_population_4
+			complete_national_focus = BSR_population_5
+			complete_national_focus = BSR_population_6
+			complete_national_focus = BSR_population_7
+			complete_national_focus = BSR_research_1
+			complete_national_focus = BSR_research_2
+			complete_national_focus = BSR_research_3
+			complete_national_focus = BSR_research_4
+			complete_national_focus = BSR_research_5
+			complete_national_focus = BSR_research_6
+			complete_national_focus = BSR_research_7
+			complete_national_focus = BSR_minerals_1
+			complete_national_focus = BSR_minerals_2
+			complete_national_focus = BSR_minerals_3
+			complete_national_focus = BSR_minerals_4
+			complete_national_focus = BSR_minerals_5
+			complete_national_focus = BSR_minerals_6
+			complete_national_focus = BSR_minerals_7
+			complete_national_focus = BSR_energy_1
+			complete_national_focus = BSR_energy_2
+			complete_national_focus = BSR_energy_3
+			complete_national_focus = BSR_energy_4
+			complete_national_focus = BSR_energy_5
+			complete_national_focus = BSR_energy_6
+			complete_national_focus = BSR_energy_7
+			complete_national_focus = BSR_nuclear_1
+			complete_national_focus = BSR_nuclear_2
+			complete_national_focus = BSR_nuclear_3
+			complete_national_focus = BSR_nuclear_4
+			complete_national_focus = BSR_nuclear_5
+			complete_national_focus = BSR_secret_weapons_1
+			complete_national_focus = BSR_secret_weapons_2
+			complete_national_focus = BSR_secret_weapons_3
+			complete_national_focus = BSR_secret_weapons_4
+			complete_national_focus = BSR_secret_weapons_5
+			complete_national_focus = BSR_excavation_1
+			complete_national_focus = BSR_excavation_2
+			complete_national_focus = BSR_excavation_3
+			complete_national_focus = BSR_excavation_4
+			complete_national_focus = BSR_industry_capstone
+			complete_national_focus = BSR_pol_union_loyalty
+			complete_national_focus = BSR_pol_joint_planning
+			complete_national_focus = BSR_pol_light_industry
+			complete_national_focus = BSR_pol_heavy_industry
+			complete_national_focus = BSR_pol_red_army_supply
+			complete_national_focus = BSR_pol_arms_plants
+			complete_national_focus = BSR_pol_naval_yards
+			complete_national_focus = BSR_pol_party_integration
+			complete_national_focus = BSR_pol_union_treaty
+			complete_national_focus = BSR_pol_indivisible_union
+		}
+		log = "BSR_TEST completed all focuses"
+	}
+}
+
+# Day 6: rewards landed
+country_event = {
+	id = bsr_autotest.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		SOV = {
+			set_variable = { bsr_t_civ = num_of_civilian_factories }
+			set_variable = { bsr_t_mil = num_of_military_factories }
+			set_variable = { bsr_t_dock = num_of_naval_factories }
+			log = "BSR_TEST SOV after civ=[?bsr_t_civ] mil=[?bsr_t_mil] dock=[?bsr_t_dock] (expect about +12/+10/+3)"
+		}
+		UKR = {
+			set_variable = { bsr_t_aut = autonomy_ratio }
+			log = "BSR_TEST UKR autonomy after [?bsr_t_aut] (expect 0)"
+			if = { limit = { has_completed_focus = BSR_industrial_effort has_completed_focus = BSR_pol_indivisible_union } log = "BSR_TEST PASS focuses completed" } else = { log = "BSR_TEST FAIL focuses not completed" }
+		}
+		log = "BSR_TEST DONE"
+	}
+}

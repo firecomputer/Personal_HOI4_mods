@@ -1,0 +1,182 @@
+###########################################
+# 전시 효과 (friendly_stalin 에서 이식)
+###########################################
+
+############ 우랄 산업기지 (주 스코프) ############
+# 플래그: tankograd(572), wide(우랄 4개 주), full(전체 효과)
+SOV_FYW_ural_refresh_effect = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				AND = {
+					state = 572
+					ROOT = { has_country_flag = SOV_FYW_ural_tankograd_flag }
+				}
+				AND = {
+					OR = { state = 572 state = 573 state = 582 state = 653 }
+					ROOT = { has_country_flag = SOV_FYW_ural_wide_flag }
+				}
+			}
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = SOV_FYW_ural_base_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = SOV_FYW_ural_base_dynamic_modifier }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = SOV_FYW_ural_full_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = SOV_FYW_ural_full_dynamic_modifier }
+		}
+		if = {
+			limit = { ROOT = { has_country_flag = SOV_FYW_ural_full_flag } }
+			add_dynamic_modifier = { modifier = SOV_FYW_ural_full_dynamic_modifier }
+		}
+		else = {
+			add_dynamic_modifier = { modifier = SOV_FYW_ural_base_dynamic_modifier }
+		}
+	}
+}
+
+SOV_FYW_ural_tankograd_effect = {
+	custom_effect_tooltip = SOV_FYW_ural_tankograd_tt
+	hidden_effect = {
+		set_country_flag = SOV_FYW_ural_tankograd_flag
+		SOV_FYW_ural_refresh_effect = yes
+	}
+}
+
+SOV_FYW_ural_wide_effect = { # 우랄 개발
+	custom_effect_tooltip = SOV_FYW_ural_wide_tt
+	hidden_effect = {
+		set_country_flag = SOV_FYW_ural_wide_flag
+		SOV_FYW_ural_refresh_effect = yes
+	}
+}
+
+SOV_FYW_ural_full_effect = { # 산업 우랄 이전
+	custom_effect_tooltip = SOV_FYW_ural_full_tt
+	hidden_effect = {
+		set_country_flag = SOV_FYW_ural_wide_flag
+		set_country_flag = SOV_FYW_ural_full_flag
+		SOV_FYW_ural_refresh_effect = yes
+	}
+}
+
+############ 대조국전쟁 ############
+# 모스크바 방어 / 전쟁의 교훈: 각 절반. 방어 전쟁 중에만 활성.
+SOV_FYW_gpw_step_effect = {
+	custom_effect_tooltip = SOV_FYW_gpw_step_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FYW_great_patriotic_war_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = SOV_FYW_great_patriotic_war_dynamic_modifier }
+		}
+		add_to_variable = { SOV_FYW_gpw_core_attack = 0.05 }
+		add_to_variable = { SOV_FYW_gpw_core_supply = -0.125 }
+		add_to_variable = { SOV_FYW_gpw_trickleback = 0.05 }
+		add_to_variable = { SOV_FYW_gpw_ws_damage = -0.125 }
+		add_to_variable = { SOV_FYW_gpw_low_org = -0.075 }
+		add_to_variable = { SOV_FYW_gpw_retreat = 0.075 }
+		add_to_variable = { SOV_FYW_gpw_capture = 0.025 }
+		add_to_variable = { SOV_FYW_gpw_bunker = 0.05 }
+		add_to_variable = { SOV_FYW_gpw_reinforce = 0.025 }
+		force_update_dynamic_modifier = yes
+	}
+}
+
+############ 빨치산 운동 ############
+SOV_FYW_partisans_effect = {
+	custom_effect_tooltip = SOV_FYW_partisans_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FYW_partisans_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = SOV_FYW_partisans_dynamic_modifier }
+		}
+	}
+}
+
+############ 초토화 (주 스코프) ############
+# 소련 핵심 주 전체. 소련이 통제하는 동안 그 주에서 싸우는 적에게 페널티.
+SOV_FYW_scorched_earth_effect = {
+	custom_effect_tooltip = SOV_FYW_scorched_earth_tt
+	hidden_effect = {
+		every_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				NOT = { has_dynamic_modifier = { modifier = SOV_FYW_scorched_earth_dynamic_modifier } }
+			}
+			add_dynamic_modifier = { modifier = SOV_FYW_scorched_earth_dynamic_modifier }
+		}
+	}
+}
+
+############ 전시 국민경제 계획 확장 ############
+SOV_FYW_armor_production_step_effect = {
+	if = {
+		limit = { has_idea = SOV_FYW_armor_production_2 }
+		swap_ideas = { remove_idea = SOV_FYW_armor_production_2 add_idea = SOV_FYW_armor_production_3 }
+	}
+	else_if = {
+		limit = { has_idea = SOV_FYW_armor_production_1 }
+		swap_ideas = { remove_idea = SOV_FYW_armor_production_1 add_idea = SOV_FYW_armor_production_2 }
+	}
+	else_if = {
+		limit = { NOT = { has_idea = SOV_FYW_armor_production_3 } }
+		add_ideas = SOV_FYW_armor_production_1
+	}
+}
+
+############ 스탈린 체제의 완성 ############
+# 각 중점은 SOV_FYW_sl_* 변수를 더한 뒤 이 효과를 호출
+SOV_FYW_stalin_late_refresh_effect = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FYW_stalin_late_dynamic_modifier } } }
+		add_dynamic_modifier = { modifier = SOV_FYW_stalin_late_dynamic_modifier }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+############ 3차 5개년 계획 민수·군수 동시 진행 (friendly_stalin 에서 이식) ############
+# 둘 다 완료 시 군수 국가정신만 남기고, 민수 쪽에만 있는 효과(생산라인 전환 효율)를 보조 국가정신으로 더함
+SOV_FYW_third_fyp_both_check_effect = {
+	if = {
+		limit = {
+			has_completed_focus = SOV_reorganize_the_pc_of_heavy_industry
+			has_completed_focus = SOV_shift_to_armaments_production
+		}
+		custom_effect_tooltip = SOV_FYW_third_fyp_both_tt
+		hidden_effect = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier } }
+				remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
+			}
+			if = {
+				limit = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt } }
+				remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
+			}
+			if = {
+				limit = { has_government = communism }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier } } }
+					add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt } } }
+					add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+				}
+			}
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FYW_third_fyp_civilian_extra_dynamic_modifier } } }
+				add_dynamic_modifier = { modifier = SOV_FYW_third_fyp_civilian_extra_dynamic_modifier }
+			}
+		}
+	}
+}
+
+SOV_FYW_remove_third_fyp_extra_effect = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = SOV_FYW_third_fyp_civilian_extra_dynamic_modifier } }
+		remove_dynamic_modifier = { modifier = SOV_FYW_third_fyp_civilian_extra_dynamic_modifier }
+	}
+}

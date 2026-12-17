@@ -1,0 +1,11 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_Portrait_KOR_Syngman_Rhee"
+		texturefile = "gfx/leaders/KOR/Portrait_KOR_Prince_Rhee.dds"
+	}
+	# 박헌영 (workshop mod 2898629778)
+	spriteType = {
+		name = "GFX_portrait_KOR_VK_pak_hon_yong"
+		texturefile = "gfx/leaders/KOR/KOR_VK_pak_hon_yong.dds"
+	}
+}

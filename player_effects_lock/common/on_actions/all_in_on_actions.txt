@@ -1,0 +1,53 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			# All-In is a deliberate player choice. Preserve the chosen spirit for a
+			# locked country, but continue cleaning it from ordinary AI countries.
+			if = {
+				limit = {
+					player_effects_is_human_or_locked = no
+					has_country_flag = all_in_choice_made
+				}
+
+				if = {
+					limit = { has_idea = all_in_political_idea }
+					remove_ideas = all_in_political_idea
+				}
+				if = {
+					limit = { has_idea = all_in_industry_idea }
+					remove_ideas = all_in_industry_idea
+				}
+				if = {
+					limit = { has_idea = all_in_construction_idea }
+					remove_ideas = all_in_construction_idea
+				}
+				if = {
+					limit = { has_idea = all_in_army_xp_idea }
+					remove_ideas = all_in_army_xp_idea
+				}
+				if = {
+					limit = { has_idea = all_in_air_xp_idea }
+					remove_ideas = all_in_air_xp_idea
+				}
+				if = {
+					limit = { has_idea = all_in_navy_xp_idea }
+					remove_ideas = all_in_navy_xp_idea
+				}
+				if = {
+					limit = { has_idea = all_in_dockyard_idea }
+					remove_ideas = all_in_dockyard_idea
+				}
+				if = {
+					limit = { has_idea = all_in_stability_idea }
+					remove_ideas = all_in_stability_idea
+				}
+				if = {
+					limit = { has_idea = all_in_war_support_idea }
+					remove_ideas = all_in_war_support_idea
+				}
+
+				clr_country_flag = all_in_choice_made
+			}
+		}
+	}
+}

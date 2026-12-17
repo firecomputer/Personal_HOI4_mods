@@ -1,0 +1,97 @@
+###########################################
+# 전시 효과 (friendly_stalin 에서 이식, 수치 동일 / 이 모드에서는 미검증)
+###########################################
+
+# 전시 5개년 계획 (바닐라 3차 하위 포커스 수준의 효과)
+SOV_FYW_wartime_plan_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_third_five_year_plan_military_ccp_2d_sov_compatibility
+
+	production_speed_arms_factory_factor = SOV_FYW_wp_arms_speed
+	production_factory_max_efficiency_factor = SOV_FYW_wp_max_eff
+	line_change_production_efficiency_factor = SOV_FYW_wp_line_change
+	conscription_factor = SOV_FYW_wp_conscription
+	production_speed_rail_way_factor = SOV_FYW_wp_rail
+	production_speed_supply_node_factor = SOV_FYW_wp_node
+	refit_speed = SOV_FYW_wp_refit
+	equipment_upgrade_xp_cost = SOV_FYW_wp_upgrade_xp
+	truck_attrition_factor = SOV_FYW_wp_truck_attrition
+	consumer_goods_factor = SOV_FYW_wp_consumer_goods
+	production_speed_buildings_factor = SOV_FYW_wp_building_speed
+}
+
+# 우랄 산업기지 (주 스코프)
+SOV_FYW_ural_base_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_improved_industries
+
+	state_production_speed_buildings_factor = 0.10
+	local_building_slots = 1
+	local_factory_sabotage = -0.25
+	state_resources_factor = 0.08
+	recruitable_population_factor = 0.05
+	local_supplies = 0.1
+}
+
+SOV_FYW_ural_full_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_improved_industries
+
+	state_production_speed_buildings_factor = 0.20
+	local_building_slots = 2
+	local_factory_sabotage = -0.50
+	state_resources_factor = 0.15
+	recruitable_population_factor = 0.10
+	local_supplies = 0.2
+}
+
+# 대조국전쟁 (방어 전쟁 중에만 활성)
+SOV_FYW_great_patriotic_war_dynamic_modifier = {
+	enable = { has_defensive_war = yes }
+
+	icon = GFX_idea_SOV_generic_land_1
+
+	army_core_attack_factor = SOV_FYW_gpw_core_attack
+	supply_combat_penalties_on_core_factor = SOV_FYW_gpw_core_supply
+	casualty_trickleback = SOV_FYW_gpw_trickleback
+	war_support_reduction_on_damage = SOV_FYW_gpw_ws_damage
+	org_loss_at_low_org_factor = SOV_FYW_gpw_low_org
+	army_retreat_speed_factor = SOV_FYW_gpw_retreat
+	equipment_capture_factor = SOV_FYW_gpw_capture
+	land_bunker_effectiveness_factor = SOV_FYW_gpw_bunker
+	land_reinforce_rate = SOV_FYW_gpw_reinforce
+}
+
+# 빨치산 운동
+SOV_FYW_partisans_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_resistance
+
+	resistance_growth_on_our_occupied_states = 0.25
+	resistance_target_on_our_occupied_states = 0.10
+	compliance_growth_on_our_occupied_states = -0.15
+}
+
+# 초토화 (주 스코프): 소련이 통제하는 동안 그 주에서 싸우는 적에게 페널티
+SOV_FYW_scorched_earth_dynamic_modifier = {
+	enable = { ROOT = { is_controlled_by = SOV } } # ROOT = 모디파이어가 붙은 주
+
+	icon = GFX_idea_industrial_destruction_spirit
+
+	enemy_army_speed_factor = -0.10
+	enemy_truck_attrition_factor = 0.25
+	enemy_local_supplies = -0.15
+}
+
+# 3차 5개년: 민수+군수 둘 다 진행 시 민수 쪽에만 있는 효과 (friendly_stalin 에서 이식). 4차 5개년 진행 시 제거.
+SOV_FYW_third_fyp_civilian_extra_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_third_five_year_plan_civilian_ccp_2d_sov_compatibility
+
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor
+}

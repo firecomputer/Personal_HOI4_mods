@@ -1,0 +1,281 @@
+hb_update_soviet_war_spirits = {
+	if = {
+		limit = { has_war_with = GER }
+		if = {
+			limit = { NOT = { has_idea = hb_occupied_resistance } }
+			add_ideas = hb_occupied_resistance
+		}
+		if = {
+			limit = { has_capitulated = no }
+			if = {
+				limit = { NOT = { has_idea = hb_protracted_war } }
+				add_ideas = hb_protracted_war
+			}
+		}
+		else = { remove_ideas = hb_protracted_war }
+	}
+	else = {
+		remove_ideas = hb_protracted_war
+		remove_ideas = hb_occupied_resistance
+		clear_variable = hb_resistance_stage
+	}
+}
+
+hb_increase_occupied_resistance = {
+	every_state = {
+		limit = {
+			is_core_of = SOV
+			is_controlled_by = GER
+			has_active_resistance = yes
+		}
+		if = {
+			limit = { check_variable = { hb_resistance_increase = 5 } }
+			add_resistance = 5
+		}
+		else_if = {
+			limit = { check_variable = { hb_resistance_increase = 8 } }
+			add_resistance = 8
+		}
+		else = { add_resistance = 10 }
+	}
+}
+
+hb_check_resistance_milestones = {
+	if = {
+		limit = { NOT = { has_variable = hb_resistance_stage } }
+		set_variable = { hb_resistance_stage = 0 }
+	}
+	set_temp_variable = { hb_resistance_escalated = 0 }
+	if = {
+		limit = {
+			check_variable = { hb_resistance_stage < 1 }
+			check_variable = { var = surrender_progress value = 0.20 compare = greater_than_or_equals }
+		}
+		set_variable = { hb_resistance_stage = 1 }
+		set_temp_variable = { hb_resistance_increase = 5 }
+		hb_increase_occupied_resistance = yes
+		set_temp_variable = { hb_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { hb_resistance_stage < 2 }
+			check_variable = { var = surrender_progress value = 0.40 compare = greater_than_or_equals }
+		}
+		set_variable = { hb_resistance_stage = 2 }
+		set_temp_variable = { hb_resistance_increase = 5 }
+		hb_increase_occupied_resistance = yes
+		set_temp_variable = { hb_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { hb_resistance_stage < 3 }
+			check_variable = { var = surrender_progress value = 0.60 compare = greater_than_or_equals }
+		}
+		set_variable = { hb_resistance_stage = 3 }
+		set_temp_variable = { hb_resistance_increase = 8 }
+		hb_increase_occupied_resistance = yes
+		set_temp_variable = { hb_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { hb_resistance_stage < 4 }
+			check_variable = { var = surrender_progress value = 0.80 compare = greater_than_or_equals }
+		}
+		set_variable = { hb_resistance_stage = 4 }
+		set_temp_variable = { hb_resistance_increase = 8 }
+		hb_increase_occupied_resistance = yes
+		set_temp_variable = { hb_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { hb_resistance_stage < 5 }
+			check_variable = { var = surrender_progress value = 0.95 compare = greater_than_or_equals }
+		}
+		set_variable = { hb_resistance_stage = 5 }
+		set_temp_variable = { hb_resistance_increase = 10 }
+		hb_increase_occupied_resistance = yes
+		set_temp_variable = { hb_resistance_escalated = 1 }
+	}
+	if = {
+		limit = { check_variable = { hb_resistance_escalated = 1 } }
+		country_event = { id = hard_barbarossa.1 }
+	}
+}
+
+hb_reward_city_loss = {
+	if = {
+		limit = { NOT = { has_variable = hb_city_loss_army_bonus } }
+		set_variable = { hb_city_loss_army_bonus = 0 }
+	}
+	add_to_variable = { hb_city_loss_army_bonus = 0.25 }
+	add_offsite_building = { type = industrial_complex level = 5 }
+	add_offsite_building = { type = arms_factory level = 1 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = hb_city_loss_mobilization } }
+		add_dynamic_modifier = { modifier = hb_city_loss_mobilization }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+hb_check_city_losses = {
+	if = { # Minsk
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_11370 }
+			any_enemy_country = { controls_province = 11370 }
+		}
+		set_country_flag = hb_lost_city_11370
+		hb_reward_city_loss = yes
+	}
+	if = { # Kiev
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_525 }
+			any_enemy_country = { controls_province = 525 }
+		}
+		set_country_flag = hb_lost_city_525
+		hb_reward_city_loss = yes
+	}
+	if = { # Smolensk
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_306 }
+			any_enemy_country = { controls_province = 306 }
+		}
+		set_country_flag = hb_lost_city_306
+		hb_reward_city_loss = yes
+	}
+	if = { # Stalino
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_6474 }
+			any_enemy_country = { controls_province = 6474 }
+		}
+		set_country_flag = hb_lost_city_6474
+		hb_reward_city_loss = yes
+	}
+	if = { # Kharkov
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_418 }
+			any_enemy_country = { controls_province = 418 }
+		}
+		set_country_flag = hb_lost_city_418
+		hb_reward_city_loss = yes
+	}
+	if = { # Rostov
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_9417 }
+			any_enemy_country = { controls_province = 9417 }
+		}
+		set_country_flag = hb_lost_city_9417
+		hb_reward_city_loss = yes
+	}
+	if = { # Sevastopol
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_3686 }
+			any_enemy_country = { controls_province = 3686 }
+		}
+		set_country_flag = hb_lost_city_3686
+		hb_reward_city_loss = yes
+	}
+	if = { # Riga
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_9340 }
+			any_enemy_country = { controls_province = 9340 }
+		}
+		set_country_flag = hb_lost_city_9340
+		hb_reward_city_loss = yes
+	}
+	if = { # Tallinn
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_3152 }
+			any_enemy_country = { controls_province = 3152 }
+		}
+		set_country_flag = hb_lost_city_3152
+		hb_reward_city_loss = yes
+	}
+	if = { # Wilno
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_3320 }
+			any_enemy_country = { controls_province = 3320 }
+		}
+		set_country_flag = hb_lost_city_3320
+		hb_reward_city_loss = yes
+	}
+	if = { # Leningrad
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_3151 }
+			any_enemy_country = { controls_province = 3151 }
+		}
+		set_country_flag = hb_lost_city_3151
+		hb_reward_city_loss = yes
+	}
+	if = { # Kalinin
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_6245 }
+			any_enemy_country = { controls_province = 6245 }
+		}
+		set_country_flag = hb_lost_city_6245
+		hb_reward_city_loss = yes
+	}
+	if = { # Moscow
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_6380 }
+			any_enemy_country = { controls_province = 6380 }
+		}
+		set_country_flag = hb_lost_city_6380
+		hb_reward_city_loss = yes
+	}
+	if = { # Stalingrad
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_3529 }
+			any_enemy_country = { controls_province = 3529 }
+		}
+		set_country_flag = hb_lost_city_3529
+		hb_reward_city_loss = yes
+	}
+	if = { # Baku
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_7661 }
+			any_enemy_country = { controls_province = 7661 }
+		}
+		set_country_flag = hb_lost_city_7661
+		hb_reward_city_loss = yes
+	}
+	if = { # Yaroslavl
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_121 }
+			any_enemy_country = { controls_province = 121 }
+		}
+		set_country_flag = hb_lost_city_121
+		hb_reward_city_loss = yes
+	}
+	if = { # Gorky
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_11375 }
+			any_enemy_country = { controls_province = 11375 }
+		}
+		set_country_flag = hb_lost_city_11375
+		hb_reward_city_loss = yes
+	}
+	if = { # Kazan
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_6338 }
+			any_enemy_country = { controls_province = 6338 }
+		}
+		set_country_flag = hb_lost_city_6338
+		hb_reward_city_loss = yes
+	}
+	if = { # Vladivostok
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_957 }
+			any_enemy_country = { controls_province = 957 }
+		}
+		set_country_flag = hb_lost_city_957
+		hb_reward_city_loss = yes
+	}
+	if = { # Khabarovsk
+		limit = {
+			NOT = { has_country_flag = hb_lost_city_12189 }
+			any_enemy_country = { controls_province = 12189 }
+		}
+		set_country_flag = hb_lost_city_12189
+		hb_reward_city_loss = yes
+	}
+}

@@ -1,0 +1,17 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				buffed_bombing_update_country_modifiers = yes
+			}
+		}
+	}
+
+	# Keep country modifiers in sync for existing saves, multiplayer, tag switching,
+	# and countries whose player/AI ownership changes during the campaign.
+	on_weekly = {
+		effect = {
+			buffed_bombing_update_country_modifiers = yes
+		}
+	}
+}

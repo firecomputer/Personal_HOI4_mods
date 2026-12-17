@@ -1,0 +1,14 @@
+characters = {
+	SOV_giga_chad = {
+		name = SOV_giga_chad
+		advisor = {
+			slot = political_advisor
+			cost = 150
+			idea_token = SOV_giga_chad
+			allowed = { original_tag = SOV }
+			available = { has_completed_focus = SOV_patriarch_of_all_russia }
+			traits = { SOV_giga_chad_trait }
+			ai_will_do = { base = 2 }
+		}
+	}
+}

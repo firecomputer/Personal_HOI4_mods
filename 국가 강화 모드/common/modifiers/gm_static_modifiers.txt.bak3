@@ -1,0 +1,131 @@
+diff_strong_ai_generic_gm = {
+	# fightyness
+	dig_in_speed_factor = -0.25
+	planning_speed = -0.25
+	supply_consumption_factor = 0.25
+	army_morale_factor = -0.15
+	land_reinforce_rate = -0.02
+
+	# defensivness
+	army_core_attack_factor = -0.15
+	army_core_defence_factor = -0.15
+
+	attrition = 0.075
+
+	# production/research
+	production_factory_max_efficiency_factor = -0.15
+	production_factory_efficiency_gain_factor = -0.25
+	industrial_capacity_dockyard = -0.2
+	political_power_factor = -0.25
+	research_speed_factor = -0.1
+	production_lack_of_resource_penalty_factor = 0.3
+
+	# fuel
+	army_fuel_consumption_factor = 0.40
+	air_fuel_consumption_factor = 0.40
+ 	navy_fuel_consumption_factor = 0.40
+
+	# xp gain
+	experience_gain_air_factor = -0.25
+	experience_gain_army_factor = -0.25
+	experience_gain_navy_factor = -0.25
+	air_mission_xp_gain_factor = -0.25
+	experience_gain_army_unit_factor = -0.10
+	experience_gain_navy_unit_factor = -0.10
+}
+
+# 강화 모디파이어 설계 기준 (슬라이더 multiplier = 1.0 이므로 실제 최대치는 아래 값 그대로)
+#   일반 강화 (_gm_2)  = 바닐라 diff_strong_ai_generic 기준값 x2
+#   추가 강화 (_gm_10) = 바닐라 기준값 x4
+#   - 인력 버프 없음
+#   - 산업 버프는 바닐라 x1 고정 (배율 미적용)
+#   - 전투/전투 지속 능력에 집중. 바닐라에 없는 키는 기준값을 직접 정함
+#     (전역 공격/방어·공중우세·CAS 0.15, 조직력·strength 0.10, 최대 참호·최대 작전 0.15)
+#   - 감소형(보급·연료·소모)은 두 강화 중첩 최대치가 -1 에 닿지 않게 상한 적용
+# 예전 값: gm_static_modifiers.txt.bak / .bak2
+
+diff_strong_ai_generic_gm_2 = {
+	# land combat
+	army_attack_factor = 0.30
+	army_defence_factor = 0.30
+
+	# air combat
+	air_superiority_efficiency = 0.30
+	air_cas_efficiency = 0.30
+
+	# combat sustain
+	army_org_factor = 0.20
+	army_morale_factor = 0.30
+	army_strength_factor = 0.20
+	land_reinforce_rate = 0.04
+	dig_in_speed_factor = 0.50
+	max_dig_in_factor = 0.30
+	planning_speed = 0.50
+	max_planning_factor = 0.30
+
+	# logistics (capped)
+	supply_consumption_factor = -0.20
+	attrition = -0.10
+	army_fuel_consumption_factor = -0.25
+	air_fuel_consumption_factor = -0.25
+	navy_fuel_consumption_factor = -0.25
+
+	# production/research (industry = vanilla x1)
+	production_factory_max_efficiency_factor = 0.15
+	production_factory_efficiency_gain_factor = 0.25
+	industrial_capacity_dockyard = 0.2
+	production_lack_of_resource_penalty_factor = -0.15
+	political_power_factor = 0.50
+	research_speed_factor = 0.20
+
+	# xp gain
+	experience_gain_air_factor = 0.50
+	experience_gain_army_factor = 0.50
+	experience_gain_navy_factor = 0.50
+	air_mission_xp_gain_factor = 0.50
+	experience_gain_army_unit_factor = 0.20
+	experience_gain_navy_unit_factor = 0.20
+}
+
+diff_strong_ai_generic_gm_10 = {
+	# land combat
+	army_attack_factor = 0.60
+	army_defence_factor = 0.60
+
+	# air combat
+	air_superiority_efficiency = 0.60
+	air_cas_efficiency = 0.60
+
+	# combat sustain
+	army_org_factor = 0.40
+	army_morale_factor = 0.60
+	army_strength_factor = 0.40
+	land_reinforce_rate = 0.08
+	dig_in_speed_factor = 1.00
+	max_dig_in_factor = 0.60
+	planning_speed = 1.00
+	max_planning_factor = 0.60
+
+	# logistics (capped)
+	supply_consumption_factor = -0.20
+	attrition = -0.20
+	army_fuel_consumption_factor = -0.15
+	air_fuel_consumption_factor = -0.15
+	navy_fuel_consumption_factor = -0.15
+
+	# production/research (industry = vanilla x1)
+	production_factory_max_efficiency_factor = 0.15
+	production_factory_efficiency_gain_factor = 0.25
+	industrial_capacity_dockyard = 0.2
+	production_lack_of_resource_penalty_factor = -0.15
+	political_power_factor = 1.00
+	research_speed_factor = 0.40
+
+	# xp gain
+	experience_gain_air_factor = 1.00
+	experience_gain_army_factor = 1.00
+	experience_gain_navy_factor = 1.00
+	air_mission_xp_gain_factor = 1.00
+	experience_gain_army_unit_factor = 0.40
+	experience_gain_navy_unit_factor = 0.40
+}

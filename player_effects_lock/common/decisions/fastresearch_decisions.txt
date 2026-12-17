@@ -1,0 +1,120 @@
+fastresearch = {
+
+	fast_research_50 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_research = yes }
+		available = { player_effects_can_choose_fast_research = yes }
+
+		complete_effect = { add_ideas = fast_research_idea_50 }
+		ai_will_do = { factor = 0 }
+	}
+
+	fast_research_100 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_research = yes }
+		available = { player_effects_can_choose_fast_research = yes }
+
+		complete_effect = { add_ideas = fast_research_idea_100 }
+		ai_will_do = { factor = 0 }
+	}
+
+	fast_research_1 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_research = yes }
+		available = { player_effects_can_choose_fast_research = yes }
+
+		complete_effect = { add_ideas = fast_research }
+		ai_will_do = { factor = 0 }
+	}	
+
+	fast_research_2 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_research = yes }
+		available = { player_effects_can_choose_fast_research = yes }
+
+		complete_effect = { add_ideas = fast_research2 }
+		ai_will_do = { factor = 0 }
+	}
+
+	fast_research_3 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_research = yes }
+		available = { player_effects_can_choose_fast_research = yes }
+
+		complete_effect = { add_ideas = fast_research3 }
+		ai_will_do = { factor = 0 }
+	}
+
+	fast_research_4 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_research = yes }
+		available = { player_effects_can_choose_fast_research = yes }
+
+		complete_effect = { add_ideas = fast_research4 }
+		ai_will_do = { factor = 0 }
+	}
+
+	fast_remove_decision = {
+		icon = generic_propaganda
+		
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+			OR = {
+				has_idea = fast_research_idea_50
+				has_idea = fast_research_idea_100
+				has_idea = fast_research
+				has_idea = fast_research2
+				has_idea = fast_research3
+				has_idea = fast_research4
+			}
+		}
+
+		available = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+			OR = {
+				has_idea = fast_research_idea_50
+				has_idea = fast_research_idea_100
+				has_idea = fast_research
+				has_idea = fast_research2
+				has_idea = fast_research3
+				has_idea = fast_research4
+			}
+		}
+
+		complete_effect = {
+			if = {
+				limit = { has_idea = fast_research_idea_50 }
+				remove_ideas = fast_research_idea_50
+			}
+
+			if = {
+				limit = { has_idea = fast_research_idea_100 }
+				remove_ideas = fast_research_idea_100
+			}
+
+			if = {
+				limit = { has_idea = fast_research }
+				remove_ideas = fast_research
+			}
+
+			if = {
+				limit = { has_idea = fast_research2 }
+				remove_ideas = fast_research2
+			}
+
+			if = {
+				limit = { has_idea = fast_research3 }
+				remove_ideas = fast_research3
+			}
+
+			if = {
+				limit = { has_idea = fast_research4 }
+				remove_ideas = fast_research4
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}

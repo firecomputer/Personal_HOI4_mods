@@ -1,0 +1,34 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+					NOT = { has_tech = bso_player_support_org_bonus }
+				}
+
+				set_technology = {
+					bso_player_support_org_bonus = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	# Covers tag switching, old saves, and a country locked after startup.
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+					NOT = { has_tech = bso_player_support_org_bonus }
+				}
+
+				set_technology = {
+					bso_player_support_org_bonus = 1
+					popup = no
+				}
+			}
+		}
+	}
+}

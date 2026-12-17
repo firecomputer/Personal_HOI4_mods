@@ -1,0 +1,214 @@
+###########################################################
+# KPR 국민정신
+#   korea_mod 이식: 시작 정신 (숙청, 인해전술, 징병 고갈)
+#   신규: KPR 중점 트리 (common/national_focus/KPR_focus.txt)
+###########################################################
+
+ideas = {
+	country = {
+		KPR_purge_penalty = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				ai_focus_aggressive_factor = 6.00
+        research_speed_factor = -0.99
+				attrition = 2.50
+        supply_consumption_factor = 0.05
+        army_strength_factor = -0.0375	# Reimu in Korea: -0.75의 1/20 배율 환산 (KPR_hollow_army 참고)
+				army_attack_factor = -0.95
+				army_defence_factor = -0.95
+				experience_gain_army_factor = -0.75
+			}
+		}
+		KPR_human_wave = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.15
+				mobilization_speed = 0.50
+        army_org_factor = 2.00
+				# 오래 버티되 사상자는 크게: 체력↓(같은 피해에 인력 손실↑), 조직력 회복·보충↑
+				army_strength_factor = -0.10
+				army_morale_factor = 0.75
+				land_reinforce_rate = 0.50
+        org_loss_at_low_org_factor = -0.50
+				attrition = 1.50
+				monthly_population = 0.20	# Reimu in Korea: 15.00 → 0.20 (인구 정책 보상은 +2.50 한시·영구 정신으로 누적)
+				industrial_capacity_factory = 1.50
+        production_factory_max_efficiency_factor = 0.15
+        production_factory_start_efficiency_factor = 0.15
+        production_factory_efficiency_gain_factor = 0.05
+        production_lack_of_resource_penalty_factor = -0.90
+				production_speed_buildings_factor = 5.00
+				training_time_factor = -0.99
+				ai_desired_divisions_factor = 3.00
+			}
+		}
+		KPR_conscription_exhaustion = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { conscription_factor = -1.00 }
+		}
+
+		# --- KPR 전투 능력 1/20 너프 (Reimu in Korea) ---
+		# 공격·방어(army_attack_factor / army_defence_factor)는 건드리지 않는다.
+		# 인해전술과 합산한 최종 배율이 원래의 1/20이 되도록 맞춘 값:
+		#   조직력  1 + 2.00        = 3.00  → 0.15   (차감 -2.85)
+		#   체력    1 - 0.10        = 0.90  → 0.045  (차감 -0.855)
+		#   회복률  1 + 0.75        = 1.75  → 0.0875 (차감 -1.6625)
+		#   돌파    1               = 1.00  → 0.05   (차감 -0.95)
+		# 숙청 기간 체력: 1 - 0.10 - 0.75 = 0.15 → 0.0075 이 되도록 숙청 체력 불이익도 -0.0375로 환산.
+		KPR_hollow_army = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -2.85
+				army_strength_factor = -0.855
+				army_morale_factor = -1.6625
+				breakthrough_factor = -0.95
+			}
+		}
+
+		# --- KPR 중점 트리 (신규) ---
+		KPR_chollima_spirit = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				industrial_capacity_factory = 0.10
+			}
+		}
+		KPR_soviet_advisors_spirit = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.005	# 1/20 너프 (원래 0.10)
+				experience_gain_army_factor = 0.25
+			}
+		}
+		KPR_liberation_war_spirit = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
+		KPR_total_war_spirit = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				war_support_factor = 0.05
+			}
+		}
+		KPR_juche_spirit = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.10
+			}
+		}
+
+		# --- 인구 증가 (1,024일 한시 8개 / 영구 3개, 남북 전체 13:6) ---
+		# 기준: 1940년 말 한반도 약 6,900만 (빠른 통일). 계산: tools/popsim.py
+		KPR_population_boom_1 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_2 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_3 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_4 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_5 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_6 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_7 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_8 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_9 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_10 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KPR_population_boom_11 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+	}
+}

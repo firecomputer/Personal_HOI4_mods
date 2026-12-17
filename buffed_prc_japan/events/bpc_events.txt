@@ -1,0 +1,80 @@
+add_namespace = bpc
+# Transfer demand. Warlords and Japanese puppets always accept; CHI and CHI puppets always refuse.
+country_event = {
+ id = bpc.1 title = bpc.1.t picture = GFX_report_event_chinese_soldiers
+ desc = { text = bpc.1.d trigger = { NOT = { bpc_refuses_demand = yes } } }
+ desc = { text = bpc.1.d_chi trigger = { tag = CHI } }
+ desc = { text = bpc.1.d_chi_subject trigger = { is_subject_of = CHI NOT = { tag = CHI } } }
+ is_triggered_only = yes
+ option = {
+  name = bpc.1.a
+  trigger = { NOT = { bpc_refuses_demand = yes } }
+  if = {
+   limit = { bpc_demand_target_valid = yes }
+   clr_country_flag = bpc_current_target
+   clr_country_flag = bpc_demand_sent # a later re-released tag can be asked again
+   PRC = { clr_country_flag = bpc_active_demand annex_country = { target = ROOT transfer_troops = yes } }
+  }
+  else = { clr_country_flag = bpc_current_target clr_country_flag = bpc_demand_sent PRC = { clr_country_flag = bpc_active_demand } }
+ }
+ option = {
+  name = bpc.1.b
+  trigger = { bpc_refuses_demand = yes }
+  if = {
+   limit = { bpc_demand_target_valid = yes }
+   set_country_flag = bpc_refused
+   # The refuser keeps bpc_current_target (AI strategy, capitulation annex) but frees the queue.
+   PRC = {
+    clr_country_flag = bpc_active_demand
+    if = { limit = { is_in_faction_with = ROOT } leave_faction = yes }
+    if = { limit = { NOT = { has_war_with = ROOT } } create_wargoal = { type = annex_everything target = ROOT expire = 0 } }
+   }
+  }
+  else = { clr_country_flag = bpc_current_target clr_country_flag = bpc_demand_sent PRC = { clr_country_flag = bpc_active_demand } }
+ }
+}
+country_event = {
+ id = bpc.2 title = bpc.2.t desc = bpc.2.d picture = GFX_report_event_chinese_soldiers
+ is_triggered_only = yes
+ trigger = { tag = PRC is_ai = yes bpc_soviet_valid = yes has_country_flag = bpc_victory bpc_unified = yes }
+ option = {
+  name = bpc.2.a
+  set_country_flag = bpc_subordination
+  add_ideas = bpc_moscow_order
+  bpc_restore_subordination = yes
+ }
+}
+country_event = {
+ id = bpc.3 hidden = yes is_triggered_only = yes
+ trigger = { has_country_flag = bpc_current_target has_capitulated = yes has_war_with = PRC PRC = { exists = yes } }
+ immediate = {
+  clr_country_flag = bpc_current_target
+  clr_country_flag = bpc_demand_sent
+  clr_country_flag = bpc_refused
+  PRC = { annex_country = { target = ROOT transfer_troops = yes } }
+ }
+}
+# Notification: Tibet becomes a Chinese claim (cores are added by bpc_tibet_cores).
+country_event = {
+ id = bpc.4 title = bpc.4.t desc = bpc.4.d picture = GFX_report_event_chinese_soldiers
+ is_triggered_only = yes
+ option = {
+  name = bpc.4.a
+  effect_tooltip = {
+   every_state = { limit = { bpc_tibet_state = yes } add_core_of = CHI add_core_of = PRC }
+  }
+ }
+}
+# Japan demands Taiwan after the war; PRC always cedes it.
+country_event = {
+ id = bpc.5 title = bpc.5.t desc = bpc.5.d picture = GFX_report_event_chinese_soldiers
+ is_triggered_only = yes
+ option = {
+  name = bpc.5.a
+  clr_country_flag = bpc_taiwan_demand_pending
+  if = {
+   limit = { owns_state = 524 JAP = { exists = yes NOT = { has_war_with = PRC } } }
+   JAP = { transfer_state = 524 }
+  }
+ }
+}

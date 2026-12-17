@@ -1,0 +1,25 @@
+on_actions = {
+	# 독일과의 전쟁 시작 시 즉시 국가정신 갱신 (hard_barbarossa 원본과 동일)
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = { tag = SOV FROM = { tag = GER } }
+				SOV_FYW_update_war_spirits = yes
+			}
+			else_if = {
+				limit = { tag = GER FROM = { tag = SOV } }
+				FROM = { SOV_FYW_update_war_spirits = yes }
+			}
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			SOV_FYW_update_war_spirits = yes
+			if = {
+				limit = { has_idea = SOV_FYW_protracted_war }
+				SOV_FYW_check_resistance_milestones = yes
+				SOV_FYW_check_node_losses = yes
+			}
+		}
+	}
+}

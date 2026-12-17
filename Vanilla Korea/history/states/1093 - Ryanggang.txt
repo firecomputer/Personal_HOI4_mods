@@ -1,0 +1,25 @@
+state = {
+	id = 1093
+	name = "STATE_1093"
+	manpower = 160000
+	state_category = megalopolis
+	resources = {
+		steel = 20
+		coal = 5
+		tungsten = 7
+		aluminium = 3
+	}
+
+	history = {
+		owner = JAP
+		add_core_of = KOR
+		buildings = {
+			infrastructure = 2
+		}
+		victory_points = { 3803 5 }
+		victory_points = { 3860 5 }
+	}
+
+	provinces = { 906 9899 3904 3803 3860 }
+	local_supplies = 0.0
+}

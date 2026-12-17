@@ -1,0 +1,58 @@
+division_template = {
+	name = "국군 보병사단"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "제1보병사단"
+		division_template = "국군 보병사단"
+		location = 7125
+		start_experience_factor = 0.15
+	}
+	division = {
+		name = "제2보병사단"
+		division_template = "국군 보병사단"
+		location = 7125
+		start_experience_factor = 0.15
+	}
+	division = {
+		name = "제3보병사단"
+		division_template = "국군 보병사단"
+		location = 4056
+		start_experience_factor = 0.15
+	}
+	division = {
+		name = "제4보병사단"
+		division_template = "국군 보병사단"
+		location = 11977
+		start_experience_factor = 0.15
+	}
+	division = { name = "제5보병사단" division_template = "국군 보병사단" location = 7125 start_experience_factor = 0.15 }
+	division = { name = "제6보병사단" division_template = "국군 보병사단" location = 7221 start_experience_factor = 0.15 }
+	division = { name = "제7보병사단" division_template = "국군 보병사단" location = 11912 start_experience_factor = 0.15 }
+	division = { name = "제8보병사단" division_template = "국군 보병사단" location = 12011 start_experience_factor = 0.15 }
+	division = { name = "제9보병사단" division_template = "국군 보병사단" location = 10036 start_experience_factor = 0.15 }
+	division = { name = "제10보병사단" division_template = "국군 보병사단" location = 9936 start_experience_factor = 0.15 }
+	division = { name = "제11보병사단" division_template = "국군 보병사단" location = 7021 start_experience_factor = 0.15 }
+	division = { name = "제12보병사단" division_template = "국군 보병사단" location = 11958 start_experience_factor = 0.15 }
+	division = { name = "제13보병사단" division_template = "국군 보병사단" location = 7175 start_experience_factor = 0.15 }
+	division = { name = "제14보병사단" division_template = "국군 보병사단" location = 7204 start_experience_factor = 0.15 }
+	division = { name = "제15보병사단" division_template = "국군 보병사단" location = 1100 start_experience_factor = 0.15 }
+	division = { name = "제16보병사단" division_template = "국군 보병사단" location = 4056 start_experience_factor = 0.15 }
+	division = { name = "제17보병사단" division_template = "국군 보병사단" location = 1054 start_experience_factor = 0.15 }
+	division = { name = "제18보병사단" division_template = "국군 보병사단" location = 12060 start_experience_factor = 0.15 }
+	division = { name = "제19보병사단" division_template = "국군 보병사단" location = 7121 start_experience_factor = 0.15 }
+	division = { name = "제20보병사단" division_template = "국군 보병사단" location = 4126 start_experience_factor = 0.15 }
+	division = { name = "제21보병사단" division_template = "국군 보병사단" location = 10115 start_experience_factor = 0.15 }
+	division = { name = "제22보병사단" division_template = "국군 보병사단" location = 10110 start_experience_factor = 0.15 }
+	division = { name = "제23보병사단" division_template = "국군 보병사단" location = 12085 start_experience_factor = 0.15 }
+	division = { name = "제24보병사단" division_template = "국군 보병사단" location = 7125 start_experience_factor = 0.15 }
+}

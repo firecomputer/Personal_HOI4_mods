@@ -1,0 +1,6 @@
+# Scope: GER or ITA. Members of the USA or ENG faction sit out the 1942 declaration.
+KOR_VK_axis_attacker_valid = {
+	exists = yes
+	NOT = { is_in_faction_with = USA }
+	NOT = { is_in_faction_with = ENG }
+}

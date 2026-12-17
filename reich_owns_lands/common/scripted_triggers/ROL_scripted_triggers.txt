@@ -1,0 +1,23 @@
+# ROL: state scope, ROOT = Germany.
+# Can a Reichskommissariat be given ownership of this state while its current controller keeps it?
+ROL_rk_can_take_ownership = {
+	# Controller must be friendly to Germany or at war with it (no peaceful third parties)
+	CONTROLLER = {
+		OR = {
+			tag = ROOT
+			is_subject_of = ROOT
+			is_in_faction_with = ROOT
+			has_war_with = ROOT
+		}
+	}
+	# Never take the last/capital state of an enemy still fighting (would delete the country)
+	NOT = {
+		AND = {
+			is_capital = yes
+			OWNER = {
+				has_war_with = ROOT
+				has_capitulated = no
+			}
+		}
+	}
+}

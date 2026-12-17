@@ -1,0 +1,23 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# Apply the penalty only to the 1936 bookmark. The event itself
+			# guards against duplicate application to the same country.
+			if = {
+				limit = {
+					has_start_date > 1935.12.31
+					has_start_date < 1936.1.2
+				}
+
+				every_country = {
+					limit = {
+						exists = yes
+						is_ai = yes
+					}
+
+					country_event = { id = buffed_research.1 }
+				}
+			}
+		}
+	}
+}

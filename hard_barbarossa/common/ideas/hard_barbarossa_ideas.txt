@@ -1,0 +1,32 @@
+ideas = {
+	country = {
+		hb_protracted_war = {
+			picture = PLACEHOLDER_idea_icon
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.50
+				army_org_regain = 0.30
+				army_morale_factor = 0.25
+				land_reinforce_rate = 0.10
+				army_strength_factor = 0.30
+				casualty_trickleback = 0.15
+				conscription = 0.03
+				mobilization_speed = 0.50
+				weekly_manpower = 5000
+				industrial_capacity_factory = 0.35
+				# Allow room for collaboration and other downward modifiers before the cap.
+				surrender_limit = 0.60
+			}
+		}
+		hb_occupied_resistance = {
+			picture = PLACEHOLDER_idea_icon
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				resistance_target_on_our_occupied_states = 0.20
+				resistance_damage_to_garrison_on_our_occupied_states = 0.30
+			}
+		}
+	}
+}

@@ -1,0 +1,76 @@
+###########################################################
+# KOR AI: 전쟁에 적극적으로 참여하게 한다 (종속국·독립국·종주국 공통).
+# KOR 자신의 AI만 바꾼다 (다른 태그는 건드리지 않음).
+###########################################################
+
+# 전쟁 중: 전선에 병력을 몰아 넣고 rush 공세를 편다.
+KOR_VK_ai_war = {
+	allowed = {
+		original_tag = KOR
+	}
+	enable = {
+		has_war = yes
+	}
+	abort_when_not_enabled = yes
+
+	# 모든 교전국 전선: rush 공세 명령을 강제로 실행
+	ai_strategy = {
+		type = front_control
+		country_trigger = { has_war_with = FROM }
+		ratio = 0.0
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+	# 교전 전선에 배정하는 사단 수 대폭 증가
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = { has_war_with = FROM }
+		value = 200
+	}
+
+	# 남는 사단을 집중 공세에 더 투입
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 50
+	}
+
+	# 군이 약하다고 판단해도 공격을 포기하지 않음
+	ai_strategy = {
+		type = ignore_army_incompetence
+		value = 100
+	}
+
+	# 한반도 해안·지역 방어 병력을 없애 전선으로 돌림 (본토 잔류 사단이 해안/지역 방어에 묶여 있었음)
+	ai_strategy = {
+		type = coast_defense
+		id = 186
+		value = 0
+	}
+}
+
+# 전쟁 중이거나 종주국이 전쟁 중: 장비가 부족해도 사단을 계속 훈련
+KOR_VK_ai_build_army = {
+	allowed = {
+		original_tag = KOR
+	}
+	enable = {
+		OR = {
+			has_war = yes
+			AND = {
+				is_subject = yes
+				overlord = { has_war = yes }
+			}
+		}
+		# 장비 없이 훈련만 하는 빈 사단이 본토에 쌓이지 않도록 재고가 있을 때만
+		has_equipment = { infantry_equipment > 2000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_build_armies
+		value = 100
+	}
+}

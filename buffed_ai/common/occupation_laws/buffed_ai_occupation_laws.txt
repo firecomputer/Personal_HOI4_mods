@@ -1,0 +1,19 @@
+# Fascist-only exploitation law: occupied states pay out even when the enemy refuses to capitulate.
+BAI_exploitation_occupation = {
+	icon = 10
+	sound_effect = "Martial_Law_Interface_Brutally_Oppressive_Occupation_Unique_FAS"
+
+	visible = {
+		has_government = fascism
+	}
+
+	state_modifier = {
+		resistance_target = -0.40
+		local_factories = 0.50
+		local_resources = 0.50
+	}
+
+	ai_will_do = {
+		base = 2000
+	}
+}

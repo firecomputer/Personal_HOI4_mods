@@ -1,0 +1,4 @@
+﻿l_korean:
+ generic_ft_division_fix.1.t:0 "사단 편제 초기화"
+ generic_ft_division_fix.1.desc:0 "기본 사단 편제를 생성합니다."
+ generic_ft_division_fix.1.a:0 "확인"

@@ -1,0 +1,85 @@
+### KOR 군수산업체 — Listenbourg의 전문 설계사 구성을 KOR 고유 업체로 이식
+
+KOR_gyeongseong_precision = {
+	include = generic_mobile_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_2
+	allowed = { tag = KOR }
+}
+
+KOR_hanyang_heavy_industries = {
+	include = generic_medium_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_1
+	allowed = { tag = KOR }
+}
+
+KOR_bucheon_armored_works = {
+	include = generic_heavy_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_3
+	allowed = { tag = KOR }
+}
+
+KOR_korean_aeronautical_works = {
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_1
+	allowed = { tag = KOR }
+}
+
+KOR_hanseong_aircraft = {
+	include = generic_medium_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_2
+	allowed = { tag = KOR }
+}
+
+KOR_daehan_aviation = {
+	include = generic_heavy_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_3
+	allowed = { tag = KOR }
+}
+
+KOR_national_arsenal = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_3
+	allowed = { tag = KOR }
+}
+
+KOR_incheon_artillery_works = {
+	include = generic_artillery_organization
+	icon = GFX_idea_generic_artillery_manufacturer_3
+	allowed = { tag = KOR }
+}
+
+KOR_kia_industries = {
+	include = generic_armored_car_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_2
+	allowed = { tag = KOR }
+}
+
+KOR_army_logistics_arsenal = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	allowed = { tag = KOR }
+}
+
+KOR_korean_national_railroad = {
+	include = generic_train_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_1
+	allowed = { tag = KOR }
+}
+
+KOR_daehan_shipbuilding = {
+	include = generic_battle_line_ship_organization
+	icon = GFX_idea_generic_naval_manufacturer_3
+	allowed = { tag = KOR }
+}
+
+KOR_busan_shipyard = {
+	include = generic_raider_ship_organization
+	icon = GFX_idea_generic_naval_manufacturer_2
+	allowed = { tag = KOR }
+}
+
+KOR_jinhae_naval_arsenal = {
+	include = generic_submarine_organization
+	icon = GFX_idea_generic_naval_manufacturer_1
+	allowed = { tag = KOR }
+}

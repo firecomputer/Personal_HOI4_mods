@@ -1,0 +1,144 @@
+buffed_bombing_initialize_cumulative_industry = {
+	# Initialize once per country so an existing save receives the starting
+	# values without resetting any bonuses already earned from the decision.
+	if = {
+		limit = {
+			NOT = { has_country_flag = buffed_bombing_cumulative_industry_initialized }
+		}
+
+		set_country_flag = buffed_bombing_cumulative_industry_initialized
+		set_variable = { buffed_bombing_industrial_capacity_factory = 0.03 }
+		set_variable = { buffed_bombing_global_building_slots_factor = -0.10 }
+		set_variable = { buffed_bombing_production_factory_efficiency_gain_factor = -0.05 }
+		set_variable = { buffed_bombing_production_factory_max_efficiency_factor = 0 }
+		set_variable = { buffed_bombing_production_factory_start_efficiency_factor = 0 }
+		set_variable = { buffed_bombing_research_speed_factor = 0 }
+		set_variable = { buffed_bombing_special_project_speed_factor = 0 }
+	}
+
+	if = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = {
+					modifier = buffed_bombing_cumulative_industry
+				}
+			}
+		}
+		add_dynamic_modifier = {
+			modifier = buffed_bombing_cumulative_industry
+		}
+	}
+
+	force_update_dynamic_modifier = yes
+}
+
+buffed_bombing_update_country_modifiers = {
+	# Unlocked AI countries repair bombed buildings much more slowly. A locked
+	# former player remains on the player side of this split.
+	if = {
+		limit = {
+			player_effects_is_human_or_locked = no
+		}
+		if = {
+			limit = {
+				NOT = { has_idea = buffed_bombing_enhanced_strategic_destruction }
+			}
+			add_ideas = buffed_bombing_enhanced_strategic_destruction
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_idea = buffed_bombing_enhanced_strategic_destruction
+			}
+			remove_ideas = buffed_bombing_enhanced_strategic_destruction
+		}
+	}
+
+	# Preserve the cumulative player investment and its saved variables while a
+	# locked country is under observer-mode AI control.
+	if = {
+		limit = {
+			player_effects_is_human_or_locked = yes
+		}
+		buffed_bombing_initialize_cumulative_industry = yes
+	}
+	else = {
+		if = {
+			limit = {
+				has_dynamic_modifier = {
+					modifier = buffed_bombing_cumulative_industry
+				}
+			}
+			remove_dynamic_modifier = {
+				modifier = buffed_bombing_cumulative_industry
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			player_effects_is_human_or_locked = yes
+			difficulty < 3
+		}
+
+		if = {
+			limit = {
+				NOT = { has_idea = buffed_bombing_player_bonus }
+			}
+			add_ideas = buffed_bombing_player_bonus
+		}
+
+		if = {
+			limit = {
+				has_dlc = "By Blood Alone"
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = buffed_bombing_large_airframe_bonus }
+				}
+				add_ideas = buffed_bombing_large_airframe_bonus
+			}
+			if = {
+				limit = {
+					has_idea = buffed_bombing_legacy_strategic_bomber_bonus
+				}
+				remove_ideas = buffed_bombing_legacy_strategic_bomber_bonus
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					NOT = { has_idea = buffed_bombing_legacy_strategic_bomber_bonus }
+				}
+				add_ideas = buffed_bombing_legacy_strategic_bomber_bonus
+			}
+			if = {
+				limit = {
+					has_idea = buffed_bombing_large_airframe_bonus
+				}
+				remove_ideas = buffed_bombing_large_airframe_bonus
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_idea = buffed_bombing_player_bonus
+			}
+			remove_ideas = buffed_bombing_player_bonus
+		}
+		if = {
+			limit = {
+				has_idea = buffed_bombing_large_airframe_bonus
+			}
+			remove_ideas = buffed_bombing_large_airframe_bonus
+		}
+		if = {
+			limit = {
+				has_idea = buffed_bombing_legacy_strategic_bomber_bonus
+			}
+			remove_ideas = buffed_bombing_legacy_strategic_bomber_bonus
+		}
+	}
+}

@@ -1,0 +1,247 @@
+###########################################################
+# Immersive Diplomacy - sparse directed liking (M4, PLAN §2.2, §4.1)
+#
+# Storage (in evaluator A's country scope):
+#   id_like@B       liking A -> B, -100..100. Missing = 0.
+#   id_like_list    array of countries B that A has a record for.
+#   id_op@B         last seen opinion A -> B, only while A has an
+#                   improve_relation modifier (improve-relations detection).
+# A record is created on the first event and deleted when it returns to
+# (-1, 1). Only active records decay (quarterly). No country-pair sweep:
+# monthly sources only look at the majors list (global.id_majors).
+#
+# Calling convention for every effect here: THIS = A (evaluator),
+# PREV = B (target), temp var id_like_delta = change.
+#   B = { A = { set_temp_variable = { id_like_delta = 5 } id_like_change = yes } }
+#
+# Source table (working values, PLAN §12):
+#   declared war on us              target -> attacker      -40
+#   ... attacker had guaranteed us  extra                   -30
+#   ... we are in a faction         members -> attacker     -15
+#   called to arms and joined       caller -> joiner        +15
+#   guarantor went to war for us    guaranteed -> guarantor +20 (30-day lock)
+#   sent volunteers (per dispatch)  receiver -> sender      +10 (up to 40)
+#   lend-lease (monthly)            receiver -> major       +2 (up to 60)
+#                                   major -> receiver       +1 (up to 30)
+#   fighting the same war (monthly) country -> major ally   +1 (up to 40)
+#   improve relations (monthly)     receiver -> major       +1 per opinion rise (up to 25)
+#   decay (quarterly)               positive -2, negative +1 (grudges fade slower)
+###########################################################
+
+# THIS = A, PREV = B, temp id_like_delta.
+id_like_change = {
+	if = {
+		limit = { NOT = { has_variable = id_like@PREV } }
+		set_variable = { id_like@PREV = 0 }
+		add_to_array = { id_like_list = PREV }
+	}
+	add_to_variable = { id_like@PREV = id_like_delta }
+	clamp_variable = { var = id_like@PREV min = -100 max = 100 }
+	if = {
+		limit = {
+			check_variable = { id_like@PREV > -1 }
+			check_variable = { id_like@PREV < 1 }
+		}
+		id_like_clear = yes
+	}
+}
+
+# THIS = A, PREV = B. Positive gain only while liking is below temp id_like_cap.
+id_like_gain_capped = {
+	if = {
+		limit = { check_variable = { id_like@PREV < id_like_cap } }
+		id_like_change = yes
+	}
+}
+
+# THIS = A, PREV = B. Deletes the record.
+id_like_clear = {
+	clear_variable = id_like@PREV
+	remove_from_array = { id_like_list = PREV }
+}
+
+# THIS = A. Quarterly decay of A's active records only.
+id_like_decay_all = {
+	clear_temp_array = id_like_dead
+	for_each_scope_loop = {
+		array = id_like_list
+		# THIS = B, PREV = A
+		PREV = {
+			# THIS = A, PREV = B
+			# step toward 0 without overshooting
+			if = {
+				limit = { check_variable = { id_like@PREV > 0 } }
+				add_to_variable = { id_like@PREV = -2 }
+				clamp_variable = { var = id_like@PREV min = 0 }
+			}
+			else = {
+				add_to_variable = { id_like@PREV = 1 }
+				clamp_variable = { var = id_like@PREV max = 0 }
+			}
+			if = {
+				limit = {
+					check_variable = { id_like@PREV > -1 }
+					check_variable = { id_like@PREV < 1 }
+				}
+				clear_variable = id_like@PREV
+				add_to_temp_array = { id_like_dead = PREV }
+			}
+		}
+	}
+	# remove after the loop (never edit an array while iterating it)
+	for_each_scope_loop = {
+		array = id_like_dead
+		PREV = { remove_from_array = { id_like_list = PREV } }
+	}
+	# records of countries that no longer exist
+	clear_temp_array = id_like_dead
+	for_each_scope_loop = {
+		array = id_like_list
+		if = {
+			limit = { exists = no }
+			PREV = { add_to_temp_array = { id_like_dead = PREV } }
+		}
+	}
+	for_each_scope_loop = {
+		array = id_like_dead
+		PREV = { id_like_clear = yes }
+	}
+}
+
+# Rebuilds global.id_majors at most once every 20 days.
+id_refresh_majors_list = {
+	if = {
+		limit = { NOT = { has_global_flag = id_majors_fresh } }
+		clear_array = global.id_majors
+		every_country = {
+			limit = { is_major = yes }
+			add_to_array = { global.id_majors = THIS }
+		}
+		set_global_flag = { flag = id_majors_fresh days = 20 value = 1 }
+	}
+}
+
+# ROOT = country C. Called from on_monthly for every existing country.
+id_monthly_relation_update = {
+	id_refresh_majors_list = yes
+
+	for_each_scope_loop = {
+		array = global.id_majors
+		# THIS = M (major), PREV = C
+		if = {
+			limit = {
+				exists = yes
+				NOT = { tag = PREV }
+			}
+
+			# lend-lease M -> C
+			if = {
+				limit = { is_lend_leasing = PREV }
+				if = {
+					limit = { has_global_flag = id_autotest }
+					log = "ID_TEST lendlease_hit [?THIS.GetTag] -> [?PREV.GetTag]"
+				}
+				# M -> C (giver side, smaller)
+				set_temp_variable = { id_like_delta = 1 }
+				set_temp_variable = { id_like_cap = 30 }
+				id_like_gain_capped = yes
+				# C -> M
+				PREV = {
+					set_temp_variable = { id_like_delta = 2 }
+					set_temp_variable = { id_like_cap = 60 }
+					id_like_gain_capped = yes
+				}
+			}
+
+			# fighting the same war
+			if = {
+				limit = {
+					has_war = yes
+					has_war_together_with = PREV
+				}
+				PREV = {
+					set_temp_variable = { id_like_delta = 1 }
+					set_temp_variable = { id_like_cap = 40 }
+					id_like_gain_capped = yes
+				}
+			}
+
+			# improve relations: C carries improve_relation; credit the majors
+			# whose opinion from C rose since last month.
+			PREV = {
+				# THIS = C, PREV = M
+				if = {
+					limit = { has_opinion_modifier = improve_relation }
+					set_temp_variable = { id_op_now = opinion@PREV }
+					if = {
+						limit = {
+							has_variable = id_op@PREV
+							check_variable = { id_op_now > id_op@PREV }
+						}
+						set_temp_variable = { id_like_delta = 1 }
+						set_temp_variable = { id_like_cap = 25 }
+						id_like_gain_capped = yes
+					}
+					set_variable = { id_op@PREV = id_op_now }
+				}
+				else_if = {
+					limit = { has_variable = id_op@PREV }
+					clear_variable = id_op@PREV
+				}
+			}
+		}
+	}
+
+	# quarterly decay of own records
+	add_to_variable = { id_like_tick = 1 }
+	if = {
+		limit = { check_variable = { id_like_tick > 2 } }
+		set_variable = { id_like_tick = 0 }
+		# M6: ideology drift reads liking before it decays
+		id_drift_quarterly = yes
+		id_like_decay_all = yes
+	}
+}
+
+# --- event handlers: THIS = attacker/actor, PREV = other side ---
+
+# on_declare_war. THIS = target, PREV = attacker.
+id_like_on_war_declared = {
+	set_temp_variable = { id_like_delta = -40 }
+	id_like_change = yes
+	if = {
+		limit = { PREV = { has_guaranteed = PREV } }
+		set_temp_variable = { id_like_delta = -30 }
+		id_like_change = yes
+	}
+}
+
+# on_declare_war, faction members of the target. THIS = member, PREV = attacker.
+id_like_on_member_attacked = {
+	set_temp_variable = { id_like_delta = -15 }
+	id_like_change = yes
+}
+
+# on_call_allies. THIS = caller, PREV = joiner.
+id_like_on_call_answered = {
+	set_temp_variable = { id_like_delta = 15 }
+	id_like_change = yes
+}
+
+# Guarantee honoured. THIS = guaranteed country, PREV = guarantor.
+id_like_on_guarantee_honoured = {
+	if = {
+		limit = { NOT = { has_country_flag = id_guarantee_rewarded } }
+		set_temp_variable = { id_like_delta = 20 }
+		id_like_change = yes
+		set_country_flag = { flag = id_guarantee_rewarded days = 30 value = 1 }
+	}
+}
+
+# on_send_volunteers. THIS = receiver, PREV = sender.
+# Fires per volunteer dispatch (several divisions = several calls): capped at 40.
+id_like_on_volunteers = {
+	set_temp_variable = { id_like_delta = 10 }
+	set_temp_variable = { id_like_cap = 40 }
+	id_like_gain_capped = yes
+}

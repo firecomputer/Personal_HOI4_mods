@@ -1,0 +1,5 @@
+KPR_southern_question = {
+	icon = generic_communism
+	allowed = { tag = KPR }
+	visible = { KOR = { has_country_flag = KOR_banmin_kept } }
+}

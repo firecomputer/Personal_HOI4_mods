@@ -1,0 +1,21 @@
+###########################################################
+# 하쿠레이 레이무 - 대한민국 국가 지도자 (Reimu_portrait.png)
+# 나머지 KOR 인물·참모는 Vanilla Korea에서 이식 (KOR.txt, KOR_advisors.txt)
+###########################################################
+
+characters = {
+	KOR_reimu_hakurei = {
+		name = KOR_reimu_hakurei
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_KOR_Reimu_Hakurei
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { KOR_reimu_shrine_maiden_trait }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

@@ -1,0 +1,234 @@
+# Listenbourg 디시전
+# 전부 플레이어 전용 (visible 에 is_ai = no, ai_will_do factor = 0).
+# 템플릿 출처: _generic_decisions.txt 의 desperate_defense (PP 소비 + 기간제 modifier),
+#              GER.txt 의 GER_mobilize_the_selbschutz (PP -> add_manpower),
+#              SOV.txt 의 SOV_propaganda_motherland_calls / SOV_order_227 (동원 속도),
+#              FIN.txt 의 FIN_appeal_to_the_finnish_spirit (반복 시 비용 증가).
+
+lsb_mobilization_category = {
+
+	# 정치력을 인력으로 직접 환전한다. 탄누 투바 인구 85,000 으로는
+	# 징병법을 최대로 올려도 21,250 명이 상한이므로 이 디시전이 인력의 주 공급원이다.
+	LSB_emergency_conscription = {
+
+		icon = generic_army_support
+
+		allowed = {
+			original_tag = LSB
+		}
+
+		visible = {
+			is_ai = no
+		}
+
+		available = {
+			has_war_support > 0.1
+		}
+
+		fire_only_once = no
+		days_re_enable = 30
+
+		cost = 100
+
+		complete_effect = {
+			add_manpower = 100000
+			add_war_support = -0.02
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# 6개월짜리 총동원. 훈련 시간과 배치 요건을 함께 낮춘다.
+	LSB_mass_mobilization_drive = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = LSB
+		}
+
+		visible = {
+			is_ai = no
+		}
+
+		fire_only_once = no
+		days_remove = 180
+		days_re_enable = 90
+
+		cost = 150
+
+		modifier = {
+			weekly_manpower = 20000
+			mobilization_speed = 0.50
+			# LSB_diaspora already gives -50%. Keep the combined reduction below
+			# -100% even with common doctrine and army-spirit bonuses.
+			training_time_factor = -0.15
+			minimum_training_level = -0.50
+			conscription_factor = 0.25
+		}
+
+		complete_effect = {
+			add_stability = -0.03
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# 영구 징병 확대. 반복할수록 비용이 1.5배씩 오른다.
+	# 기준: 바닐라 women_in_the_workforce 가 cost 100 에 conscription = 0.03.
+	LSB_permanent_service_expansion = {
+
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			original_tag = LSB
+		}
+
+		visible = {
+			is_ai = no
+		}
+
+		fire_only_once = no
+		days_remove = -1
+
+		cost = LSB_service_cost
+
+		modifier = {
+			conscription = 0.02
+			stability_factor = -0.02
+		}
+
+		complete_effect = {
+			multiply_variable = { LSB_service_cost = 1.5 }
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# 90일 건설 폭주. 단일 주에 수백 개 건물을 올려야 하므로 필요하다.
+	LSB_crash_construction_program = {
+
+		icon = generic_construction
+
+		allowed = {
+			original_tag = LSB
+		}
+
+		visible = {
+			is_ai = no
+		}
+
+		fire_only_once = no
+		days_remove = 90
+		days_re_enable = 180
+
+		cost = 200
+
+		modifier = {
+			production_speed_buildings_factor = 1.00
+			industrial_capacity_factory = 0.50
+			consumer_goods_factor = 0.05
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}
+
+lsb_prospecting_category = {
+
+	# 정치력으로 탄누 투바에 자원을 영구 추가한다.
+	# 바닐라 중점 1회 지급량이 5~8 인 것과 비교하면 큰 값이지만,
+	# 리슨부르는 주가 하나뿐이라 자원 확보 수단이 이것밖에 없다.
+
+	LSB_prospect_steel = {
+		icon = generic_industry
+		allowed = { original_tag = LSB }
+		visible = { is_ai = no }
+		fire_only_once = no
+		days_re_enable = 60
+		cost = 100
+		complete_effect = {
+			329 = { add_resource = { type = steel amount = 20 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	LSB_prospect_aluminium = {
+		icon = generic_industry
+		allowed = { original_tag = LSB }
+		visible = { is_ai = no }
+		fire_only_once = no
+		days_re_enable = 60
+		cost = 100
+		complete_effect = {
+			329 = { add_resource = { type = aluminium amount = 15 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	LSB_prospect_tungsten = {
+		icon = generic_industry
+		allowed = { original_tag = LSB }
+		visible = { is_ai = no }
+		fire_only_once = no
+		days_re_enable = 60
+		cost = 100
+		complete_effect = {
+			329 = { add_resource = { type = tungsten amount = 15 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	LSB_prospect_rubber = {
+		icon = generic_industry
+		allowed = { original_tag = LSB }
+		visible = { is_ai = no }
+		fire_only_once = no
+		days_re_enable = 60
+		cost = 100
+		complete_effect = {
+			329 = { add_resource = { type = rubber amount = 15 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	LSB_prospect_oil = {
+		icon = generic_industry
+		allowed = { original_tag = LSB }
+		visible = { is_ai = no }
+		fire_only_once = no
+		days_re_enable = 60
+		cost = 100
+		complete_effect = {
+			329 = { add_resource = { type = oil amount = 15 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 석탄은 전력(energy)의 유일한 공급원이라 지급량을 가장 크게 잡는다.
+	LSB_prospect_coal = {
+		icon = generic_industry
+		allowed = { original_tag = LSB }
+		visible = { is_ai = no }
+		fire_only_once = no
+		days_re_enable = 60
+		cost = 100
+		complete_effect = {
+			329 = { add_resource = { type = coal amount = 25 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	LSB_prospect_chromium = {
+		icon = generic_industry
+		allowed = { original_tag = LSB }
+		visible = { is_ai = no }
+		fire_only_once = no
+		days_re_enable = 60
+		cost = 100
+		complete_effect = {
+			329 = { add_resource = { type = chromium amount = 10 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

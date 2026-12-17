@@ -1,0 +1,7 @@
+﻿l_english:
+ buffed_slot_player_bonus:0 "Expanded Building Slots"
+ buffed_slot_player_bonus_desc:0 "The human player's states gain shared building slots by state type, from §Y100§! in wastelands to §Y600§! in metropolises, with room for up to §Y300§! civilian factories and §Y250§! military factories per state."
+ buffed_slot_ai_limit:0 "Restricted Building Slots"
+ buffed_slot_ai_limit_desc:0 "Strict industrial zoning prevents this country from exploiting the expanded global building limits."
+ buffed_slot_ally_relief:0 "Allied Building Slot Relief"
+ buffed_slot_ally_relief_desc:0 "As a subject of, or faction ally to, a human player, this country's building slot restriction is partially relaxed."

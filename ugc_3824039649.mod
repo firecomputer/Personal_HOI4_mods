@@ -1,0 +1,27 @@
+version="0.137"
+tags={
+	"Utilities"
+	"Gameplay"
+}
+name="Automated Research"
+dependencies={
+	"Kaiserreich"
+	"Kaiserredux"
+	"The Road to 56"
+	"BlackICE Historical Immersion Mod"
+	"Their Finest Bruh (TFB) "
+	"The Great War Redux - 1.19.*"
+	"Millennium Dawn: A Modern Day Mod"
+	"Aftermath: The Cold War"
+	"Equestria at War"
+	"The Fire Rises"
+	"The New Order: Last Days of Europe"
+	"UTTNH: Foxr Edition"
+	"Extended Tech Tree 1960"
+	"Ultimate Tech Tree: New Horizons 3.0"
+	"Old World Blues"
+}
+picture="thumbnail.png"
+supported_version="1.20.*"
+path="/home/firecomputer/.local/share/Steam/steamapps/workshop/content/394360/3824039649"
+remote_file_id="3824039649"

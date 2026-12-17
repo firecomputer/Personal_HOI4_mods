@@ -1,0 +1,8 @@
+nsftw_war_policy_category = {
+	icon = generic_political_discourse
+	priority = 100
+
+	visible = {
+		has_war = yes
+	}
+}

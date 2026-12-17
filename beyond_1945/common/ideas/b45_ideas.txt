@@ -1,0 +1,22 @@
+ideas = {
+    country = {
+        b45_reconstruction = {
+            picture = generic_industrial_concern_1
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = { production_speed_industrial_complex_factor = 0.20 }
+        }
+        b45_autonomy_negotiations = {
+            picture = generic_democratic_reformer
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = 0.10 }
+        }
+        b45_arms_export_revenue = {
+            picture = generic_industrial_concern_1
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = { consumer_goods_factor = -0.03 }
+        }
+    }
+}

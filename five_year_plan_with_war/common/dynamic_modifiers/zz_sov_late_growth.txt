@@ -1,0 +1,39 @@
+###########################################
+# 후반 성장 국가정신 (사용자 지정값, 2026-12-09)
+# 4차 5개년 계획 / 전쟁의 교훈 완료 시 1단계로 부여.
+# 중점 완료 = 1단계, 디시전 1회(180일) = 1단계, 6단계 완성. 값은 scripted effect 가 단계마다 1/6씩 더함.
+###########################################
+
+SOV_FYW_fourth_plan_growth_dynamic_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_SOV_fourth_five_year_plan
+
+	production_factory_efficiency_gain_factor = SOV_FYW_fp_efficiency_gain
+	production_factory_max_efficiency_factor = SOV_FYW_fp_max_efficiency
+	production_factory_start_efficiency_factor = SOV_FYW_fp_start_efficiency
+	production_lack_of_resource_penalty_factor = SOV_FYW_fp_lack_of_resource
+	local_resources_factor = SOV_FYW_fp_local_resources
+	industry_repair_factor = SOV_FYW_fp_repair
+	production_speed_industrial_complex_factor = SOV_FYW_fp_civilian_speed
+	research_speed_factor = SOV_FYW_fp_research
+	special_project_speed_factor = SOV_FYW_fp_special_project
+}
+
+SOV_FYW_war_lessons_growth_dynamic_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_SOV_red_army_ccp_2d_sov_compatibility
+
+	planning_speed = SOV_FYW_wl_planning_speed
+	max_planning_factor = SOV_FYW_wl_max_planning
+	coordination_bonus = SOV_FYW_wl_coordination
+	max_dig_in_factor = SOV_FYW_wl_max_dig_in
+	dig_in_speed_factor = SOV_FYW_wl_dig_in_speed
+	army_morale_factor = SOV_FYW_wl_morale
+	land_reinforce_rate = SOV_FYW_wl_reinforce
+	supply_consumption_factor = SOV_FYW_wl_supply
+	experience_loss_factor = SOV_FYW_wl_experience_loss
+	training_time_factor = SOV_FYW_wl_training_time
+	command_power_gain_mult = SOV_FYW_wl_command_power
+	conscription = SOV_FYW_wl_conscription
+	conscription_factor = SOV_FYW_wl_conscription_factor
+}

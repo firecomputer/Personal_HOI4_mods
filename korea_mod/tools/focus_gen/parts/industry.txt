@@ -1,0 +1,3410 @@
+###########################################################
+# 산업 트리 (생성기 출력 - 직접 수정 금지)
+###########################################################
+
+focus = {
+	id = KOR_plan_1
+	icon = GFX_goal_generic_production
+	x = 69
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_research_slot = 1
+	}
+	ai_will_do = { factor = 30 }
+}
+
+focus = {
+	id = KOR_plan_2
+	icon = GFX_goal_generic_production
+	x = 0
+	y = 2
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		count_triggers = {
+			amount = 4
+			has_completed_focus = KOR_reg_gyeonggi_secure
+			has_completed_focus = KOR_reg_gangwon_secure
+			has_completed_focus = KOR_reg_chungbuk_secure
+			has_completed_focus = KOR_reg_chungnam_secure
+			has_completed_focus = KOR_reg_jeonbuk_secure
+			has_completed_focus = KOR_reg_jeonnam_secure
+			has_completed_focus = KOR_reg_gyeongbuk_secure
+			has_completed_focus = KOR_reg_gyeongnam_secure
+			has_completed_focus = KOR_reg_jeju_secure
+			has_completed_focus = KOR_reg_gyeonggi_north_secure
+			has_completed_focus = KOR_reg_hwanghae_secure
+			has_completed_focus = KOR_reg_pyeongnam_secure
+			has_completed_focus = KOR_reg_pyeongbuk_secure
+			has_completed_focus = KOR_reg_jagang_secure
+			has_completed_focus = KOR_reg_hamnam_secure
+			has_completed_focus = KOR_reg_ryanggang_secure
+			has_completed_focus = KOR_reg_hambuk_secure
+			has_completed_focus = KOR_reg_gangwon_north_secure
+		}
+		has_completed_focus = KOR_proclaim_unified_government
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_plan_burden_tt
+		hidden_effect = { KOR_add_plan_burden = yes }
+		add_research_slot = 1
+	}
+	ai_will_do = { factor = 30 }
+}
+
+focus = {
+	id = KOR_plan_3
+	icon = GFX_goal_generic_production
+	x = 0
+	y = 4
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		count_triggers = {
+			amount = 18
+			has_completed_focus = KOR_reg_gyeonggi_secure
+			has_completed_focus = KOR_reg_gangwon_secure
+			has_completed_focus = KOR_reg_chungbuk_secure
+			has_completed_focus = KOR_reg_chungnam_secure
+			has_completed_focus = KOR_reg_jeonbuk_secure
+			has_completed_focus = KOR_reg_jeonnam_secure
+			has_completed_focus = KOR_reg_gyeongbuk_secure
+			has_completed_focus = KOR_reg_gyeongnam_secure
+			has_completed_focus = KOR_reg_jeju_secure
+			has_completed_focus = KOR_reg_gyeonggi_north_secure
+			has_completed_focus = KOR_reg_hwanghae_secure
+			has_completed_focus = KOR_reg_pyeongnam_secure
+			has_completed_focus = KOR_reg_pyeongbuk_secure
+			has_completed_focus = KOR_reg_jagang_secure
+			has_completed_focus = KOR_reg_hamnam_secure
+			has_completed_focus = KOR_reg_ryanggang_secure
+			has_completed_focus = KOR_reg_hambuk_secure
+			has_completed_focus = KOR_reg_gangwon_north_secure
+		}
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_plan_burden_tt
+		hidden_effect = { KOR_add_plan_burden = yes }
+		add_research_slot = 1
+	}
+	ai_will_do = { factor = 30 }
+}
+
+focus = {
+	id = KOR_plan_3_complete
+	icon = GFX_goal_generic_production2
+	x = 0
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_con_buildings }
+	prerequisite = { focus = KOR_con_arms_factory }
+	prerequisite = { focus = KOR_con_industrial_complex }
+	prerequisite = { focus = KOR_puppet_absorption }
+	prerequisite = { focus = KOR_con_supply_node }
+	prerequisite = { focus = KOR_con_synthetic_refinery }
+	prerequisite = { focus = KOR_con_facility }
+	prerequisite = { focus = KOR_reg_gyeonggi_res }
+	prerequisite = { focus = KOR_reg_gangwon_res }
+	prerequisite = { focus = KOR_reg_chungbuk_res }
+	prerequisite = { focus = KOR_reg_chungnam_res }
+	prerequisite = { focus = KOR_reg_jeonbuk_res }
+	prerequisite = { focus = KOR_reg_jeonnam_res }
+	prerequisite = { focus = KOR_reg_gyeongbuk_res }
+	prerequisite = { focus = KOR_reg_gyeongnam_res }
+	prerequisite = { focus = KOR_reg_jeju_res }
+	prerequisite = { focus = KOR_reg_gyeonggi_north_res }
+	prerequisite = { focus = KOR_reg_hwanghae_res }
+	prerequisite = { focus = KOR_reg_pyeongnam_res }
+	prerequisite = { focus = KOR_reg_pyeongbuk_res }
+	prerequisite = { focus = KOR_reg_jagang_res }
+	prerequisite = { focus = KOR_reg_hamnam_res }
+	prerequisite = { focus = KOR_reg_ryanggang_res }
+	prerequisite = { focus = KOR_reg_hambuk_res }
+	prerequisite = { focus = KOR_reg_gangwon_north_res }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		swap_ideas = { remove_idea = KOR_immature_economy add_idea = KOR_immature_economy_2 }
+	}
+	ai_will_do = { factor = 30 }
+}
+
+focus = {
+	id = KOR_plan_4
+	icon = GFX_goal_generic_production
+	x = 0
+	y = 6
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3_complete }
+	available = {
+		date > 1945.1.1
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		swap_ideas = { remove_idea = KOR_immature_economy_2 add_idea = KOR_mature_economy }
+	}
+	ai_will_do = { factor = 30 }
+}
+
+focus = {
+	id = KOR_eff_factory_output
+	icon = GFX_goal_generic_production
+	x = -8
+	y = 3
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_industrial_capacity_factory_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_industrial_capacity_factory = 0.1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_eff_max_efficiency
+	icon = GFX_goal_generic_production2
+	x = -6
+	y = 3
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_factory_max_efficiency_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_factory_max_efficiency_factor = 0.1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_eff_efficiency_gain
+	icon = GFX_goal_generic_production2
+	x = -4
+	y = 3
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_factory_efficiency_gain_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_factory_efficiency_gain_factor = 0.1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_eff_start_efficiency
+	icon = GFX_goal_generic_production
+	x = -2
+	y = 3
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_factory_start_efficiency_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_factory_start_efficiency_factor = 0.1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_eff_line_change
+	icon = GFX_goal_generic_production2
+	x = 2
+	y = 3
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_line_change_production_efficiency_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_line_change_production_efficiency_factor = 0.15 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_eff_local_resources
+	icon = GFX_goal_generic_oil_refinery
+	x = 4
+	y = 3
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_local_resources_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_local_resources_factor = 0.15 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_eff_lack_of_resource
+	icon = GFX_goal_generic_trade
+	x = 6
+	y = 3
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_2 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_lack_of_resource_penalty_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_lack_of_resource_penalty_factor = -0.25 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_con_buildings
+	icon = GFX_goal_generic_construction2
+	x = -8
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_speed_buildings_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_speed_buildings_factor = 0.1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_con_arms_factory
+	icon = GFX_goal_generic_construct_mil_factory
+	x = -6
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_speed_arms_factory_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_speed_arms_factory_factor = 0.15 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_con_industrial_complex
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -4
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_speed_industrial_complex_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_speed_industrial_complex_factor = 0.15 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_puppet_absorption
+	icon = GFX_goal_generic_military_sphere
+	x = -2
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_puppet_integration_tt
+		hidden_effect = {
+			set_country_flag = KOR_puppet_integration
+			every_subject_country = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = KOR_puppet_integration } } }
+				add_dynamic_modifier = { modifier = KOR_puppet_integration }
+			}
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_con_supply_node
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 2
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_speed_supply_node_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_speed_supply_node_factor = 0.25 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_con_synthetic_refinery
+	icon = GFX_goal_generic_oil_refinery
+	x = 4
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_fuel_gain_factor_from_states_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_fuel_gain_factor_from_states = 0.5 }
+			KOR_refresh_economic_development = yes
+		}
+		custom_effect_tooltip = KOR_con_synthetic_refinery_extra_tt
+		hidden_effect = { modify_building_resources = { building = synthetic_refinery resource = rubber amount = 5 } }
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_con_facility
+	icon = GFX_goal_generic_secret_weapon
+	x = 6
+	y = 5
+	relative_position_id = KOR_plan_1
+	cost = 5
+	prerequisite = { focus = KOR_plan_3 }
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dev_production_speed_facility_factor_tt
+		hidden_effect = {
+			set_variable = { KOR_dev_production_speed_facility_factor = 0.25 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = { factor = 15 }
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_secure
+	icon = GFX_goal_generic_national_unity
+	x = 9
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 525
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		525 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 12
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_gyeonggi_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_secure }
+	available = {
+		owns_state = 525
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		525 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 12
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_gyeonggi_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 525
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		525 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 3 }
+	}
+	ai_will_do = {
+		factor = 12
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_gyeonggi_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 525
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 525 }
+		add_resource = { type = aluminium amount = 5 state = 525 }
+		add_resource = { type = tungsten amount = 4 state = 525 }
+		add_resource = { type = chromium amount = 5 state = 525 }
+		add_resource = { type = rubber amount = 1 state = 525 }
+		add_resource = { type = oil amount = 2 state = 525 }
+		add_resource = { type = coal amount = 10 state = 525 }
+	}
+	ai_will_do = {
+		factor = 12
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_gyeonggi_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_civ }
+	available = {
+		owns_state = 525
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		525 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = dockyard level = 3 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 3 }
+	}
+	ai_will_do = {
+		factor = 12
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_gyeonggi_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_mil }
+	available = {
+		owns_state = 525
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		525 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 12
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_gyeonggi_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_dev }
+	available = {
+		owns_state = 525
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 12
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_secure
+	icon = GFX_goal_generic_national_unity
+	x = 15
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1029
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1029 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_gangwon_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_secure }
+	available = {
+		owns_state = 1029
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1029 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_gangwon_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1029
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1029 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_gangwon_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1029
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1029 }
+		add_resource = { type = aluminium amount = 5 state = 1029 }
+		add_resource = { type = tungsten amount = 4 state = 1029 }
+		add_resource = { type = chromium amount = 5 state = 1029 }
+		add_resource = { type = rubber amount = 1 state = 1029 }
+		add_resource = { type = oil amount = 2 state = 1029 }
+		add_resource = { type = coal amount = 10 state = 1029 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_gangwon_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_civ }
+	available = {
+		owns_state = 1029
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1029 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_gangwon_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_mil }
+	available = {
+		owns_state = 1029
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1029 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_gangwon_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_dev }
+	available = {
+		owns_state = 1029
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungbuk_secure
+	icon = GFX_goal_generic_national_unity
+	x = 21
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1086
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1086 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungbuk_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_chungbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungbuk_secure }
+	available = {
+		owns_state = 1086
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1086 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungbuk_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_chungbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungbuk_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1086
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1086 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungbuk_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_chungbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungbuk_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1086
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1086 }
+		add_resource = { type = aluminium amount = 5 state = 1086 }
+		add_resource = { type = tungsten amount = 4 state = 1086 }
+		add_resource = { type = chromium amount = 5 state = 1086 }
+		add_resource = { type = rubber amount = 1 state = 1086 }
+		add_resource = { type = oil amount = 2 state = 1086 }
+		add_resource = { type = coal amount = 10 state = 1086 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungbuk_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_chungbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungbuk_mil }
+	available = {
+		owns_state = 1086
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1086 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungbuk_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_chungbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungbuk_dev }
+	available = {
+		owns_state = 1086
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungnam_secure
+	icon = GFX_goal_generic_national_unity
+	x = 27
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1031
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1031 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungnam_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_chungnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungnam_secure }
+	available = {
+		owns_state = 1031
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1031 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungnam_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_chungnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungnam_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1031
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1031 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungnam_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_chungnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungnam_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1031
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1031 }
+		add_resource = { type = aluminium amount = 5 state = 1031 }
+		add_resource = { type = tungsten amount = 4 state = 1031 }
+		add_resource = { type = chromium amount = 5 state = 1031 }
+		add_resource = { type = rubber amount = 1 state = 1031 }
+		add_resource = { type = oil amount = 2 state = 1031 }
+		add_resource = { type = coal amount = 10 state = 1031 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungnam_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_chungnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungnam_civ }
+	available = {
+		owns_state = 1031
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1031 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungnam_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_chungnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungnam_mil }
+	available = {
+		owns_state = 1031
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1031 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_chungnam_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_chungnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_chungnam_dev }
+	available = {
+		owns_state = 1031
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonbuk_secure
+	icon = GFX_goal_generic_national_unity
+	x = 33
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1087
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1087 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonbuk_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_jeonbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonbuk_secure }
+	available = {
+		owns_state = 1087
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1087 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonbuk_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_jeonbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonbuk_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1087
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1087 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonbuk_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_jeonbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonbuk_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1087
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1087 }
+		add_resource = { type = aluminium amount = 5 state = 1087 }
+		add_resource = { type = tungsten amount = 4 state = 1087 }
+		add_resource = { type = chromium amount = 5 state = 1087 }
+		add_resource = { type = rubber amount = 1 state = 1087 }
+		add_resource = { type = oil amount = 2 state = 1087 }
+		add_resource = { type = coal amount = 10 state = 1087 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonbuk_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_jeonbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonbuk_civ }
+	available = {
+		owns_state = 1087
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1087 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonbuk_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_jeonbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonbuk_mil }
+	available = {
+		owns_state = 1087
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1087 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonbuk_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_jeonbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonbuk_dev }
+	available = {
+		owns_state = 1087
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonnam_secure
+	icon = GFX_goal_generic_national_unity
+	x = 39
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1088
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1088 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonnam_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_jeonnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonnam_secure }
+	available = {
+		owns_state = 1088
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1088 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonnam_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_jeonnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonnam_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1088
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1088 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonnam_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_jeonnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonnam_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1088
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1088 }
+		add_resource = { type = aluminium amount = 5 state = 1088 }
+		add_resource = { type = tungsten amount = 4 state = 1088 }
+		add_resource = { type = chromium amount = 5 state = 1088 }
+		add_resource = { type = rubber amount = 1 state = 1088 }
+		add_resource = { type = oil amount = 2 state = 1088 }
+		add_resource = { type = coal amount = 10 state = 1088 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonnam_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_jeonnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonnam_civ }
+	available = {
+		owns_state = 1088
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1088 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonnam_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_jeonnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonnam_mil }
+	available = {
+		owns_state = 1088
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1088 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jeonnam_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_jeonnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeonnam_dev }
+	available = {
+		owns_state = 1088
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongbuk_secure
+	icon = GFX_goal_generic_national_unity
+	x = 45
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1090
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1090 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongbuk_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_gyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongbuk_secure }
+	available = {
+		owns_state = 1090
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1090 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongbuk_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_gyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongbuk_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1090
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1090 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongbuk_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_gyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongbuk_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1090
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1090 }
+		add_resource = { type = aluminium amount = 5 state = 1090 }
+		add_resource = { type = tungsten amount = 4 state = 1090 }
+		add_resource = { type = chromium amount = 5 state = 1090 }
+		add_resource = { type = rubber amount = 1 state = 1090 }
+		add_resource = { type = oil amount = 2 state = 1090 }
+		add_resource = { type = coal amount = 10 state = 1090 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongbuk_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_gyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongbuk_civ }
+	available = {
+		owns_state = 1090
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1090 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongbuk_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_gyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongbuk_mil }
+	available = {
+		owns_state = 1090
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1090 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongbuk_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_gyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongbuk_dev }
+	available = {
+		owns_state = 1090
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongnam_secure
+	icon = GFX_goal_generic_national_unity
+	x = 51
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1030
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1030 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongnam_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_gyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongnam_secure }
+	available = {
+		owns_state = 1030
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1030 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongnam_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_gyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongnam_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1030
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1030 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongnam_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_gyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongnam_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1030
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1030 }
+		add_resource = { type = aluminium amount = 5 state = 1030 }
+		add_resource = { type = tungsten amount = 4 state = 1030 }
+		add_resource = { type = chromium amount = 5 state = 1030 }
+		add_resource = { type = rubber amount = 1 state = 1030 }
+		add_resource = { type = oil amount = 2 state = 1030 }
+		add_resource = { type = coal amount = 10 state = 1030 }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongnam_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_gyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongnam_civ }
+	available = {
+		owns_state = 1030
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1030 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongnam_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_gyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongnam_mil }
+	available = {
+		owns_state = 1030
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1030 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeongnam_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_gyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeongnam_dev }
+	available = {
+		owns_state = 1030
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_jeju_secure
+	icon = GFX_goal_generic_national_unity
+	x = 57
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1089
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1089 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 8
+	}
+}
+
+focus = {
+	id = KOR_reg_jeju_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_jeju_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeju_secure }
+	available = {
+		owns_state = 1089
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1089 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 8
+	}
+}
+
+focus = {
+	id = KOR_reg_jeju_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_jeju_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeju_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1089
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1089 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 8
+	}
+}
+
+focus = {
+	id = KOR_reg_jeju_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_jeju_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeju_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1089
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1089 }
+		add_resource = { type = aluminium amount = 5 state = 1089 }
+		add_resource = { type = tungsten amount = 4 state = 1089 }
+		add_resource = { type = chromium amount = 5 state = 1089 }
+		add_resource = { type = rubber amount = 1 state = 1089 }
+		add_resource = { type = oil amount = 2 state = 1089 }
+		add_resource = { type = coal amount = 10 state = 1089 }
+	}
+	ai_will_do = {
+		factor = 8
+	}
+}
+
+focus = {
+	id = KOR_reg_jeju_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_jeju_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeju_civ }
+	available = {
+		owns_state = 1089
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1089 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 8
+	}
+}
+
+focus = {
+	id = KOR_reg_jeju_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_jeju_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeju_mil }
+	available = {
+		owns_state = 1089
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1089 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 8
+	}
+}
+
+focus = {
+	id = KOR_reg_jeju_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_jeju_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jeju_dev }
+	available = {
+		owns_state = 1089
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 8
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_north_secure
+	icon = GFX_goal_generic_national_unity
+	x = 81
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1091
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1091 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_north_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_gyeonggi_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_north_secure }
+	available = {
+		owns_state = 1091
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1091 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_north_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_gyeonggi_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_north_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1091
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1091 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_north_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_gyeonggi_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_north_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1091
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1091 }
+		add_resource = { type = aluminium amount = 5 state = 1091 }
+		add_resource = { type = tungsten amount = 4 state = 1091 }
+		add_resource = { type = chromium amount = 5 state = 1091 }
+		add_resource = { type = rubber amount = 1 state = 1091 }
+		add_resource = { type = oil amount = 2 state = 1091 }
+		add_resource = { type = coal amount = 10 state = 1091 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_north_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_gyeonggi_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_north_civ }
+	available = {
+		owns_state = 1091
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1091 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_north_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_gyeonggi_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_north_mil }
+	available = {
+		owns_state = 1091
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1091 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gyeonggi_north_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_gyeonggi_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gyeonggi_north_dev }
+	available = {
+		owns_state = 1091
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_hwanghae_secure
+	icon = GFX_goal_generic_national_unity
+	x = 87
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1084
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1084 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hwanghae_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_hwanghae_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hwanghae_secure }
+	available = {
+		owns_state = 1084
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1084 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hwanghae_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_hwanghae_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hwanghae_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1084
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1084 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hwanghae_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_hwanghae_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hwanghae_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1084
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1084 }
+		add_resource = { type = aluminium amount = 5 state = 1084 }
+		add_resource = { type = tungsten amount = 4 state = 1084 }
+		add_resource = { type = chromium amount = 5 state = 1084 }
+		add_resource = { type = rubber amount = 1 state = 1084 }
+		add_resource = { type = oil amount = 2 state = 1084 }
+		add_resource = { type = coal amount = 10 state = 1084 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hwanghae_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_hwanghae_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hwanghae_civ }
+	available = {
+		owns_state = 1084
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1084 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hwanghae_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_hwanghae_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hwanghae_mil }
+	available = {
+		owns_state = 1084
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1084 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hwanghae_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_hwanghae_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hwanghae_dev }
+	available = {
+		owns_state = 1084
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongnam_secure
+	icon = GFX_goal_generic_national_unity
+	x = 93
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 527
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		527 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongnam_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_pyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongnam_secure }
+	available = {
+		owns_state = 527
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		527 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongnam_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_pyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongnam_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 527
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		527 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongnam_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_pyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongnam_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 527
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 527 }
+		add_resource = { type = aluminium amount = 5 state = 527 }
+		add_resource = { type = tungsten amount = 4 state = 527 }
+		add_resource = { type = chromium amount = 5 state = 527 }
+		add_resource = { type = rubber amount = 1 state = 527 }
+		add_resource = { type = oil amount = 2 state = 527 }
+		add_resource = { type = coal amount = 10 state = 527 }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongnam_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_pyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongnam_civ }
+	available = {
+		owns_state = 527
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		527 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongnam_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_pyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongnam_mil }
+	available = {
+		owns_state = 527
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		527 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongnam_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_pyeongnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongnam_dev }
+	available = {
+		owns_state = 527
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 11
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongbuk_secure
+	icon = GFX_goal_generic_national_unity
+	x = 99
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1083
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1083 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongbuk_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_pyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongbuk_secure }
+	available = {
+		owns_state = 1083
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1083 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongbuk_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_pyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongbuk_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1083
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1083 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongbuk_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_pyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongbuk_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1083
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1083 }
+		add_resource = { type = aluminium amount = 5 state = 1083 }
+		add_resource = { type = tungsten amount = 4 state = 1083 }
+		add_resource = { type = chromium amount = 5 state = 1083 }
+		add_resource = { type = rubber amount = 1 state = 1083 }
+		add_resource = { type = oil amount = 2 state = 1083 }
+		add_resource = { type = coal amount = 10 state = 1083 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongbuk_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_pyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongbuk_civ }
+	available = {
+		owns_state = 1083
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1083 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongbuk_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_pyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongbuk_mil }
+	available = {
+		owns_state = 1083
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1083 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_pyeongbuk_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_pyeongbuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_pyeongbuk_dev }
+	available = {
+		owns_state = 1083
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_jagang_secure
+	icon = GFX_goal_generic_national_unity
+	x = 105
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1092
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1092 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_jagang_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_jagang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jagang_secure }
+	available = {
+		owns_state = 1092
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1092 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_jagang_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_jagang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jagang_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1092
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1092 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_jagang_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_jagang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jagang_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1092
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1092 }
+		add_resource = { type = aluminium amount = 5 state = 1092 }
+		add_resource = { type = tungsten amount = 4 state = 1092 }
+		add_resource = { type = chromium amount = 5 state = 1092 }
+		add_resource = { type = rubber amount = 1 state = 1092 }
+		add_resource = { type = oil amount = 2 state = 1092 }
+		add_resource = { type = coal amount = 10 state = 1092 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_jagang_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_jagang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jagang_mil }
+	available = {
+		owns_state = 1092
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1092 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_jagang_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_jagang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_jagang_dev }
+	available = {
+		owns_state = 1092
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_hamnam_secure
+	icon = GFX_goal_generic_national_unity
+	x = 111
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1028
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1028 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hamnam_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_hamnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hamnam_secure }
+	available = {
+		owns_state = 1028
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1028 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hamnam_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_hamnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hamnam_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1028
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1028 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hamnam_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_hamnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hamnam_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1028
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1028 }
+		add_resource = { type = aluminium amount = 5 state = 1028 }
+		add_resource = { type = tungsten amount = 4 state = 1028 }
+		add_resource = { type = chromium amount = 5 state = 1028 }
+		add_resource = { type = rubber amount = 1 state = 1028 }
+		add_resource = { type = oil amount = 2 state = 1028 }
+		add_resource = { type = coal amount = 10 state = 1028 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hamnam_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_hamnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hamnam_civ }
+	available = {
+		owns_state = 1028
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1028 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hamnam_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_hamnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hamnam_mil }
+	available = {
+		owns_state = 1028
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1028 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hamnam_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_hamnam_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hamnam_dev }
+	available = {
+		owns_state = 1028
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_ryanggang_secure
+	icon = GFX_goal_generic_national_unity
+	x = 117
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1093
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1093 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_ryanggang_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_ryanggang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_ryanggang_secure }
+	available = {
+		owns_state = 1093
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1093 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_ryanggang_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_ryanggang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_ryanggang_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1093
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1093 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_ryanggang_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_ryanggang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_ryanggang_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1093
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1093 }
+		add_resource = { type = aluminium amount = 5 state = 1093 }
+		add_resource = { type = tungsten amount = 4 state = 1093 }
+		add_resource = { type = chromium amount = 5 state = 1093 }
+		add_resource = { type = rubber amount = 1 state = 1093 }
+		add_resource = { type = oil amount = 2 state = 1093 }
+		add_resource = { type = coal amount = 10 state = 1093 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_ryanggang_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_ryanggang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_ryanggang_mil }
+	available = {
+		owns_state = 1093
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1093 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_ryanggang_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_ryanggang_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_ryanggang_dev }
+	available = {
+		owns_state = 1093
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_hambuk_secure
+	icon = GFX_goal_generic_national_unity
+	x = 123
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1082
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1082 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hambuk_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_hambuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hambuk_secure }
+	available = {
+		owns_state = 1082
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1082 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hambuk_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_hambuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hambuk_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1082
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1082 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hambuk_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_hambuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hambuk_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1082
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1082 }
+		add_resource = { type = aluminium amount = 5 state = 1082 }
+		add_resource = { type = tungsten amount = 4 state = 1082 }
+		add_resource = { type = chromium amount = 5 state = 1082 }
+		add_resource = { type = rubber amount = 1 state = 1082 }
+		add_resource = { type = oil amount = 2 state = 1082 }
+		add_resource = { type = coal amount = 10 state = 1082 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hambuk_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_hambuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hambuk_civ }
+	available = {
+		owns_state = 1082
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1082 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hambuk_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_hambuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hambuk_mil }
+	available = {
+		owns_state = 1082
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1082 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_hambuk_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_hambuk_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_hambuk_dev }
+	available = {
+		owns_state = 1082
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 10
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_north_secure
+	icon = GFX_goal_generic_national_unity
+	x = 129
+	y = 1
+	cost = 2
+	prerequisite = { focus = KOR_plan_1 }
+	available = {
+		owns_state = 1085
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		custom_effect_tooltip = KOR_secure_tt
+		1085 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+		hidden_effect = {
+			add_to_variable = { KOR_secured_states = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_north_civ
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = KOR_reg_gangwon_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_north_secure }
+	available = {
+		owns_state = 1085
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1085 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_north_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0
+	y = 1
+	relative_position_id = KOR_reg_gangwon_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_north_secure }
+	prerequisite = { focus = KOR_plan_2 }
+	available = {
+		owns_state = 1085
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1085 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = arms_factory level = 2 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_north_res
+	icon = GFX_goal_generic_oil_refinery
+	x = 2
+	y = 1
+	relative_position_id = KOR_reg_gangwon_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_north_secure }
+	prerequisite = { focus = KOR_plan_3 }
+	available = {
+		owns_state = 1085
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		add_resource = { type = steel amount = 10 state = 1085 }
+		add_resource = { type = aluminium amount = 5 state = 1085 }
+		add_resource = { type = tungsten amount = 4 state = 1085 }
+		add_resource = { type = chromium amount = 5 state = 1085 }
+		add_resource = { type = rubber amount = 1 state = 1085 }
+		add_resource = { type = oil amount = 2 state = 1085 }
+		add_resource = { type = coal amount = 10 state = 1085 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_north_dock
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = -2
+	y = 2
+	relative_position_id = KOR_reg_gangwon_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_north_civ }
+	available = {
+		owns_state = 1085
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1085 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = dockyard level = 2 instant_build = yes }
+		}
+		add_offsite_building = { type = dockyard level = 2 }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_north_dev
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 2
+	relative_position_id = KOR_reg_gangwon_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_north_mil }
+	available = {
+		owns_state = 1085
+		has_completed_focus = KOR_plan_2
+	}
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	completion_reward = {
+		1085 = { add_dynamic_modifier = { modifier = KOR_state_industrial_development } }
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}
+
+focus = {
+	id = KOR_reg_gangwon_north_research
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 3
+	relative_position_id = KOR_reg_gangwon_north_secure
+	cost = 2
+	prerequisite = { focus = KOR_reg_gangwon_north_dev }
+	available = {
+		owns_state = 1085
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		custom_effect_tooltip = KOR_research_support_tt
+		hidden_effect = {
+			add_to_variable = { KOR_research_support_count = 1 }
+			KOR_refresh_economic_development = yes
+		}
+	}
+	ai_will_do = {
+		factor = 9
+	}
+}

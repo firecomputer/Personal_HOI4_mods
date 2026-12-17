@@ -1,0 +1,33 @@
+buffed_puppets_decision_category = {
+	icon = GFX_decision_category_generic_industry
+	priority = 100
+	visible_when_empty = no
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		player_effects_is_human_or_locked = yes
+		any_subject_country = {
+			always = yes
+		}
+	}
+}
+
+buffed_puppets_subject_development_category = {
+	icon = generic_prospect_for_resources
+	priority = 100
+	visible_when_empty = no
+
+	# Subject status and national spirits can change after game start, so those
+	# conditions belong in visible rather than the one-time allowed check.
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		is_subject = yes
+		buffed_puppets_has_any_buff = yes
+	}
+}

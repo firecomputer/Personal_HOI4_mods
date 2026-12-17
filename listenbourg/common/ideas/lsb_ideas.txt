@@ -1,0 +1,1401 @@
+# Listenbourg 국가정신 + 설계사
+#
+# 밸런스 기준선 (바닐라 실측):
+#   - industrial_capacity_factory: 바닐라 최강 단일 아이디어가 +0.15 (peoples_commissar_of_finance)
+#   - global_building_slots: 바닐라 최대 +2 (uniter_of_akhand_bharat)
+#   - monthly_population: 바닐라 최대 +0.3
+#   - conscription: 바닐라 통상 0.01~0.05
+#   - justify_war_goal_time: 바닐라 최강 -0.75
+# 여기 수치는 위를 의도적으로 크게 초과한다. 단일 주(탄누 투바) 국가로 1941년에
+# 소련의 2배 산업(민간 250 / 군수 200)에 도달시키는 것이 목표이기 때문이다.
+
+ideas = {
+
+	country = {
+
+		##########################################################
+		# 시작 디버프 — 첫 중점 LSB_the_map_is_wrong 으로 제거된다
+		##########################################################
+		LSB_the_wrong_continent = {
+			picture = generic_disjointed_gov
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = -0.30
+				research_speed_factor = -0.20
+				industrial_capacity_factory = -0.20
+				production_speed_buildings_factor = -0.25
+				conscription_factor = -0.50
+				stability_factor = -0.10
+			}
+		}
+
+		##########################################################
+		# 산업 6단계. swap_ideas 로 순차 교체
+		##########################################################
+		LSB_industry_0 = {
+			picture = generic_local_self_management
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = -0.20
+				production_speed_arms_factory_factor = -0.20
+				industrial_capacity_factory = -0.15
+				industrial_capacity_dockyard = -0.15
+				production_factory_max_efficiency_factor = -0.10
+				research_speed_factor = -0.10
+			}
+		}
+
+		LSB_industry_1 = {
+			picture = generic_local_self_management
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_factory_max_efficiency_factor = 0.05
+				research_speed_factor = 0.05
+			}
+		}
+
+		LSB_industry_2 = {
+			picture = generic_central_management
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.30
+				production_speed_arms_factory_factor = 0.30
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.15
+				production_factory_max_efficiency_factor = 0.10
+				research_speed_factor = 0.10
+				global_building_slots = 10
+				global_building_slots_factor = 0.10
+				energy_gain_factor = 0.15
+				factory_energy_consumption = -0.05
+			}
+		}
+
+		LSB_industry_3 = {
+			picture = generic_production_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.50
+				production_speed_arms_factory_factor = 0.50
+				industrial_capacity_factory = 0.30
+				industrial_capacity_dockyard = 0.30
+				production_factory_max_efficiency_factor = 0.20
+				production_factory_efficiency_gain_factor = 0.20
+				research_speed_factor = 0.20
+				global_building_slots = 25
+				global_building_slots_factor = 0.20
+				energy_gain_factor = 0.30
+				factory_energy_consumption = -0.10
+			}
+		}
+
+		LSB_industry_4 = {
+			picture = generic_production_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.75
+				production_speed_arms_factory_factor = 0.75
+				industrial_capacity_factory = 0.50
+				industrial_capacity_dockyard = 0.50
+				production_factory_max_efficiency_factor = 0.30
+				production_factory_efficiency_gain_factor = 0.30
+				production_factory_start_efficiency_factor = 0.20
+				research_speed_factor = 0.30
+				global_building_slots = 50
+				global_building_slots_factor = 0.30
+				energy_gain_factor = 0.45
+				factory_energy_consumption = -0.15
+			}
+		}
+
+		LSB_industry_5 = {
+			picture = generic_production_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 1.00
+				production_speed_arms_factory_factor = 1.00
+				industrial_capacity_factory = 0.75
+				industrial_capacity_dockyard = 0.75
+				production_factory_max_efficiency_factor = 0.40
+				production_factory_efficiency_gain_factor = 0.40
+				production_factory_start_efficiency_factor = 0.30
+				line_change_production_efficiency_factor = 0.30
+				research_speed_factor = 0.40
+				consumer_goods_factor = -0.20
+				global_building_slots = 100
+				global_building_slots_factor = 0.50
+				energy_gain_factor = 0.75
+				factory_energy_consumption = -0.25
+			}
+		}
+
+		##########################################################
+		# 인력 — 중점 LSB_recall_the_diaspora
+		# 탄누 투바 인구는 85,000뿐이라 징병법만으로는 최대 21,250명이다.
+		# 인력은 사실상 전부 중점 add_manpower / weekly_manpower / 디시전에서 나온다.
+		##########################################################
+		LSB_diaspora = {
+			picture = generic_manpower_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				monthly_population = 2.00
+				conscription = 0.10
+				conscription_factor = 0.50
+				weekly_manpower = 5000
+				non_core_manpower = 0.30
+				# training_time_factor already applies to army divisions. Combining it
+				# with training_time_army_factor would count the reduction twice.
+				training_time_factor = -0.50
+				minimum_training_level = -0.50
+				mobilization_speed = 0.50
+				mobilization_laws_cost_factor = -0.75
+			}
+		}
+
+		##########################################################
+		# 외교 — 중점 LSB_no_more_appeasement
+		# 민주주의 이념의 긴장도 페널티(generate_wargoal_tension 1.00 등)를 상쇄한다.
+		##########################################################
+		LSB_diplomatic_freedom = {
+			picture = generic_volunteer_expedition_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				generate_wargoal_tension = -1.00
+				join_faction_tension = -0.80
+				lend_lease_tension = -3.00
+				send_volunteers_tension = -3.00
+				send_volunteer_divisions_required = -2.50
+				guarantee_tension = -0.25
+				justify_war_goal_time = -0.90
+				enemy_justify_war_goal_time = 1.00
+				opinion_gain_monthly_factor = 0.50
+				surrender_limit = 0.20
+			}
+		}
+
+		##########################################################
+		# 자원 — 중점 LSB_chromium_expansion
+		##########################################################
+		LSB_resource_miracle = {
+			picture = generic_exploit_mines
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 1.00
+				production_lack_of_resource_penalty_factor = -1.00
+				min_export = -0.50
+				fuel_gain_factor = 0.50
+				max_fuel_factor = 1.00
+			}
+		}
+
+		##########################################################
+		# 전략폭격 방어 — 중점 LSB_the_atlantic_economy
+		# 공장 450개가 주 하나에 몰려 있으므로 이게 없으면 폭격 한 번에 설계가 무너진다.
+		##########################################################
+		LSB_fortress_kyzyl = {
+			picture = generic_anti_air
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				air_defence_factor = 0.50
+				production_speed_anti_air_building_factor = 1.00
+				industry_air_damage_factor = -0.75
+				industry_repair_factor = 1.00
+				enemy_army_bonus_air_superiority_factor = -0.30
+			}
+		}
+
+		##########################################################
+		# 정치 — 중점 LSB_government_in_exile_of_nowhere / LSB_the_listenbourg_century
+		##########################################################
+		LSB_political_apparatus = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.25
+				political_power_gain = 0.25
+				stability_factor = 0.10
+				political_advisor_cost_factor = -0.50
+				high_command_cost_factor = -0.50
+				theorist_cost_factor = -0.50
+				economy_cost_factor = -0.50
+				mobilization_laws_cost_factor = -0.50
+				trade_laws_cost_factor = -0.50
+			}
+		}
+
+		LSB_political_apparatus_2 = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.50
+				political_power_gain = 0.50
+				stability_factor = 0.20
+				war_support_factor = 0.20
+				political_advisor_cost_factor = -0.75
+				high_command_cost_factor = -0.75
+				theorist_cost_factor = -0.75
+				economy_cost_factor = -0.75
+				mobilization_laws_cost_factor = -0.75
+				trade_laws_cost_factor = -0.75
+			}
+		}
+
+		##########################################################
+		# 군사 — 중점 LSB_expand_the_army / LSB_the_kyzyl_maneuvers
+		##########################################################
+		LSB_army_reform = {
+			picture = generic_army_war_college
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = 0.15
+				army_morale_factor = 0.10
+				experience_gain_army_factor = 0.25
+				land_reinforce_rate = 0.02
+			}
+		}
+
+		LSB_army_reform_2 = {
+			picture = generic_army_war_college
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = 0.30
+				army_morale_factor = 0.25
+				army_core_attack_factor = 0.20
+				army_core_defence_factor = 0.20
+				experience_gain_army_factor = 0.50
+				land_reinforce_rate = 0.05
+				max_training = 0.20
+				planning_speed = 0.25
+				max_planning_factor = 0.25
+			}
+		}
+
+		# 대교리 트리 자체는 grand_doctrine_overhaul 모드가 담당한다.
+		# 여기서는 비용 감소와 숙련도 획득률만 지원한다.
+		LSB_doctrine_investment_idea = {
+			picture = general_staff
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				land_doctrine_cost_factor = -0.50
+				air_doctrine_cost_factor = -0.50
+				naval_doctrine_cost_factor = -0.50
+				special_forces_doctrine_cost_factor = -0.50
+				# *_track_mastery_gain_factor 는 대교리 트랙 이름으로 만들어지는 동적 이름이다
+				# (infantry_track_..., fighter_aircraft_track_... 등). land/air/naval 트랙은 없다.
+				# 전 트랙에 걸리는 것은 land_mastery_gain_factor / naval_mastery_gain_factor 두 개뿐이고
+				# 공군에 대응하는 것은 바닐라에 없다.
+				land_mastery_gain_factor = 0.50
+				naval_mastery_gain_factor = 0.50
+				experience_gain_army = 0.50
+			}
+		}
+
+		# 중점 LSB_correct_the_maps — 이베리아 대서양 연안을 되찾은 뒤
+		LSB_the_maps_are_corrected = {
+			picture = generic_navy_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_dockyard = 0.50
+				production_speed_dockyard_factor = 0.50
+				production_speed_naval_base_factor = 0.50
+				experience_gain_navy_factor = 0.50
+				naval_speed_factor = 0.15
+				navy_max_range_factor = 0.25
+				stability_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
+
+	}
+
+	##########################################################
+	# 설계사 — 캐릭터가 아니라 idea 다.
+	#
+	# 잠금 규칙 (중요):
+	#   visible   = 목록에 보이는가
+	#   available = 고를 수 있는가  <-- 실제 잠금은 이쪽이다
+	# 이전 판본은 visible 만 걸어서 게임 시작부터 전부 선택 가능했다.
+	# 이제 열강 방식대로 둘 다 건다. 잠긴 설계사는 회색으로 보이므로
+	# 플레이어가 어느 중점이 무엇을 여는지 미리 알 수 있다.
+	#
+	# 구성 (열강 참고: 독일 6개 전차사, 영국 3개 조선소):
+	#   슬롯당 전문 설계사 3 + 최상급 통합 설계사 1
+	#   전문 3 = LSB_national_design_bureaux (초반, 서로 배타적 선택)
+	#   최상급 1 = 병과별 후반 중점 (전차/항공/해군/보급/산업)
+	#
+	# research_bonus 기준: 바닐라 최대는 air_equipment 0.3 (프랑스 SNCAC), 그 외 0.2.
+	# 전문 설계사는 0.15~0.20 으로 바닐라 수준, 최상급만 0.30 이상으로 간다.
+	##########################################################
+
+	tank_manufacturer = {
+
+		designer = yes
+
+		# --- 전문: 중장갑 ---
+		LSB_char_atlantique = {
+			picture = generic_tank_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			equipment_bonus = {
+				heavy_tank_chassis = {
+					armor_value = 0.10
+					hard_attack = 0.10
+					instant = yes
+				}
+				heavy_tank_destroyer_chassis = {
+					hard_attack = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				heavy_tank_manufacturer
+				tank_destroyer_manufacturer
+				assault_gun_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 기동 ---
+		LSB_ateliers_kyzyl = {
+			picture = generic_tank_manufacturer_2
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			equipment_bonus = {
+				light_tank_chassis = {
+					maximum_speed = 0.10
+					reliability = 0.05
+					instant = yes
+				}
+				armor = {
+					maximum_speed = 0.05
+					instant = yes
+				}
+			}
+
+			traits = {
+				fast_tank_manufacturer_2
+				armored_car_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 양산 ---
+		LSB_forges_lurenzy = {
+			picture = generic_tank_manufacturer_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			equipment_bonus = {
+				medium_tank_chassis = {
+					build_cost_ic = -0.10
+					reliability = 0.05
+					instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+
+			traits = {
+				medium_tank_manufacturer
+				infantry_tank_manufacturer_2
+				tank_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 장갑차 ---
+		LSB_autos_blindees_sayan = {
+			picture = generic_motorized_equipment_manufacturer_2
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			equipment_bonus = {
+				armored_car_equipment = {
+					maximum_speed = 0.10
+					reliability = 0.10
+					instant = yes
+				}
+				armored_car_at_equipment = {
+					hard_attack = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				armored_car_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 고속전차 ---
+		LSB_char_rapide_tuva = {
+			picture = generic_tank_manufacturer_2
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			equipment_bonus = {
+				light_tank_chassis = {
+					maximum_speed = 0.15
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				fast_tank_manufacturer_2
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 중형전차 ---
+		LSB_char_moyen_kyzyl = {
+			picture = generic_tank_manufacturer_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			equipment_bonus = {
+				medium_tank_chassis = {
+					soft_attack = 0.10
+					breakthrough = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				medium_tank_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 중전차 ---
+		LSB_char_lourd_yenisei = {
+			picture = generic_tank_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			equipment_bonus = {
+				heavy_tank_chassis = {
+					armor_value = 0.15
+					hard_attack = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				heavy_tank_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 최상급: 중점 LSB_mechanize_everything ---
+		LSB_bureau_central_blindes = {
+			picture = generic_tank_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_mechanize_everything }
+
+			cost = 150
+			removal_cost = 10
+
+			research_bonus = {
+				armor = 0.30
+			}
+
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.10
+					reliability = 0.10
+					instant = yes
+				}
+				modern_tank_chassis = {
+					armor_value = 0.10
+					hard_attack = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				tank_manufacturer
+				infantry_tank_manufacturer_2
+				fast_tank_manufacturer_2
+				medium_tank_manufacturer
+				heavy_tank_manufacturer
+				tank_destroyer_manufacturer
+				assault_gun_manufacturer
+				armored_car_manufacturer
+				tank_refurbishment_plant
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	aircraft_manufacturer = {
+
+		designer = yes
+
+		# --- 전문: 전투기 ---
+		LSB_aeronautique = {
+			picture = generic_air_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				small_plane_airframe = {
+					air_agility = 0.10
+					air_attack = 0.10
+					instant = yes
+				}
+				medium_plane_fighter_airframe = {
+					air_attack = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				light_aircraft_manufacturer_3
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 폭격기 ---
+		LSB_aeroplanes_du_nord = {
+			picture = generic_air_manufacturer_2
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				large_plane_airframe = {
+					build_cost_ic = -0.10
+					air_range = 0.10
+					instant = yes
+				}
+				medium_plane_airframe = {
+					air_range = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				medium_aircraft_manufacturer
+				heavy_aircraft_manufacturer
+				fuel_efficient_aircraft_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 근접지원 / 해군항공 ---
+		LSB_aeronavale_lurenzy = {
+			picture = generic_air_manufacturer_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				small_plane_cas_airframe = {
+					air_ground_attack = 0.10
+					instant = yes
+				}
+				small_plane_naval_bomber_airframe = {
+					naval_strike_attack = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				CAS_manufacturer
+				naval_aircraft_manufacturer
+				multi_role_aircraft_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 경항공기 ---
+		LSB_avions_legers_lurenzy = {
+			picture = generic_air_manufacturer_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				small_plane_airframe = {
+					air_agility = 0.15
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				light_aircraft_manufacturer_3
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 중형항공기 ---
+		LSB_avions_moyens_kyzyl = {
+			picture = generic_air_manufacturer_2
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				medium_plane_airframe = {
+					air_range = 0.15
+					air_defence = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				medium_aircraft_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 중항공기 ---
+		LSB_avions_lourds_sayan = {
+			picture = generic_air_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				large_plane_airframe = {
+					air_bombing = 0.15
+					air_range = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				heavy_aircraft_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 최상급: 중점 LSB_air_force_from_scratch ---
+		LSB_office_national_de_l_air = {
+			picture = generic_air_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_air_force_from_scratch }
+
+			cost = 150
+			removal_cost = 10
+
+			research_bonus = {
+				air_equipment = 0.30
+			}
+
+			equipment_bonus = {
+				small_plane_airframe = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				medium_plane_airframe = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				large_plane_airframe = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				light_aircraft_manufacturer_3
+				medium_aircraft_manufacturer
+				heavy_aircraft_manufacturer
+				CAS_manufacturer
+				naval_aircraft_manufacturer
+				multi_role_aircraft_manufacturer
+				fuel_efficient_aircraft_manufacturer
+				aircraft_production_plant
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+
+		# --- 전문: 주력함 ---
+		# 리슨부르는 내륙국으로 시작한다. 해군 설계사는 이베리아 해안을
+		# 되찾은 뒤에야 실제 의미가 생긴다.
+		LSB_chantiers = {
+			picture = generic_naval_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				ship_hull_heavy = {
+					armor_value = 0.10
+					instant = yes
+				}
+				ship_hull_carrier = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				battlefleet_designer
+				atlantic_fleet_naval_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 잠수함 / 통상파괴 ---
+		LSB_arsenal_sous_marin = {
+			picture = generic_naval_manufacturer_2
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				ship_hull_submarine = {
+					sub_visibility = -0.10
+					naval_range = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				submarine_manufacturer_2
+				raiding_fleet_naval_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 호위 / 수송 ---
+		LSB_ateliers_escorte = {
+			picture = generic_naval_manufacturer_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+
+			equipment_bonus = {
+				ship_hull_light = {
+					build_cost_ic = -0.10
+					sub_detection = 0.10
+					instant = yes
+				}
+				convoy = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				convoy_escort_naval_manufacturer
+				merchant_marine_manufacturer
+				coastal_defence_naval_manufacturer
+				repair_and_refurbishment_plant
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 최상급: 중점 LSB_correct_the_maps (해안선 확보 후) ---
+		LSB_amiraute_atlantique = {
+			picture = generic_naval_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_correct_the_maps }
+
+			cost = 150
+			removal_cost = 10
+
+			research_bonus = {
+				naval_equipment = 0.30
+			}
+
+			equipment_bonus = {
+				ship_hull_heavy = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_cruiser = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_light = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_submarine = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				atlantic_fleet_naval_manufacturer
+				battlefleet_designer
+				submarine_manufacturer_2
+				raiding_fleet_naval_manufacturer
+				convoy_escort_naval_manufacturer
+				merchant_marine_manufacturer
+				coastal_defence_naval_manufacturer
+				repair_and_refurbishment_plant
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	materiel_manufacturer = {
+
+		designer = yes
+
+		# --- 전문: 보병화기 ---
+		LSB_manufacture = {
+			picture = generic_infantry_equipment_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				infantry_weapons = 0.20
+			}
+
+			equipment_bonus = {
+				infantry_equipment = {
+					soft_attack = 0.10
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+
+			traits = {
+				infantry_equipment_manufacturer
+				automatic_weapons_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 화포 ---
+		LSB_fonderie_yenisei = {
+			picture = generic_artillery_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				artillery = 0.20
+			}
+
+			equipment_bonus = {
+				artillery_equipment = {
+					soft_attack = 0.10
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+
+			traits = {
+				artillery_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 차량 / 지원장비 ---
+		LSB_transports_kyzyl = {
+			picture = generic_motorized_equipment_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				motorized_equipment = 0.20
+				support_tech = 0.20
+			}
+
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				motorized_equipment_manufacturer
+				support_equipment_manufacturer
+				train_equipment_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 열차 ---
+		LSB_chemins_de_fer = {
+			picture = generic_motorized_equipment_manufacturer_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				train_tech = 0.20
+			}
+
+			equipment_bonus = {
+				train_equipment = {
+					build_cost_ic = -0.15
+					reliability = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				train_equipment_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 지원장비 ---
+		LSB_intendance_kyzyl = {
+			picture = generic_infantry_equipment_manufacturer_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_national_design_bureaux }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				support_tech = 0.20
+			}
+
+			equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.15
+					reliability = 0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				support_equipment_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 최상급: 중점 LSB_total_industrial_mobilization ---
+		LSB_office_armement = {
+			picture = generic_infantry_equipment_manufacturer_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_total_industrial_mobilization }
+
+			cost = 150
+			removal_cost = 10
+
+			research_bonus = {
+				infantry_weapons = 0.30
+				artillery = 0.30
+				motorized_equipment = 0.30
+				support_tech = 0.30
+			}
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			traits = {
+				artillery_manufacturer
+				infantry_equipment_manufacturer
+				automatic_weapons_manufacturer
+				support_equipment_manufacturer
+				motorized_equipment_manufacturer
+				train_equipment_manufacturer
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	industrial_concern = {
+
+		# --- 전문: 중공업 ---
+		LSB_trust_national = {
+			picture = generic_industrial_concern_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_industrial_trust }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				industry = 0.20
+			}
+
+			traits = {
+				industrial_monopoly
+				industrial_conglomerate
+				construction_company
+				engine_manufacturing_concern
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 전자 / 연구 ---
+		LSB_electro_listenbourg = {
+			picture = generic_electronics_concern_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_industrial_trust }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				electronics = 0.20
+			}
+
+			traits = {
+				electronics_concern
+				electronics_developer
+				telephone_company
+				commercial_bank
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 전문: 자원 / 물류 ---
+		LSB_mines_et_forets = {
+			picture = generic_refining_concern_1
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_industrial_trust }
+
+			cost = 100
+			removal_cost = 10
+
+			research_bonus = {
+				industry = 0.10
+				excavation_tech = 0.20
+			}
+
+			traits = {
+				resource_development_company_2
+				mining_company
+				forestry_company
+				diamond_extraction_company
+				refining_concern
+				improved_railway_company
+				linchpin_of_infrastructure
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+
+		# --- 최상급: 중점 LSB_the_listenbourg_century ---
+		LSB_konzern_atlantique = {
+			picture = generic_industrial_concern_3
+
+			allowed = { original_tag = LSB }
+			visible = { original_tag = LSB }
+			available = { has_completed_focus = LSB_the_listenbourg_century }
+
+			cost = 150
+			removal_cost = 10
+
+			research_bonus = {
+				industry = 0.30
+				electronics = 0.30
+			}
+
+			traits = {
+				industrial_monopoly
+				industrial_conglomerate
+				construction_company
+				engine_manufacturing_concern
+				electronics_concern
+				electronics_developer
+				resource_development_company_2
+				forestry_company
+				diamond_extraction_company
+				improved_railway_company
+				linchpin_of_infrastructure
+				commercial_bank
+				GER_philipp_holzmann_trait_improved_no_aat
+			}
+
+			ai_will_do = { factor = 0 }
+		}
+	}
+}

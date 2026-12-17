@@ -1,0 +1,15 @@
+# Diplomacy-tree ideas
+ideas = {
+	country = {
+		KOR_dip_governorate = {
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				conscription = 0.01
+				research_speed_factor = 0.03
+			}
+		}
+	}
+}

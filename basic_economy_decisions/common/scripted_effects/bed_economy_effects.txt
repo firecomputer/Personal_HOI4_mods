@@ -1,0 +1,73 @@
+bed_initialize_pressure = {
+	if = {
+		limit = { NOT = { has_country_flag = bed_pressure_initialized } }
+		set_country_flag = bed_pressure_initialized
+		set_variable = { bed_pressure = 25 }
+		set_variable = { bed_momentum = 0 }
+		set_variable = { bed_inflation = 0 }
+		set_variable = { bed_pressure_relief = 0 }
+		set_variable = { bed_economy_months = 0 }
+		set_variable = { bed_economy_year_months = 0 }
+		bed_update_pressure_target = yes
+	}
+}
+
+bed_update_pressure_target = {
+	set_variable = { bed_pressure_target = 25 }
+	if = { limit = { check_variable = { bed_momentum > 0 } } add_to_variable = { bed_pressure_target = 5 } }
+	if = { limit = { check_variable = { bed_momentum > 1 } } add_to_variable = { bed_pressure_target = 5 } }
+	if = { limit = { check_variable = { bed_momentum > 2 } } add_to_variable = { bed_pressure_target = 15 } }
+	if = { limit = { check_variable = { bed_momentum > 3 } } add_to_variable = { bed_pressure_target = 10 } }
+	if = { limit = { check_variable = { bed_momentum > 4 } } add_to_variable = { bed_pressure_target = 10 } }
+	if = { limit = { check_variable = { bed_momentum > 5 } } add_to_variable = { bed_pressure_target = 10 } }
+	if = { limit = { check_variable = { bed_momentum > 6 } } add_to_variable = { bed_pressure_target = 10 } }
+	add_to_variable = { bed_pressure_target = bed_inflation }
+	# Rate hikes and austerity permanently lower the target.
+	subtract_from_variable = { bed_pressure_target = bed_pressure_relief }
+	if = { limit = { has_war = yes } add_to_variable = { bed_pressure_target = 30 } }
+	if = { limit = { has_stability < 0.5 } add_to_variable = { bed_pressure_target = 30 } }
+	clamp_variable = { var = bed_pressure_target min = 0 max = 100 }
+}
+
+bed_apply_growth_pressure = {
+	set_variable = { bed_pressure_change = { value = bed_momentum multiply = 5 } }
+	add_to_variable = { bed_pressure = bed_pressure_change }
+	clamp_variable = { var = bed_pressure max = 100 }
+	bed_update_pressure_idea = yes
+}
+
+bed_update_momentum = {
+	clamp_variable = { var = bed_momentum min = 0 max = 7 }
+	if = { limit = { has_idea = bed_momentum_1 } remove_ideas = bed_momentum_1 }
+	if = { limit = { has_idea = bed_momentum_2 } remove_ideas = bed_momentum_2 }
+	if = { limit = { has_idea = bed_momentum_3 } remove_ideas = bed_momentum_3 }
+	if = { limit = { has_idea = bed_momentum_4 } remove_ideas = bed_momentum_4 }
+	if = { limit = { has_idea = bed_momentum_5 } remove_ideas = bed_momentum_5 }
+	if = { limit = { has_idea = bed_momentum_6 } remove_ideas = bed_momentum_6 }
+	if = { limit = { has_idea = bed_momentum_7 } remove_ideas = bed_momentum_7 }
+	if = { limit = { check_variable = { bed_momentum > 6 } } add_ideas = bed_momentum_7 }
+	else_if = { limit = { check_variable = { bed_momentum > 5 } } add_ideas = bed_momentum_6 }
+	else_if = { limit = { check_variable = { bed_momentum > 4 } } add_ideas = bed_momentum_5 }
+	else_if = { limit = { check_variable = { bed_momentum > 3 } } add_ideas = bed_momentum_4 }
+	else_if = { limit = { check_variable = { bed_momentum > 2 } } add_ideas = bed_momentum_3 }
+	else_if = { limit = { check_variable = { bed_momentum > 1 } } add_ideas = bed_momentum_2 }
+	else_if = { limit = { check_variable = { bed_momentum > 0 } } add_ideas = bed_momentum_1 }
+	bed_update_pressure_target = yes
+}
+
+bed_update_pressure_idea = {
+	if = {
+		limit = { check_variable = { bed_pressure > 74 } }
+		if = { limit = { has_idea = bed_pressure_high } remove_ideas = bed_pressure_high }
+		if = { limit = { NOT = { has_idea = bed_pressure_severe } } add_ideas = bed_pressure_severe }
+	}
+	else_if = {
+		limit = { check_variable = { bed_pressure > 49 } }
+		if = { limit = { has_idea = bed_pressure_severe } remove_ideas = bed_pressure_severe }
+		if = { limit = { NOT = { has_idea = bed_pressure_high } } add_ideas = bed_pressure_high }
+	}
+	else = {
+		if = { limit = { has_idea = bed_pressure_high } remove_ideas = bed_pressure_high }
+		if = { limit = { has_idea = bed_pressure_severe } remove_ideas = bed_pressure_severe }
+	}
+}

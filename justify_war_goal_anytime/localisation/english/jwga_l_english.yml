@@ -1,0 +1,10 @@
+﻿l_english:
+ jwga_player_diplomatic_freedom:0 "Player Diplomatic Freedom"
+ jwga_player_diplomatic_freedom_desc:0 "Player-controlled countries may justify war goals against countries with the same ideology and countries that have not generated world tension, may send volunteers, and receive war-goal justification, volunteer, and lend-lease modifiers."
+
+ jwga_instant_wargoal_category:0 "Instant War Goals"
+ jwga_instant_wargoal_category_desc:0 "Gain war goals instantly without world tension."
+ jwga_instant_wargoal_annex:0 "Gain War Goal on [FROM.GetName]"
+ jwga_instant_wargoal_annex_desc:0 "Instantly gain an annexation war goal against [FROM.GetNameDef]. Generates no world tension."
+ jwga_toggle_show_all_targets:0 "Toggle Target List (Nearby/All)"
+ jwga_toggle_show_all_targets_desc:0 "Switch the war goal target list between nearby countries and all countries."

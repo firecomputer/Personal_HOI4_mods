@@ -1,0 +1,72 @@
+on_actions = {
+    # Global scope: queue a per-country burden calculation (independent of the 1945 gate).
+    on_startup = {
+        effect = {
+            every_country = {
+                limit = { exists = yes }
+                country_event = { id = b45.5 hours = 1 }
+                if = {
+                    limit = { b45_system_enabled = yes }
+                    country_event = { id = b45.1 days = 1 }
+                }
+            }
+        }
+    }
+    # Per-country pulses: ROOT is the country, so no nested every_country loops.
+    on_weekly = {
+        effect = {
+            if = {
+                limit = { b45_system_enabled = yes exists = yes }
+                b45_country_tick_effect = yes
+            }
+        }
+    }
+    on_monthly = {
+        effect = {
+            if = {
+                limit = { exists = yes }
+                # Military burden applies to every country from the start date.
+                b45_update_military_burden_effect = yes
+                if = {
+                    limit = { b45_system_enabled = yes }
+                    b45_monthly_global_effect = yes
+                    if = {
+                        limit = { has_country_flag = b45_postwar_done }
+                        b45_monthly_independence_effect = yes
+                    }
+                }
+            }
+        }
+    }
+    # War/peace transitions refresh the war factor without waiting a month.
+    on_war_relation_added = {
+        effect = {
+            country_event = { id = b45.5 hours = 1 }
+            FROM = { country_event = { id = b45.5 hours = 1 } }
+        }
+    }
+    on_capitulation = {
+        effect = { if = { limit = { b45_system_enabled = yes } set_country_flag = b45_defeated } }
+    }
+    on_peace = {
+        effect = {
+            country_event = { id = b45.5 hours = 1 }
+            if = { limit = { b45_system_enabled = yes } country_event = { id = b45.1 days = 1 } }
+        }
+    }
+    on_peaceconference_ended = {
+        effect = {
+            if = {
+                limit = { b45_system_enabled = yes }
+                country_event = { id = b45.1 days = 1 }
+                FROM = {
+                    set_country_flag = b45_defeated
+                    country_event = { id = b45.1 days = 1 }
+                }
+            }
+        }
+    }
+    on_release_as_puppet = {
+        effect = { FROM = { country_event = { id = b45.5 hours = 1 } } }
+    }
+}

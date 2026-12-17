@@ -1,0 +1,28 @@
+ideas = {
+	country = {
+		jwga_player_diplomatic_freedom = {
+			picture = generic_volunteer_expedition_bonus
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			rule = {
+				can_declare_war_on_same_ideology = yes
+				can_only_justify_war_on_threat_country = no
+				can_send_volunteers = yes
+				can_puppet = yes
+			}
+
+			modifier = {
+				generate_wargoal_tension = -10.00
+				justify_war_goal_time = -10.00
+				send_volunteers_tension = -3.00
+				send_volunteer_divisions_required = -2.50
+				lend_lease_tension = -3.00
+			}
+		}
+	}
+}

@@ -1,0 +1,52 @@
+###########################################
+# 장기 항전 / 적 후방의 저항 국가정신 (hard_barbarossa 에서 이식, 수치 동일 / 이 모드에서는 미검증)
+# hard_barbarossa 모드와 동시에 켜면 효과가 두 번 들어간다.
+###########################################
+
+ideas = {
+	country = {
+		SOV_FYW_protracted_war = {
+			picture = PLACEHOLDER_idea_icon
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.50
+				army_org_regain = 0.30
+				army_morale_factor = 0.25
+				land_reinforce_rate = 0.10
+				army_strength_factor = 0.30
+				casualty_trickleback = 0.15
+				conscription = 0.03
+				mobilization_speed = 0.50
+				weekly_manpower = 5000
+				industrial_capacity_factory = 0.35
+				# Allow room for collaboration and other downward modifiers before the cap.
+				surrender_limit = 0.60
+				forced_surrender_limit = 2.0
+			}
+		}
+		# 장기 항전 보병장비 생산: national_sacrifice_for_total_war 의 총력전 방침(nsftw_total_war_idea)이 붙어 있으면 제거
+		SOV_FYW_protracted_infantry_production = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			removal_cost = -1
+
+			equipment_bonus = {
+				infantry_equipment = {
+					instant = yes
+					build_cost_ic = -0.75 # 합계 -0.95 상한: mass_assault -0.15 + 툴라 -0.05 와 합산
+				}
+			}
+		}
+		SOV_FYW_occupied_resistance = {
+			picture = PLACEHOLDER_idea_icon
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				resistance_target_on_our_occupied_states = 0.20
+				resistance_damage_to_garrison_on_our_occupied_states = 0.30
+			}
+		}
+	}
+}

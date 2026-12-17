@@ -1,0 +1,82 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to5"
+		texturefile = "gfx/interface/zsgs_ip/marker_to5.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to4"
+		texturefile = "gfx/interface/zsgs_ip/marker_to4.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to3"
+		texturefile = "gfx/interface/zsgs_ip/marker_to3.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to2"
+		texturefile = "gfx/interface/zsgs_ip/marker_to2.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to1"
+		texturefile = "gfx/interface/zsgs_ip/marker_to1.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_direct"
+		texturefile = "gfx/interface/zsgs_ip/marker_direct.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to5_warning"
+		texturefile = "gfx/interface/zsgs_ip/marker_to5_warning.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to4_warning"
+		texturefile = "gfx/interface/zsgs_ip/marker_to4_warning.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to3_warning"
+		texturefile = "gfx/interface/zsgs_ip/marker_to3_warning.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to2_warning"
+		texturefile = "gfx/interface/zsgs_ip/marker_to2_warning.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_to1_warning"
+		texturefile = "gfx/interface/zsgs_ip/marker_to1_warning.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_queued"
+		texturefile = "gfx/interface/zsgs_ip/marker_queued.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_map_marker_blocked"
+		texturefile = "gfx/interface/zsgs_ip/marker_blocked.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_toggle_show"
+		texturefile = "gfx/interface/zsgs_ip/toggle_show.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_toggle_hide"
+		texturefile = "gfx/interface/zsgs_ip/toggle_hide.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_confirm_enable"
+		texturefile = "gfx/interface/zsgs_ip/confirm_enable.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_confirm_disable"
+		texturefile = "gfx/interface/zsgs_ip/confirm_disable.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_infra_allowed"
+		texturefile = "gfx/interface/zsgs_ip/infra_allowed.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_infra_forbidden"
+		texturefile = "gfx/interface/zsgs_ip/infra_forbidden.tga"
+	}
+	spriteType = {
+		name = "GFX_zsgs_ip_tracking_reset"
+		texturefile = "gfx/interface/zsgs_ip/tracking_reset.tga"
+	}
+}

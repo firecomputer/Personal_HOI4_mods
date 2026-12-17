@@ -1,0 +1,4 @@
+rb_capital_resources = {
+	icon = GFX_modifiers_increased_metal_production
+	state_resources_factor = 1.0
+}

@@ -1,0 +1,60 @@
+BAI_sync_country = {
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { any_allied_country = { is_ai = no } }
+		}
+		if = {
+			limit = { NOT = { has_idea = BAI_war_of_exhaustion } }
+			add_ideas = BAI_war_of_exhaustion
+		}
+	}
+	else_if = {
+		limit = { has_idea = BAI_war_of_exhaustion }
+		remove_ideas = BAI_war_of_exhaustion
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			any_allied_country = { is_ai = no }
+		}
+		if = {
+			limit = { NOT = { has_idea = BAI_allied_ai_attrition } }
+			add_ideas = BAI_allied_ai_attrition
+		}
+	}
+	else_if = {
+		limit = { has_idea = BAI_allied_ai_attrition }
+		remove_ideas = BAI_allied_ai_attrition
+	}
+	if = {
+		limit = { is_ai = no }
+		if = {
+			limit = { NOT = { has_idea = BAI_player_army_buff } }
+			add_ideas = BAI_player_army_buff
+		}
+	}
+	else_if = {
+		limit = { has_idea = BAI_player_army_buff }
+		remove_ideas = BAI_player_army_buff
+	}
+	if = {
+		limit = { tag = ETH }
+		if = {
+			limit = { NOT = { has_idea = BAI_ethiopia_surrender_limit } }
+			add_ideas = BAI_ethiopia_surrender_limit
+		}
+	}
+	else_if = {
+		limit = { has_idea = BAI_ethiopia_surrender_limit }
+		remove_ideas = BAI_ethiopia_surrender_limit
+	}
+	if = {
+		limit = { NOT = { has_idea = BAI_surrender_limit } }
+		add_ideas = BAI_surrender_limit
+	}
+}
+
+BAI_sync_all_countries = {
+	every_country = { BAI_sync_country = yes }
+}

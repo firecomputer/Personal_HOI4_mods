@@ -1,0 +1,1175 @@
+###########################################################
+# 육군 트리 (생성기 출력 - 직접 수정 금지)
+###########################################################
+
+focus = {
+	id = KOR_inf_soft_attack
+	icon = GFX_goal_generic_small_arms
+	x = 7
+	y = 7
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_soft_attack
+			bonus = {
+				infantry_equipment = { soft_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_inf_breakthrough
+	icon = GFX_goal_generic_small_arms
+	x = 0
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_inf_soft_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_breakthrough
+			bonus = {
+				infantry_equipment = { breakthrough = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_inf_hard_attack
+	icon = GFX_goal_generic_small_arms
+	x = 0
+	y = 2
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_inf_breakthrough }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_hard_attack
+			bonus = {
+				infantry_equipment = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_inf_defense
+	icon = GFX_goal_generic_defence
+	x = 2
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_defense
+			bonus = {
+				infantry_equipment = { defense = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_inf_supply
+	icon = GFX_goal_generic_defence
+	x = 2
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_inf_defense }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_inf_supply
+		hidden_effect = {
+			set_technology = { KOR_tech_inf_supply = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_inf_cost
+	icon = GFX_goal_generic_axis_build_infantry
+	x = 4
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_cost
+			bonus = {
+				infantry_equipment = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_inf_research
+	icon = GFX_goal_generic_axis_build_infantry
+	x = 4
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_inf_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_inf_research
+			bonus = 0.5
+			uses = 2
+			category = infantry_weapons
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_army_infantry_complete
+	icon = GFX_goal_generic_small_arms
+	x = 2
+	y = 3
+	relative_position_id = KOR_inf_soft_attack
+	cost = 10
+	prerequisite = { focus = KOR_inf_hard_attack }
+	prerequisite = { focus = KOR_inf_supply }
+	prerequisite = { focus = KOR_inf_research }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		custom_effect_tooltip = tech_effect|KOR_tech_army_infantry_complete_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_infantry_complete_effect_1 = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_at_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 7
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_at_attack
+			bonus = {
+				anti_tank_equipment = { soft_attack = 0.25 hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_at_cost
+	icon = GFX_goal_generic_army_artillery
+	x = 7
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_at_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_at_cost
+			bonus = {
+				anti_tank_equipment = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_aa_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 9
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_aa_attack
+			bonus = {
+				anti_air_equipment = { air_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_aa_cost
+	icon = GFX_goal_generic_army_artillery
+	x = 9
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_aa_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_aa_cost
+			bonus = {
+				anti_air_equipment = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_signal_initiative
+	icon = GFX_goal_generic_radar
+	x = 11
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_signal_initiative
+		hidden_effect = {
+			set_technology = { KOR_tech_signal_initiative = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_armored_signal_initiative
+	icon = GFX_goal_generic_radar
+	x = 11
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_signal_initiative }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_armored_signal_initiative
+		hidden_effect = {
+			set_technology = { KOR_tech_armored_signal_initiative = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_logistics_supply
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 13
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_logistics_supply
+		hidden_effect = {
+			set_technology = { KOR_tech_logistics_supply = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_helicopter_supply
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 13
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_logistics_supply }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_helicopter_supply
+		hidden_effect = {
+			set_technology = { KOR_tech_helicopter_supply = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_engineer_entrenchment
+	icon = GFX_goal_generic_fortify_city
+	x = 15
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_engineer_entrenchment
+		hidden_effect = {
+			set_technology = { KOR_tech_engineer_entrenchment = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_maintenance_reliability
+	icon = GFX_goal_generic_production
+	x = 17
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_maintenance_reliability
+		hidden_effect = {
+			set_technology = { KOR_tech_maintenance_reliability = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_armored_maintenance_reliability
+	icon = GFX_goal_generic_production
+	x = 17
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_maintenance_reliability }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_armored_maintenance_reliability
+		hidden_effect = {
+			set_technology = { KOR_tech_armored_maintenance_reliability = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_regimental_support_attack
+	icon = GFX_goal_generic_special_forces
+	x = 19
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_regimental_support_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_regimental_support_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_line_mobile_artillery_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 19
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_regimental_support_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_line_mobile_artillery_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_line_mobile_artillery_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_artillery_width
+	icon = GFX_goal_generic_army_artillery
+	x = 21
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_artillery_width
+		hidden_effect = {
+			set_technology = { KOR_tech_artillery_width = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_rocket_width
+	icon = GFX_goal_generic_army_artillery
+	x = 21
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_artillery_width }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_rocket_width
+		hidden_effect = {
+			set_technology = { KOR_tech_rocket_width = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_mot_rocket_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 21
+	y = 2
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_rocket_width }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_mot_rocket_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_mot_rocket_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_army_support_complete
+	icon = GFX_goal_generic_army_artillery
+	x = 14
+	y = 3
+	relative_position_id = KOR_inf_soft_attack
+	cost = 10
+	prerequisite = { focus = KOR_at_cost }
+	prerequisite = { focus = KOR_aa_cost }
+	prerequisite = { focus = KOR_armored_signal_initiative }
+	prerequisite = { focus = KOR_helicopter_supply }
+	prerequisite = { focus = KOR_engineer_entrenchment }
+	prerequisite = { focus = KOR_armored_maintenance_reliability }
+	prerequisite = { focus = KOR_line_mobile_artillery_attack }
+	prerequisite = { focus = KOR_mot_rocket_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		add_equipment_bonus = {
+			name = KOR_army_support_complete
+			bonus = {
+				support_equipment = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+		add_equipment_bonus = {
+			name = KOR_army_support_complete
+			bonus = {
+				armored_support_vehicle = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_td_cost
+	icon = GFX_goal_generic_army_tanks
+	x = 24
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_td_cost
+			bonus = {
+				light_tank_destroyer_chassis = { build_cost_ic = -0.25 instant = yes }
+				medium_tank_destroyer_chassis = { build_cost_ic = -0.25 instant = yes }
+				heavy_tank_destroyer_chassis = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_td_hard_attack
+	icon = GFX_goal_generic_army_tanks
+	x = 24
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_td_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_td_hard_attack
+			bonus = {
+				light_tank_destroyer_chassis = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+				medium_tank_destroyer_chassis = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+				heavy_tank_destroyer_chassis = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_spg_cost
+	icon = GFX_goal_generic_army_tanks
+	x = 26
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_spg_cost
+			bonus = {
+				light_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+				medium_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+				heavy_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+				modern_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_spg_soft_attack
+	icon = GFX_goal_generic_army_tanks
+	x = 26
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_spg_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_spg_soft_attack
+			bonus = {
+				light_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+				medium_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+				heavy_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+				modern_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_ht_cost
+	icon = GFX_goal_generic_army_tanks
+	x = 28
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_ht_cost
+			bonus = {
+				heavy_tank_chassis = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_ht_breakthrough
+	icon = GFX_goal_generic_army_tanks
+	x = 28
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_ht_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_ht_breakthrough
+			bonus = {
+				heavy_tank_chassis = { breakthrough = 0.25 defense = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_tank_reliability
+	icon = GFX_goal_generic_army_tanks
+	x = 30
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_tank_reliability
+			bonus = {
+				armor = { reliability = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_light_tank_speed
+	icon = GFX_goal_generic_army_tanks
+	x = 30
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_tank_reliability }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_light_tank_speed
+			bonus = {
+				light_tank_chassis = { maximum_speed = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_flame_company_link
+	icon = GFX_goal_generic_army_tanks
+	x = 32
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_plan_3
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_flame_company_link
+		hidden_effect = {
+			set_technology = { KOR_tech_flame_company_link = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_recon_company_link
+	icon = GFX_goal_generic_army_tanks
+	x = 32
+	y = 1
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_flame_company_link }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_recon_company_link
+		hidden_effect = {
+			set_technology = { KOR_tech_recon_company_link = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_signal_company_link
+	icon = GFX_goal_generic_army_tanks
+	x = 32
+	y = 2
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	prerequisite = { focus = KOR_recon_company_link }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_signal_company_link
+		hidden_effect = {
+			set_technology = { KOR_tech_signal_company_link = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_army_armor_complete
+	icon = GFX_goal_generic_army_tanks
+	x = 28
+	y = 3
+	relative_position_id = KOR_inf_soft_attack
+	cost = 10
+	prerequisite = { focus = KOR_td_hard_attack }
+	prerequisite = { focus = KOR_spg_soft_attack }
+	prerequisite = { focus = KOR_ht_breakthrough }
+	prerequisite = { focus = KOR_light_tank_speed }
+	prerequisite = { focus = KOR_signal_company_link }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		custom_effect_tooltip = tech_effect|KOR_tech_army_armor_complete_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_armor_complete_effect_1 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_armor_complete_effect_2
+		hidden_effect = {
+			set_technology = { KOR_tech_army_armor_complete_effect_2 = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_operations_width
+	icon = GFX_goal_generic_army_doctrines
+	x = 35
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_proclaim_unified_government
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_width
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_width = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_operations_resilience
+	icon = GFX_goal_generic_army_doctrines
+	x = 37
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_proclaim_unified_government
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_resilience
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_resilience = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_operations_planning
+	icon = GFX_goal_generic_army_doctrines
+	x = 39
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_proclaim_unified_government
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_planning
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_planning = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_operations_retention
+	icon = GFX_goal_generic_army_doctrines
+	x = 41
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_proclaim_unified_government
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_retention
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_retention = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_operations_security
+	icon = GFX_goal_generic_army_doctrines
+	x = 43
+	y = 0
+	relative_position_id = KOR_inf_soft_attack
+	cost = 5
+	available = {
+		has_completed_focus = KOR_proclaim_unified_government
+	}
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_security
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_security = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_army_operations_complete
+	icon = GFX_goal_generic_army_doctrines
+	x = 39
+	y = 3
+	relative_position_id = KOR_inf_soft_attack
+	cost = 10
+	prerequisite = { focus = KOR_operations_width }
+	prerequisite = { focus = KOR_operations_resilience }
+	prerequisite = { focus = KOR_operations_planning }
+	prerequisite = { focus = KOR_operations_retention }
+	prerequisite = { focus = KOR_operations_security }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		custom_effect_tooltip = tech_effect|KOR_tech_army_operations_complete_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_operations_complete_effect_1 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_operations_complete_effect_2
+		hidden_effect = {
+			set_technology = { KOR_tech_army_operations_complete_effect_2 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_operations_complete_effect_3
+		hidden_effect = {
+			set_technology = { KOR_tech_army_operations_complete_effect_3 = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 3
+			has_war_with = KPR
+		}
+	}
+}
+
+focus = {
+	id = KOR_army_rebuild
+	icon = GFX_goal_generic_allies_build_infantry
+	x = 21
+	y = 4
+	relative_position_id = KOR_inf_soft_attack
+	cost = 10
+	prerequisite = { focus = KOR_army_infantry_complete focus = KOR_army_support_complete focus = KOR_army_armor_complete focus = KOR_army_operations_complete }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		remove_ideas = KOR_incompetent_army
+		add_ideas = KOR_competent_army
+		army_experience = 25
+	}
+	ai_will_do = { factor = 50 }
+}
+
+focus = {
+	id = KOR_army_innovation
+	icon = GFX_goal_generic_army_doctrines
+	x = 21
+	y = 5
+	relative_position_id = KOR_inf_soft_attack
+	cost = 10
+	prerequisite = { focus = KOR_army_infantry_complete }
+	prerequisite = { focus = KOR_army_support_complete }
+	prerequisite = { focus = KOR_army_armor_complete }
+	prerequisite = { focus = KOR_army_operations_complete }
+	prerequisite = { focus = KOR_army_rebuild }
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_research_slot = 1
+		army_experience = 50
+		custom_effect_tooltip = tech_effect|KOR_tech_army_innovation_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_innovation_effect_1 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_innovation_effect_2
+		hidden_effect = {
+			set_technology = { KOR_tech_army_innovation_effect_2 = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 30 }
+}

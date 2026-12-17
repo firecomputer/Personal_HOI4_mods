@@ -1,0 +1,119 @@
+KOR_VK_clear_industrial_reform = {
+	remove_ideas = KOR_VK_industrial_reform_1936
+	remove_ideas = KOR_VK_industrial_reform_1938
+	remove_ideas = KOR_VK_industrial_reform_1939
+	remove_ideas = KOR_VK_industrial_reform_1941
+	remove_ideas = KOR_VK_industrial_reform_1943
+}
+
+# Called in the released or existing Korean country's scope.
+KOR_VK_apply_balance = {
+	if = {
+		limit = { original_tag = KOR exists = yes }
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_officer_corps } }
+			add_ideas = KOR_VK_officer_corps
+		}
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_reconstruction_will } }
+			add_ideas = KOR_VK_reconstruction_will
+		}
+		# AI 전용 산업 강화: 플레이어가 KOR를 잡으면 제거
+		if = {
+			limit = { is_ai = yes NOT = { has_idea = KOR_VK_ai_industry } }
+			add_ideas = KOR_VK_ai_industry
+		}
+		else_if = {
+			limit = { is_ai = no has_idea = KOR_VK_ai_industry }
+			remove_ideas = KOR_VK_ai_industry
+		}
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_support_integration } }
+			add_ideas = KOR_VK_support_integration
+		}
+		if = {
+			limit = { NOT = { has_idea = KOR_VK_national_resistance } }
+			add_ideas = KOR_VK_national_resistance
+		}
+		if = {
+			limit = { NOT = { has_tech = KOR_VK_support_org_bonus } }
+			set_technology = { KOR_VK_support_org_bonus = 1 popup = no }
+		}
+
+		# Replace the current phase only when the calendar crosses a boundary.
+		if = {
+			limit = { date > 1942.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1943 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1943
+			}
+		}
+		else_if = {
+			limit = { date > 1940.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1941 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1941
+			}
+		}
+		else_if = {
+			limit = { date > 1938.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1939 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1939
+			}
+		}
+		else_if = {
+			limit = { date > 1937.12.31 }
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1938 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1938
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_idea = KOR_VK_industrial_reform_1936 } }
+				KOR_VK_clear_industrial_reform = yes
+				add_ideas = KOR_VK_industrial_reform_1936
+			}
+		}
+	}
+}
+
+# Monthly (on_monthly_KOR). After 1942.6 the KOR_population_1-7 bonus drops 0.1 (10%p) a month.
+# KOR_VK_pop_decline_months counts ticks since 1942.7; reduction = min(months * 0.1, idea bonus).
+KOR_VK_update_pop_decline = {
+	if = {
+		limit = { date > 1942.6.30 }
+		add_to_variable = { KOR_VK_pop_decline_months = 1 }
+	}
+	set_variable = { KOR_VK_pop_decline_base = 0 }
+	if = { limit = { has_idea = KOR_population_7 } set_variable = { KOR_VK_pop_decline_base = 7 } }
+	else_if = { limit = { has_idea = KOR_population_6 } set_variable = { KOR_VK_pop_decline_base = 6 } }
+	else_if = { limit = { has_idea = KOR_population_5 } set_variable = { KOR_VK_pop_decline_base = 5 } }
+	else_if = { limit = { has_idea = KOR_population_4 } set_variable = { KOR_VK_pop_decline_base = 4 } }
+	else_if = { limit = { has_idea = KOR_population_3 } set_variable = { KOR_VK_pop_decline_base = 3 } }
+	else_if = { limit = { has_idea = KOR_population_2 } set_variable = { KOR_VK_pop_decline_base = 2 } }
+	else_if = { limit = { has_idea = KOR_population_1 } set_variable = { KOR_VK_pop_decline_base = 1 } }
+	set_variable = { KOR_VK_pop_decline_value = KOR_VK_pop_decline_months }
+	multiply_variable = { KOR_VK_pop_decline_value = 0.1 }
+	if = {
+		limit = { check_variable = { KOR_VK_pop_decline_value > KOR_VK_pop_decline_base } }
+		set_variable = { KOR_VK_pop_decline_value = KOR_VK_pop_decline_base }
+	}
+	multiply_variable = { KOR_VK_pop_decline_value = -1 }
+	if = {
+		limit = { check_variable = { KOR_VK_pop_decline_value < 0 } }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = KOR_VK_pop_decline } } }
+			add_dynamic_modifier = { modifier = KOR_VK_pop_decline }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = KOR_VK_pop_decline } }
+		remove_dynamic_modifier = { modifier = KOR_VK_pop_decline }
+	}
+}

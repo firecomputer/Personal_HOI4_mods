@@ -1,0 +1,315 @@
+###########################################################
+# KOR 국민정신
+#   korea_mod 이식: 산업·군사 트리 연동 정신 (무능한 군대, 미성숙한 경제)
+#   신규: 레이무 정치 트리 (tools/focus_gen/parts/political.txt)
+###########################################################
+
+ideas = {
+	country = {
+		KOR_incompetent_army = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.05
+				army_attack_factor = -0.05
+				experience_gain_army_factor = -0.10
+			}
+		}
+		KOR_competent_army = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				# 약한 주먹, 질긴 몸: 공격·방어 보너스 없이 버티는 힘만 준다
+				army_strength_factor = 0.10
+				army_org_factor = 0.10
+				attrition = -0.10
+				supply_consumption_factor = -0.10
+			}
+		}
+		KOR_immature_economy = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.10
+				industrial_capacity_dockyard = -0.10
+			}
+		}
+		KOR_immature_economy_2 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = -0.05
+				production_factory_max_efficiency_factor = -0.05
+				production_speed_buildings_factor = 0.15
+			}
+		}
+		KOR_mature_economy = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
+				production_factory_max_efficiency_factor = 0.10
+				production_speed_buildings_factor = 0.15
+			}
+		}
+
+		# --- korea_mod 이식: 대한민국 특색 외교 (KOR_foreign_policy) ---
+		KOR_diplomatic_freedom_spirit = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				generate_wargoal_tension = -1.00
+				generate_wargoal_tension_against = -1.00
+				join_faction_tension = -1.00
+				lend_lease_tension = -1.00
+				lend_lease_tension_with_overlord = -1.00
+				send_volunteers_tension = -1.00
+				guarantee_tension = -1.00
+				justify_war_goal_time = -0.75
+			}
+		}
+
+		# --- 정치 트리: 환상향 특수 효과 ---
+		KOR_reimu_arrives_spirit = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				special_forces_cap = 0.10
+				special_forces_training_time_factor = -0.10
+			}
+		}
+		KOR_constituent_assembly_spirit = {
+			picture = generic_political_support
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				non_core_manpower = 0.02
+				required_garrison_factor = -0.10
+			}
+		}
+		KOR_donation_box_spirit = {
+			picture = generic_political_support
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				equipment_capture = 0.05
+				equipment_conversion_speed = 0.15
+			}
+		}
+		KOR_land_reform_spirit = {
+			picture = generic_political_support
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				local_resources_factor = 0.10
+				monthly_population = 0.10
+			}
+		}
+		KOR_purge_collaborators_spirit = {
+			picture = generic_political_support
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				encryption_factor = 0.10
+				enemy_operative_detection_chance_factor = 0.15
+			}
+		}
+		KOR_hakurei_barrier_spirit = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				no_supply_grace = 48
+				out_of_supply_factor = -0.15
+				dig_in_speed_factor = 0.25
+			}
+		}
+		KOR_youkai_extermination_spirit = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				land_night_attack = 0.15
+				recon_factor = 0.10
+			}
+		}
+		KOR_national_defense_force_spirit = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_category_special_forces_max_org_factor = 0.10
+				land_reinforce_rate = 0.01
+			}
+		}
+		KOR_spell_card_rules_spirit = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				casualty_trickleback = 0.05
+				experience_loss_factor = -0.10
+				army_retreat_speed_factor = 0.10
+			}
+		}
+		KOR_march_north_spirit = {
+			picture = generic_army_war_college
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				acclimatization_cold_climate_gain_factor = 0.25
+				planning_speed = 0.15
+				no_supply_grace = 24
+			}
+		}
+		KOR_unified_government_spirit = {
+			picture = generic_political_support
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				mobilization_speed = 0.15
+				required_garrison_factor = -0.10
+			}
+		}
+		KOR_hakurei_diplomacy_spirit = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				justify_war_goal_time = -0.50
+				generate_wargoal_tension = -0.50
+				army_experience_from_volunteers = 0.25
+			}
+		}
+		KOR_maritime_power_spirit = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				naval_night_attack = 0.10
+				convoy_retreat_speed = 0.15
+			}
+		}
+		KOR_flying_maiden_spirit = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				air_night_penalty = -0.10
+				air_weather_penalty = -0.10
+				air_accidents_factor = -0.10
+			}
+		}
+		KOR_coexistence_spirit = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+				license_production_speed = 0.15
+				equipment_conversion_speed = 0.15
+			}
+		}
+		KOR_shrine_banquet_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				resistance_damage_to_garrison = -0.15
+				army_morale_factor = 0.10
+			}
+		}
+		KOR_guardian_of_paradise_spirit = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				max_dig_in = 2
+				out_of_supply_factor = -0.10
+				encryption_factor = 0.10
+			}
+		}
+
+		# --- 인구 증가 (1,024일 한시 5개 / 영구 3개, 서로 다른 정신으로 중첩) ---
+		# 기준: 정치 우선·1938.3.16 통일 시 1940년 말 한반도 약 6,900만. 계산: tools/popsim.py
+		KOR_population_boom_1 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KOR_population_boom_2 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KOR_population_boom_3 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KOR_population_boom_4 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KOR_population_boom_5 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KOR_population_boom_6 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KOR_population_boom_7 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+		KOR_population_boom_8 = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 2.50
+			}
+		}
+	}
+}

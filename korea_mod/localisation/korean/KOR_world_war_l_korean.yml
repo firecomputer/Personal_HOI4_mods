@@ -1,0 +1,11 @@
+﻿l_korean:
+ CHI_popular_support:0 "국민의 지지"
+ CHI_popular_support_desc:0 "중화민국군은 공세에 나설 힘은 없지만, 끝없는 인력과 민중의 지지로 어떤 공격도 버텨낸다."
+ PRC_all_china_support:0 "전 중국의 지지"
+ PRC_all_china_support_desc:0 "전 중국 인민의 지지를 받는 인민군은 적은 보급으로도 끈질기게 싸운다."
+ kor_ww.1.t:0 "[From.GetName]에 대한 선전포고"
+ kor_ww.1.d:0 "한반도의 신생 국가 [From.GetNameDef]이(가) 동아시아의 질서를 뒤흔들고 있다. 더 이상 두고 볼 수 없다. 우리는 [From.GetNameDef]에 전쟁을 선포한다."
+ kor_ww.1.a:0 "전쟁이다!"
+ kor_ww.2.t:0 "[From.GetName]의 선전포고"
+ kor_ww.2.d:0 "[From.GetNameDef]이(가) 우리에게 전쟁을 선포했다. 새로운 전선이 열렸다."
+ kor_ww.2.a:0 "맞서 싸운다!"

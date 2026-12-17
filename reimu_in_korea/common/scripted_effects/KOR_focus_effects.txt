@@ -1,0 +1,41 @@
+# 생성기 출력 - 직접 수정 금지
+
+# 누적 변수(치안 확보 도 수, 연구 지원 도 수)를 모디파이어 값으로 환산하고 갱신한다.
+KOR_refresh_economic_development = {
+	set_variable = { KOR_dev_monthly_population = KOR_secured_states }
+	multiply_variable = { KOR_dev_monthly_population = 0.02 }
+	set_variable = { KOR_dev_research_speed_factor = KOR_research_support_count }
+	multiply_variable = { KOR_dev_research_speed_factor = 0.01 }
+	set_variable = { KOR_dev_special_project_speed_factor = KOR_research_support_count }
+	multiply_variable = { KOR_dev_special_project_speed_factor = 0.02 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = KOR_economic_development } } }
+		add_dynamic_modifier = { modifier = KOR_economic_development }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+# 도별 결정 횟수를 모디파이어 값으로 환산한다 (한 번에 +1%).
+KOR_refresh_regional_programs = {
+	set_variable = { KOR_rp_research = KOR_research_center_count }
+	multiply_variable = { KOR_rp_research = 0.01 }
+	set_variable = { KOR_rp_production = KOR_saemaul_count }
+	multiply_variable = { KOR_rp_production = 0.01 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = KOR_regional_programs } } }
+		add_dynamic_modifier = { modifier = KOR_regional_programs }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+# 2·3차 계획의 부담을 한 단계 누적한다.
+KOR_add_plan_burden = {
+	add_to_variable = { KOR_burden_consumer_goods_factor = 0.05 }
+	add_to_variable = { KOR_burden_production_speed_buildings_factor = 0.05 }
+	add_to_variable = { KOR_burden_industrial_capacity_factory = -0.05 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = KOR_plan_burden } } }
+		add_dynamic_modifier = { modifier = KOR_plan_burden }
+	}
+	force_update_dynamic_modifier = yes
+}

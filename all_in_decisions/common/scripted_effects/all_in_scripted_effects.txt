@@ -1,0 +1,62 @@
+all_in_clear_ideas = {
+	if = {
+		limit = { has_idea = all_in_political_idea }
+		remove_ideas = all_in_political_idea
+	}
+	if = {
+		limit = { has_idea = all_in_industry_idea }
+		remove_ideas = all_in_industry_idea
+	}
+	if = {
+		limit = { has_idea = all_in_construction_idea }
+		remove_ideas = all_in_construction_idea
+	}
+	if = {
+		limit = { has_idea = all_in_army_xp_idea }
+		remove_ideas = all_in_army_xp_idea
+	}
+	if = {
+		limit = { has_idea = all_in_air_xp_idea }
+		remove_ideas = all_in_air_xp_idea
+	}
+	if = {
+		limit = { has_idea = all_in_navy_xp_idea }
+		remove_ideas = all_in_navy_xp_idea
+	}
+	if = {
+		limit = { has_idea = all_in_dockyard_idea }
+		remove_ideas = all_in_dockyard_idea
+	}
+	if = {
+		limit = { has_idea = all_in_stability_idea }
+		remove_ideas = all_in_stability_idea
+	}
+	if = {
+		limit = { has_idea = all_in_war_support_idea }
+		remove_ideas = all_in_war_support_idea
+	}
+	if = {
+		limit = { has_idea = all_in_research_idea }
+		remove_ideas = all_in_research_idea
+	}
+	if = {
+		limit = { has_idea = all_in_mobilization_idea }
+		remove_ideas = all_in_mobilization_idea
+	}
+	if = {
+		limit = { has_idea = all_in_army_combat_idea }
+		remove_ideas = all_in_army_combat_idea
+	}
+	if = {
+		limit = { has_idea = all_in_resources_idea }
+		remove_ideas = all_in_resources_idea
+	}
+	if = {
+		limit = { has_idea = all_in_fuel_idea }
+		remove_ideas = all_in_fuel_idea
+	}
+	if = {
+		limit = { has_idea = all_in_intel_idea }
+		remove_ideas = all_in_intel_idea
+	}
+}

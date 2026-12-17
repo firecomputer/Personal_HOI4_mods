@@ -1,0 +1,124 @@
+# Diplomacy-tree events (tools/focus_gen/parts/diplomacy.txt)
+add_namespace = KOR_VK_dip
+
+# 영토 요구 - KOR_dip_demand_* focuses / KOR_dip_redemand_* decisions. Fired to the owner, FROM = KOR.
+country_event = {
+	id = KOR_VK_dip.1
+	title = KOR_VK_dip.1.t
+	desc = KOR_VK_dip.1.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+
+	# accept (AI always): hand the region over, KOR cores only
+	option = {
+		name = KOR_VK_dip.1.a
+		every_owned_state = {
+			limit = { KOR_dip_south_manchuria_state = yes }
+			KOR_dip_secure_state = yes
+			FROM = { transfer_state = PREV }
+		}
+		FROM = {
+			set_country_flag = KOR_dip_secured_south_manchuria
+			country_event = { id = KOR_VK_dip.4 }
+		}
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = KOR_VK_dip.1.b
+		FROM = {
+			set_country_flag = { flag = KOR_dip_refused_south_manchuria days = 90 value = 1 }
+			country_event = { id = KOR_VK_dip.5 }
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = KOR_VK_dip.2
+	title = KOR_VK_dip.2.t
+	desc = KOR_VK_dip.2.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+
+	# accept (AI always): hand the region over, KOR cores only
+	option = {
+		name = KOR_VK_dip.2.a
+		every_owned_state = {
+			limit = { KOR_dip_outer_manchuria_state = yes }
+			KOR_dip_secure_state = yes
+			FROM = { transfer_state = PREV }
+		}
+		FROM = {
+			set_country_flag = KOR_dip_secured_outer_manchuria
+			country_event = { id = KOR_VK_dip.4 }
+		}
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = KOR_VK_dip.2.b
+		FROM = {
+			set_country_flag = { flag = KOR_dip_refused_outer_manchuria days = 90 value = 1 }
+			country_event = { id = KOR_VK_dip.5 }
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = KOR_VK_dip.3
+	title = KOR_VK_dip.3.t
+	desc = KOR_VK_dip.3.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+
+	# accept (AI always): hand the region over, KOR cores only
+	option = {
+		name = KOR_VK_dip.3.a
+		every_owned_state = {
+			limit = { KOR_dip_kyushu_state = yes }
+			KOR_dip_secure_state = yes
+			FROM = { transfer_state = PREV }
+		}
+		FROM = {
+			set_country_flag = KOR_dip_secured_kyushu
+			country_event = { id = KOR_VK_dip.4 }
+		}
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = KOR_VK_dip.3.b
+		FROM = {
+			set_country_flag = { flag = KOR_dip_refused_kyushu days = 90 value = 1 }
+			country_event = { id = KOR_VK_dip.5 }
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+# KOR: demand accepted (transfer already done in KOR_VK_dip.1-32, FROM = the former owner)
+country_event = {
+	id = KOR_VK_dip.4
+	title = KOR_VK_dip.4.t
+	desc = KOR_VK_dip.4.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+
+	option = {
+		name = KOR_VK_dip.4.a
+		add_stability = 0.03
+	}
+}
+
+# KOR: demand refused - KOR_dip_redemand_* after 90 days
+country_event = {
+	id = KOR_VK_dip.5
+	title = KOR_VK_dip.5.t
+	desc = KOR_VK_dip.5.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+
+	option = {
+		name = KOR_VK_dip.5.a
+		custom_effect_tooltip = KOR_dip_redemand_unlock_tt
+	}
+}

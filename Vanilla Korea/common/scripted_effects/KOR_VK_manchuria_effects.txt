@@ -1,0 +1,165 @@
+# Manchuria / Primorye under Korean rule.
+# First Korean ownership raises the state's victory points for good (KOR_VK_man_vp).
+# State and VP names follow ownership: Korean hanja readings while KOR owns it, original names otherwise.
+# ROOT/THIS = KOR (called from on_weekly_KOR).
+KOR_VK_update_manchuria = {
+	745 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_vp } }
+			set_state_flag = KOR_VK_man_vp
+			set_victory_points = { province = 1150 value = 25 }
+			set_victory_points = { province = 6851 value = 5 }
+		}
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_named } }
+			set_state_flag = KOR_VK_man_named
+			set_state_name = KOR_VK_STATE_745
+			set_province_name = { id = 1150 name = KOR_VK_VP_1150 }
+			set_province_name = { id = 6851 name = KOR_VK_VP_6851 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_man_named }
+			clr_state_flag = KOR_VK_man_named
+			reset_state_name = yes
+			reset_province_name = 1150
+			reset_province_name = 6851
+		}
+	}
+	716 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_vp } }
+			set_state_flag = KOR_VK_man_vp
+			set_victory_points = { province = 11771 value = 30 }
+			set_victory_points = { province = 11764 value = 5 }
+			set_victory_points = { province = 6981 value = 10 }
+			set_victory_points = { province = 11808 value = 10 }
+			set_victory_points = { province = 987 value = 10 }
+			set_victory_points = { province = 9885 value = 5 }
+		}
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_named } }
+			set_state_flag = KOR_VK_man_named
+			set_state_name = KOR_VK_STATE_716
+			set_province_name = { id = 11771 name = KOR_VK_VP_11771 }
+			set_province_name = { id = 11764 name = KOR_VK_VP_11764 }
+			set_province_name = { id = 6981 name = KOR_VK_VP_6981 }
+			set_province_name = { id = 11808 name = KOR_VK_VP_11808 }
+			set_province_name = { id = 987 name = KOR_VK_VP_987 }
+			set_province_name = { id = 9885 name = KOR_VK_VP_9885 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_man_named }
+			clr_state_flag = KOR_VK_man_named
+			reset_state_name = yes
+			reset_province_name = 11771
+			reset_province_name = 11764
+			reset_province_name = 6981
+			reset_province_name = 11808
+			reset_province_name = 987
+			reset_province_name = 9885
+		}
+	}
+	328 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_vp } }
+			set_state_flag = KOR_VK_man_vp
+			set_victory_points = { province = 4572 value = 25 }
+			set_victory_points = { province = 10433 value = 25 }
+			set_victory_points = { province = 7663 value = 10 }
+		}
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_named } }
+			set_state_flag = KOR_VK_man_named
+			set_state_name = KOR_VK_STATE_328
+			set_province_name = { id = 4572 name = KOR_VK_VP_4572 }
+			set_province_name = { id = 10433 name = KOR_VK_VP_10433 }
+			set_province_name = { id = 7663 name = KOR_VK_VP_7663 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_man_named }
+			clr_state_flag = KOR_VK_man_named
+			reset_state_name = yes
+			reset_province_name = 4572
+			reset_province_name = 10433
+			reset_province_name = 7663
+		}
+	}
+	717 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_vp } }
+			set_state_flag = KOR_VK_man_vp
+			set_victory_points = { province = 944 value = 15 }
+			set_victory_points = { province = 9897 value = 5 }
+			set_victory_points = { province = 10463 value = 5 }
+			set_victory_points = { province = 3791 value = 10 }
+			set_victory_points = { province = 6811 value = 5 }
+		}
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_named } }
+			set_state_flag = KOR_VK_man_named
+			set_state_name = KOR_VK_STATE_717
+			set_province_name = { id = 944 name = KOR_VK_VP_944 }
+			set_province_name = { id = 9897 name = KOR_VK_VP_9897 }
+			set_province_name = { id = 10463 name = KOR_VK_VP_10463 }
+			set_province_name = { id = 3791 name = KOR_VK_VP_3791 }
+			set_province_name = { id = 6811 name = KOR_VK_VP_6811 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_man_named }
+			clr_state_flag = KOR_VK_man_named
+			reset_state_name = yes
+			reset_province_name = 944
+			reset_province_name = 9897
+			reset_province_name = 10463
+			reset_province_name = 3791
+			reset_province_name = 6811
+		}
+	}
+	408 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_vp } }
+			set_state_flag = KOR_VK_man_vp
+			set_victory_points = { province = 957 value = 25 }
+			set_victory_points = { province = 6838 value = 10 }
+			set_victory_points = { province = 11879 value = 5 }
+			set_victory_points = { province = 9895 value = 5 }
+		}
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_named } }
+			set_state_flag = KOR_VK_man_named
+			set_state_name = KOR_VK_STATE_408
+			set_province_name = { id = 957 name = KOR_VK_VP_957 }
+			set_province_name = { id = 6838 name = KOR_VK_VP_6838 }
+			set_province_name = { id = 11879 name = KOR_VK_VP_11879 }
+			set_province_name = { id = 9895 name = KOR_VK_VP_9895 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_man_named }
+			clr_state_flag = KOR_VK_man_named
+			reset_state_name = yes
+			reset_province_name = 957
+			reset_province_name = 6838
+			reset_province_name = 11879
+			reset_province_name = 9895
+		}
+	}
+	409 = {
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_vp } }
+			set_state_flag = KOR_VK_man_vp
+			set_victory_points = { province = 12189 value = 15 }
+		}
+		if = {
+			limit = { is_owned_by = ROOT NOT = { has_state_flag = KOR_VK_man_named } }
+			set_state_flag = KOR_VK_man_named
+			set_state_name = KOR_VK_STATE_409
+			set_province_name = { id = 12189 name = KOR_VK_VP_12189 }
+		}
+		else_if = {
+			limit = { NOT = { is_owned_by = ROOT } has_state_flag = KOR_VK_man_named }
+			clr_state_flag = KOR_VK_man_named
+			reset_state_name = yes
+			reset_province_name = 12189
+		}
+	}
+}

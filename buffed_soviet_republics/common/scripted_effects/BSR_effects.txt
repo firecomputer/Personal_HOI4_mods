@@ -1,0 +1,205 @@
+# Scope: a Soviet republic (released or already existing). Safe to call repeatedly.
+BSR_apply_republic = {
+	if = {
+		limit = { BSR_is_soviet_republic = yes exists = yes }
+		if = {
+			limit = { NOT = { has_focus_tree = BSR_republic_focus } }
+			load_focus_tree = { tree = BSR_republic_focus keep_completed = yes }
+		}
+		if = {
+			limit = { NOT = { has_idea = BSR_union_republic } }
+			add_ideas = BSR_union_republic
+		}
+		BSR_add_tag_spirit = yes
+		BSR_give_republic_army = yes
+	}
+}
+
+BSR_add_tag_spirit = {
+	if = {
+		limit = { original_tag = BLR NOT = { has_idea = BSR_BLR_forest_partisans } }
+		add_ideas = BSR_BLR_forest_partisans
+	}
+	if = {
+		limit = { original_tag = UKR NOT = { has_idea = BSR_UKR_breadbasket } }
+		add_ideas = BSR_UKR_breadbasket
+	}
+	if = {
+		limit = { original_tag = GEO NOT = { has_idea = BSR_GEO_caucasus_highlanders } }
+		add_ideas = BSR_GEO_caucasus_highlanders
+	}
+	if = {
+		limit = { original_tag = AZR NOT = { has_idea = BSR_AZR_baku_oil } }
+		add_ideas = BSR_AZR_baku_oil
+	}
+	if = {
+		limit = { original_tag = ARM NOT = { has_idea = BSR_ARM_master_craftsmen } }
+		add_ideas = BSR_ARM_master_craftsmen
+	}
+	if = {
+		limit = { original_tag = KAZ NOT = { has_idea = BSR_KAZ_great_steppe } }
+		add_ideas = BSR_KAZ_great_steppe
+	}
+	if = {
+		limit = { original_tag = UZB NOT = { has_idea = BSR_UZB_white_gold } }
+		add_ideas = BSR_UZB_white_gold
+	}
+	if = {
+		limit = { original_tag = TMS NOT = { has_idea = BSR_TMS_karakum_nomads } }
+		add_ideas = BSR_TMS_karakum_nomads
+	}
+	if = {
+		limit = { original_tag = KYR NOT = { has_idea = BSR_KYR_tian_shan } }
+		add_ideas = BSR_KYR_tian_shan
+	}
+	if = {
+		limit = { original_tag = TAJ NOT = { has_idea = BSR_TAJ_pamir } }
+		add_ideas = BSR_TAJ_pamir
+	}
+}
+
+# Unique templates + starting divisions (history/units/BSR_<TAG>_army.txt), once per game.
+# The unit techs the templates need are granted first so the OOB always loads.
+BSR_give_republic_army = {
+	if = {
+		limit = { NOT = { has_country_flag = BSR_army_given } }
+		set_country_flag = BSR_army_given
+		set_technology = {
+			tech_support = 1
+			tech_engineers = 1
+			tech_recon = 1
+			gw_artillery = 1
+			tech_mountaineers = 1
+			popup = no
+		}
+		if = {
+			limit = { original_tag = BLR }
+			load_oob = "BSR_BLR_army"
+		}
+		if = {
+			limit = { original_tag = UKR }
+			load_oob = "BSR_UKR_army"
+		}
+		if = {
+			limit = { original_tag = GEO }
+			load_oob = "BSR_GEO_army"
+		}
+		if = {
+			limit = { original_tag = AZR }
+			load_oob = "BSR_AZR_army"
+		}
+		if = {
+			limit = { original_tag = ARM }
+			load_oob = "BSR_ARM_army"
+		}
+		if = {
+			limit = { original_tag = KAZ }
+			load_oob = "BSR_KAZ_army"
+		}
+		if = {
+			limit = { original_tag = UZB }
+			load_oob = "BSR_UZB_army"
+		}
+		if = {
+			limit = { original_tag = TMS }
+			load_oob = "BSR_TMS_army"
+		}
+		if = {
+			limit = { original_tag = KYR }
+			load_oob = "BSR_KYR_army"
+		}
+		if = {
+			limit = { original_tag = TAJ }
+			load_oob = "BSR_TAJ_army"
+		}
+	}
+}
+
+# Scope: SOV. Releases every republic that does not exist yet as a puppet.
+BSR_release_all_republics = {
+	if = {
+		limit = { NOT = { country_exists = BLR } any_owned_state = { is_core_of = BLR } }
+		release_puppet = BLR
+		BLR = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = UKR } any_owned_state = { is_core_of = UKR } }
+		release_puppet = UKR
+		UKR = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = GEO } any_owned_state = { is_core_of = GEO } }
+		release_puppet = GEO
+		GEO = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = AZR } any_owned_state = { is_core_of = AZR } }
+		release_puppet = AZR
+		AZR = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = ARM } any_owned_state = { is_core_of = ARM } }
+		release_puppet = ARM
+		ARM = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = KAZ } any_owned_state = { is_core_of = KAZ } }
+		release_puppet = KAZ
+		KAZ = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = UZB } any_owned_state = { is_core_of = UZB } }
+		release_puppet = UZB
+		UZB = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = TMS } any_owned_state = { is_core_of = TMS } }
+		release_puppet = TMS
+		TMS = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = KYR } any_owned_state = { is_core_of = KYR } }
+		release_puppet = KYR
+		KYR = { BSR_apply_republic = yes }
+	}
+	if = {
+		limit = { NOT = { country_exists = TAJ } any_owned_state = { is_core_of = TAJ } }
+		release_puppet = TAJ
+		TAJ = { BSR_apply_republic = yes }
+	}
+}
+
+# Monthly (on_monthly, Soviet republics). After 1940.6 the BSR_population_1-7 bonus drops 0.1 (10%p) a month.
+# BSR_pop_decline_months counts ticks since 1940.7; reduction = min(months * 0.1, idea bonus).
+BSR_update_pop_decline = {
+	if = {
+		limit = { date > 1940.6.30 }
+		add_to_variable = { BSR_pop_decline_months = 1 }
+	}
+	set_variable = { BSR_pop_decline_base = 0 }
+	if = { limit = { has_idea = BSR_population_7 } set_variable = { BSR_pop_decline_base = 7 } }
+	else_if = { limit = { has_idea = BSR_population_6 } set_variable = { BSR_pop_decline_base = 6 } }
+	else_if = { limit = { has_idea = BSR_population_5 } set_variable = { BSR_pop_decline_base = 5 } }
+	else_if = { limit = { has_idea = BSR_population_4 } set_variable = { BSR_pop_decline_base = 4 } }
+	else_if = { limit = { has_idea = BSR_population_3 } set_variable = { BSR_pop_decline_base = 3 } }
+	else_if = { limit = { has_idea = BSR_population_2 } set_variable = { BSR_pop_decline_base = 2 } }
+	else_if = { limit = { has_idea = BSR_population_1 } set_variable = { BSR_pop_decline_base = 1 } }
+	set_variable = { BSR_pop_decline_value = BSR_pop_decline_months }
+	multiply_variable = { BSR_pop_decline_value = 0.1 }
+	if = {
+		limit = { check_variable = { BSR_pop_decline_value > BSR_pop_decline_base } }
+		set_variable = { BSR_pop_decline_value = BSR_pop_decline_base }
+	}
+	multiply_variable = { BSR_pop_decline_value = -1 }
+	if = {
+		limit = { check_variable = { BSR_pop_decline_value < 0 } }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = BSR_pop_decline } } }
+			add_dynamic_modifier = { modifier = BSR_pop_decline }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = BSR_pop_decline } }
+		remove_dynamic_modifier = { modifier = BSR_pop_decline }
+	}
+}

@@ -1,0 +1,156 @@
+###########################################################
+# Immersive Diplomacy - post-war demobilization notices (M3)
+# Players only (effects fire these with is_ai = no). Pure reports: the work is
+# done by common/scripted_effects/id_demobilization_effects.txt.
+###########################################################
+
+add_namespace = id_demob
+
+# Cycle started
+country_event = {
+	id = id_demob.1
+	title = id_demob.1.t
+	desc = id_demob.1.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	option = { name = id_demob.1.a }
+}
+
+# Step executed
+country_event = {
+	id = id_demob.2
+	title = id_demob.2.t
+	desc = {
+		text = id_demob.2.d_conscription
+		trigger = { check_variable = { id_demob_last_step = 1 } }
+	}
+	desc = {
+		text = id_demob.2.d_factories
+		trigger = { check_variable = { id_demob_last_step = 2 } }
+	}
+	desc = {
+		text = id_demob.2.d_divisions
+		trigger = { check_variable = { id_demob_last_step = 3 } }
+	}
+	desc = {
+		text = id_demob.2.d_economy
+		trigger = { check_variable = { id_demob_last_step = 4 } }
+	}
+	desc = {
+		text = id_demob.2.d_equipment
+		trigger = { check_variable = { id_demob_last_step = 5 } }
+	}
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = { name = id_demob.2.a }
+}
+
+# Paused
+country_event = {
+	id = id_demob.3
+	title = id_demob.3.t
+	desc = id_demob.3.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	option = { name = id_demob.3.a }
+}
+
+# Cancelled by a new war with a major
+country_event = {
+	id = id_demob.4
+	title = id_demob.4.t
+	desc = id_demob.4.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	option = { name = id_demob.4.a }
+}
+
+# Finished
+country_event = {
+	id = id_demob.5
+	title = id_demob.5.t
+	desc = id_demob.5.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = { name = id_demob.5.a }
+}
+
+# 0.7.1 peace pressure. Player in a demobilization cycle got into a war.
+country_event = {
+	id = id_demob.6
+	title = id_demob.6.t
+	desc = id_demob.6.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { id_demob_active = 1 }
+		has_war = yes
+	}
+
+	# Accept a white peace with every enemy (players among them get an offer)
+	option = {
+		name = id_demob.6.a
+		id_demob_white_peace_all = yes
+		ai_chance = { base = 100 }
+	}
+
+	# Keep fighting: the cycle ends, already reduced forces stay reduced
+	option = {
+		name = id_demob.6.b
+		id_cancel_demob_cycle = yes
+		ai_chance = { base = 0 }
+	}
+}
+
+# 0.7.1 peace pressure. A demobilizing AI country offers the player a white peace.
+# var:id_demob_peace_from = that country (set by id_demob_white_peace_all).
+country_event = {
+	id = id_demob.7
+	title = id_demob.7.t
+	desc = id_demob.7.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+
+	trigger = {
+		has_variable = id_demob_peace_from
+		var:id_demob_peace_from = {
+			exists = yes
+			has_war_with = ROOT
+		}
+	}
+
+	option = {
+		name = id_demob.7.a
+		var:id_demob_peace_from = { white_peace = ROOT }
+		clear_variable = id_demob_peace_from
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = id_demob.7.b
+		clear_variable = id_demob_peace_from
+		ai_chance = { base = 0 }
+	}
+}
+
+# 0.7.1 peace pressure one day after a war declaration (hidden).
+country_event = {
+	id = id_demob.8
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { id_demob_active = 1 }
+		has_war = yes
+	}
+
+	immediate = {
+		id_demob_peace_pressure = yes
+	}
+}

@@ -1,0 +1,46 @@
+ideas = {
+	country = {
+		# 전격전 체제: 공격·산업 강화, 보급·장비 소모 부담
+		sg_blitzkrieg_regime = {
+			picture = generic_armor
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.15
+        army_armor_attack_factor = 2.50
+        army_armor_defence_factor = 0.50
+        mechanized_attack_factor = 1.30
+        mechanized_defence_factor = 0.30
+        motorized_attack_factor = 1.30
+        motorized_defence_factor = 0.30
+				breakthrough_factor = 0.30
+
+        army_org_factor = 1.50
+        army_org_regain = 0.50
+        org_loss_when_moving = -0.50
+        army_speed_factor = 0.70
+        coordination_bonus = 0.15
+        initiative_factor = 0.10
+
+        forced_surrender_limit = 2.0
+
+				industrial_capacity_factory = 0.40
+				production_factory_max_efficiency_factor = 0.50
+				production_speed_buildings_factor = 0.25
+
+				max_planning_factor = 0.05
+				planning_speed = 0.75
+
+        dig_in_speed_factor = -0.35
+        max_dig_in_factor = -0.50
+
+				supply_consumption_factor = 0.15
+				out_of_supply_factor = 0.25
+				attrition = 0.25
+			}
+		}
+	}
+}

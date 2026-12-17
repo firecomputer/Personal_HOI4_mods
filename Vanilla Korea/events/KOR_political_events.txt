@@ -1,0 +1,25 @@
+# Political-branch events (tools/focus_gen/parts/political.txt)
+add_namespace = KOR_VK_pol
+
+# 토지 개혁 - KOR_land_reform
+country_event = {
+	id = KOR_VK_pol.1
+	title = KOR_VK_pol.1.t
+	desc = KOR_VK_pol.1.d
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+
+	# 유상 몰수, 유상 분배: landlord capital moves into industry
+	option = {
+		name = KOR_VK_pol.1.a
+		add_ideas = KOR_land_reform_paid
+		ai_chance = { factor = 50 }
+	}
+	# 무상 몰수, 무상 분배: peasants rally to the state
+	option = {
+		name = KOR_VK_pol.1.b
+		add_ideas = KOR_land_reform_free
+		add_popularity = { ideology = communism popularity = 0.10 }
+		ai_chance = { factor = 50 }
+	}
+}

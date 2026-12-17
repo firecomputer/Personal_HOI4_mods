@@ -1,0 +1,9 @@
+﻿l_korean:
+ hb_protracted_war:0 "장기 항전"
+ hb_protracted_war_desc:0 "붉은 군대는 예비 인력과 전시 산업을 동원해 손실을 보충하며 전선을 지킨다."
+ hb_occupied_resistance:0 "적 후방의 저항"
+ hb_occupied_resistance_desc:0 "유격대 조직이 소련 영토를 점령한 적의 주둔 부담을 높인다."
+ hard_barbarossa.1.t:0 "유격대 조직의 봉기"
+ hard_barbarossa.1.d:0 "전선이 밀리자 유격대가 독일 직할 점령지 가운데 이미 저항이 벌어지고 있는 소련 핵심 주에서 공격을 강화한다."
+ hard_barbarossa.1.a:0 "유격대에 보급을 계속하라"
+ hb_city_loss_mobilization:0 "도시 함락에 따른 전시 동원"

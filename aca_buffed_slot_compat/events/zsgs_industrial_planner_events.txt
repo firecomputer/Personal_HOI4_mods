@@ -1,0 +1,544 @@
+add_namespace = zsgs_industrial_planner
+
+country_event = {
+	id = zsgs_industrial_planner.1
+	title = zsgs_industrial_planner.1.t
+	desc = zsgs_industrial_planner.1.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+		set_country_flag = zsgs_ip_map_markers_hidden
+		set_country_flag = zsgs_ip_plan_active
+		clr_country_flag = zsgs_ip_plan_fresh
+		clr_country_flag = zsgs_ip_plan_recent
+		set_country_flag = { flag = zsgs_ip_plan_fresh value = 1 days = 365 }
+		set_country_flag = { flag = zsgs_ip_plan_recent value = 1 days = 548 }
+		zsgs_ip_capture_country_snapshot = yes
+
+		set_variable = { zsgs_ip_assigned_civs = num_of_civilian_factories_available_for_projects }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_assigned_civs value = 15 compare = greater_than } }
+			set_variable = { zsgs_ip_assigned_civs = 15 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_assigned_civs = 0 }
+		}
+		set_variable = { zsgs_ip_energy_ratio = energy_ratio }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_energy_ratio value = 1 compare = greater_than } }
+			set_variable = { zsgs_ip_energy_ratio = 1 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_energy_ratio value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_energy_ratio = 0 }
+		}
+		set_temp_variable = { zsgs_ip_energy_percent_rounded = zsgs_ip_energy_ratio }
+		multiply_temp_variable = { zsgs_ip_energy_percent_rounded = 100 }
+		round_temp_variable = zsgs_ip_energy_percent_rounded
+		set_variable = { zsgs_ip_energy_percent = zsgs_ip_energy_percent_rounded }
+		set_variable = { zsgs_ip_per_civ_daily_output = zsgs_ip_energy_ratio }
+		add_to_variable = { zsgs_ip_per_civ_daily_output = 4 }
+		set_variable = { zsgs_ip_line_daily_output = zsgs_ip_assigned_civs }
+		multiply_variable = { zsgs_ip_line_daily_output = zsgs_ip_per_civ_daily_output }
+		zsgs_ip_prepare_auto_horizon = yes
+
+		set_variable = { zsgs_ip_group_to5 = 0 }
+		set_variable = { zsgs_ip_group_to4 = 0 }
+		set_variable = { zsgs_ip_group_to3 = 0 }
+		set_variable = { zsgs_ip_group_to2 = 0 }
+		set_variable = { zsgs_ip_group_to1 = 0 }
+		set_variable = { zsgs_ip_group_direct = 0 }
+		set_variable = { zsgs_ip_payback_to5_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to5_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to5_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to5_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to4_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to4_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to4_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to4_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to3_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to3_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to3_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to3_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to2_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to2_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to2_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to2_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to1_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to1_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to1_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to1_days_max = 0 }
+		clear_array = zsgs_ip_group_to5_states
+		clear_array = zsgs_ip_group_to4_states
+		clear_array = zsgs_ip_group_to3_states
+		clear_array = zsgs_ip_group_to2_states
+		clear_array = zsgs_ip_group_to1_states
+		clear_array = zsgs_ip_group_direct_states
+		every_owned_state = { zsgs_ip_clear_state_plan_flags = yes }
+		every_owned_state = {
+			limit = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+			zsgs_ip_capture_current_slots = yes
+		}
+
+		zsgs_ip_apply_slot_projection = yes
+		every_owned_state = {
+			limit = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+			zsgs_ip_prepare_state_snapshot = yes
+			if = {
+				limit = { check_variable = { var = zsgs_ip_current_slots value = 0 compare = greater_than } }
+				zsgs_ip_calculate_auto_horizon_plan = yes
+			}
+			if = {
+				limit = { check_variable = { var = zsgs_ip_projected_slots value = 0 compare = greater_than } }
+				zsgs_ip_calculate_civ_plan = yes
+				zsgs_ip_calculate_mil_plan = yes
+				zsgs_ip_select_display_plan = yes
+			}
+		}
+		zsgs_ip_remove_slot_projection = yes
+
+		set_variable = { zsgs_ip_sort_slot = 72 }
+		while_loop_effect = {
+			limit = { check_variable = { var = zsgs_ip_sort_slot value = 0 compare = greater_than } }
+			every_owned_state = {
+				limit = {
+					zsgs_ip_snapshot_state = yes
+					check_variable = { var = zsgs_ip_projected_slots value = ROOT.zsgs_ip_sort_slot compare = equals }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to5 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to5 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to5_states = PREV } add_to_variable = { zsgs_ip_group_to5 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to4 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to4 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to4_states = PREV } add_to_variable = { zsgs_ip_group_to4 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to3 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to3 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to3_states = PREV } add_to_variable = { zsgs_ip_group_to3 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to2 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to2 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to2_states = PREV } add_to_variable = { zsgs_ip_group_to2 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to1 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to1 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to1_states = PREV } add_to_variable = { zsgs_ip_group_to1 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_direct } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_direct } } }
+					ROOT = { add_to_array = { zsgs_ip_group_direct_states = PREV } add_to_variable = { zsgs_ip_group_direct = 1 } }
+				}
+			}
+			subtract_from_variable = { zsgs_ip_sort_slot = 1 }
+		}
+
+		if = { limit = { check_variable = { var = zsgs_ip_group_to5 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to5_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to4 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to4_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to3 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to3_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to2 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to2_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to1 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to1_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_direct value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_direct_states = 10 } }
+		}
+	}
+
+	option = { name = zsgs_industrial_planner.1.a }
+}
+
+country_event = {
+	id = zsgs_industrial_planner.2
+	title = zsgs_industrial_planner.2.t
+	desc = zsgs_industrial_planner.2.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = zsgs_industrial_planner.2.a
+		clr_country_flag = zsgs_ip_mode_mil
+		set_country_flag = zsgs_ip_mode_civ
+		country_event = { id = zsgs_industrial_planner.1 }
+	}
+	option = {
+		name = zsgs_industrial_planner.2.b
+		clr_country_flag = zsgs_ip_mode_civ
+		set_country_flag = zsgs_ip_mode_mil
+		country_event = { id = zsgs_industrial_planner.1 }
+	}
+}
+
+country_event = {
+	id = zsgs_industrial_planner.3
+	title = zsgs_industrial_planner.3.t
+	desc = zsgs_industrial_planner.3.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = zsgs_industrial_planner.3.a
+		hidden_effect = {
+			event_target:zsgs_ip_clicked_state = { zsgs_ip_execute_construction_package = yes }
+		}
+	}
+	option = { name = zsgs_industrial_planner.3.b }
+}
+
+country_event = {
+	id = zsgs_industrial_planner.4
+	title = zsgs_industrial_planner.4.t
+	desc = zsgs_industrial_planner.4.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = { name = zsgs_industrial_planner.4.a }
+	option = {
+		name = zsgs_industrial_planner.4.b
+		hidden_effect = {
+			event_target:zsgs_ip_clicked_state = { zsgs_ip_execute_construction_package = yes }
+		}
+	}
+}
+
+country_event = {
+	id = zsgs_industrial_planner.5
+	title = zsgs_industrial_planner.5.t
+	desc = zsgs_industrial_planner.5.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = zsgs_industrial_planner.5.a
+		trigger = {
+			check_variable = { var = zsgs_ip_click_projected_slots value = 0 compare = greater_than }
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = zsgs_ip_click_needs_future_slots }
+				country_event = { id = zsgs_industrial_planner.4 }
+			}
+			else = {
+				event_target:zsgs_ip_clicked_state = { zsgs_ip_execute_construction_package = yes }
+			}
+		}
+	}
+	option = {
+		name = zsgs_industrial_planner.5.b
+		country_event = { id = zsgs_industrial_planner.1 }
+	}
+	option = { name = zsgs_industrial_planner.5.c }
+}
+
+country_event = {
+	id = zsgs_industrial_planner.6
+	title = zsgs_industrial_planner.6.t
+	desc = zsgs_industrial_planner.6.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = zsgs_industrial_planner.6.a
+		country_event = { id = zsgs_industrial_planner.1 }
+	}
+	option = { name = zsgs_industrial_planner.6.b }
+}
+
+country_event = {
+	id = zsgs_industrial_planner.7
+	title = zsgs_industrial_planner.7.t
+	desc = zsgs_industrial_planner.7.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = zsgs_industrial_planner.7.a
+		hidden_effect = {
+			zsgs_ip_reset_construction_tracking = yes
+			country_event = { id = zsgs_industrial_planner.10 }
+		}
+	}
+	option = { name = zsgs_industrial_planner.7.b }
+}
+
+country_event = {
+	id = zsgs_industrial_planner.8
+	title = zsgs_industrial_planner.8.t
+	desc = zsgs_industrial_planner.8.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = zsgs_ip_seen_click_construction_notice }
+	}
+
+	option = {
+		name = zsgs_industrial_planner.8.a
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = zsgs_ip_notice_continue_replan }
+				clr_country_flag = zsgs_ip_notice_continue_replan
+				country_event = { id = zsgs_industrial_planner.1 }
+			}
+			else = { country_event = { id = zsgs_industrial_planner.2 } }
+		}
+	}
+}
+
+# Prevents state-targeted decision tooltips from expanding live
+# recalculation effects in country scope.
+country_event = {
+	id = zsgs_industrial_planner.9
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		zsgs_ip_open_construction_dialog = yes
+	}
+}
+
+# Hidden 30-day full automatic planning cycle. This mirrors event .1's national
+# buff/state calculation and refreshes the cached ranking used by daily refills.
+country_event = {
+	id = zsgs_industrial_planner.10
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = zsgs_ip_map_markers_hidden
+		# Missing zsgs_ip_no_auto_infra means infrastructure is allowed. Initialize
+		# every owned state once so new games and upgraded saves start uniformly.
+		if = {
+			limit = { NOT = { has_country_flag = zsgs_ip_auto_infra_defaults_initialized } }
+			every_owned_state = { clr_state_flag = zsgs_ip_no_auto_infra }
+			set_country_flag = zsgs_ip_auto_infra_defaults_initialized
+		}
+		set_country_flag = { flag = zsgs_ip_auto_check_cooldown value = 1 days = 30 }
+		if = {
+			limit = { has_country_flag = zsgs_ip_auto_priority_mil }
+			clr_country_flag = zsgs_ip_mode_civ
+			set_country_flag = zsgs_ip_mode_mil
+		}
+		else = {
+			clr_country_flag = zsgs_ip_mode_mil
+			set_country_flag = zsgs_ip_mode_civ
+			set_country_flag = zsgs_ip_auto_priority_civ
+		}
+
+		set_country_flag = zsgs_ip_plan_active
+		clr_country_flag = zsgs_ip_plan_fresh
+		clr_country_flag = zsgs_ip_plan_recent
+		set_country_flag = { flag = zsgs_ip_plan_fresh value = 1 days = 365 }
+		set_country_flag = { flag = zsgs_ip_plan_recent value = 1 days = 548 }
+		zsgs_ip_capture_country_snapshot = yes
+
+		set_variable = { zsgs_ip_auto_available_civs = num_of_civilian_factories_available_for_projects }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_auto_available_civs value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_auto_available_civs = 0 }
+		}
+		set_variable = { zsgs_ip_assigned_civs = zsgs_ip_auto_available_civs }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_assigned_civs value = 15 compare = greater_than } }
+			set_variable = { zsgs_ip_assigned_civs = 15 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_assigned_civs = 0 }
+		}
+		set_variable = { zsgs_ip_energy_ratio = energy_ratio }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_energy_ratio value = 1 compare = greater_than } }
+			set_variable = { zsgs_ip_energy_ratio = 1 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_energy_ratio value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_energy_ratio = 0 }
+		}
+		set_temp_variable = { zsgs_ip_energy_percent_rounded = zsgs_ip_energy_ratio }
+		multiply_temp_variable = { zsgs_ip_energy_percent_rounded = 100 }
+		round_temp_variable = zsgs_ip_energy_percent_rounded
+		set_variable = { zsgs_ip_energy_percent = zsgs_ip_energy_percent_rounded }
+		set_variable = { zsgs_ip_per_civ_daily_output = zsgs_ip_energy_ratio }
+		add_to_variable = { zsgs_ip_per_civ_daily_output = 4 }
+		set_variable = { zsgs_ip_line_daily_output = zsgs_ip_assigned_civs }
+		multiply_variable = { zsgs_ip_line_daily_output = zsgs_ip_per_civ_daily_output }
+		zsgs_ip_prepare_auto_horizon = yes
+
+		set_variable = { zsgs_ip_group_to5 = 0 }
+		set_variable = { zsgs_ip_group_to4 = 0 }
+		set_variable = { zsgs_ip_group_to3 = 0 }
+		set_variable = { zsgs_ip_group_to2 = 0 }
+		set_variable = { zsgs_ip_group_to1 = 0 }
+		set_variable = { zsgs_ip_group_direct = 0 }
+		set_variable = { zsgs_ip_payback_to5_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to5_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to5_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to5_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to4_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to4_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to4_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to4_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to3_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to3_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to3_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to3_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to2_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to2_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to2_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to2_days_max = 0 }
+		set_variable = { zsgs_ip_payback_to1_factory_min = 999 }
+		set_variable = { zsgs_ip_payback_to1_factory_max = 0 }
+		set_variable = { zsgs_ip_payback_to1_days_min = 999999 }
+		set_variable = { zsgs_ip_payback_to1_days_max = 0 }
+		clear_array = zsgs_ip_group_to5_states
+		clear_array = zsgs_ip_group_to4_states
+		clear_array = zsgs_ip_group_to3_states
+		clear_array = zsgs_ip_group_to2_states
+		clear_array = zsgs_ip_group_to1_states
+		clear_array = zsgs_ip_group_direct_states
+		every_owned_state = { zsgs_ip_clear_state_plan_flags = yes }
+		every_owned_state = {
+			limit = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+			zsgs_ip_capture_current_slots = yes
+		}
+
+		zsgs_ip_apply_auto_slot_projection = yes
+		every_owned_state = {
+			limit = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+			zsgs_ip_prepare_state_snapshot = yes
+			if = {
+				limit = {
+					OR = {
+						check_variable = { var = zsgs_ip_current_slots value = 0 compare = greater_than }
+						AND = {
+							ROOT = {
+								has_country_flag = zsgs_ip_mode_civ
+								has_country_flag = zsgs_ip_auto_horizon_long
+							}
+							check_variable = { var = zsgs_ip_projected_slots value = 0 compare = greater_than }
+						}
+					}
+				}
+				zsgs_ip_calculate_auto_horizon_plan = yes
+			}
+			if = {
+				limit = { check_variable = { var = zsgs_ip_projected_slots value = 0 compare = greater_than } }
+				zsgs_ip_calculate_civ_plan = yes
+				zsgs_ip_calculate_mil_plan = yes
+				zsgs_ip_select_display_plan = yes
+			}
+		}
+		zsgs_ip_remove_slot_projection = yes
+
+		set_variable = { zsgs_ip_sort_slot = 72 }
+		while_loop_effect = {
+			limit = { check_variable = { var = zsgs_ip_sort_slot value = 0 compare = greater_than } }
+			every_owned_state = {
+				limit = {
+					zsgs_ip_snapshot_state = yes
+					check_variable = { var = zsgs_ip_projected_slots value = ROOT.zsgs_ip_sort_slot compare = equals }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to5 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to5 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to5_states = PREV } add_to_variable = { zsgs_ip_group_to5 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to4 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to4 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to4_states = PREV } add_to_variable = { zsgs_ip_group_to4 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to3 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to3 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to3_states = PREV } add_to_variable = { zsgs_ip_group_to3 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to2 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to2 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to2_states = PREV } add_to_variable = { zsgs_ip_group_to2 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_to1 } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_to1 } } }
+					ROOT = { add_to_array = { zsgs_ip_group_to1_states = PREV } add_to_variable = { zsgs_ip_group_to1 = 1 } }
+				}
+				if = {
+					limit = { OR = { AND = { ROOT = { has_country_flag = zsgs_ip_mode_civ } has_state_flag = zsgs_ip_civ_direct } AND = { ROOT = { has_country_flag = zsgs_ip_mode_mil } has_state_flag = zsgs_ip_mil_direct } } }
+					ROOT = { add_to_array = { zsgs_ip_group_direct_states = PREV } add_to_variable = { zsgs_ip_group_direct = 1 } }
+				}
+			}
+			subtract_from_variable = { zsgs_ip_sort_slot = 1 }
+		}
+
+		if = { limit = { check_variable = { var = zsgs_ip_group_to5 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to5_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to4 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to4_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to3 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to3_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to2 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to2_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_to1 value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_to1_states = 10 } }
+		if = { limit = { check_variable = { var = zsgs_ip_group_direct value = 10 compare = greater_than } } resize_array = { zsgs_ip_group_direct_states = 10 } }
+
+		set_country_flag = zsgs_ip_auto_cached_plan_ready
+		zsgs_ip_run_daily_spare_line_refill = yes
+	}
+}
+
+# Daily lightweight dispatcher. It performs a full national refresh only when
+# the 30-day flag expires; otherwise it checks planner-owned active lines and
+# immediately fills spare lines from the last cached ranking.
+country_event = {
+	id = zsgs_industrial_planner.11
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = zsgs_ip_map_markers_hidden
+		zsgs_ip_tick_auto_route_commitments = yes
+		if = {
+			limit = { NOT = { has_country_flag = zsgs_ip_auto_check_cooldown } }
+			country_event = { id = zsgs_industrial_planner.10 }
+		}
+		else_if = {
+			limit = { has_country_flag = zsgs_ip_auto_cached_plan_ready }
+			zsgs_ip_run_daily_spare_line_refill = yes
+		}
+	}
+}
+
+# First-run explanation and explicit operating-mode selection. No automatic
+# construction is enabled until the player chooses one of the three modes.
+country_event = {
+	id = zsgs_industrial_planner.12
+	title = zsgs_industrial_planner.12.t
+	desc = zsgs_industrial_planner.12.desc
+	picture = GFX_report_event_generic_construction_site
+	is_triggered_only = yes
+
+	option = {
+		name = zsgs_industrial_planner.12.a
+		zsgs_ip_handoff_to_long_civilian = yes
+		set_country_flag = zsgs_ip_auto_enabled
+		set_country_flag = zsgs_ip_auto_priority_civ
+		clr_country_flag = zsgs_ip_auto_priority_mil
+		set_country_flag = zsgs_ip_auto_horizon_long
+		clr_country_flag = zsgs_ip_auto_horizon_short
+		country_event = { id = zsgs_industrial_planner.10 }
+	}
+	option = {
+		name = zsgs_industrial_planner.12.b
+		zsgs_ip_handoff_to_short_civilian = yes
+		set_country_flag = zsgs_ip_auto_enabled
+		set_country_flag = zsgs_ip_auto_priority_civ
+		clr_country_flag = zsgs_ip_auto_priority_mil
+		set_country_flag = zsgs_ip_auto_horizon_short
+		clr_country_flag = zsgs_ip_auto_horizon_long
+		country_event = { id = zsgs_industrial_planner.10 }
+	}
+	option = {
+		name = zsgs_industrial_planner.12.c
+		zsgs_ip_handoff_to_military = yes
+		set_country_flag = zsgs_ip_auto_enabled
+		set_country_flag = zsgs_ip_auto_priority_mil
+		clr_country_flag = zsgs_ip_auto_priority_civ
+		country_event = { id = zsgs_industrial_planner.10 }
+	}
+	option = {
+		name = zsgs_industrial_planner.12.d
+	}
+}

@@ -1,0 +1,319 @@
+nsftw_cleanup = {
+	nsftw_clear_last_stand = yes
+	if = {
+		limit = { has_idea = nsftw_deliberate_ops_idea }
+		remove_ideas = nsftw_deliberate_ops_idea
+	}
+	if = {
+		limit = { has_idea = nsftw_total_war_idea }
+		remove_ideas = nsftw_total_war_idea
+	}
+	if = {
+		limit = { has_idea = nsftw_long_term_idea }
+		remove_ideas = nsftw_long_term_idea
+	}
+	if = {
+		limit = { has_idea = nsftw_counterattack_idea }
+		remove_ideas = nsftw_counterattack_idea
+	}
+	clr_country_flag = nsftw_choice_made
+	clr_country_flag = nsftw_long_term_since
+	clr_country_flag = nsftw_last_stand_1_done
+	clr_country_flag = nsftw_last_stand_2_done
+	clr_country_flag = nsftw_last_stand_3_done
+	clr_country_flag = nsftw_counterattack_done
+	clr_country_flag = nsftw_lt_milestone_12
+	clr_country_flag = nsftw_lt_milestone_24
+	clr_country_flag = nsftw_lt_milestone_36
+	clr_country_flag = nsftw_general_offensive_done
+	if = {
+		limit = { has_idea = nsftw_general_offensive_idea }
+		remove_ideas = nsftw_general_offensive_idea
+	}
+	clear_variable = nsftw_counterattack_count
+	clear_variable = nsftw_counterattack_cost
+	nsftw_clear_time_on_our_side = yes
+}
+
+nsftw_clear_last_stand = {
+	nsftw_clear_infantry_discount = yes
+	if = {
+		limit = { has_dynamic_modifier = { modifier = nsftw_last_stand } }
+		remove_dynamic_modifier = { modifier = nsftw_last_stand }
+		force_update_dynamic_modifier = yes
+	}
+	clear_variable = nsftw_last_stand_stage
+	clear_variable = nsftw_last_stand_factory
+	clear_variable = nsftw_last_stand_recovery
+}
+
+nsftw_update_last_stand = {
+	# Count occupied cores independently of the surrender-limit bonus.
+	set_temp_variable = { last_stand_cores = 0 }
+	set_temp_variable = { last_stand_progress = 0 }
+	every_owned_state = {
+		limit = { is_core_of = PREV }
+		add_to_temp_variable = { last_stand_cores = 1 }
+		if = {
+			limit = { NOT = { is_controlled_by = PREV } }
+			add_to_temp_variable = { last_stand_progress = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { last_stand_cores > 0 } }
+		divide_temp_variable = { last_stand_progress = last_stand_cores }
+	}
+	nsftw_apply_last_stand_progress = yes
+}
+
+nsftw_apply_last_stand_progress = {
+	set_temp_variable = { next_stage = 0 }
+	set_temp_variable = { entry_threshold = 0.15 }
+	for_loop_effect = {
+		start = 1
+		end = 13
+		value = stage
+		set_temp_variable = { threshold = entry_threshold }
+		# Avoid repeated stage changes when control of a state flips.
+		if = {
+			limit = { check_variable = { var = nsftw_last_stand_stage value = stage compare = greater_than_or_equals } }
+			subtract_from_temp_variable = { threshold = 0.05 }
+		}
+		if = {
+			limit = { check_variable = { var = last_stand_progress value = threshold compare = greater_than_or_equals } }
+			set_temp_variable = { next_stage = stage }
+		}
+		add_to_temp_variable = { entry_threshold = 0.06 }
+	}
+
+	if = {
+		limit = {
+			check_variable = { nsftw_last_stand_stage = next_stage }
+			OR = {
+				check_variable = { next_stage = 0 }
+				has_variable = nsftw_last_stand_recovery
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { next_stage = 0 } }
+		nsftw_clear_last_stand = yes
+	}
+	else = {
+		set_variable = { nsftw_last_stand_stage = next_stage }
+
+		set_temp_variable = { stage_fraction = next_stage }
+		subtract_from_temp_variable = { stage_fraction = 1 }
+		divide_temp_variable = { stage_fraction = 11 }
+
+		set_variable = { nsftw_last_stand_defence = stage_fraction }
+		multiply_variable = { nsftw_last_stand_defence = 0.02 }
+		add_to_variable = { nsftw_last_stand_defence = 0.01 }
+
+		set_variable = { nsftw_last_stand_org = stage_fraction }
+		multiply_variable = { nsftw_last_stand_org = 3 }
+		add_to_variable = { nsftw_last_stand_org = 0.25 }
+		multiply_variable = { nsftw_last_stand_org = stage_fraction }
+		add_to_variable = { nsftw_last_stand_org = 0.25 }
+
+		set_variable = { nsftw_last_stand_org_loss = next_stage }
+		multiply_variable = { nsftw_last_stand_org_loss = -0.02 }
+		set_variable = { nsftw_last_stand_research = next_stage }
+		multiply_variable = { nsftw_last_stand_research = -0.03 }
+		set_variable = { nsftw_last_stand_surrender = next_stage }
+		multiply_variable = { nsftw_last_stand_surrender = 0.125 }
+
+		set_variable = { nsftw_last_stand_factory = next_stage }
+		multiply_variable = { nsftw_last_stand_factory = 0.25 }
+		divide_variable = { nsftw_last_stand_factory = 12 }
+
+		nsftw_clear_infantry_discount = yes
+		if = {
+			limit = { check_variable = { next_stage = 12 } }
+			set_variable = { nsftw_last_stand_recovery = 0.75 }
+			add_ideas = nsftw_infantry_discount_12
+		}
+		else_if = {
+			limit = { check_variable = { next_stage > 7 } }
+			set_variable = { nsftw_last_stand_recovery = 0.50 }
+			add_ideas = nsftw_infantry_discount_8
+		}
+		else_if = {
+			limit = { check_variable = { next_stage > 3 } }
+			set_variable = { nsftw_last_stand_recovery = 0.25 }
+			add_ideas = nsftw_infantry_discount_4
+		}
+		else = {
+			set_variable = { nsftw_last_stand_recovery = 0 }
+			add_ideas = nsftw_infantry_discount_1
+		}
+
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = nsftw_last_stand } } }
+			add_dynamic_modifier = { modifier = nsftw_last_stand }
+		}
+		force_update_dynamic_modifier = yes
+	}
+}
+
+nsftw_clear_infantry_discount = {
+	remove_ideas = {
+		nsftw_infantry_discount_1
+		nsftw_infantry_discount_4
+		nsftw_infantry_discount_8
+		nsftw_infantry_discount_12
+	}
+}
+
+# 계획 공세 비용 표시용 변수 (1회 75, 2회 100, 3회 이후 125)
+nsftw_update_counterattack_cost = {
+	if = {
+		limit = { check_variable = { nsftw_counterattack_count < 1 } }
+		set_variable = { nsftw_counterattack_cost = 75 }
+	}
+	else_if = {
+		limit = { check_variable = { nsftw_counterattack_count < 2 } }
+		set_variable = { nsftw_counterattack_cost = 100 }
+	}
+	else = {
+		set_variable = { nsftw_counterattack_cost = 125 }
+	}
+}
+
+# 시간은 우리 편: 매월 호출
+# 개월 수는 강대국과 교전 중일 때만 증가 (약소국 상대로 누적 악용 방지, 최대 36)
+# 누적 비율은 (개월 수 / 36)^2: 초반은 느리고 후반에 급격히 증가
+nsftw_update_time_on_our_side = {
+	if = {
+		limit = {
+			check_variable = { nsftw_lt_months < 36 }
+			any_enemy_country = { is_major = yes }
+		}
+		add_to_variable = { nsftw_lt_months = 1 }
+	}
+
+	set_temp_variable = { lt_fraction = nsftw_lt_months }
+	divide_temp_variable = { lt_fraction = 36 }
+	multiply_temp_variable = { lt_fraction = lt_fraction }
+
+	set_variable = { nsftw_lt_def = lt_fraction }
+	multiply_variable = { nsftw_lt_def = 0.15 }            # 최대 +15%
+
+	set_variable = { nsftw_lt_xp = lt_fraction }
+	multiply_variable = { nsftw_lt_xp = 0.50 }             # 최대 +50%
+
+	set_variable = { nsftw_lt_reinforce = lt_fraction }
+	multiply_variable = { nsftw_lt_reinforce = 0.07 }      # 최대 +7%
+
+	set_variable = { nsftw_lt_org = lt_fraction }
+	multiply_variable = { nsftw_lt_org = 0.20 }            # 최대 +20% (즉시 +5% 별도)
+
+	set_variable = { nsftw_lt_org_regain = lt_fraction }
+	multiply_variable = { nsftw_lt_org_regain = 0.25 }     # 최대 +25% (즉시 +5% 별도)
+
+	set_variable = { nsftw_lt_strength = lt_fraction }
+	multiply_variable = { nsftw_lt_strength = 0.15 }       # 최대 +15%
+
+	set_variable = { nsftw_lt_research = lt_fraction }
+	multiply_variable = { nsftw_lt_research = 0.25 }       # 최대 +25% (즉시 +10% 별도)
+
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = nsftw_time_on_our_side } } }
+		add_dynamic_modifier = { modifier = nsftw_time_on_our_side }
+	}
+	force_update_dynamic_modifier = yes
+
+	nsftw_update_long_war_pain = yes
+	nsftw_check_long_war_milestones = yes
+}
+
+# 장기전의 고통: pain = 1 - (개월 수 / 12), 0~1로 제한
+nsftw_update_long_war_pain = {
+	set_temp_variable = { lp_fraction = nsftw_lt_months }
+	divide_temp_variable = { lp_fraction = 12 }
+	set_temp_variable = { lp_pain = 1 }
+	subtract_from_temp_variable = { lp_pain = lp_fraction }
+	clamp_temp_variable = { var = lp_pain min = 0 max = 1 }
+
+	if = {
+		limit = { check_variable = { lp_pain > 0 } }
+
+		set_variable = { nsftw_lp_ic = lp_pain }
+		multiply_variable = { nsftw_lp_ic = -0.20 }          # 최대 -20%
+
+		set_variable = { nsftw_lp_attack = lp_pain }
+		multiply_variable = { nsftw_lp_attack = -0.15 }      # 최대 -15%
+
+		set_variable = { nsftw_lp_consumer = lp_pain }
+		multiply_variable = { nsftw_lp_consumer = 0.10 }     # 최대 +10%
+
+		set_variable = { nsftw_lp_stab = lp_pain }
+		multiply_variable = { nsftw_lp_stab = -0.10 }        # 최대 -10%
+
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = nsftw_long_war_pain } } }
+			add_dynamic_modifier = { modifier = nsftw_long_war_pain }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else = {
+		nsftw_clear_long_war_pain = yes
+	}
+}
+
+nsftw_clear_long_war_pain = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = nsftw_long_war_pain } }
+		remove_dynamic_modifier = { modifier = nsftw_long_war_pain }
+		force_update_dynamic_modifier = yes
+	}
+	clear_variable = nsftw_lp_ic
+	clear_variable = nsftw_lp_attack
+	clear_variable = nsftw_lp_consumer
+	clear_variable = nsftw_lp_stab
+}
+
+# 이정표: 12 / 24 / 36개월 도달 시 1회 이벤트
+nsftw_check_long_war_milestones = {
+	if = {
+		limit = {
+			check_variable = { nsftw_lt_months > 11 }
+			NOT = { has_country_flag = nsftw_lt_milestone_12 }
+		}
+		set_country_flag = nsftw_lt_milestone_12
+		country_event = { id = nsftw_lw.1 }
+	}
+	if = {
+		limit = {
+			check_variable = { nsftw_lt_months > 23 }
+			NOT = { has_country_flag = nsftw_lt_milestone_24 }
+		}
+		set_country_flag = nsftw_lt_milestone_24
+		country_event = { id = nsftw_lw.2 }
+	}
+	if = {
+		limit = {
+			check_variable = { nsftw_lt_months > 35 }
+			NOT = { has_country_flag = nsftw_lt_milestone_36 }
+		}
+		set_country_flag = nsftw_lt_milestone_36
+		country_event = { id = nsftw_lw.3 }
+	}
+}
+
+nsftw_clear_time_on_our_side = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = nsftw_time_on_our_side } }
+		remove_dynamic_modifier = { modifier = nsftw_time_on_our_side }
+		force_update_dynamic_modifier = yes
+	}
+	clear_variable = nsftw_lt_months
+	clear_variable = nsftw_lt_def
+	clear_variable = nsftw_lt_xp
+	clear_variable = nsftw_lt_reinforce
+	clear_variable = nsftw_lt_org
+	clear_variable = nsftw_lt_org_regain
+	clear_variable = nsftw_lt_strength
+	clear_variable = nsftw_lt_research
+	nsftw_clear_long_war_pain = yes
+}

@@ -1,0 +1,1 @@
+NDefines.NDoctrines.DEFAULT_REWARD_MASTERY = 300.0

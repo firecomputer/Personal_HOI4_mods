@@ -1,0 +1,30 @@
+ideas = {
+	country = {
+		# Mod copies of the vanilla expedition spirits with stronger targeted bonuses.
+		# Vanilla PRC_*_expedition_idea stay untouched in vanilla comchina.txt.
+		bpc_PRC_western_expedition_idea = {
+			picture = MEX_revolutionary_army
+			allowed = {
+				original_tag = PRC
+				has_dlc = "No Compromise, No Surrender"
+			}
+			targeted_modifier = {
+				tag = NXM
+				attack_bonus_against = 5.0
+				breakthrough_bonus_against = 3.0
+			}
+		}
+		bpc_PRC_eastern_expedition_idea = {
+			picture = MEX_revolutionary_army
+			allowed = {
+				original_tag = PRC
+				has_dlc = "No Compromise, No Surrender"
+			}
+			targeted_modifier = {
+				tag = SHX
+				attack_bonus_against = 5.0
+				breakthrough_bonus_against = 3.0
+			}
+		}
+	}
+}

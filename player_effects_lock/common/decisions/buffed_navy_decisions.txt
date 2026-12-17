@@ -1,0 +1,59 @@
+BN_naval_investment_category = {
+
+	BN_expand_naval_research_and_shipbuilding = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		available = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		cost = 150
+		days_remove = 180
+		fire_only_once = no
+
+		remove_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = BN_cumulative_naval_investment
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = BN_cumulative_naval_investment
+				}
+			}
+
+			add_to_variable = {
+				BN_cumulative_research_speed_factor = 0.05
+				tooltip = research_speed_factor_tt
+			}
+			add_to_variable = {
+				BN_cumulative_dockyard_output_factor = 0.05
+				tooltip = industrial_capacity_dockyard_tt
+			}
+			add_to_variable = {
+				BN_cumulative_special_project_speed_factor = 0.05
+				tooltip = special_project_speed_factor_tt
+			}
+			add_to_variable = {
+				BN_cumulative_global_building_slots_factor = 0.05
+				tooltip = global_building_slots_factor_tt
+			}
+			force_update_dynamic_modifier = yes
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}

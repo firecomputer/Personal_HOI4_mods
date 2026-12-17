@@ -1,0 +1,7 @@
+rlpv_vichy_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = GER }
+	visible = {
+		any_country = { rlpv_valid_vichy = yes }
+	}
+}

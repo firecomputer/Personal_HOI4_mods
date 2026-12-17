@@ -1,0 +1,2069 @@
+### Grand Doctrine Overhaul (Land) - new land subdoctrines
+### The grand-doctrine variants inherit the philosophy of one grand doctrine
+### and are only selectable while that grand doctrine is active. The sixteen
+### independent doctrines at the end have no grand-doctrine requirement.
+### New file name on purpose: overwriting the vanilla file names would delete
+### every vanilla land subdoctrine.
+###
+### BALANCE PASS 4 - see the header of land_grand_doctrines.txt.
+### RULE 1 (battalion_mult colour split) applies here too:
+###   Mobile Warfare    : maximum_speed, initiative (+ supply_consumption)
+###   Superior Firepower: soft_attack, hard_attack, ap_attack
+###   Grand Battleplan  : breakthrough, defense, max_organisation
+###   Mass Assault      : default_morale, max_organisation, casualty_trickleback
+
+##################################################
+# MOBILE WARFARE
+##################################################
+
+gdo_mechanized_vanguard = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_MECHANIZED_VANGUARD
+    description = SUBDOCTRINE_GDO_MECHANIZED_VANGUARD_DESC
+    icon = GFX_doctrine_mobile_infantry_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = new_mobile_warfare
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_vehicle_infantry = {
+        max_organisation = 10
+        maximum_speed = 0.05
+    }
+
+    rewards = {
+        motorized_column_march = {
+            motorized = {
+                maximum_speed = 0.10
+            }
+        }
+        truck_borne_reserves = {
+            category_vehicle_infantry = {
+                max_organisation = 10
+            }
+        }
+        halftrack_assault = {
+            mechanized = {
+                breakthrough = 0.10
+            }
+        }
+        mounted_pursuit = {
+            armored_car = {
+                suppression_factor = 0.10
+            }
+        }
+        vanguard_doctrine = {
+            org_loss_when_moving = -0.10
+        }
+    }
+}
+
+gdo_breakthrough_armor = {
+    track = armor
+    name = SUBDOCTRINE_GDO_BREAKTHROUGH_ARMOR
+    description = SUBDOCTRINE_GDO_BREAKTHROUGH_ARMOR_DESC
+    icon = GFX_doctrine_armored_spearhead_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = new_mobile_warfare
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_tanks = {
+        hard_attack = 0.05
+        breakthrough = 0.05
+    }
+
+    rewards = {
+        concentrated_hulls = {
+            medium_armor = {
+                hard_attack = 0.10
+            }
+        }
+        heavy_spearhead = {
+            heavy_armor = {
+                breakthrough = 0.15
+            }
+        }
+        hull_down_positions = {
+            category_tanks = {
+                defense = 0.10
+            }
+        }
+        exploitation_screen = {
+            armored_car_recon = {
+                recon = 0.50
+            }
+        }
+        shock_wedge = {
+            category_tanks = {
+                breakthrough = 0.10
+            }
+        }
+    }
+}
+
+##################################################
+# SUPERIOR FIREPOWER
+##################################################
+
+gdo_massed_battery = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_MASSED_BATTERY
+    description = SUBDOCTRINE_GDO_MASSED_BATTERY_DESC
+    icon = GFX_doctrine_flying_batteries_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = superior_firepower
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_line_artillery = {
+        soft_attack = 0.10
+    }
+    motorized_rocket_brigade = {
+        soft_attack = 0.10
+    }
+
+    rewards = {
+        battery_massing = {
+            artillery_brigade = {
+                soft_attack = 0.20
+            }
+        }
+        rolling_barrage = {
+            category_rocket_artillery = {
+                soft_attack = 0.20
+            }
+            motorized_rocket_brigade = {
+                soft_attack = 0.30
+            }
+        }
+        gun_crew_drill = {
+            category_anti_tank = {
+                hard_attack = 0.15
+            }
+        }
+        ammunition_columns = {
+            category_artillery = {
+                supply_consumption = -0.03
+            }
+            motorized_rocket_brigade = {
+                supply_consumption = -0.03
+            }
+        }
+        concentrated_fireplan = {
+            army_artillery_attack_factor = 0.10
+        }
+    }
+}
+
+gdo_fire_direction_center = {
+    track = operations
+    name = SUBDOCTRINE_GDO_FIRE_DIRECTION_CENTER
+    description = SUBDOCTRINE_GDO_FIRE_DIRECTION_CENTER_DESC
+    icon = GFX_doctrine_fire_concentration_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = superior_firepower
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    coordination_bonus = 0.05
+
+    rewards = {
+        forward_observers = {
+            air_cas_present_factor = 0.10
+        }
+        survey_sections = {
+            army_artillery_attack_factor = 0.05
+        }
+        centralised_control = {
+            coordination_bonus = 0.10
+        }
+        counter_battery_fire = {
+            cas_damage_reduction = 0.10
+        }
+        fire_plan_integration = {
+            air_close_air_support_org_damage_factor = 0.15
+        }
+    }
+}
+
+##################################################
+# GRAND BATTLEPLAN
+##################################################
+
+gdo_prepared_offensive = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_PREPARED_OFFENSIVE
+    description = SUBDOCTRINE_GDO_PREPARED_OFFENSIVE_DESC
+    icon = GFX_doctrine_offensive_formations_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = grand_battleplan
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_all_infantry = {
+        entrenchment = 0.10
+    }
+
+    rewards = {
+        surveyed_approaches = {
+            max_planning = 0.05
+        }
+        forward_depots = {
+            category_all_infantry = {
+                defense = 0.15
+            }
+        }
+        assembly_trenches = {
+            category_all_infantry = {
+                entrenchment = 0.20
+            }
+        }
+        rehearsed_assault = {
+            category_all_infantry = {
+                breakthrough = 0.10
+            }
+        }
+        staged_offensive = {
+            planning_decay_rate_factor = -0.10
+        }
+    }
+}
+
+gdo_theater_staff = {
+    track = operations
+    name = SUBDOCTRINE_GDO_THEATER_STAFF
+    description = SUBDOCTRINE_GDO_THEATER_STAFF_DESC
+    icon = GFX_doctrine_mission_type_tactics_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = grand_battleplan
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    enable_tactic = tactic_barrage
+    command_power_gain = 0.05
+
+    rewards = {
+        staff_college = {
+            max_command_power = 20
+        }
+        signal_networks = {
+            coordination_bonus = 0.05
+        }
+        theatre_logistics = {
+            supply_consumption_factor = -0.05
+        }
+        operational_reserves = {
+            category_army = {
+                default_morale = 0.15
+            }
+        }
+        unified_command = {
+            enable_tactic = tactic_masterful_blitz
+            coordination_bonus = 0.10
+        }
+    }
+}
+
+##################################################
+# MASS ASSAULT
+##################################################
+
+gdo_expedient_logistics = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_EXPEDIENT_LOGISTICS
+    description = SUBDOCTRINE_GDO_EXPEDIENT_LOGISTICS_DESC
+    icon = GFX_doctrine_low_echelon_support_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = mass_assault
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    # Signature: captured equipment and reduced attrition.
+    attrition = -0.10
+    category_support_battalions = {
+        equipment_capture_factor = 0.05
+    }
+
+    rewards = {
+        improvised_transport = {
+            supply_consumption_factor = -0.10
+        }
+        salvaged_guns = {
+            category_line_artillery = {
+                equipment_capture_factor = 0.10
+            }
+            motorized_rocket_brigade = {
+                equipment_capture_factor = 0.10
+            }
+        }
+        heavy_weapons_pool = {
+            fire_support = {
+                soft_attack = 0.20
+            }
+        }
+        depot_discipline = {
+            attrition = -0.15
+        }
+        forage_and_requisition = {
+            no_supply_grace = 48
+        }
+    }
+}
+
+gdo_mass_armor_pool = {
+    track = armor
+    name = SUBDOCTRINE_GDO_MASS_ARMOR_POOL
+    description = SUBDOCTRINE_GDO_MASS_ARMOR_POOL_DESC
+    icon = GFX_doctrine_mobile_defense_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = mass_assault
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    # Signature: tanks are cheap and expendable - cost, strength,
+    # reliability and trickleback.
+    light_armor = {
+        max_strength = 0.10
+    }
+
+    rewards = {
+        simplified_hulls = {
+            unit_light_armor_design_cost_factor = -0.15
+        }
+        crew_pools = {
+            category_all_armor = {
+                casualty_trickleback = 0.10
+            }
+        }
+        field_repair_teams = {
+            category_all_armor = {
+                reliability = 0.20
+            }
+        }
+        screening_cars = {
+            armored_car = {
+                suppression_factor = 0.25
+            }
+        }
+        numbers_over_quality = {
+            category_all_armor = {
+                max_strength = 0.10
+            }
+        }
+    }
+}
+
+##################################################
+# MOBILE WARFARE - remaining tracks
+##################################################
+
+gdo_motorized_support = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_MOTORIZED_SUPPORT
+    description = SUBDOCTRINE_GDO_MOTORIZED_SUPPORT_DESC
+    icon = GFX_doctrine_mobile_recon_assault_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = new_mobile_warfare
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_support_battalions = {
+        max_organisation = 5
+    }
+    mot_recon = {
+        maximum_speed = 0.10
+    }
+
+    rewards = {
+        truck_drawn_batteries = {
+            mot_artillery_brigade = {
+                maximum_speed = 0.10
+            }
+        }
+        forward_recon_screen = {
+            armored_car_recon = {
+                recon = 0.50
+            }
+        }
+        mobile_antitank_screen = {
+            mot_anti_tank_brigade = {
+                ap_attack = 0.10
+            }
+        }
+        field_repair_columns = {
+            maintenance_company = {
+                max_organisation = 10
+            }
+        }
+        column_supply_march = {
+            supply_consumption_factor = -0.05
+        }
+    }
+}
+
+gdo_blitz_command = {
+    track = operations
+    name = SUBDOCTRINE_GDO_BLITZ_COMMAND
+    description = SUBDOCTRINE_GDO_BLITZ_COMMAND_DESC
+    icon = GFX_doctrine_shock_and_awe_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = new_mobile_warfare
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    org_loss_when_moving = -0.10
+
+    rewards = {
+        radio_net_command = {
+            coordination_bonus = 0.05
+        }
+        deep_thrust = {
+            army_speed_factor = 0.05
+        }
+        pursuit_orders = {
+            army_attack_speed_factor = 0.15
+        }
+        pocket_reduction = {
+            category_all_armor = {
+                soft_attack = 0.10
+            }
+        }
+        operational_tempo = {
+            org_loss_at_low_org_factor = -0.15
+        }
+    }
+}
+
+##################################################
+# SUPERIOR FIREPOWER - remaining tracks
+##################################################
+
+gdo_infantry_gun_support = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_INFANTRY_GUN_SUPPORT
+    description = SUBDOCTRINE_GDO_INFANTRY_GUN_SUPPORT_DESC
+    icon = GFX_doctrine_great_war_infantry_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = superior_firepower
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_regimental_support_artillery = {
+        soft_attack = 0.10
+    }
+
+    rewards = {
+        organic_gun_batteries = {
+            field_guns = {
+                soft_attack = 0.20
+            }
+        }
+        heavy_weapons_platoons = {
+            fire_support = {
+                soft_attack = 0.20
+            }
+        }
+        walking_barrage = {
+            category_all_infantry = {
+                breakthrough = 0.15
+            }
+        }
+        forward_observers = {
+            army_artillery_attack_factor = 0.05
+        }
+        defensive_fire_plan = {
+            category_all_infantry = {
+                defense = 0.15
+            }
+        }
+    }
+}
+
+gdo_assault_gun_battery = {
+    track = armor
+    name = SUBDOCTRINE_GDO_ASSAULT_GUN_BATTERY
+    description = SUBDOCTRINE_GDO_ASSAULT_GUN_BATTERY_DESC
+    icon = GFX_doctrine_self_propelled_support_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = superior_firepower
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_self_propelled_artillery = {
+        soft_attack = 0.10
+    }
+
+    rewards = {
+        direct_fire_support = {
+            medium_sp_artillery_brigade = {
+                soft_attack = 0.20
+            }
+        }
+        heavy_assault_guns = {
+            heavy_sp_artillery_brigade = {
+                soft_attack = 0.25
+            }
+        }
+        tank_infantry_fire_teams = {
+            category_tanks = {
+                soft_attack = 0.20
+            }
+        }
+        mobile_flak_umbrella = {
+            category_self_propelled_anti_air = {
+                air_attack = 0.20
+            }
+        }
+        armored_gun_line = {
+            category_self_propelled_artillery = {
+                defense = 0.15
+            }
+        }
+    }
+}
+
+##################################################
+# GRAND BATTLEPLAN - remaining tracks
+##################################################
+
+gdo_engineer_corps = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_ENGINEER_CORPS
+    description = SUBDOCTRINE_GDO_ENGINEER_CORPS_DESC
+    icon = GFX_doctrine_field_engineering_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = grand_battleplan
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    dig_in_speed_factor = 0.10
+
+    rewards = {
+        prepared_positions = {
+            category_all_infantry = {
+                entrenchment = 0.15
+            }
+        }
+        assault_pioneers = {
+            assault_engineer = {
+                breakthrough = 0.20
+            }
+        }
+        bridging_columns = {
+            army_speed_factor = 0.05
+        }
+        signal_discipline = {
+            planning_decay_rate_factor = -0.10
+        }
+        field_works_program = {
+            max_dig_in_factor = 0.10
+        }
+    }
+}
+
+gdo_combined_arms_plan = {
+    track = armor
+    name = SUBDOCTRINE_GDO_COMBINED_ARMS_PLAN
+    description = SUBDOCTRINE_GDO_COMBINED_ARMS_PLAN_DESC
+    icon = GFX_doctrine_armored_infantry_support_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = grand_battleplan
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    # The combined-arms enabler that used to sit in Mobile Warfare lives here now.
+    coordination_bonus = 0.05
+
+    rewards = {
+        infantry_tank_teams = {
+            category_tanks = {
+                breakthrough = 0.15
+            }
+            category_all_infantry = {
+                breakthrough = 0.05
+            }
+        }
+        set_piece_assault = {
+            army_core_attack_factor = 0.10
+        }
+        armored_reserve_echelon = {
+            category_all_armor = {
+                max_organisation = 15
+            }
+        }
+        rehearsed_attack = {
+            army_core_attack_factor = 0.10
+        }
+        phase_line_control = {
+            planning_decay_rate_factor = -0.10
+        }
+    }
+}
+
+##################################################
+# MASS ASSAULT - remaining tracks
+##################################################
+
+gdo_human_wave_infantry = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_HUMAN_WAVE_INFANTRY
+    description = SUBDOCTRINE_GDO_HUMAN_WAVE_INFANTRY_DESC
+    icon = GFX_doctrine_human_infantry_offensive_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = mass_assault
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    # Signature: manpower churn, trickleback, strength and combat width.
+    conscription = 0.01
+    category_all_infantry = {
+        casualty_trickleback = 0.10
+    }
+
+    rewards = {
+        mass_conscript_regiments = {
+            combat_width_factor = -0.05
+        }
+        replacement_pipeline = {
+            category_all_infantry = {
+                casualty_trickleback = 0.10
+            }
+        }
+        sheer_numbers = {
+            category_all_infantry = {
+                max_strength = 0.10
+            }
+        }
+        commissar_stiffening = {
+            category_all_infantry = {
+                default_morale = 0.20
+            }
+        }
+        bodies_over_shells = {
+            weekly_manpower = 300
+        }
+    }
+}
+
+gdo_deep_operations = {
+    track = operations
+    name = SUBDOCTRINE_GDO_DEEP_OPERATIONS
+    description = SUBDOCTRINE_GDO_DEEP_OPERATIONS_DESC
+    icon = GFX_doctrine_deep_battle_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        has_doctrine = mass_assault
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    # Signature: maskirovka - the only land track that blinds enemy air support.
+    enable_tactic = tactic_planned_attack
+    enemy_army_bonus_air_superiority_factor = -0.10
+
+    rewards = {
+        successive_echelons = {
+            category_army = {
+                max_organisation = 10
+            }
+        }
+        forward_supply_dumps = {
+            no_supply_grace = 48
+        }
+        mass_breakthrough_front = {
+            additional_brigade_column_size = 1
+        }
+        operational_reserves = {
+            land_reinforce_rate = 0.05
+        }
+        deep_battle_command = {
+            enemy_army_bonus_air_superiority_factor = -0.10
+        }
+    }
+}
+
+##################################################
+# INDEPENDENT DOCTRINES - no grand doctrine required
+##################################################
+
+gdo_mobile_support_infantry = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_MOBILE_SUPPORT_INFANTRY
+    description = SUBDOCTRINE_GDO_MOBILE_SUPPORT_INFANTRY_DESC
+    icon = GFX_doctrine_mobile_recon_assault_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    armored_car_recon = {
+        recon = 0.25
+        battalion_mult = {
+            category = category_all_infantry
+            soft_attack = 0.03
+            hard_attack = 0.03
+            defense = 0.03
+        }
+    }
+    mot_fire_support = {
+        soft_attack = 0.10
+        breakthrough = 0.10
+        defense = 0.10
+    }
+
+    rewards = {
+        armored_recon_screen = {
+            armored_car_recon = {
+                recon = 0.25
+                battalion_mult = {
+                    category = category_all_infantry
+                    soft_attack = 0.03
+                    defense = 0.03
+                }
+            }
+        }
+        motorized_heavy_weapons_drill = {
+            mot_fire_support = {
+                soft_attack = 0.15
+                defense = 0.10
+            }
+        }
+        mobile_assault_fire_teams = {
+            mot_fire_support = {
+                soft_attack = 0.10
+                breakthrough = 0.20
+            }
+        }
+        elastic_support_positions = {
+            mot_fire_support = {
+                breakthrough = 0.10
+                defense = 0.20
+            }
+        }
+        integrated_mobile_support = {
+            armored_car_recon = {
+                battalion_mult = {
+                    category = category_all_infantry
+                    soft_attack = 0.05
+                    hard_attack = 0.05
+                    defense = 0.05
+                }
+            }
+            mot_fire_support = {
+                soft_attack = 0.10
+                breakthrough = 0.10
+                defense = 0.10
+            }
+        }
+    }
+}
+
+gdo_anti_materiel_rockets = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_ANTI_MATERIEL_ROCKETS
+    description = SUBDOCTRINE_GDO_ANTI_MATERIEL_ROCKETS_DESC
+    icon = GFX_doctrine_flying_batteries_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    rocket_artillery_brigade = {
+        soft_attack = 0.05
+        hard_attack = 0.05
+    }
+    motorized_rocket_brigade = {
+        soft_attack = 0.10
+        hard_attack = 0.10
+    }
+    mot_rocket_artillery_brigade = {
+        soft_attack = 0.05
+        hard_attack = 0.05
+    }
+
+    rewards = {
+        high_explosive_warheads = {
+            rocket_artillery_brigade = {
+                soft_attack = 0.10
+            }
+            motorized_rocket_brigade = {
+                soft_attack = 0.20
+            }
+            mot_rocket_artillery_brigade = {
+                soft_attack = 0.10
+            }
+        }
+        shaped_charge_rockets = {
+            rocket_artillery_brigade = {
+                hard_attack = 0.10
+            }
+            motorized_rocket_brigade = {
+                hard_attack = 0.20
+            }
+            mot_rocket_artillery_brigade = {
+                hard_attack = 0.10
+            }
+        }
+        truck_drawn_salvo_drill = {
+            mot_rocket_artillery_brigade = {
+                soft_attack = 0.10
+                hard_attack = 0.05
+            }
+        }
+        mobile_launcher_concentration = {
+            motorized_rocket_brigade = {
+                soft_attack = 0.20
+                hard_attack = 0.10
+            }
+        }
+        anti_materiel_fire_missions = {
+            rocket_artillery_brigade = {
+                soft_attack = 0.10
+                hard_attack = 0.10
+            }
+            motorized_rocket_brigade = {
+                soft_attack = 0.20
+                hard_attack = 0.20
+            }
+            mot_rocket_artillery_brigade = {
+                soft_attack = 0.10
+                hard_attack = 0.10
+            }
+        }
+    }
+}
+
+gdo_flamethrower_support = {
+    track = armor
+    name = SUBDOCTRINE_GDO_FLAMETHROWER_SUPPORT
+    description = SUBDOCTRINE_GDO_FLAMETHROWER_SUPPORT_DESC
+    icon = GFX_doctrine_armored_infantry_support_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    medium_flame_tank = {
+        soft_attack = 0.10
+        battalion_mult = {
+            category = category_tanks
+            soft_attack = 0.05
+        }
+    }
+
+    rewards = {
+        thickened_fuel_mixture = {
+            medium_flame_tank = {
+                soft_attack = 0.15
+            }
+        }
+        flame_tank_detachments = {
+            medium_flame_tank = {
+                battalion_mult = {
+                    category = category_tanks
+                    soft_attack = 0.05
+                }
+            }
+        }
+        strongpoint_clearing = {
+            medium_flame_tank = {
+                soft_attack = 0.10
+                battalion_mult = {
+                    category = category_tanks
+                    soft_attack = 0.05
+                }
+            }
+        }
+        armored_assault_lanes = {
+            medium_flame_tank = {
+                battalion_mult = {
+                    category = category_tanks
+                    soft_attack = 0.05
+                }
+            }
+        }
+        rolling_wall_of_fire = {
+            medium_flame_tank = {
+                battalion_mult = {
+                    category = category_tanks
+                    soft_attack = 0.10
+                }
+            }
+        }
+    }
+}
+
+gdo_centralized_operations = {
+    track = operations
+    name = SUBDOCTRINE_GDO_CENTRALIZED_OPERATIONS
+    description = SUBDOCTRINE_GDO_CENTRALIZED_OPERATIONS_DESC
+    icon = GFX_doctrine_mission_type_tactics_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    operative_slot = 1
+    max_planning = 0.05
+    planning_speed = 0.10
+    planning_decay_rate_factor = -0.05
+    intelligence_agency_defense = 0.25
+    army_intel_factor = 0.05
+
+    rewards = {
+        central_intelligence_bureau = {
+            intelligence_agency_defense = 0.50
+            army_intel_factor = 0.05
+        }
+        permanent_general_staff = {
+            max_planning = 0.05
+            planning_speed = 0.10
+        }
+        standardized_operation_orders = {
+            planning_speed = 0.15
+        }
+        plan_continuity_sections = {
+            planning_decay_rate_factor = -0.10
+        }
+        intelligence_operations_fusion = {
+            max_planning = 0.05
+            intelligence_agency_defense = 0.50
+            army_intel_factor = 0.10
+        }
+    }
+}
+
+gdo_super_heavy_marine_support = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_SUPER_HEAVY_MARINE_SUPPORT
+    description = SUBDOCTRINE_GDO_SUPER_HEAVY_MARINE_SUPPORT_DESC
+    icon = GFX_doctrine_armored_infantry_support_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    # category_marines excludes amphibious_mechanized (amtracs). If both
+    # support companies are present, their bonuses stack by design.
+    super_heavy_armor = {
+        battalion_mult = {
+            category = category_marines
+            soft_attack = 0.05
+            hard_attack = 0.05
+            breakthrough = 0.05
+        }
+    }
+    land_cruiser = {
+        battalion_mult = {
+            category = category_marines
+            soft_attack = 0.05
+            hard_attack = 0.05
+            breakthrough = 0.05
+        }
+    }
+
+    rewards = {
+        concentrated_support_fire = {
+            super_heavy_armor = {
+                battalion_mult = {
+                    category = category_marines
+                    soft_attack = 0.10
+                }
+            }
+            land_cruiser = {
+                battalion_mult = {
+                    category = category_marines
+                    soft_attack = 0.10
+                }
+            }
+        }
+        bunker_busting_shells = {
+            super_heavy_armor = {
+                battalion_mult = {
+                    category = category_marines
+                    hard_attack = 0.10
+                }
+            }
+            land_cruiser = {
+                battalion_mult = {
+                    category = category_marines
+                    hard_attack = 0.10
+                }
+            }
+        }
+        armored_assault_lanes = {
+            super_heavy_armor = {
+                battalion_mult = {
+                    category = category_marines
+                    breakthrough = 0.10
+                }
+            }
+            land_cruiser = {
+                battalion_mult = {
+                    category = category_marines
+                    breakthrough = 0.10
+                }
+            }
+        }
+        marine_tank_fire_teams = {
+            super_heavy_armor = {
+                battalion_mult = {
+                    category = category_marines
+                    soft_attack = 0.05
+                    hard_attack = 0.05
+                    breakthrough = 0.05
+                }
+            }
+            land_cruiser = {
+                battalion_mult = {
+                    category = category_marines
+                    soft_attack = 0.05
+                    hard_attack = 0.05
+                    breakthrough = 0.05
+                }
+            }
+        }
+        shore_to_inland_breakthrough = {
+            super_heavy_armor = {
+                battalion_mult = {
+                    category = category_marines
+                    soft_attack = 0.10
+                    hard_attack = 0.10
+                    breakthrough = 0.10
+                }
+            }
+            land_cruiser = {
+                battalion_mult = {
+                    category = category_marines
+                    soft_attack = 0.10
+                    hard_attack = 0.10
+                    breakthrough = 0.10
+                }
+            }
+        }
+    }
+}
+
+gdo_close_air_support = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_CLOSE_AIR_SUPPORT
+    description = SUBDOCTRINE_GDO_CLOSE_AIR_SUPPORT_DESC
+    icon = GFX_doctrine_ground_support_integration_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    air_cas_efficiency = 0.05
+    army_bonus_air_superiority_factor = 0.05
+    air_mission_efficiency = 0.05
+
+    rewards = {
+        forward_air_controllers = {
+            air_cas_efficiency = 0.10
+        }
+        air_superiority_liaison_net = {
+            army_bonus_air_superiority_factor = 0.10
+        }
+        coordinated_sortie_planning = {
+            air_mission_efficiency = 0.10
+        }
+        all_weather_ground_support = {
+            air_night_penalty = -0.10
+            air_weather_penalty = -0.10
+        }
+        integrated_air_ground_command = {
+            air_cas_efficiency = 0.05
+            army_bonus_air_superiority_factor = 0.05
+            air_mission_efficiency = 0.05
+        }
+    }
+}
+
+gdo_moving_fortress = {
+    track = armor
+    name = SUBDOCTRINE_GDO_MOVING_FORTRESS
+    description = SUBDOCTRINE_GDO_MOVING_FORTRESS_DESC
+    icon = GFX_doctrine_mobile_defense_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    super_heavy_armor = {
+        maximum_speed = 0.10
+        forest = {
+            attack = 0.10
+            movement = 0.10
+        }
+    }
+    super_heavy_sp_artillery_brigade = {
+        maximum_speed = 0.10
+        forest = {
+            attack = 0.10
+            movement = 0.10
+        }
+    }
+    super_heavy_tank_destroyer_brigade = {
+        maximum_speed = 0.10
+        forest = {
+            attack = 0.10
+            movement = 0.10
+        }
+    }
+    land_cruiser = {
+        maximum_speed = 0.10
+        forest = {
+            attack = 0.10
+            movement = 0.10
+        }
+    }
+
+    rewards = {
+        reinforced_transmission = {
+            super_heavy_armor = {
+                maximum_speed = 0.10
+                hills = {
+                    attack = 0.15
+                    movement = 0.15
+                }
+            }
+            super_heavy_sp_artillery_brigade = {
+                maximum_speed = 0.10
+                hills = {
+                    attack = 0.15
+                    movement = 0.15
+                }
+            }
+            super_heavy_tank_destroyer_brigade = {
+                maximum_speed = 0.10
+                hills = {
+                    attack = 0.15
+                    movement = 0.15
+                }
+            }
+            land_cruiser = {
+                maximum_speed = 0.10
+                hills = {
+                    attack = 0.15
+                    movement = 0.15
+                }
+            }
+        }
+        wide_track_assemblies = {
+            super_heavy_armor = {
+                mountain = {
+                    attack = 0.20
+                    movement = 0.20
+                }
+            }
+            super_heavy_sp_artillery_brigade = {
+                mountain = {
+                    attack = 0.20
+                    movement = 0.20
+                }
+            }
+            super_heavy_tank_destroyer_brigade = {
+                mountain = {
+                    attack = 0.20
+                    movement = 0.20
+                }
+            }
+            land_cruiser = {
+                mountain = {
+                    attack = 0.20
+                    movement = 0.20
+                }
+            }
+        }
+        sealed_running_gear = {
+            super_heavy_armor = {
+                jungle = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+                marsh = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+            }
+            super_heavy_sp_artillery_brigade = {
+                jungle = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+                marsh = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+            }
+            super_heavy_tank_destroyer_brigade = {
+                jungle = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+                marsh = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+            }
+            land_cruiser = {
+                jungle = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+                marsh = {
+                    attack = 0.30
+                    movement = 0.30
+                }
+            }
+        }
+        obstacle_breaching_columns = {
+            super_heavy_armor = {
+                urban = {
+                    attack = 0.25
+                }
+                river = {
+                    attack = 0.20
+                    movement = 0.25
+                }
+            }
+            super_heavy_sp_artillery_brigade = {
+                urban = {
+                    attack = 0.25
+                }
+                river = {
+                    attack = 0.20
+                    movement = 0.25
+                }
+            }
+            super_heavy_tank_destroyer_brigade = {
+                urban = {
+                    attack = 0.25
+                }
+                river = {
+                    attack = 0.20
+                    movement = 0.25
+                }
+            }
+            land_cruiser = {
+                urban = {
+                    attack = 0.25
+                }
+                river = {
+                    attack = 0.20
+                    movement = 0.25
+                }
+            }
+        }
+        mobile_bastion = {
+            super_heavy_armor = {
+                forest = {
+                    attack = 0.10
+                    movement = 0.10
+                }
+                amphibious = {
+                    attack = 0.30
+                }
+            }
+            super_heavy_sp_artillery_brigade = {
+                forest = {
+                    attack = 0.10
+                    movement = 0.10
+                }
+                amphibious = {
+                    attack = 0.30
+                }
+            }
+            super_heavy_tank_destroyer_brigade = {
+                forest = {
+                    attack = 0.10
+                    movement = 0.10
+                }
+                amphibious = {
+                    attack = 0.30
+                }
+            }
+            land_cruiser = {
+                forest = {
+                    attack = 0.10
+                    movement = 0.10
+                }
+                amphibious = {
+                    attack = 0.30
+                }
+            }
+        }
+    }
+}
+
+gdo_medium_tank_support = {
+    track = armor
+    name = SUBDOCTRINE_GDO_MEDIUM_TANK_SUPPORT
+    description = SUBDOCTRINE_GDO_MEDIUM_TANK_SUPPORT_DESC
+    icon = GFX_doctrine_tank_destroyer_force_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    medium_sp_artillery_brigade = {
+        soft_attack = 0.05
+        hard_attack = 0.05
+    }
+    medium_tank_destroyer_brigade = {
+        soft_attack = 0.05
+        hard_attack = 0.05
+    }
+    equipment_bonus = {
+        medium_tank_artillery_chassis = {
+            build_cost_ic = -0.05
+            instant = yes
+        }
+        medium_tank_destroyer_chassis = {
+            build_cost_ic = -0.05
+            instant = yes
+        }
+    }
+
+    rewards = {
+        dual_purpose_high_explosive = {
+            medium_sp_artillery_brigade = {
+                soft_attack = 0.10
+            }
+            medium_tank_destroyer_brigade = {
+                soft_attack = 0.10
+            }
+        }
+        hardened_armor_piercing_rounds = {
+            medium_sp_artillery_brigade = {
+                hard_attack = 0.10
+            }
+            medium_tank_destroyer_brigade = {
+                hard_attack = 0.10
+            }
+        }
+        simplified_tank_destroyer_hulls = {
+            equipment_bonus = {
+                medium_tank_destroyer_chassis = {
+                    build_cost_ic = -0.20
+                    instant = yes
+                }
+            }
+        }
+        standardized_assault_gun_hulls = {
+            equipment_bonus = {
+                medium_tank_artillery_chassis = {
+                    build_cost_ic = -0.20
+                    instant = yes
+                }
+            }
+        }
+        mass_produced_fire_support = {
+            medium_sp_artillery_brigade = {
+                soft_attack = 0.15
+                hard_attack = 0.15
+            }
+            medium_tank_destroyer_brigade = {
+                soft_attack = 0.15
+                hard_attack = 0.15
+            }
+            equipment_bonus = {
+                medium_tank_artillery_chassis = {
+                    build_cost_ic = -0.20
+                    instant = yes
+                }
+                medium_tank_destroyer_chassis = {
+                    build_cost_ic = -0.20
+                    instant = yes
+                }
+            }
+        }
+    }
+}
+
+##################################################
+# ADDITIONAL INDEPENDENT DOCTRINES - two per track
+##################################################
+
+gdo_urban_combat_groups = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_URBAN_COMBAT_GROUPS
+    description = SUBDOCTRINE_GDO_URBAN_COMBAT_GROUPS_DESC
+    icon = GFX_doctrine_assault_infantry_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_all_infantry = {
+        soft_attack = 0.05
+        urban = {
+            attack = 0.10
+            defence = 0.10
+        }
+    }
+
+    rewards = {
+        breaching_sections = {
+            category_all_infantry = {
+                breakthrough = 0.10
+            }
+        }
+        combat_engineer_teams = {
+            engineer = {
+                soft_attack = 0.10
+                breakthrough = 0.15
+                urban = {
+                    attack = 0.15
+                }
+            }
+        }
+        house_to_house_drill = {
+            category_all_infantry = {
+                urban = {
+                    attack = 0.15
+                    defence = 0.15
+                }
+            }
+        }
+        strongpoint_isolation = {
+            category_all_infantry = {
+                soft_attack = 0.05
+                hard_attack = 0.05
+            }
+        }
+        urban_battle_doctrine = {
+            category_all_infantry = {
+                max_organisation = 5
+                soft_attack = 0.05
+                breakthrough = 0.05
+                urban = {
+                    attack = 0.10
+                    defence = 0.10
+                }
+            }
+        }
+    }
+}
+
+gdo_frontier_cavalry = {
+    track = infantry
+    name = SUBDOCTRINE_GDO_FRONTIER_CAVALRY
+    description = SUBDOCTRINE_GDO_FRONTIER_CAVALRY_DESC
+    icon = GFX_doctrine_mounted_infantry_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    category_cavalry = {
+        max_organisation = 5
+        maximum_speed = 0.05
+    }
+
+    rewards = {
+        remount_depots = {
+            category_cavalry = {
+                default_morale = 0.15
+                supply_consumption = -0.05
+            }
+        }
+        mounted_scouts = {
+            category_cavalry = {
+                recon = 0.50
+                initiative = 0.01
+            }
+        }
+        desert_columns = {
+            category_cavalry = {
+                desert = {
+                    attack = 0.15
+                    movement = 0.15
+                }
+            }
+        }
+        raiding_columns = {
+            category_cavalry = {
+                soft_attack = 0.10
+                breakthrough = 0.10
+            }
+        }
+        mobile_reserve = {
+            category_cavalry = {
+                max_organisation = 10
+                defense = 0.15
+            }
+        }
+    }
+}
+
+gdo_light_armor_exploitation = {
+    track = armor
+    name = SUBDOCTRINE_GDO_LIGHT_ARMOR_EXPLOITATION
+    description = SUBDOCTRINE_GDO_LIGHT_ARMOR_EXPLOITATION_DESC
+    icon = GFX_doctrine_armored_cavalry_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    light_armor = {
+        maximum_speed = 0.05
+        breakthrough = 0.05
+    }
+    armored_car = {
+        maximum_speed = 0.05
+        recon = 0.25
+    }
+
+    rewards = {
+        reconnaissance_tanks = {
+            light_tank_recon = {
+                recon = 0.50
+                breakthrough = 0.10
+            }
+        }
+        high_power_engines = {
+            light_armor = {
+                maximum_speed = 0.10
+            }
+        }
+        rapid_crossings = {
+            light_armor = {
+                river = {
+                    attack = 0.15
+                    movement = 0.15
+                }
+            }
+            armored_car = {
+                river = {
+                    attack = 0.10
+                    movement = 0.15
+                }
+            }
+        }
+        fuel_discipline = {
+            light_armor = {
+                supply_consumption = -0.05
+            }
+            armored_car = {
+                supply_consumption = -0.05
+            }
+        }
+        exploitation_groups = {
+            light_armor = {
+                max_organisation = 5
+                soft_attack = 0.10
+                breakthrough = 0.10
+            }
+            armored_car = {
+                max_organisation = 5
+                soft_attack = 0.05
+                hard_attack = 0.05
+            }
+        }
+    }
+}
+
+gdo_heavy_armor_assault = {
+    track = armor
+    name = SUBDOCTRINE_GDO_HEAVY_ARMOR_ASSAULT
+    description = SUBDOCTRINE_GDO_HEAVY_ARMOR_ASSAULT_DESC
+    icon = GFX_doctrine_armored_spearhead_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    enable_tactic = tactic_unexpected_thrust
+    heavy_armor = {
+        hard_attack = 0.05
+        breakthrough = 0.10
+        defense = 0.05
+    }
+
+    rewards = {
+        concentrated_heavy_battalions = {
+            heavy_armor = {
+                soft_attack = 0.10
+                hard_attack = 0.10
+            }
+        }
+        bunker_busting_guns = {
+            heavy_armor = {
+                soft_attack = 0.15
+                urban = {
+                    attack = 0.10
+                }
+            }
+        }
+        veteran_heavy_crews = {
+            heavy_armor = {
+                max_organisation = 10
+                initiative = 0.01
+            }
+        }
+        reinforced_running_gear = {
+            heavy_armor = {
+                maximum_speed = 0.05
+                reliability = 0.15
+                supply_consumption = -0.03
+            }
+        }
+        armored_shock_front = {
+            heavy_armor = {
+                soft_attack = 0.10
+                hard_attack = 0.10
+                breakthrough = 0.15
+                defense = 0.10
+            }
+        }
+    }
+}
+
+gdo_layered_air_defense = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_LAYERED_AIR_DEFENSE
+    description = SUBDOCTRINE_GDO_LAYERED_AIR_DEFENSE_DESC
+    icon = GFX_doctrine_antitank_frontline_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    cas_damage_reduction = 0.05
+    category_anti_air = {
+        air_attack = 0.10
+    }
+
+    rewards = {
+        regimental_air_defense = {
+            anti_air = {
+                air_attack = 0.15
+                max_organisation = 5
+            }
+        }
+        frontline_air_defense = {
+            anti_air_brigade = {
+                air_attack = 0.15
+                defense = 0.10
+            }
+        }
+        self_propelled_umbrella = {
+            category_self_propelled_anti_air = {
+                air_attack = 0.15
+                maximum_speed = 0.05
+            }
+        }
+        dispersed_gun_positions = {
+            cas_damage_reduction = 0.10
+            category_anti_air = {
+                defense = 0.15
+            }
+        }
+        integrated_air_defense = {
+            cas_damage_reduction = 0.05
+            army_bonus_air_superiority_factor = 0.05
+            category_anti_air = {
+                max_organisation = 5
+                air_attack = 0.10
+            }
+        }
+    }
+}
+
+gdo_battlefield_recovery = {
+    track = combat_support
+    name = SUBDOCTRINE_GDO_BATTLEFIELD_RECOVERY
+    description = SUBDOCTRINE_GDO_BATTLEFIELD_RECOVERY_DESC
+    icon = GFX_doctrine_field_engineering_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    experience_loss_factor = -0.05
+    field_hospital = {
+        max_organisation = 5
+        casualty_trickleback = 0.05
+    }
+
+    rewards = {
+        forward_aid_stations = {
+            field_hospital = {
+                casualty_trickleback = 0.05
+            }
+        }
+        motorized_evacuation = {
+            field_hospital = {
+                battalion_mult = {
+                    category = category_army
+                    max_strength = 0.05
+                    default_morale = 0.10
+                }
+            }
+        }
+        field_surgical_teams = {
+            experience_loss_factor = -0.10
+        }
+        recovery_and_repair_teams = {
+            maintenance_company = {
+                max_organisation = 5
+                reliability_factor = 0.10
+                battalion_mult = {
+                    category = category_army
+                    reliability = 0.05
+                }
+            }
+        }
+        integrated_replacement_system = {
+            land_reinforce_rate = 0.03
+            field_hospital = {
+                casualty_trickleback = 0.10
+                experience_loss_factor = -0.05
+            }
+        }
+    }
+}
+
+gdo_mission_command = {
+    track = operations
+    name = SUBDOCTRINE_GDO_MISSION_COMMAND
+    description = SUBDOCTRINE_GDO_MISSION_COMMAND_DESC
+    icon = GFX_doctrine_mission_type_tactics_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    coordination_bonus = 0.05
+    planning_speed = 0.10
+
+    rewards = {
+        delegated_authority = {
+            category_army = {
+                initiative = 0.01
+            }
+        }
+        forward_commanders = {
+            land_reinforce_rate = 0.02
+            max_command_power = 10
+        }
+        flexible_orders = {
+            planning_decay_rate_factor = -0.10
+            org_loss_when_moving = -0.10
+        }
+        ad_hoc_battle_groups = {
+            army_speed_factor = 0.05
+            category_army = {
+                breakthrough = 0.05
+            }
+        }
+        mission_type_tactics = {
+            coordination_bonus = 0.05
+            planning_speed = 0.10
+            max_command_power = 15
+        }
+    }
+}
+
+gdo_defense_in_depth = {
+    track = operations
+    name = SUBDOCTRINE_GDO_DEFENSE_IN_DEPTH
+    description = SUBDOCTRINE_GDO_DEFENSE_IN_DEPTH_DESC
+    icon = GFX_doctrine_last_stand_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 0
+    }
+
+    # EFFECTS
+    enable_tactic = tactic_tactical_withdrawal
+    land_reinforce_rate = 0.02
+    category_army = {
+        defense = 0.05
+    }
+
+    rewards = {
+        screening_outposts = {
+            category_recon = {
+                recon = 0.50
+            }
+        }
+        elastic_positions = {
+            org_loss_at_low_org_factor = -0.15
+        }
+        mobile_reserves = {
+            land_reinforce_rate = 0.03
+            category_army = {
+                default_morale = 0.10
+            }
+        }
+        fallback_fortifications = {
+            max_dig_in_factor = 0.10
+            dig_in_speed_factor = 0.10
+        }
+        delay_tactics = {
+            enable_tactic = tactic_delay
+            category_army = {
+                default_morale = 0.05
+                defense = 0.10
+            }
+        }
+    }
+}

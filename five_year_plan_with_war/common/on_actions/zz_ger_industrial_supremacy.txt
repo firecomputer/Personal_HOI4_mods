@@ -1,0 +1,10 @@
+on_actions = {
+	on_weekly_GER = {
+		effect = {
+			if = {
+				limit = { NOT = { has_idea = GER_industrial_supremacy } }
+				add_ideas = GER_industrial_supremacy
+			}
+		}
+	}
+}

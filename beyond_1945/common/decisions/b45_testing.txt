@@ -1,0 +1,63 @@
+# Debug-only entry points. Each reuses the real effects; none removes assets.
+b45_testing = {
+    b45_test_start = {
+        icon = generic_research
+        visible = { is_debug = yes is_ai = no NOT = { has_global_flag = b45_test_mode } }
+        cost = 0
+        complete_effect = { country_event = { id = b45.900 hours = 1 } }
+        ai_will_do = { factor = 0 }
+    }
+    b45_test_stop = {
+        icon = generic_research
+        visible = { is_debug = yes is_ai = no has_global_flag = b45_test_mode }
+        cost = 0
+        complete_effect = { country_event = { id = b45.901 hours = 1 } }
+        ai_will_do = { factor = 0 }
+    }
+    b45_test_burden_now = {
+        icon = generic_research
+        visible = { is_debug = yes is_ai = no }
+        cost = 0
+        complete_effect = {
+            b45_update_military_burden_effect = yes
+            log = "B45 burden [ROOT.GetTag]: army [?b45_army_size]/[?b45_army_capacity] excess [?b45_army_excess|2]; navy [?b45_navy_size]/[?b45_navy_capacity] excess [?b45_navy_excess|2]; slots [?b45_burden_slots|2] build [?b45_burden_construction|2] mil [?b45_burden_factory|2] dock [?b45_burden_dockyard|2]"
+        }
+        ai_will_do = { factor = 0 }
+    }
+    b45_test_asset_smoke = {
+        icon = generic_research
+        visible = { is_debug = yes is_ai = no has_war = no }
+        cost = 0
+        complete_effect = { country_event = { id = b45.920 hours = 1 } }
+        ai_will_do = { factor = 0 }
+    }
+    b45_test_conversion_now = {
+        icon = generic_research
+        visible = { is_debug = yes is_ai = no }
+        available = { has_war = no NOT = { has_country_flag = b45_conversion_active } b45_has_conversion_target = yes }
+        cost = 0
+        complete_effect = { country_event = { id = b45.930 hours = 1 } }
+        ai_will_do = { factor = 0 }
+    }
+    b45_test_monthly_pressure = {
+        icon = generic_research
+        visible = { is_debug = yes is_ai = no has_global_flag = b45_test_mode }
+        cost = 0
+        complete_effect = { b45_monthly_independence_effect = yes }
+        ai_will_do = { factor = 0 }
+    }
+    b45_test_reset_diplomacy_cycle = {
+        icon = generic_research
+        visible = { is_debug = yes is_ai = no b45_has_postwar_system = yes }
+        cost = 0
+        complete_effect = {
+            clr_country_flag = b45_faction_change_cooldown
+            clr_country_flag = b45_faction_request_cooldown
+            clr_country_flag = b45_ideology_shift_cooldown
+            clr_country_flag = b45_preventive_war_cooldown
+            clr_country_flag = b45_coup_sponsor_cooldown
+            b45_reset_diplomacy_cycle_effect = yes
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

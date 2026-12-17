@@ -1,0 +1,125 @@
+###########################################################
+# Immersive Diplomacy - common-enemy truce (0.7.2)
+#
+# Rule: C, E and a major Z all at war with each other (a triangle): the NEWEST
+# of the triangle's wars ends in a white peace (user decision, DECISION-033).
+# Applies to every country (minors too), whatever path started the war (faction
+# call, guarantee, wargoal, local war escalating). Z must be a major: triangles
+# of minors only are left alone.
+#
+# War order: global.id_war_seq +1 on every new war relation; both countries store
+# the pair's number (id_war_t@OTHER), see id_record_war_relation. Missing record
+# = 0 (wars older than the mod or the save). Strictly newest only, so the order
+# of processing does not matter and an all-unknown triangle is left alone.
+#
+#   both AI            : white_peace at once
+#   a player involved  : the player gets id_truce.1 (accept / refuse), 60 days
+#                        between offers
+#   civil wars         : skipped
+#
+# When: monthly (on_monthly), and one day after any new war relation
+# (on_war_relation_added -> hidden id_truce.2). Re-entry through a call to arms
+# is a new (newest) war relation, so it is cut again the next day.
+###########################################################
+
+# ROOT = attacking side, FROM = defending side (on_war_relation_added).
+id_record_war_relation = {
+	add_to_variable = { global.id_war_seq = 1 }
+	set_variable = { id_war_t@FROM = global.id_war_seq }
+	FROM = { set_variable = { id_war_t@ROOT = global.id_war_seq } }
+}
+
+# THIS = country C. Ends every war with an enemy E that is the newest war of a
+# triangle C-E-Z (Z a major at war with both).
+id_common_enemy_truce = {
+	if = {
+		limit = {
+			has_war = yes
+			has_civil_war = no
+		}
+		set_temp_variable = { id_ct_c = THIS }
+		# copy the enemy list first: it changes while making peace
+		clear_temp_array = id_ct_enemies
+		every_enemy_country = {
+			PREV = { add_to_temp_array = { id_ct_enemies = PREV } }
+		}
+		for_each_scope_loop = {
+			array = id_ct_enemies
+			# THIS = E, PREV = C
+			set_temp_variable = { id_ct_e = THIS }
+			set_temp_variable = { id_ct_cut = 0 }
+			if = {
+				limit = {
+					exists = yes
+					has_war_with = var:id_ct_c
+					has_civil_war = no
+				}
+				# order number of the C-E war (PREV inside C = E)
+				var:id_ct_c = { set_temp_variable = { id_ct_ce = id_war_t@PREV } }
+				every_enemy_country = {
+					# THIS = Z, PREV = E
+					limit = {
+						is_major = yes
+						NOT = { tag = var:id_ct_c }
+						has_war_with = var:id_ct_c
+					}
+					set_temp_variable = { id_ct_ez = id_war_t@PREV }
+					# PREV inside C = Z
+					var:id_ct_c = { set_temp_variable = { id_ct_cz = id_war_t@PREV } }
+					if = {
+						limit = {
+							check_variable = { id_ct_ce > id_ct_ez }
+							check_variable = { id_ct_ce > id_ct_cz }
+						}
+						set_temp_variable = { id_ct_cut = 1 }
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { id_ct_cut = 1 } }
+				if = {
+					limit = {
+						is_ai = yes
+						var:id_ct_c = { is_ai = yes }
+					}
+					# PREV inside C's scope = E (white_peace takes scope keywords only)
+					var:id_ct_c = {
+						white_peace = PREV
+						clear_variable = id_war_t@PREV
+					}
+					# THIS = E, PREV = C
+					clear_variable = id_war_t@PREV
+					add_to_variable = { global.id_stat_truces = 1 }
+					if = {
+						limit = { has_global_flag = id_autotest }
+						log = "ID_TEST truce [?var:id_ct_c.GetTag] - [?THIS.GetTag] seq [?id_ct_ce]"
+					}
+				}
+				# a player is involved: offer, never force
+				else_if = {
+					limit = { is_ai = no }
+					id_truce_offer_to_this = yes
+				}
+				else = {
+					var:id_ct_c = { id_truce_offer_to_this = yes }
+				}
+			}
+		}
+	}
+}
+
+# THIS = player country P. temp id_ct_e / id_ct_c: the other side is whichever is not P.
+id_truce_offer_to_this = {
+	if = {
+		limit = { NOT = { has_country_flag = id_truce_offered } }
+		set_country_flag = { flag = id_truce_offered days = 60 value = 1 }
+		if = {
+			limit = { tag = var:id_ct_e }
+			set_variable = { id_truce_from = id_ct_c }
+		}
+		else = {
+			set_variable = { id_truce_from = id_ct_e }
+		}
+		country_event = { id = id_truce.1 }
+	}
+}

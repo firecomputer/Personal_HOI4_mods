@@ -1,0 +1,28 @@
+# Listenbourg 공용 효과
+# 청구권만 준다. 주를 직접 넘겨주는 효과는 이 모드에 없다 (정치력 딸깍 점령 금지).
+
+# 시베리아 회랑 — 탄누 투바에서 우랄 앞까지의 소련 영토
+LSB_claim_siberia_effect = {
+	516 = { add_claim_by = ROOT }  560 = { add_claim_by = ROOT }  561 = { add_claim_by = ROOT }  562 = { add_claim_by = ROOT }  563 = { add_claim_by = ROOT }  564 = { add_claim_by = ROOT }
+	565 = { add_claim_by = ROOT }  566 = { add_claim_by = ROOT }  567 = { add_claim_by = ROOT }  568 = { add_claim_by = ROOT }  569 = { add_claim_by = ROOT }  570 = { add_claim_by = ROOT }
+	571 = { add_claim_by = ROOT }  572 = { add_claim_by = ROOT }  573 = { add_claim_by = ROOT }  574 = { add_claim_by = ROOT }  575 = { add_claim_by = ROOT }  576 = { add_claim_by = ROOT }
+	577 = { add_claim_by = ROOT }  578 = { add_claim_by = ROOT }  579 = { add_claim_by = ROOT }  580 = { add_claim_by = ROOT }
+}
+
+# 우랄 - 볼가 - 카자흐스탄
+LSB_claim_the_west_effect = {
+	581 = { add_claim_by = ROOT }  582 = { add_claim_by = ROOT }  583 = { add_claim_by = ROOT }  587 = { add_claim_by = ROOT }  588 = { add_claim_by = ROOT }  589 = { add_claim_by = ROOT }
+	590 = { add_claim_by = ROOT }  397 = { add_claim_by = ROOT }  398 = { add_claim_by = ROOT }  399 = { add_claim_by = ROOT }  400 = { add_claim_by = ROOT }  249 = { add_claim_by = ROOT }
+	250 = { add_claim_by = ROOT }  251 = { add_claim_by = ROOT }  252 = { add_claim_by = ROOT }  236 = { add_claim_by = ROOT }  239 = { add_claim_by = ROOT }  217 = { add_claim_by = ROOT }
+}
+
+# 진짜 리슨부르가 있어야 할 자리 — 이베리아 대서양 연안
+LSB_claim_the_atlantic_effect = {
+	112 = { add_claim_by = ROOT }  179 = { add_claim_by = ROOT }  180 = { add_claim_by = ROOT }  181 = { add_claim_by = ROOT }  795 = { add_claim_by = ROOT }  171 = { add_claim_by = ROOT }
+	172 = { add_claim_by = ROOT }  174 = { add_claim_by = ROOT }  176 = { add_claim_by = ROOT }
+}
+
+# 몽골
+LSB_claim_mongolia_effect = {
+	330 = { add_claim_by = ROOT }  818 = { add_claim_by = ROOT }  819 = { add_claim_by = ROOT }  820 = { add_claim_by = ROOT }
+}

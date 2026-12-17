@@ -1,0 +1,26 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_op_agriculture_1_medium"
+		texturefile = "gfx/interface/technologies/op_agriculture_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_op_agriculture_2_medium"
+		texturefile = "gfx/interface/technologies/op_agriculture_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_op_agriculture_3_medium"
+		texturefile = "gfx/interface/technologies/op_agriculture_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_op_agriculture_4_medium"
+		texturefile = "gfx/interface/technologies/op_agriculture_4.dds"
+	}
+	SpriteType = {
+		name = "GFX_op_agriculture_5_medium"
+		texturefile = "gfx/interface/technologies/op_agriculture_5.dds"
+	}
+	SpriteType = {
+		name = "GFX_op_agriculture_6_medium"
+		texturefile = "gfx/interface/technologies/op_agriculture_6.dds"
+	}
+}

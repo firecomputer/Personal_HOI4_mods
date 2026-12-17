@@ -1,0 +1,71 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { SOV_FS_mandate_init_effect = yes }
+			}
+			if = {
+				limit = {
+					country_exists = SOV
+					date < 1939.1.1
+				}
+				SOV = { add_ideas = SOV_FS_friendly_diplomacy }
+			}
+			# 발트 최후통첩 수락 시 AI 발트 3국은 합병 대신 괴뢰국이 되도록 플래그 부여
+			# (soviet.6/8/10 이벤트가 cave_to_enemy_pressure_flag 유무로 puppet/annex 분기)
+			every_country = {
+				limit = {
+					OR = { tag = EST tag = LAT tag = LIT }
+					is_ai = yes
+				}
+				set_country_flag = cave_to_enemy_pressure_flag
+			}
+			# 경전차 비축 3000대 (시작 연도 주력형)
+			if = {
+				limit = {
+					country_exists = SOV
+					NOT = { SOV = { has_country_flag = SOV_FS_light_tank_stockpile_flag } }
+				}
+				SOV = {
+					set_country_flag = SOV_FS_light_tank_stockpile_flag
+					if = {
+						limit = { has_dlc = "No Step Back" }
+						if = {
+							limit = { date < 1937.1.1 }
+							add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 3000 producer = SOV variant_name = "BT-5" }
+						}
+						else = {
+							add_equipment_to_stockpile = { type = light_tank_chassis_2 amount = 3000 producer = SOV variant_name = "BT-7" }
+						}
+					}
+					else = {
+						if = {
+							limit = { date < 1937.1.1 }
+							add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 3000 producer = SOV }
+						}
+						else = {
+							add_equipment_to_stockpile = { type = light_tank_equipment_2 amount = 3000 producer = SOV }
+						}
+					}
+				}
+			}
+		}
+	}
+	on_monthly_SOV = {
+		effect = {
+			if = { # 공산주의의 건설: 새로 생긴 종속국에도 국가정신 부여
+				limit = { has_country_flag = SOV_FS_construction_of_communism_flag }
+				every_subject_country = {
+					limit = { NOT = { has_idea = SOV_FS_communist_construction_subject } }
+					add_ideas = SOV_FS_communist_construction_subject
+				}
+			}
+			# 소련 구성국: 모든 종속국에 국가정신 부여 (종속 해제 시 cancel 로 제거)
+			every_subject_country = {
+				limit = { NOT = { has_idea = SOV_FS_soviet_constituent } }
+				add_ideas = SOV_FS_soviet_constituent
+			}
+		}
+	}
+}

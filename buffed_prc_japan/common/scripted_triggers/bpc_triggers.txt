@@ -1,0 +1,113 @@
+bpc_soviet_valid = {
+ SOV = { exists = yes is_subject = no has_government = communism NOT = { has_war_with = PRC } }
+}
+# PRC may issue demands from 1941 while it is independent and not at war with Japan.
+bpc_can_issue_demand = {
+ date > 1940.12.31
+ is_subject = no
+ NOT = { has_war_with = JAP }
+}
+# CHI and its puppets refuse; every other target accepts.
+bpc_refuses_demand = { OR = { tag = CHI is_subject_of = CHI } }
+# Only Chinese countries are targets. Puppets of JAP (MAN, MEN, RNG, ...), CHI and SOV are included;
+# puppets of any other overlord are held.
+# Refusers may already be at war with PRC (e.g. CHI joining its puppet's war) and are still asked.
+bpc_demand_target_valid = {
+ exists = yes
+ bpc_chinese_country = yes
+ NOT = { tag = PRC }
+ OR = { NOT = { has_war_with = PRC } bpc_refuses_demand = yes }
+ OR = { is_subject = no is_subject_of = PRC is_subject_of = JAP is_subject_of = CHI is_subject_of = SOV }
+ PRC = { exists = yes bpc_can_issue_demand = yes }
+}
+bpc_can_receive_demand = {
+ bpc_demand_target_valid = yes
+ NOT = { has_country_flag = bpc_demand_sent }
+ any_owned_state = { bpc_mainland_state = yes }
+}
+bpc_mainland_state = { OR = {
+ state = 283
+ state = 287
+ state = 325
+ state = 328
+ state = 592
+ state = 593
+ state = 594
+ state = 595
+ state = 596
+ state = 597
+ state = 598
+ state = 599
+ state = 600
+ state = 602
+ state = 603
+ state = 604
+ state = 605
+ state = 606
+ state = 607
+ state = 608
+ state = 610
+ state = 611
+ state = 612
+ state = 613
+ state = 614
+ state = 615
+ state = 616
+ state = 617
+ state = 618
+ state = 619
+ state = 620
+ state = 621
+ state = 622
+ state = 714
+ state = 715
+ state = 716
+ state = 717
+ state = 743
+ state = 744
+ state = 746
+ state = 747
+ state = 748
+ state = 749
+ state = 750
+ state = 751
+ state = 752
+ state = 753
+ state = 754
+ state = 755
+ state = 756
+ state = 759
+ state = 760
+ state = 761
+ state = 1032
+ state = 1033
+ state = 1034
+ state = 1035
+ state = 1036
+ state = 1037
+ state = 1038
+ state = 1039
+ state = 1040
+ state = 1041
+ state = 1042
+ state = 1043
+ state = 1044
+ state = 1045
+ state = 1046
+} }
+# Unified: PRC proclaimed the People's Republic and no other Chinese-family country (bpc_chinese_country) exists.
+bpc_unified = {
+ has_completed_focus = PRC_the_peoples_republic
+ NOT = { any_country = { bpc_chinese_country = yes NOT = { tag = PRC } } }
+}
+bpc_japan_expelled = {
+ NOT = {
+  any_country = {
+   OR = { tag = JAP is_subject_of = JAP }
+   any_controlled_state = { bpc_mainland_state = yes }
+  }
+ }
+}
+bpc_chinese_country = { OR = { original_tag = PRC original_tag = CHI original_tag = SHX original_tag = XSM original_tag = NXM original_tag = SIK original_tag = YUN original_tag = GXC original_tag = MAN original_tag = MEN original_tag = RNG original_tag = HBC original_tag = SND original_tag = SIC original_tag = GDC original_tag = XIC original_tag = KHM original_tag = GSM original_tag = KUM } }
+# 1936 Tibetan-owned states: Nagqu(322), Chamdo(601), Shigatse(757), Ngari(758).
+bpc_tibet_state = { OR = { state = 322 state = 601 state = 757 state = 758 } }

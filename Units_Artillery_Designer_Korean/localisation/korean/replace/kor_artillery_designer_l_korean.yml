@@ -1,0 +1,115 @@
+﻿l_korean:
+ equipment_designer_artillery_equipment:1 "야포"
+ early_artillery_dotation:0 "야포 설계 모듈"
+ early_artillery_dotation_desc:0 "야포, 대전차포, 대공포에 사용할 포탄, 포신, 구경, 방호 및 기동성 모듈을 해금합니다."
+ sp_artillery_debug_unlock_early:0 "야포 설계 모듈 해금"
+ sp_artillery_debug_unlock_early_desc:0 "야포 설계 모듈 기술을 즉시 해금하고 정치력 5를 얻습니다."
+
+ EQ_MOD_SLOT_main_shell_slot_TITLE:1 "주 포탄"
+ EQ_MOD_CAT_main_shell_type_TITLE:1 "주 포탄"
+
+ EQ_MOD_SLOT_artillery_barrel_slot_TITLE:1 "포신"
+ EQ_MOD_CAT_artillery_barrel_type_TITLE:1 "포신"
+
+ EQ_MOD_SLOT_cannon_caliber_type_slot_TITLE:1 "포 구경"
+ EQ_MOD_CAT_cannon_caliber_type_TITLE:1 "포 구경"
+ EQ_MOD_SLOT_artillery_caliber_slot_TITLE:1 "포 구경"
+ EQ_MOD_CAT_artillery_caliber_type_TITLE:1 "포 구경"
+
+ EQ_MOD_CAT_cannon_small_caliber_type_TITLE:1 "소구경"
+
+ EQ_MOD_SLOT_artillery_special_slot_1_TITLE:1 "특수 슬롯 1"
+ EQ_MOD_SLOT_artillery_special_slot_2_TITLE:1 "특수 슬롯 2"
+ EQ_MOD_CAT_artillery_special_type_TITLE:1 "추가 탑재물"
+ EQ_MOD_CAT_artillery_special_armor_type_TITLE:1 "전면 방호"
+
+ EQ_MOD_SLOT_artillery_mobility_slot_TITLE:1 "기동성"
+ EQ_MOD_CAT_artillery_mobility_type_TITLE:1 "기동성"
+
+ TANK_DESIGNER_TITLE:0 "지상 장비 설계사"
+ unknown_role_disallowed:0 "역할은 신경 쓰지 마십시오"
+ unknown:0 "야포"
+
+ main_HE_shell:0 "고폭탄(HE)"
+ main_HE_shell_desc:0 "고폭탄은 충격 시 또는 지연 후 폭발하는 작약을 담고 있어 폭풍과 파편으로 피해를 줍니다. 보병, 비장갑 차량, 요새에 매우 효과적입니다. 장갑 관통에는 적합하지 않지만 범용으로 훌륭합니다. 야포와 전차포에 널리 쓰입니다."
+
+ main_AP_shell:0 "철갑탄(AP)"
+ main_AP_shell_desc:0 "철갑탄은 질량, 형상, 속도로 장갑을 관통하도록 설계된 고체 탄자입니다. 작약이 없으며 운동 에너지 충격과 박리로 내부에 피해를 줍니다. 전차와 장갑 차량에 효과적이지만 연성 목표에는 효과가 없습니다."
+
+ main_APHE_shell:0 "철갑유탄(APHE)"
+ main_APHE_shell_desc:0 "철갑유탄은 장갑 관통력과 내부 작약을 결합한 포탄입니다. 장갑을 관통한 뒤 내부에서 폭발해 승무원과 부품에 주는 피해를 키웁니다."
+
+ main_HEI_shell:0 "고폭소이탄(HEI)"
+ main_HEI_shell_desc:0 "고폭소이탄은 소구경 대공포에 쓰입니다."
+
+ main_HE_shell_time_fuzed:0 "시한신관 고폭탄"
+ main_HE_shell_time_fuzed_desc:0 "시한신관을 쓰는 고폭탄으로, 공중의 적 항공기 근처에서 폭발할 수 있습니다."
+
+ main_HEAT_shell:0 "대전차고폭탄(HEAT)"
+ main_HEAT_shell_desc:0 "대전차고폭탄은 성형작약으로 폭발 에너지를 금속 분류에 집중시켜 포탄 속도와 관계없이 장갑을 관통합니다. 원거리와 두꺼운 장갑에 효과적입니다. 반응장갑과 공간장갑에 취약합니다."
+
+ main_APCR_shell:0 "경심철갑탄(APCR)"
+ main_APCR_shell_desc:0 "경심철갑탄은 가벼운 탄체 안에 고밀도 텅스텐 탄심을 품고 있습니다. 고속으로 날아가 근거리 관통력이 뛰어나지만, 거리에 따라 에너지를 빨리 잃고 경사장갑이나 복합장갑에 약합니다."
+
+ main_APDS_shell:0 "분리철갑탄(APDS)"
+ main_APDS_shell_desc:0 "분리철갑탄은 분리되는 송탄통에 둘러싸인 고밀도 소구경 탄심(주로 텅스텐)으로 이루어져 있습니다. 발사 시 송탄통이 떨어져 나가고 탄심만 고속으로 날아갑니다. 특히 원거리에서 경심철갑탄보다 뛰어난 관통력을 보입니다."
+
+ main_HESH_shell:0 "점착유탄(HESH)"
+ main_HESH_shell_desc:0 "점착유탄은 충격 시 플라스틱 폭약을 장갑 표면에 퍼뜨린 뒤 폭발시켜 충격파를 일으키고, 관통 없이 내부 박리를 유발합니다. 얇은 장갑, 압연장갑, 요새에 효과적입니다. 현대 복합장갑이나 반응장갑에는 덜 효과적입니다."
+
+ smoke_shells:0 "연막탄"
+ smoke_shells_desc:0 "연막탄은 화학물질(주로 백린이나 HC)을 퍼뜨려 연막을 만듭니다. 시야 차단, 목표 표시, 신호에 쓰입니다. 작약이 거의 없어 피해를 주기 위한 탄이 아닙니다. 전술 기동, 엄폐, 기만에 유용합니다."
+
+ gas_shells:0 "가스탄"
+ gas_shells_desc:0 "가스탄은 염소, 포스겐, 머스터드 가스 같은 화학 작용제를 운반합니다. 적 병력을 무력화하거나 살상하도록 설계되었습니다. 효과는 질식과 실명부터 치명적 중독까지 다양합니다."
+
+ thick_armored_plate:0 "두꺼운 방탄판"
+ thick_armored_plate_desc:0 "포 운용병을 위한 작은 방탄판입니다. 두께 덕분에 일부 소구경 탄과 폭발물을 막아냅니다."
+
+ wide_armored_plate:0 "강화 방탄판"
+ wide_armored_plate_desc:0 "포 운용병을 위한 크고 무거운 방탄판으로, 경화기 사격과 대부분의 소구경 탄을 막아냅니다."
+
+ wood_wheels:0 "목제 바퀴"
+ wood_wheels_desc:0 "흔히 쇠테를 두른 전통적인 나무 바퀴입니다. 싸고 만들기 쉽지만 약하고 험지에 맞지 않습니다. 속도가 제한되고 정비가 많이 필요합니다. 평탄하고 마른 도로에서 초기형 포와 수송에 적합합니다. 진흙, 눈, 장기 작전에서는 쓸모가 없습니다."
+
+ iron_wheels:0 "철제 바퀴"
+ iron_wheels_desc:0 "전부 또는 대부분 철로 만든 바퀴로, 내구성과 적재량이 늘어납니다. 나무 바퀴보다 중포에 잘 맞지만 고르지 않은 땅에서는 여전히 불편합니다. 현가장치가 없고 충격 흡수가 나쁘며 속도가 제한됩니다."
+
+ tires_wheels:0 "고무 타이어 바퀴"
+ tires_wheels_desc:0 "고무 타이어를 단 바퀴로, 기동성과 충격 흡수가 크게 향상됩니다. 도로와 적당한 야지에서 더 빠르게 견인할 수 있습니다. 포의 마모를 줄이고 운용병의 편의를 높입니다."
+
+ multi_tired_wheels:0 "복륜 타이어"
+ multi_tired_wheels_desc:0 "현대식 자주포나 차량 견인포에서 볼 수 있는 다축 또는 복륜 타이어 체계입니다. 야지, 중하중, 고속 수송에 탁월합니다. 견인력, 내구성, 범용성에서 최고의 성능을 냅니다."
+
+ caliber_25mm:0 "25mm"
+ caliber_25mm_desc:0 "보병 지원, 대공, 차량 탑재 속사포에 쓰이는 경기관포 구경입니다. 발사 속도는 높지만 관통력과 피해가 낮습니다."
+
+ caliber_a_37mm:0 "37mm"
+ caliber_a_37mm_desc:0 "초기 대전차포와 대공포 구경입니다. 경차량과 항공기에 효과적이지만 더 두꺼운 장갑에는 금세 뒤처집니다."
+
+ caliber_b_50mm:0 "50mm"
+ caliber_b_50mm_desc:0 "중간급 대전차 구경입니다. 관통력과 기동성의 균형이 잡혀 있습니다. 전쟁 초중반 전차포와 대전차포에서 흔했습니다."
+
+ caliber_c_75mm:0 "75mm"
+ caliber_c_75mm_desc:0 "야포와 전차포 양쪽에 쓰이는 다목적 구경입니다. 화력, 관통력, 보급 효율의 조화가 좋습니다."
+
+ caliber_d_90mm:0 "90mm"
+ caliber_d_90mm_desc:0 "중대전차·중대공 구경입니다. 관통력과 폭발력이 뛰어납니다. 튼튼한 차체나 포가가 필요합니다."
+
+ caliber_e_120mm:0 "120mm"
+ caliber_e_120mm_desc:0 "고폭 야포 구경입니다. 간접 사격, 요새 파괴, 대규모 포격에 이상적입니다."
+
+ caliber_f_150mm:0 "150mm"
+ caliber_f_150mm_desc:0 "매우 무거운 야포 구경입니다. 구조물과 보병에 파괴적인 충격을 줍니다. 발사 속도가 느리고 보급 부담이 큽니다."
+
+ ccaliber_g_180mm:0 "180mm"
+ ccaliber_g_180mm_desc:0 "초중량 야포 구경입니다. 전략 포격과 대포병 사격에 쓰입니다. 위력은 엄청나지만 기동성이 제한됩니다."
+
+ short_barrel:0 "단포신"
+ short_barrel_desc:0 "기동성과 근거리 사격에 최적화된 짧은 포신입니다. 선회와 재장전이 빠르지만 정확도와 포구 속도가 낮습니다."
+
+ medium_barrel:0 "중포신"
+ medium_barrel_desc:0 "사거리, 정확도, 기동성 사이의 좋은 절충을 제공하는 균형 잡힌 포신 길이입니다. 대부분의 야포와 전차포의 표준 구성입니다."
+
+ long_barrel:0 "장포신"
+ long_barrel_desc:0 "포구 속도를 높여 장갑 관통력이나 사거리를 늘리는 긴 포신입니다. 정확도와 위력이 올라가지만 무게가 늘고 취급 속도가 느려집니다."

@@ -1,0 +1,79 @@
+# Vanilla Korea에서 이식 (common/on_actions/KOR_VK_on_actions.txt)
+# 변경: 이념별 코스메틱 태그(지도 색 변경) 제거 - 국가 색상은 korea_mod KOR 색상 고정
+#       Vanilla Korea 정치 트리 전용 효과(식민 잔재, 정치 변수) 제거 - 정치 중점은 신규
+on_actions = {
+	on_startup = {
+		effect = {
+			KOR_VK_kyushu_ports = yes
+			every_country = {
+				limit = { original_tag = KOR exists = yes }
+				KOR_VK_apply_balance = yes
+			}
+		}
+	}
+	# ROOT = nation being released
+	on_release_as_free = {
+		effect = {
+			KOR_VK_apply_balance = yes
+		}
+	}
+	on_release_as_puppet = {
+		effect = {
+			KOR_VK_apply_balance = yes
+		}
+	}
+	on_weekly_KOR = {
+		effect = {
+			KOR_VK_apply_balance = yes
+			# enemy buffs: once, the first week KOR exists
+			if = {
+				limit = { NOT = { has_global_flag = KOR_VK_powers_buffed } }
+				set_global_flag = KOR_VK_powers_buffed
+				KOR_VK_buff_powers = yes
+			}
+			KOR_VK_expand_japanese_industry = yes
+			KOR_VK_update_manchuria = yes
+			KOR_VK_update_kyushu = yes
+			# timed declarations of war: strict order, at most one per week
+			if = {
+				limit = { date > 1938.01.01 NOT = { has_global_flag = KOR_VK_war_jap } }
+				set_global_flag = KOR_VK_war_jap
+				country_event = KOR_VK_war.1
+			}
+			else_if = {
+				limit = { date > 1940.06.01 NOT = { has_global_flag = KOR_VK_war_chi } }
+				set_global_flag = KOR_VK_war_chi
+				country_event = KOR_VK_war.2
+			}
+			else_if = {
+				limit = { date > 1941.01.01 NOT = { has_global_flag = KOR_VK_war_tib } }
+				set_global_flag = KOR_VK_war_tib
+				country_event = KOR_VK_war.3
+			}
+			else_if = {
+				limit = { date > 1942.01.01 NOT = { has_global_flag = KOR_VK_war_axis } }
+				set_global_flag = KOR_VK_war_axis
+				# evaluated once: skipped for good when both GER and ITA sit in the USA/ENG faction
+				if = {
+					limit = {
+						OR = {
+							GER = { KOR_VK_axis_attacker_valid = yes }
+							ITA = { KOR_VK_axis_attacker_valid = yes }
+						}
+					}
+					country_event = KOR_VK_war.4
+				}
+			}
+			else_if = {
+				limit = { date > 1945.08.08 NOT = { has_global_flag = KOR_VK_war_sov } }
+				set_global_flag = KOR_VK_war_sov
+				country_event = KOR_VK_war.5
+			}
+			else_if = {
+				limit = { date > 1950.07.07 NOT = { has_global_flag = KOR_VK_war_allies } }
+				set_global_flag = KOR_VK_war_allies
+				country_event = KOR_VK_war.6
+			}
+		}
+	}
+}

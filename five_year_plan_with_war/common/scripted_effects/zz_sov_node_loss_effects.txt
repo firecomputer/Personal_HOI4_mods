@@ -1,0 +1,905 @@
+###########################################
+# 보급 중심지 함락에 따른 전시 동원 (hard_barbarossa 도시 함락 효과를 대체)
+# 장기 항전 중(독일과 전쟁, 항복 전) 소련이 소유한 보급 중심지 97곳 중 하나를 적이 처음 점령할 때마다:
+#   조직력 +5%, 사단 내구도 +5%, 조직력 회복 +1%, 사기 +1%, 보급 효율 +1% (누적)
+#   오프맵 민간공장 1 + 군수공장 1
+#   보병장비 2000, 지원 장비 100, 견인포 50 (사용자 지정값, 2026-12-04)
+# 대상: 1940.1.1 게임 기록상 소련 영토의 보급 중심지 77곳 + 1940년 병합지(동부 폴란드·발트·베사라비아·부코비나·카리알라) 20곳
+# 주를 소련이 소유하고 있을 때만 발동 (병합 전 영토가 처음부터 적 손에 있어도 발동하지 않음)
+# 수치는 사용자 지정값, 미검증
+###########################################
+
+SOV_FYW_reward_node_loss = {
+	add_to_variable = { SOV_FYW_node_loss_org = 0.05 }
+	add_to_variable = { SOV_FYW_node_loss_strength = 0.05 }
+	add_to_variable = { SOV_FYW_node_loss_org_regain = 0.01 }
+	add_to_variable = { SOV_FYW_node_loss_morale = 0.01 }
+	add_to_variable = { SOV_FYW_node_loss_supply = 0.01 }
+	add_to_variable = { SOV_FYW_lost_nodes_count = 1 }
+	add_offsite_building = { type = industrial_complex level = 1 }
+	add_offsite_building = { type = arms_factory level = 1 }
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = SOV }
+	add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = SOV }
+	add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = SOV }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = SOV_FYW_node_loss_mobilization } } }
+		add_dynamic_modifier = { modifier = SOV_FYW_node_loss_mobilization }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+SOV_FYW_check_node_losses = {
+	if = { # 카우나스 (주 11)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6296 }
+			11 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6296 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6296
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 베사라비아 (주 78)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3707 }
+			78 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3707 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3707
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 부코비나 (주 80)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9548 }
+			80 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9548 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9548
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 르부프 (주 91)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11479 }
+			91 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11479 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11479
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 보윈 (주 93)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_572 }
+			93 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 572 }
+		}
+		set_country_flag = SOV_FYW_lost_node_572
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 폴레시에 (주 94)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_560 }
+			94 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 560 }
+		}
+		set_country_flag = SOV_FYW_lost_node_560
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 폴레시에 (주 94)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3392 }
+			94 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3392 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3392
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 노보그루데크 (주 95)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3393 }
+			95 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3393 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3393
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 노보그루데크 (주 95)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9304 }
+			95 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9304 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9304
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 비아위스토크 (주 97)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11301 }
+			97 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11301 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11301
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 크림 (주 137)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3686 }
+			137 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3686 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3686
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 카리알라 (주 146)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3187 }
+			146 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3187 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3187
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 카리알라 (주 146)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9206 }
+			146 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9206 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9206
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 제마이티야 (주 189)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6314 }
+			189 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6314 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6314
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 제마이티야 (주 189)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9483 }
+			189 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9483 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9483
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 쿠르제메 (주 190)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9262 }
+			190 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9262 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9262
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 오데사 (주 192)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11670 }
+			192 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11670 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11670
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 레닌그라드 (주 195)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3151 }
+			195 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3151 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3151
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 빈니차 (주 198)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_476 }
+			198 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 476 }
+		}
+		set_country_flag = SOV_FYW_lost_node_476
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 지토미르 (주 201)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6593 }
+			201 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6593 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6593
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 키예프 (주 202)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_525 }
+			202 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 525 }
+		}
+		set_country_flag = SOV_FYW_lost_node_525
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 체르카시 (주 203)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3452 }
+			203 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3452 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3452
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 보브루이스크 (주 204)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6373 }
+			204 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6373 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6373
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 민스크 (주 206)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11370 }
+			206 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11370 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11370
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 비텝스크 (주 207)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11241 }
+			207 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11241 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11241
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 프스코프 (주 209)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11202 }
+			209 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11202 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11202
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 네벨 (주 210)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11234 }
+			210 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11234 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11234
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 무르만스크 (주 213)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3134 }
+			213 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3134 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3134
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 아르한겔스크 (주 214)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3338 }
+			214 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3338 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3338
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 오네가 (주 215)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3189 }
+			215 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3189 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3189
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 올로네츠 (주 216)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11159 }
+			216 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11159 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11159
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 스탈린그라드 (주 217)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3529 }
+			217 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3529 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3529
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 로스토프 (주 218)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9417 }
+			218 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9417 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9417
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 모스크바 (주 219)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6380 }
+			219 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6380 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6380
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 쿠르스크 (주 220)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3580 }
+			220 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3580 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3580
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 하리코프 (주 221)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_418 }
+			221 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 418 }
+		}
+		set_country_flag = SOV_FYW_lost_node_418
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 오룔 (주 222)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9355 }
+			222 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9355 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9355
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 툴라 (주 223)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6262 }
+			223 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6262 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6262
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 브랸스크 (주 224)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3335 }
+			224 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3335 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3335
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 드네프로페트롭스크 (주 226)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11437 }
+			226 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11437 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11437
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 스탈리노 (주 227)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6474 }
+			227 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6474 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6474
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 아제르바이잔 (주 229)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_7661 }
+			229 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 7661 }
+		}
+		set_country_flag = SOV_FYW_lost_node_7661
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 조지아 (주 231)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_1599 }
+			231 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 1599 }
+		}
+		set_country_flag = SOV_FYW_lost_node_1599
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 조지아 (주 231)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3653 }
+			231 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3653 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3653
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 다게스탄 (주 232)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3668 }
+			232 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3668 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3668
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 크라스노다르 (주 234)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_719 }
+			234 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 719 }
+		}
+		set_country_flag = SOV_FYW_lost_node_719
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 크라스노다르 (주 234)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3734 }
+			234 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3734 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3734
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 아스트라한 (주 236)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9753 }
+			236 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9753 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9753
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 사라토프 (주 239)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3578 }
+			239 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3578 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3578
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 고멜 (주 241)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9288 }
+			241 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9288 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9288
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 고멜 (주 241)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11230 }
+			241 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11230 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11230
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 스몰렌스크 (주 242)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_306 }
+			242 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 306 }
+		}
+		set_country_flag = SOV_FYW_lost_node_306
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 볼호프 (주 244)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9197 }
+			244 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9197 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9197
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 르제프 (주 246)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11349 }
+			246 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11349 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11349
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 야로슬라블 (주 248)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_121 }
+			248 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 121 }
+		}
+		set_country_flag = SOV_FYW_lost_node_121
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 카잔 (주 249)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6338 }
+			249 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6338 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6338
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 쿠이비셰프 (주 251)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11225 }
+			251 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11225 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11225
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 고리키 (주 252)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11344 }
+			252 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11344 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11344
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 고리키 (주 252)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11375 }
+			252 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11375 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11375
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 랴잔 (주 254)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3356 }
+			254 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3356 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3356
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 펜자 (주 255)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9258 }
+			255 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9258 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9258
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 탐보프 (주 257)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9422 }
+			257 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9422 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9422
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 리페츠크 (주 258)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6398 }
+			258 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6398 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6398
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 폴타바 (주 259)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_11504 }
+			259 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 11504 }
+		}
+		set_country_flag = SOV_FYW_lost_node_11504
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 보로네시 (주 260)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3527 }
+			260 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3527 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3527
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 티흐빈 (주 264)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3140 }
+			264 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3140 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3140
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 볼로그다 (주 351)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9131 }
+			351 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9131 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9131
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 페름 (주 398)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_7375 }
+			398 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 7375 }
+		}
+		set_country_flag = SOV_FYW_lost_node_7375
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 우드무르티야 (주 399)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6278 }
+			399 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6278 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6278
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 키로프 (주 400)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_6124 }
+			400 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 6124 }
+		}
+		set_country_flag = SOV_FYW_lost_node_6124
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 아흐투빈스크 (주 402)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_7243 }
+			402 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 7243 }
+		}
+		set_country_flag = SOV_FYW_lost_node_7243
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 아흐투빈스크 (주 402)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_10253 }
+			402 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 10253 }
+		}
+		set_country_flag = SOV_FYW_lost_node_10253
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 튜멘 (주 403)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_4824 }
+			403 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 4824 }
+		}
+		set_country_flag = SOV_FYW_lost_node_4824
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 타슈켄트 (주 405)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_1459 }
+			405 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 1459 }
+		}
+		set_country_flag = SOV_FYW_lost_node_1459
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 블라디보스토크 (주 408)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_957 }
+			408 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 957 }
+		}
+		set_country_flag = SOV_FYW_lost_node_957
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 하바롭스크 (주 409)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_12189 }
+			409 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 12189 }
+		}
+		set_country_flag = SOV_FYW_lost_node_12189
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 치타 (주 563)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_4677 }
+			563 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 4677 }
+		}
+		set_country_flag = SOV_FYW_lost_node_4677
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 이르쿠츠크 (주 566)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_4797 }
+			566 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 4797 }
+		}
+		set_country_flag = SOV_FYW_lost_node_4797
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 크라스노야르스크 (주 568)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_12691 }
+			568 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 12691 }
+		}
+		set_country_flag = SOV_FYW_lost_node_12691
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 노보시비르스크 (주 570)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_7274 }
+			570 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 7274 }
+		}
+		set_country_flag = SOV_FYW_lost_node_7274
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 옴스크 (주 571)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_10696 }
+			571 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 10696 }
+		}
+		set_country_flag = SOV_FYW_lost_node_10696
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 첼랴빈스크 (주 572)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_1292 }
+			572 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 1292 }
+		}
+		set_country_flag = SOV_FYW_lost_node_1292
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 첼랴빈스크 (주 572)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9292 }
+			572 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9292 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9292
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 아시하바트 (주 584)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_7477 }
+			584 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 7477 }
+		}
+		set_country_flag = SOV_FYW_lost_node_7477
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 아시하바트 (주 584)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_12333 }
+			584 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 12333 }
+		}
+		set_country_flag = SOV_FYW_lost_node_12333
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 나보이 (주 585)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_1554 }
+			585 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 1554 }
+		}
+		set_country_flag = SOV_FYW_lost_node_1554
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 세미팔라틴스크 (주 588)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_7350 }
+			588 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 7350 }
+		}
+		set_country_flag = SOV_FYW_lost_node_7350
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 우파 (주 651)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_1278 }
+			651 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 1278 }
+		}
+		set_country_flag = SOV_FYW_lost_node_1278
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 오렌부르크 (주 652)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_12128 }
+			652 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 12128 }
+		}
+		set_country_flag = SOV_FYW_lost_node_12128
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 스베르들롭스크 (주 653)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_1821 }
+			653 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 1821 }
+		}
+		set_country_flag = SOV_FYW_lost_node_1821
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 비로비잔 (주 657)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_4725 }
+			657 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 4725 }
+		}
+		set_country_flag = SOV_FYW_lost_node_4725
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 빌나 (주 784)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3320 }
+			784 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3320 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3320
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 리가 (주 808)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_9340 }
+			808 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 9340 }
+		}
+		set_country_flag = SOV_FYW_lost_node_9340
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 라트갈레 (주 810)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_310 }
+			810 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 310 }
+		}
+		set_country_flag = SOV_FYW_lost_node_310
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 하리우 (주 812)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3152 }
+			812 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3152 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3152
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 비루마 (주 813)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_4640 }
+			813 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 4640 }
+		}
+		set_country_flag = SOV_FYW_lost_node_4640
+		SOV_FYW_reward_node_loss = yes
+	}
+	if = { # 체치냐-인구셰티야 (주 821)
+		limit = {
+			NOT = { has_country_flag = SOV_FYW_lost_node_3672 }
+			821 = { is_owned_by = ROOT }
+			any_enemy_country = { controls_province = 3672 }
+		}
+		set_country_flag = SOV_FYW_lost_node_3672
+		SOV_FYW_reward_node_loss = yes
+	}
+}

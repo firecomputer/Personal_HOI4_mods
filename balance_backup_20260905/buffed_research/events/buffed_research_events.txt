@@ -1,0 +1,21 @@
+add_namespace = buffed_research
+
+# Hidden because every recipient is AI-controlled. This is still a country
+# event, and it fires immediately on 1936.1.1 through the startup on-action.
+country_event = {
+	id = buffed_research.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_ai = yes
+				NOT = { has_country_flag = buffed_research_slot_penalty_applied }
+			}
+
+			add_research_slot = -1
+			set_country_flag = buffed_research_slot_penalty_applied
+		}
+	}
+}

@@ -1,0 +1,25 @@
+###########################################################
+# Immersive Diplomacy - script-only faction template.
+# Used by id_create_own_faction (common/scripted_effects/id_faction_effects.txt).
+# Static fallback name; id_set_own_faction_name renames by continent + ideology right after creation.
+###########################################################
+
+id_faction_template_balance = {
+	name = id_faction_name_default
+	manifest = faction_manifest_strength_in_unity
+	can_leader_join_other_factions = yes
+	icon = GFX_faction_logo_generic
+
+	visible = {
+		always = no # script-only
+	}
+
+	goals = {
+		faction_goal_a_military_base
+	}
+
+	default_rules = {
+		dismissal_rule_offensive_war
+		change_leader_rule_manpower
+	}
+}

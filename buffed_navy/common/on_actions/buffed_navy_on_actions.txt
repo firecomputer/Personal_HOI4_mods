@@ -1,0 +1,35 @@
+on_actions = {
+
+	# 게임 시작 시 플레이어(비 AI) 국가에만 부여
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = no
+					NOT = { has_idea = BN_player_navy_spirit }
+				}
+				add_ideas = BN_player_navy_spirit
+			}
+		}
+	}
+
+	# 도중 태그 변경 / 새 플레이어 국가 대응 (주간 체크)
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_idea = BN_player_navy_spirit }
+				}
+				add_ideas = BN_player_navy_spirit
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					has_idea = BN_player_navy_spirit
+				}
+				remove_ideas = BN_player_navy_spirit
+			}
+		}
+	}
+}

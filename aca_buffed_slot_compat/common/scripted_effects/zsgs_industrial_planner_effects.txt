@@ -1,0 +1,4712 @@
+zsgs_ip_clear_state_plan_flags = {
+	clr_state_flag = zsgs_ip_civ_direct
+	clr_state_flag = zsgs_ip_civ_to1
+	clr_state_flag = zsgs_ip_civ_to2
+	clr_state_flag = zsgs_ip_civ_to3
+	clr_state_flag = zsgs_ip_civ_to4
+	clr_state_flag = zsgs_ip_civ_to5
+	clr_state_flag = zsgs_ip_mil_direct
+	clr_state_flag = zsgs_ip_mil_to1
+	clr_state_flag = zsgs_ip_mil_to2
+	clr_state_flag = zsgs_ip_mil_to3
+	clr_state_flag = zsgs_ip_mil_to4
+	clr_state_flag = zsgs_ip_mil_to5
+	clr_state_flag = zsgs_ip_selected_direct
+	clr_state_flag = zsgs_ip_selected_low_margin
+	clr_state_flag = zsgs_ip_selected_needs_future_slots
+	clr_state_flag = zsgs_ip_click_plan_changed
+}
+
+zsgs_ip_reconcile_tracked_construction = {
+	set_temp_variable = { zsgs_ip_current_civ_level = building_level@industrial_complex }
+	set_temp_variable = { zsgs_ip_current_mil_level = building_level@arms_factory }
+	set_temp_variable = { zsgs_ip_current_infra_level = building_level@infrastructure }
+
+	if = {
+		limit = { NOT = { has_state_flag = zsgs_ip_queue_tracking_initialized } }
+		set_state_flag = zsgs_ip_queue_tracking_initialized
+		set_variable = { zsgs_ip_tracked_civ_level_observed = zsgs_ip_current_civ_level }
+		set_variable = { zsgs_ip_tracked_mil_level_observed = zsgs_ip_current_mil_level }
+		set_variable = { zsgs_ip_tracked_infra_level_observed = zsgs_ip_current_infra_level }
+	}
+	else = {
+		set_temp_variable = { zsgs_ip_completed_tracked_civs = zsgs_ip_current_civ_level }
+		subtract_from_temp_variable = { zsgs_ip_completed_tracked_civs = zsgs_ip_tracked_civ_level_observed }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_completed_tracked_civs value = 0 compare = greater_than } }
+			set_temp_variable = { zsgs_ip_completed_route_civs = zsgs_ip_completed_tracked_civs }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_completed_route_civs value = zsgs_ip_tracked_civ_outstanding compare = greater_than } }
+				set_temp_variable = { zsgs_ip_completed_route_civs = zsgs_ip_tracked_civ_outstanding }
+			}
+			subtract_from_variable = { zsgs_ip_tracked_civ_outstanding = zsgs_ip_completed_tracked_civs }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_tracked_civ_outstanding value = 0 compare = less_than } }
+				set_variable = { zsgs_ip_tracked_civ_outstanding = 0 }
+			}
+			if = {
+				limit = {
+					has_state_flag = zsgs_ip_auto_route_active
+					check_variable = { var = zsgs_ip_completed_route_civs value = 0 compare = greater_than }
+				}
+				subtract_from_variable = { zsgs_ip_auto_route_factories_remaining = zsgs_ip_completed_route_civs }
+				if = {
+					limit = { check_variable = { var = zsgs_ip_auto_route_factories_remaining value = 0 compare = less_than } }
+					set_variable = { zsgs_ip_auto_route_factories_remaining = 0 }
+				}
+				if = {
+					limit = {
+						check_variable = { var = zsgs_ip_auto_route_factories_remaining value = 1 compare = less_than }
+						NOT = { check_variable = { var = zsgs_ip_auto_route_target value = zsgs_ip_current_infra_level compare = greater_than } }
+					}
+					zsgs_ip_clear_auto_route_commitment = yes
+				}
+			}
+		}
+		set_temp_variable = { zsgs_ip_completed_tracked_mils = zsgs_ip_current_mil_level }
+		subtract_from_temp_variable = { zsgs_ip_completed_tracked_mils = zsgs_ip_tracked_mil_level_observed }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_completed_tracked_mils value = 0 compare = greater_than } }
+			# Mixed civilian-mode arms factories also repay an infrastructure route.
+			set_temp_variable = { zsgs_ip_completed_route_mils = zsgs_ip_completed_tracked_mils }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_completed_route_mils value = zsgs_ip_tracked_mil_outstanding compare = greater_than } }
+				set_temp_variable = { zsgs_ip_completed_route_mils = zsgs_ip_tracked_mil_outstanding }
+			}
+			if = {
+				limit = {
+					has_state_flag = zsgs_ip_auto_route_active
+					check_variable = { var = zsgs_ip_completed_route_mils value = 0 compare = greater_than }
+				}
+				subtract_from_variable = { zsgs_ip_auto_route_factories_remaining = zsgs_ip_completed_route_mils }
+				if = {
+					limit = { check_variable = { var = zsgs_ip_auto_route_factories_remaining value = 0 compare = less_than } }
+					set_variable = { zsgs_ip_auto_route_factories_remaining = 0 }
+				}
+				if = {
+					limit = {
+						check_variable = { var = zsgs_ip_auto_route_factories_remaining value = 1 compare = less_than }
+						NOT = { check_variable = { var = zsgs_ip_auto_route_target value = zsgs_ip_current_infra_level compare = greater_than } }
+					}
+					zsgs_ip_clear_auto_route_commitment = yes
+				}
+			}
+			subtract_from_variable = { zsgs_ip_tracked_mil_outstanding = zsgs_ip_completed_tracked_mils }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_tracked_mil_outstanding value = 0 compare = less_than } }
+				set_variable = { zsgs_ip_tracked_mil_outstanding = 0 }
+			}
+		}
+
+		set_temp_variable = { zsgs_ip_completed_tracked_infra = zsgs_ip_current_infra_level }
+		subtract_from_temp_variable = { zsgs_ip_completed_tracked_infra = zsgs_ip_tracked_infra_level_observed }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_completed_tracked_infra value = 0 compare = greater_than } }
+			subtract_from_variable = { zsgs_ip_tracked_infra_outstanding = zsgs_ip_completed_tracked_infra }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_tracked_infra_outstanding value = 0 compare = less_than } }
+				set_variable = { zsgs_ip_tracked_infra_outstanding = 0 }
+			}
+		}
+
+		set_variable = { zsgs_ip_tracked_civ_level_observed = zsgs_ip_current_civ_level }
+		set_variable = { zsgs_ip_tracked_mil_level_observed = zsgs_ip_current_mil_level }
+		set_variable = { zsgs_ip_tracked_infra_level_observed = zsgs_ip_current_infra_level }
+	}
+
+	set_variable = { zsgs_ip_tracked_factory_outstanding = zsgs_ip_tracked_civ_outstanding }
+	add_to_variable = { zsgs_ip_tracked_factory_outstanding = zsgs_ip_tracked_mil_outstanding }
+	if = {
+		limit = {
+			check_variable = { var = zsgs_ip_tracked_factory_outstanding value = 1 compare = less_than }
+			check_variable = { var = zsgs_ip_tracked_infra_outstanding value = 1 compare = less_than }
+		}
+		clr_state_flag = zsgs_ip_package_queued
+	}
+}
+
+zsgs_ip_count_free_factory_slots = {
+	zsgs_ip_reconcile_tracked_construction = yes
+	# Count up to the expanded shared-slot ceiling in at most ten checks.
+	if = {
+		limit = { free_building_slots = { building = industrial_complex size > 300 include_locked = no } }
+		if = {
+			limit = { free_building_slots = { building = industrial_complex size > 450 include_locked = no } }
+			if = {
+				limit = { free_building_slots = { building = industrial_complex size > 525 include_locked = no } }
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 563 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 582 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 591 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 596 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 598 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 599 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 600 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 599 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 597 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 598 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 597 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 594 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 595 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 596 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 595 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 593 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 594 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 592 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 593 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 592 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 587 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 589 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 590 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 591 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 590 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 588 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 589 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 588 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 585 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 586 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 587 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 586 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 584 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 585 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 583 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 584 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 583 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 573 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 578 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 580 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 581 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 582 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 581 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 579 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 580 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 579 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 576 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 577 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 578 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 577 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 575 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 576 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 574 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 575 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 574 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 568 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 571 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 572 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 573 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 572 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 570 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 571 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 569 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 570 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 569 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 566 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 567 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 568 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 567 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 565 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 566 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 564 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 565 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 564 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 544 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 554 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 559 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 561 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 562 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 563 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 562 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 560 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 561 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 560 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 557 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 558 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 559 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 558 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 556 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 557 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 555 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 556 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 555 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 549 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 552 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 553 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 554 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 553 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 551 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 552 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 550 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 551 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 550 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 547 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 548 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 549 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 548 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 546 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 547 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 545 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 546 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 545 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 535 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 540 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 542 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 543 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 544 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 543 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 541 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 542 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 541 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 538 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 539 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 540 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 539 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 537 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 538 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 536 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 537 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 536 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 530 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 533 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 534 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 535 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 534 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 532 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 533 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 531 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 532 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 531 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 528 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 529 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 530 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 529 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 527 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 528 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 526 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 527 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 526 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 488 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 507 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 516 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 521 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 523 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 524 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 525 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 524 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 522 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 523 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 522 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 519 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 520 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 521 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 520 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 518 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 519 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 517 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 518 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 517 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 512 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 514 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 515 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 516 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 515 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 513 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 514 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 513 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 510 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 511 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 512 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 511 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 509 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 510 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 508 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 509 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 508 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 498 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 503 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 505 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 506 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 507 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 506 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 504 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 505 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 504 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 501 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 502 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 503 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 502 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 500 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 501 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 499 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 500 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 499 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 493 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 496 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 497 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 498 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 497 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 495 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 496 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 494 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 495 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 494 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 491 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 492 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 493 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 492 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 490 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 491 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 489 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 490 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 489 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 469 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 479 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 484 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 486 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 487 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 488 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 487 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 485 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 486 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 485 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 482 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 483 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 484 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 483 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 481 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 482 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 480 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 481 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 480 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 474 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 477 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 478 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 479 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 478 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 476 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 477 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 475 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 476 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 475 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 472 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 473 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 474 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 473 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 471 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 472 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 470 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 471 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 470 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 460 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 465 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 467 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 468 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 469 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 468 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 466 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 467 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 466 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 463 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 464 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 465 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 464 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 462 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 463 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 461 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 462 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 461 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 455 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 458 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 459 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 460 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 459 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 457 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 458 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 456 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 457 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 456 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 453 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 454 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 455 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 454 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 452 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 453 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 451 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 452 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 451 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { free_building_slots = { building = industrial_complex size > 375 include_locked = no } }
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 413 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 432 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 441 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 446 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 448 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 449 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 450 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 449 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 447 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 448 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 447 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 444 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 445 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 446 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 445 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 443 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 444 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 442 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 443 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 442 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 437 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 439 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 440 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 441 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 440 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 438 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 439 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 438 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 435 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 436 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 437 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 436 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 434 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 435 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 433 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 434 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 433 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 423 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 428 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 430 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 431 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 432 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 431 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 429 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 430 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 429 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 426 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 427 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 428 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 427 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 425 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 426 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 424 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 425 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 424 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 418 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 421 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 422 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 423 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 422 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 420 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 421 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 419 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 420 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 419 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 416 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 417 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 418 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 417 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 415 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 416 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 414 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 415 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 414 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 394 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 404 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 409 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 411 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 412 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 413 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 412 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 410 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 411 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 410 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 407 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 408 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 409 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 408 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 406 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 407 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 405 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 406 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 405 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 399 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 402 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 403 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 404 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 403 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 401 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 402 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 400 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 401 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 400 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 397 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 398 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 399 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 398 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 396 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 397 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 395 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 396 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 395 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 385 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 390 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 392 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 393 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 394 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 393 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 391 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 392 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 391 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 388 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 389 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 390 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 389 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 387 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 388 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 386 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 387 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 386 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 380 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 383 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 384 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 385 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 384 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 382 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 383 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 381 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 382 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 381 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 378 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 379 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 380 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 379 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 377 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 378 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 376 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 377 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 376 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 338 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 357 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 366 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 371 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 373 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 374 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 375 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 374 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 372 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 373 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 372 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 369 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 370 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 371 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 370 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 368 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 369 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 367 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 368 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 367 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 362 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 364 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 365 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 366 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 365 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 363 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 364 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 363 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 360 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 361 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 362 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 361 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 359 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 360 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 358 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 359 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 358 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 348 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 353 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 355 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 356 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 357 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 356 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 354 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 355 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 354 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 351 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 352 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 353 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 352 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 350 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 351 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 349 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 350 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 349 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 343 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 346 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 347 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 348 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 347 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 345 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 346 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 344 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 345 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 344 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 341 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 342 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 343 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 342 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 340 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 341 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 339 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 340 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 339 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 319 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 329 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 334 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 336 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 337 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 338 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 337 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 335 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 336 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 335 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 332 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 333 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 334 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 333 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 331 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 332 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 330 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 331 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 330 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 324 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 327 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 328 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 329 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 328 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 326 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 327 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 325 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 326 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 325 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 322 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 323 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 324 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 323 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 321 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 322 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 320 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 321 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 320 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 310 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 315 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 317 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 318 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 319 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 318 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 316 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 317 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 316 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 313 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 314 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 315 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 314 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 312 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 313 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 311 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 312 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 311 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 305 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 308 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 309 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 310 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 309 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 307 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 308 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 306 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 307 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 306 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 303 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 304 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 305 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 304 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 302 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 303 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 301 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 302 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 301 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { free_building_slots = { building = industrial_complex size > 150 include_locked = no } }
+			if = {
+				limit = { free_building_slots = { building = industrial_complex size > 225 include_locked = no } }
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 263 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 282 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 291 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 296 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 298 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 299 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 300 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 299 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 297 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 298 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 297 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 294 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 295 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 296 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 295 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 293 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 294 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 292 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 293 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 292 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 287 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 289 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 290 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 291 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 290 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 288 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 289 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 288 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 285 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 286 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 287 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 286 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 284 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 285 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 283 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 284 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 283 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 273 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 278 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 280 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 281 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 282 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 281 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 279 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 280 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 279 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 276 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 277 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 278 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 277 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 275 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 276 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 274 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 275 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 274 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 268 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 271 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 272 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 273 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 272 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 270 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 271 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 269 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 270 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 269 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 266 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 267 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 268 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 267 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 265 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 266 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 264 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 265 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 264 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 244 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 254 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 259 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 261 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 262 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 263 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 262 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 260 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 261 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 260 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 257 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 258 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 259 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 258 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 256 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 257 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 255 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 256 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 255 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 249 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 252 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 253 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 254 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 253 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 251 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 252 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 250 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 251 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 250 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 247 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 248 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 249 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 248 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 246 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 247 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 245 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 246 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 245 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 235 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 240 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 242 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 243 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 244 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 243 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 241 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 242 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 241 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 238 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 239 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 240 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 239 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 237 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 238 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 236 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 237 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 236 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 230 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 233 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 234 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 235 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 234 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 232 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 233 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 231 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 232 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 231 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 228 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 229 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 230 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 229 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 227 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 228 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 226 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 227 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 226 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 188 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 207 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 216 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 221 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 223 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 224 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 225 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 224 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 222 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 223 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 222 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 219 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 220 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 221 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 220 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 218 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 219 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 217 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 218 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 217 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 212 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 214 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 215 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 216 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 215 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 213 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 214 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 213 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 210 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 211 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 212 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 211 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 209 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 210 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 208 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 209 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 208 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 198 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 203 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 205 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 206 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 207 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 206 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 204 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 205 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 204 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 201 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 202 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 203 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 202 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 200 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 201 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 199 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 200 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 199 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 193 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 196 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 197 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 198 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 197 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 195 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 196 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 194 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 195 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 194 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 191 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 192 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 193 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 192 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 190 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 191 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 189 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 190 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 189 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 169 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 179 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 184 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 186 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 187 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 188 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 187 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 185 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 186 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 185 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 182 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 183 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 184 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 183 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 181 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 182 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 180 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 181 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 180 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 174 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 177 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 178 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 179 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 178 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 176 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 177 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 175 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 176 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 175 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 172 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 173 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 174 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 173 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 171 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 172 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 170 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 171 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 170 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 160 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 165 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 167 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 168 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 169 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 168 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 166 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 167 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 166 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 163 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 164 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 165 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 164 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 162 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 163 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 161 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 162 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 161 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 155 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 158 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 159 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 160 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 159 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 157 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 158 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 156 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 157 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 156 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 153 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 154 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 155 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 154 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 152 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 153 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 151 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 152 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 151 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { free_building_slots = { building = industrial_complex size > 75 include_locked = no } }
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 113 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 132 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 141 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 146 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 148 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 149 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 150 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 149 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 147 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 148 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 147 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 144 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 145 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 146 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 145 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 143 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 144 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 142 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 143 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 142 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 137 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 139 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 140 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 141 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 140 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 138 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 139 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 138 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 135 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 136 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 137 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 136 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 134 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 135 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 133 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 134 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 133 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 123 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 128 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 130 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 131 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 132 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 131 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 129 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 130 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 129 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 126 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 127 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 128 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 127 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 125 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 126 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 124 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 125 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 124 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 118 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 121 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 122 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 123 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 122 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 120 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 121 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 119 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 120 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 119 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 116 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 117 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 118 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 117 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 115 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 116 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 114 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 115 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 114 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 94 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 104 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 109 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 111 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 112 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 113 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 112 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 110 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 111 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 110 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 107 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 108 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 109 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 108 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 106 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 107 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 105 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 106 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 105 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 99 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 102 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 103 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 104 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 103 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 101 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 102 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 100 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 101 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 100 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 97 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 98 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 99 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 98 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 96 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 97 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 95 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 96 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 95 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 85 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 90 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 92 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 93 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 94 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 93 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 91 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 92 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 91 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 88 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 89 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 90 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 89 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 87 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 88 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 86 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 87 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 86 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 80 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 83 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 84 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 85 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 84 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 82 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 83 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 81 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 82 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 81 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 78 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 79 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 80 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 79 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 77 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 78 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 76 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 77 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 76 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { free_building_slots = { building = industrial_complex size > 37 include_locked = no } }
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 56 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 66 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 71 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 73 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 74 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 75 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 74 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 72 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 73 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 72 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 69 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 70 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 71 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 70 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 68 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 69 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 67 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 68 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 67 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 61 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 64 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 65 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 66 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 65 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 63 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 64 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 62 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 63 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 62 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 59 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 60 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 61 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 60 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 58 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 59 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 57 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 58 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 57 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 47 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 52 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 54 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 55 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 56 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 55 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 53 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 54 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 53 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 50 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 51 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 52 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 51 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 49 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 50 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 48 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 49 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 48 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 42 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 45 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 46 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 47 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 46 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 44 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 45 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 43 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 44 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 43 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 40 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 41 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 42 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 41 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 39 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 40 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 38 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 39 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 38 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { free_building_slots = { building = industrial_complex size > 18 include_locked = no } }
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 28 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 33 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 35 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 36 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 37 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 36 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 34 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 35 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 34 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 31 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 32 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 33 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 32 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 30 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 31 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 29 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 30 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 29 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 23 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 26 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 27 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 28 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 27 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 25 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 26 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 24 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 25 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 24 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 21 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 22 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 23 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 22 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 20 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 21 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 19 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 20 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 19 }
+										}
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { free_building_slots = { building = industrial_complex size > 9 include_locked = no } }
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 14 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 16 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 17 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 18 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 17 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 15 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 16 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 15 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 12 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 13 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 14 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 13 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 11 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 12 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 10 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 11 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 10 }
+										}
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { free_building_slots = { building = industrial_complex size > 4 include_locked = no } }
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 7 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 8 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 9 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 8 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 6 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 7 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 5 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 6 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 5 }
+										}
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { free_building_slots = { building = industrial_complex size > 2 include_locked = no } }
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 3 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 4 }
+									}
+									else = {
+										set_variable = { zsgs_ip_counted_slots = 3 }
+									}
+								}
+								else = {
+									if = {
+										limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = no } }
+										set_variable = { zsgs_ip_counted_slots = 2 }
+									}
+									else = {
+										if = {
+											limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } }
+											set_variable = { zsgs_ip_counted_slots = 1 }
+										}
+										else = {
+											set_variable = { zsgs_ip_counted_slots = 0 }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { check_variable = { var = zsgs_ip_tracked_factory_outstanding value = 0 compare = greater_than } }
+		subtract_from_variable = { zsgs_ip_counted_slots = zsgs_ip_tracked_factory_outstanding }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_counted_slots value = 0 compare = less_than } }
+			set_variable = { zsgs_ip_counted_slots = 0 }
+		}
+	}
+}
+
+zsgs_ip_capture_current_slots = {
+	zsgs_ip_count_free_factory_slots = yes
+	set_variable = { zsgs_ip_current_slots = zsgs_ip_counted_slots }
+}
+
+zsgs_ip_count_effective_infrastructure = {
+	zsgs_ip_reconcile_tracked_construction = yes
+	set_variable = { zsgs_ip_effective_infra = building_level@infrastructure }
+	add_to_variable = { zsgs_ip_effective_infra = zsgs_ip_tracked_infra_outstanding }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_effective_infra value = 5 compare = greater_than } }
+		set_variable = { zsgs_ip_effective_infra = 5 }
+	}
+}
+
+zsgs_ip_reset_construction_tracking = {
+	every_owned_state = {
+		set_variable = { zsgs_ip_tracked_factory_outstanding = 0 }
+		set_variable = { zsgs_ip_tracked_civ_outstanding = 0 }
+		set_variable = { zsgs_ip_tracked_mil_outstanding = 0 }
+		set_variable = { zsgs_ip_tracked_infra_outstanding = 0 }
+		set_variable = { zsgs_ip_tracked_civ_level_observed = building_level@industrial_complex }
+		set_variable = { zsgs_ip_tracked_mil_level_observed = building_level@arms_factory }
+		set_variable = { zsgs_ip_tracked_infra_level_observed = building_level@infrastructure }
+		set_variable = { zsgs_ip_last_queued_infra = 0 }
+		set_variable = { zsgs_ip_last_queued_factories = 0 }
+		set_state_flag = zsgs_ip_queue_tracking_initialized
+		clr_state_flag = zsgs_ip_package_queued
+		clr_state_flag = zsgs_ip_auto_factory_due_after_infra
+		zsgs_ip_clear_auto_route_commitment = yes
+	}
+	clr_country_flag = zsgs_ip_has_tracked_construction
+}
+
+# The engine exposes construction completion through building-level changes but
+# does not expose a reliable state trigger for player-cancelled queue entries.
+# When the operating mode changes, release only the mode being left behind so a
+# player may clear the old queue and switch without stale counters blocking the
+# replacement plan. Buildings not manually cancelled remain in the game queue,
+# but are deliberately no longer counted by ACA after leaving their mode.
+zsgs_ip_release_military_tracking = {
+	every_owned_state = {
+		set_variable = { zsgs_ip_tracked_mil_outstanding = 0 }
+		set_variable = { zsgs_ip_tracked_mil_level_observed = building_level@arms_factory }
+		set_variable = { zsgs_ip_tracked_factory_outstanding = zsgs_ip_tracked_civ_outstanding }
+		if = {
+			limit = {
+				check_variable = { var = zsgs_ip_tracked_factory_outstanding value = 1 compare = less_than }
+				check_variable = { var = zsgs_ip_tracked_infra_outstanding value = 1 compare = less_than }
+			}
+			clr_state_flag = zsgs_ip_package_queued
+		}
+	}
+}
+
+zsgs_ip_release_civilian_tracking = {
+	every_owned_state = {
+		set_variable = { zsgs_ip_tracked_civ_outstanding = 0 }
+		set_variable = { zsgs_ip_tracked_infra_outstanding = 0 }
+		set_variable = { zsgs_ip_tracked_civ_level_observed = building_level@industrial_complex }
+		set_variable = { zsgs_ip_tracked_infra_level_observed = building_level@infrastructure }
+		set_variable = { zsgs_ip_tracked_factory_outstanding = zsgs_ip_tracked_mil_outstanding }
+		zsgs_ip_clear_auto_route_commitment = yes
+		if = {
+			limit = { check_variable = { var = zsgs_ip_tracked_factory_outstanding value = 1 compare = less_than } }
+			clr_state_flag = zsgs_ip_package_queued
+		}
+	}
+}
+
+# Treat Long Civilian, Short Civilian, and Military as three distinct
+# automatic modes. Every actual mode change releases tracking owned by the
+# mode being left, so player-cancelled construction cannot keep consuming the
+# ACA queue cap. Existing game queue entries cannot be detected or removed by
+# script and therefore remain untouched.
+zsgs_ip_handoff_to_long_civilian = {
+	if = {
+		limit = { has_country_flag = zsgs_ip_auto_priority_mil }
+		zsgs_ip_release_military_tracking = yes
+	}
+	else_if = {
+		limit = {
+			has_country_flag = zsgs_ip_auto_priority_civ
+			has_country_flag = zsgs_ip_auto_horizon_short
+		}
+		zsgs_ip_release_civilian_tracking = yes
+	}
+}
+
+zsgs_ip_handoff_to_short_civilian = {
+	if = {
+		limit = { has_country_flag = zsgs_ip_auto_priority_mil }
+		zsgs_ip_release_military_tracking = yes
+	}
+	else_if = {
+		limit = {
+			has_country_flag = zsgs_ip_auto_priority_civ
+			has_country_flag = zsgs_ip_auto_horizon_long
+		}
+		zsgs_ip_release_civilian_tracking = yes
+	}
+}
+
+zsgs_ip_handoff_to_military = {
+	if = {
+		limit = { has_country_flag = zsgs_ip_auto_priority_civ }
+		zsgs_ip_release_civilian_tracking = yes
+	}
+}
+
+zsgs_ip_capture_country_snapshot = {
+	set_variable = { zsgs_ip_country_build_speed = modifier@production_speed_buildings_factor }
+	set_variable = { zsgs_ip_infra_speed = modifier@production_speed_infrastructure_factor }
+	add_to_variable = { zsgs_ip_infra_speed = zsgs_ip_country_build_speed }
+	set_variable = { zsgs_ip_civ_speed = modifier@production_speed_industrial_complex_factor }
+	add_to_variable = { zsgs_ip_civ_speed = zsgs_ip_country_build_speed }
+	set_variable = { zsgs_ip_mil_speed = modifier@production_speed_arms_factory_factor }
+	add_to_variable = { zsgs_ip_mil_speed = zsgs_ip_country_build_speed }
+}
+
+zsgs_ip_set_projection_year = {
+	set_variable = { zsgs_ip_projection_year = 1936 }
+	if = {
+		limit = { date < 1937.1.1 }
+		set_variable = { zsgs_ip_projection_year = 1937 }
+	}
+	else = {
+		if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry has_tech = dispersed_industry } } }
+			set_variable = { zsgs_ip_projection_year = 1936 }
+		}
+		else_if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry2 has_tech = dispersed_industry2 } } }
+			set_variable = { zsgs_ip_projection_year = 1937 }
+		}
+		else_if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry3 has_tech = dispersed_industry3 } } }
+			set_variable = { zsgs_ip_projection_year = 1939 }
+		}
+		else_if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry4 has_tech = dispersed_industry4 } } }
+			set_variable = { zsgs_ip_projection_year = 1941 }
+		}
+		else = { set_variable = { zsgs_ip_projection_year = 1943 } }
+	}
+}
+
+zsgs_ip_apply_slot_projection = {
+	zsgs_ip_set_projection_year = yes
+	set_variable = { zsgs_ip_projection_bonus = 0 }
+	if = {
+		limit = { date < 1937.1.1 }
+		if = {
+			limit = {
+				NOT = { OR = { has_tech = concentrated_industry2 has_tech = dispersed_industry2 } }
+				OR = { has_tech = concentrated_industry has_tech = dispersed_industry }
+			}
+			set_variable = { zsgs_ip_projection_bonus = 0.20 }
+			add_dynamic_modifier = { modifier = zsgs_ip_project_slots_20 }
+		}
+		else_if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry has_tech = dispersed_industry } } }
+			set_variable = { zsgs_ip_projection_bonus = 0.40 }
+			add_dynamic_modifier = { modifier = zsgs_ip_project_slots_40 }
+		}
+	}
+	else = {
+		if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry5 has_tech = dispersed_industry5 } } }
+			set_variable = { zsgs_ip_projection_bonus = 0.20 }
+			add_dynamic_modifier = { modifier = zsgs_ip_project_slots_20 }
+		}
+	}
+	force_update_dynamic_modifier = yes
+}
+
+# Automatic long-term civilian planning deliberately looks two industry-tech
+# tiers ahead.  The projection is capped by the vanilla fifth tier: countries
+# already on tier 4 receive only the final +20%, while tier 5 receives none.
+# Short-term civilian planning and military mode retain the ordinary display
+# projection above.
+zsgs_ip_apply_auto_slot_projection = {
+	if = {
+		limit = {
+			has_country_flag = zsgs_ip_mode_civ
+			has_country_flag = zsgs_ip_auto_horizon_long
+		}
+		zsgs_ip_set_projection_year = yes
+		set_variable = { zsgs_ip_projection_bonus = 0 }
+		if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry4 has_tech = dispersed_industry4 } } }
+			set_variable = { zsgs_ip_projection_bonus = 0.40 }
+			add_dynamic_modifier = { modifier = zsgs_ip_project_slots_40 }
+		}
+		else_if = {
+			limit = { NOT = { OR = { has_tech = concentrated_industry5 has_tech = dispersed_industry5 } } }
+			set_variable = { zsgs_ip_projection_bonus = 0.20 }
+			add_dynamic_modifier = { modifier = zsgs_ip_project_slots_20 }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else = { zsgs_ip_apply_slot_projection = yes }
+}
+
+zsgs_ip_remove_slot_projection = {
+	remove_dynamic_modifier = { modifier = zsgs_ip_project_slots_20 }
+	remove_dynamic_modifier = { modifier = zsgs_ip_project_slots_40 }
+	force_update_dynamic_modifier = yes
+}
+
+zsgs_ip_capture_slot_breakdown = {
+	set_variable = { zsgs_ip_used_factory_slots = building_level@arms_factory }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@industrial_complex }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@stronghold_network }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@dockyard }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@synthetic_refinery }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@fuel_silo }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@mega_gun_emplacement }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@rocket_site }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@nuclear_reactor }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@nuclear_reactor_heavy_water }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@commercial_nuclear_reactor }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@energy_infrastructure }
+	add_to_variable = { zsgs_ip_used_factory_slots = building_level@industrial_infrastructure }
+	add_to_variable = { zsgs_ip_used_factory_slots = zsgs_ip_tracked_factory_outstanding }
+
+	set_variable = { zsgs_ip_current_total_slots = zsgs_ip_current_slots }
+	add_to_variable = { zsgs_ip_current_total_slots = zsgs_ip_used_factory_slots }
+	set_variable = { zsgs_ip_projected_slot_gain = zsgs_ip_projected_slots }
+	subtract_from_variable = { zsgs_ip_projected_slot_gain = zsgs_ip_current_slots }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_projected_slot_gain value = 0 compare = less_than } }
+		set_variable = { zsgs_ip_projected_slot_gain = 0 }
+	}
+	set_variable = { zsgs_ip_projected_total_slots = zsgs_ip_current_total_slots }
+	add_to_variable = { zsgs_ip_projected_total_slots = zsgs_ip_projected_slot_gain }
+}
+
+zsgs_ip_prepare_state_snapshot = {
+	zsgs_ip_clear_state_plan_flags = yes
+
+	set_variable = { zsgs_ip_state_build_speed = modifier@state_production_speed_buildings_factor }
+	set_variable = { zsgs_ip_state_infra_speed = modifier@state_production_speed_infrastructure_factor }
+	set_variable = { zsgs_ip_state_civ_speed = modifier@state_production_speed_industrial_complex_factor }
+	set_variable = { zsgs_ip_state_mil_speed = modifier@state_production_speed_arms_factory_factor }
+
+	zsgs_ip_count_free_factory_slots = yes
+	set_variable = { zsgs_ip_projected_slots = zsgs_ip_counted_slots }
+	zsgs_ip_capture_slot_breakdown = yes
+	zsgs_ip_count_effective_infrastructure = yes
+	set_variable = { zsgs_ip_selected_target = zsgs_ip_effective_infra }
+	set_variable = { zsgs_ip_selected_break_even_factories = 0 }
+	set_variable = { zsgs_ip_selected_payback_days = 0 }
+	set_variable = { zsgs_ip_selected_full_plan_days = 0 }
+}
+
+zsgs_ip_calculate_civ_plan = {
+	set_variable = { zsgs_ip_civ_total_speed = ROOT.zsgs_ip_civ_speed }
+	add_to_variable = { zsgs_ip_civ_total_speed = zsgs_ip_state_build_speed }
+	add_to_variable = { zsgs_ip_civ_total_speed = zsgs_ip_state_civ_speed }
+	set_variable = { zsgs_ip_infra_total_speed = ROOT.zsgs_ip_infra_speed }
+	add_to_variable = { zsgs_ip_infra_total_speed = zsgs_ip_state_build_speed }
+	add_to_variable = { zsgs_ip_infra_total_speed = zsgs_ip_state_infra_speed }
+
+	set_temp_variable = { zsgs_ip_factory_speed = zsgs_ip_civ_total_speed }
+	add_to_temp_variable = { zsgs_ip_factory_speed = 1 }
+	set_temp_variable = { zsgs_ip_infra_speed_factor = zsgs_ip_infra_total_speed }
+	add_to_temp_variable = { zsgs_ip_infra_speed_factor = 1 }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_factory_speed value = 0.01 compare = less_than } }
+		set_temp_variable = { zsgs_ip_factory_speed = 0.01 }
+	}
+	if = {
+		limit = { check_variable = { var = zsgs_ip_infra_speed_factor value = 0.01 compare = less_than } }
+		set_temp_variable = { zsgs_ip_infra_speed_factor = 0.01 }
+	}
+
+	set_temp_variable = { zsgs_ip_factory_cost = 10800 }
+	set_temp_variable = { zsgs_ip_target_infra = zsgs_ip_effective_infra }
+	set_temp_variable = { zsgs_ip_current_infra = zsgs_ip_target_infra }
+	set_temp_variable = { zsgs_ip_accum_infra_time = 0 }
+	set_temp_variable = { zsgs_ip_infra_multiplier = zsgs_ip_target_infra }
+	multiply_temp_variable = { zsgs_ip_infra_multiplier = 0.2 }
+	add_to_temp_variable = { zsgs_ip_infra_multiplier = 1 }
+
+	set_temp_variable = { zsgs_ip_direct_factory_work = zsgs_ip_factory_cost }
+	divide_temp_variable = { zsgs_ip_direct_factory_work = zsgs_ip_factory_speed }
+	divide_temp_variable = { zsgs_ip_direct_factory_work = zsgs_ip_infra_multiplier }
+	set_temp_variable = { zsgs_ip_best_time = zsgs_ip_projected_slots }
+	multiply_temp_variable = { zsgs_ip_best_time = zsgs_ip_direct_factory_work }
+	set_temp_variable = { zsgs_ip_best_target = zsgs_ip_target_infra }
+	set_temp_variable = { zsgs_ip_best_infra_time = 0 }
+
+	while_loop_effect = {
+		limit = {
+			check_variable = { var = zsgs_ip_target_infra value = 5 compare = less_than }
+			NOT = { has_state_flag = zsgs_ip_no_auto_infra }
+		}
+		set_temp_variable = { zsgs_ip_infra_step_time = 6000 }
+		divide_temp_variable = { zsgs_ip_infra_step_time = zsgs_ip_infra_speed_factor }
+		divide_temp_variable = { zsgs_ip_infra_step_time = zsgs_ip_infra_multiplier }
+		add_to_temp_variable = { zsgs_ip_accum_infra_time = zsgs_ip_infra_step_time }
+		add_to_temp_variable = { zsgs_ip_target_infra = 1 }
+		set_temp_variable = { zsgs_ip_infra_multiplier = zsgs_ip_target_infra }
+		multiply_temp_variable = { zsgs_ip_infra_multiplier = 0.2 }
+		add_to_temp_variable = { zsgs_ip_infra_multiplier = 1 }
+		set_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_projected_slots }
+		multiply_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_factory_cost }
+		divide_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_factory_speed }
+		divide_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_infra_multiplier }
+		add_to_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_accum_infra_time }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_candidate_time value = zsgs_ip_best_time compare = less_than } }
+			set_temp_variable = { zsgs_ip_best_time = zsgs_ip_candidate_time }
+			set_temp_variable = { zsgs_ip_best_target = zsgs_ip_target_infra }
+			set_temp_variable = { zsgs_ip_best_infra_time = zsgs_ip_accum_infra_time }
+		}
+	}
+
+	set_variable = { zsgs_ip_civ_target = zsgs_ip_best_target }
+	set_variable = { zsgs_ip_civ_full_work = zsgs_ip_best_time }
+	set_variable = { zsgs_ip_civ_break_even_factories = 0 }
+	set_variable = { zsgs_ip_civ_payback_work = 0 }
+
+	if = {
+		limit = { check_variable = { var = zsgs_ip_best_target value = zsgs_ip_current_infra compare = equals } }
+		set_state_flag = zsgs_ip_civ_direct
+	}
+	else = {
+		set_temp_variable = { zsgs_ip_best_infra_multiplier = zsgs_ip_best_target }
+		multiply_temp_variable = { zsgs_ip_best_infra_multiplier = 0.2 }
+		add_to_temp_variable = { zsgs_ip_best_infra_multiplier = 1 }
+		set_temp_variable = { zsgs_ip_improved_factory_work = zsgs_ip_factory_cost }
+		divide_temp_variable = { zsgs_ip_improved_factory_work = zsgs_ip_factory_speed }
+		divide_temp_variable = { zsgs_ip_improved_factory_work = zsgs_ip_best_infra_multiplier }
+		set_temp_variable = { zsgs_ip_break_even_factories = 0 }
+		set_temp_variable = { zsgs_ip_direct_elapsed = 0 }
+		set_temp_variable = { zsgs_ip_direct_elapsed_with_tolerance = 0.001 }
+		set_temp_variable = { zsgs_ip_infra_elapsed = zsgs_ip_best_infra_time }
+
+		while_loop_effect = {
+			limit = {
+				check_variable = { var = zsgs_ip_break_even_factories value = zsgs_ip_projected_slots compare = less_than }
+				check_variable = { var = zsgs_ip_direct_elapsed_with_tolerance value = zsgs_ip_infra_elapsed compare = less_than }
+			}
+			add_to_temp_variable = { zsgs_ip_break_even_factories = 1 }
+			add_to_temp_variable = { zsgs_ip_direct_elapsed = zsgs_ip_direct_factory_work }
+			add_to_temp_variable = { zsgs_ip_direct_elapsed_with_tolerance = zsgs_ip_direct_factory_work }
+			add_to_temp_variable = { zsgs_ip_infra_elapsed = zsgs_ip_improved_factory_work }
+		}
+
+		set_variable = { zsgs_ip_civ_break_even_factories = zsgs_ip_break_even_factories }
+		set_variable = { zsgs_ip_civ_payback_work = zsgs_ip_infra_elapsed }
+		if = { limit = { check_variable = { zsgs_ip_best_target = 1 } } set_state_flag = zsgs_ip_civ_to1 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 2 } } set_state_flag = zsgs_ip_civ_to2 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 3 } } set_state_flag = zsgs_ip_civ_to3 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 4 } } set_state_flag = zsgs_ip_civ_to4 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 5 } } set_state_flag = zsgs_ip_civ_to5 }
+	}
+}
+
+zsgs_ip_calculate_mil_plan = {
+	# Military mode is intentionally direct-build only. Infrastructure routes
+	# remain available to civilian planning but are never evaluated here.
+	set_variable = { zsgs_ip_mil_total_speed = ROOT.zsgs_ip_mil_speed }
+	add_to_variable = { zsgs_ip_mil_total_speed = zsgs_ip_state_build_speed }
+	add_to_variable = { zsgs_ip_mil_total_speed = zsgs_ip_state_mil_speed }
+	set_temp_variable = { zsgs_ip_mil_direct_speed_factor = zsgs_ip_mil_total_speed }
+	add_to_temp_variable = { zsgs_ip_mil_direct_speed_factor = 1 }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_mil_direct_speed_factor value = 0.01 compare = less_than } }
+		set_temp_variable = { zsgs_ip_mil_direct_speed_factor = 0.01 }
+	}
+	set_temp_variable = { zsgs_ip_mil_direct_infra_multiplier = zsgs_ip_effective_infra }
+	multiply_temp_variable = { zsgs_ip_mil_direct_infra_multiplier = 0.2 }
+	add_to_temp_variable = { zsgs_ip_mil_direct_infra_multiplier = 1 }
+	set_temp_variable = { zsgs_ip_mil_direct_factory_work = 7200 }
+	divide_temp_variable = { zsgs_ip_mil_direct_factory_work = zsgs_ip_mil_direct_speed_factor }
+	divide_temp_variable = { zsgs_ip_mil_direct_factory_work = zsgs_ip_mil_direct_infra_multiplier }
+	set_variable = { zsgs_ip_mil_target = zsgs_ip_effective_infra }
+	set_variable = { zsgs_ip_mil_full_work = zsgs_ip_projected_slots }
+	multiply_variable = { zsgs_ip_mil_full_work = zsgs_ip_mil_direct_factory_work }
+	set_variable = { zsgs_ip_mil_break_even_factories = 0 }
+	set_variable = { zsgs_ip_mil_payback_work = 0 }
+	set_state_flag = zsgs_ip_mil_direct
+
+	# Retain the former implementation as unreachable reference data so old
+	# saves keep every historical variable name, without running infra logic.
+	if = {
+		limit = { always = no }
+	set_variable = { zsgs_ip_mil_total_speed = ROOT.zsgs_ip_mil_speed }
+	add_to_variable = { zsgs_ip_mil_total_speed = zsgs_ip_state_build_speed }
+	add_to_variable = { zsgs_ip_mil_total_speed = zsgs_ip_state_mil_speed }
+	set_variable = { zsgs_ip_infra_total_speed = ROOT.zsgs_ip_infra_speed }
+	add_to_variable = { zsgs_ip_infra_total_speed = zsgs_ip_state_build_speed }
+	add_to_variable = { zsgs_ip_infra_total_speed = zsgs_ip_state_infra_speed }
+
+	set_temp_variable = { zsgs_ip_factory_speed = zsgs_ip_mil_total_speed }
+	add_to_temp_variable = { zsgs_ip_factory_speed = 1 }
+	set_temp_variable = { zsgs_ip_infra_speed_factor = zsgs_ip_infra_total_speed }
+	add_to_temp_variable = { zsgs_ip_infra_speed_factor = 1 }
+	if = {
+		limit = { check_variable = { var = zsgs_ip_factory_speed value = 0.01 compare = less_than } }
+		set_temp_variable = { zsgs_ip_factory_speed = 0.01 }
+	}
+	if = {
+		limit = { check_variable = { var = zsgs_ip_infra_speed_factor value = 0.01 compare = less_than } }
+		set_temp_variable = { zsgs_ip_infra_speed_factor = 0.01 }
+	}
+
+	set_temp_variable = { zsgs_ip_factory_cost = 7200 }
+	set_temp_variable = { zsgs_ip_target_infra = zsgs_ip_effective_infra }
+	set_temp_variable = { zsgs_ip_current_infra = zsgs_ip_target_infra }
+	set_temp_variable = { zsgs_ip_accum_infra_time = 0 }
+	set_temp_variable = { zsgs_ip_infra_multiplier = zsgs_ip_target_infra }
+	multiply_temp_variable = { zsgs_ip_infra_multiplier = 0.2 }
+	add_to_temp_variable = { zsgs_ip_infra_multiplier = 1 }
+
+	set_temp_variable = { zsgs_ip_direct_factory_work = zsgs_ip_factory_cost }
+	divide_temp_variable = { zsgs_ip_direct_factory_work = zsgs_ip_factory_speed }
+	divide_temp_variable = { zsgs_ip_direct_factory_work = zsgs_ip_infra_multiplier }
+	set_temp_variable = { zsgs_ip_best_time = zsgs_ip_projected_slots }
+	multiply_temp_variable = { zsgs_ip_best_time = zsgs_ip_direct_factory_work }
+	set_temp_variable = { zsgs_ip_best_target = zsgs_ip_target_infra }
+	set_temp_variable = { zsgs_ip_best_infra_time = 0 }
+
+	while_loop_effect = {
+		limit = { check_variable = { var = zsgs_ip_target_infra value = 5 compare = less_than } }
+		set_temp_variable = { zsgs_ip_infra_step_time = 6000 }
+		divide_temp_variable = { zsgs_ip_infra_step_time = zsgs_ip_infra_speed_factor }
+		divide_temp_variable = { zsgs_ip_infra_step_time = zsgs_ip_infra_multiplier }
+		add_to_temp_variable = { zsgs_ip_accum_infra_time = zsgs_ip_infra_step_time }
+		add_to_temp_variable = { zsgs_ip_target_infra = 1 }
+		set_temp_variable = { zsgs_ip_infra_multiplier = zsgs_ip_target_infra }
+		multiply_temp_variable = { zsgs_ip_infra_multiplier = 0.2 }
+		add_to_temp_variable = { zsgs_ip_infra_multiplier = 1 }
+		set_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_projected_slots }
+		multiply_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_factory_cost }
+		divide_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_factory_speed }
+		divide_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_infra_multiplier }
+		add_to_temp_variable = { zsgs_ip_candidate_time = zsgs_ip_accum_infra_time }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_candidate_time value = zsgs_ip_best_time compare = less_than } }
+			set_temp_variable = { zsgs_ip_best_time = zsgs_ip_candidate_time }
+			set_temp_variable = { zsgs_ip_best_target = zsgs_ip_target_infra }
+			set_temp_variable = { zsgs_ip_best_infra_time = zsgs_ip_accum_infra_time }
+		}
+	}
+
+	set_variable = { zsgs_ip_mil_target = zsgs_ip_best_target }
+	set_variable = { zsgs_ip_mil_full_work = zsgs_ip_best_time }
+	set_variable = { zsgs_ip_mil_break_even_factories = 0 }
+	set_variable = { zsgs_ip_mil_payback_work = 0 }
+
+	if = {
+		limit = { check_variable = { var = zsgs_ip_best_target value = zsgs_ip_current_infra compare = equals } }
+		set_state_flag = zsgs_ip_mil_direct
+	}
+	else = {
+		set_temp_variable = { zsgs_ip_best_infra_multiplier = zsgs_ip_best_target }
+		multiply_temp_variable = { zsgs_ip_best_infra_multiplier = 0.2 }
+		add_to_temp_variable = { zsgs_ip_best_infra_multiplier = 1 }
+		set_temp_variable = { zsgs_ip_improved_factory_work = zsgs_ip_factory_cost }
+		divide_temp_variable = { zsgs_ip_improved_factory_work = zsgs_ip_factory_speed }
+		divide_temp_variable = { zsgs_ip_improved_factory_work = zsgs_ip_best_infra_multiplier }
+		set_temp_variable = { zsgs_ip_break_even_factories = 0 }
+		set_temp_variable = { zsgs_ip_direct_elapsed = 0 }
+		set_temp_variable = { zsgs_ip_direct_elapsed_with_tolerance = 0.001 }
+		set_temp_variable = { zsgs_ip_infra_elapsed = zsgs_ip_best_infra_time }
+
+		while_loop_effect = {
+			limit = {
+				check_variable = { var = zsgs_ip_break_even_factories value = zsgs_ip_projected_slots compare = less_than }
+				check_variable = { var = zsgs_ip_direct_elapsed_with_tolerance value = zsgs_ip_infra_elapsed compare = less_than }
+			}
+			add_to_temp_variable = { zsgs_ip_break_even_factories = 1 }
+			add_to_temp_variable = { zsgs_ip_direct_elapsed = zsgs_ip_direct_factory_work }
+			add_to_temp_variable = { zsgs_ip_direct_elapsed_with_tolerance = zsgs_ip_direct_factory_work }
+			add_to_temp_variable = { zsgs_ip_infra_elapsed = zsgs_ip_improved_factory_work }
+		}
+
+		set_variable = { zsgs_ip_mil_break_even_factories = zsgs_ip_break_even_factories }
+		set_variable = { zsgs_ip_mil_payback_work = zsgs_ip_infra_elapsed }
+		if = { limit = { check_variable = { zsgs_ip_best_target = 1 } } set_state_flag = zsgs_ip_mil_to1 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 2 } } set_state_flag = zsgs_ip_mil_to2 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 3 } } set_state_flag = zsgs_ip_mil_to3 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 4 } } set_state_flag = zsgs_ip_mil_to4 }
+		else_if = { limit = { check_variable = { zsgs_ip_best_target = 5 } } set_state_flag = zsgs_ip_mil_to5 }
+	}
+	}
+}
+
+zsgs_ip_update_payback_ranges = {
+	if = {
+		limit = {
+			NOT = { has_state_flag = zsgs_ip_selected_direct }
+			check_variable = { zsgs_ip_selected_target = 5 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to5_factory_min compare = less_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to5_factory_min = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to5_factory_max compare = greater_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to5_factory_max = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to5_days_min compare = less_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to5_days_min = PREV.zsgs_ip_selected_payback_days } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to5_days_max compare = greater_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to5_days_max = PREV.zsgs_ip_selected_payback_days } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_state_flag = zsgs_ip_selected_direct }
+			check_variable = { zsgs_ip_selected_target = 4 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to4_factory_min compare = less_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to4_factory_min = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to4_factory_max compare = greater_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to4_factory_max = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to4_days_min compare = less_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to4_days_min = PREV.zsgs_ip_selected_payback_days } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to4_days_max compare = greater_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to4_days_max = PREV.zsgs_ip_selected_payback_days } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_state_flag = zsgs_ip_selected_direct }
+			check_variable = { zsgs_ip_selected_target = 3 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to3_factory_min compare = less_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to3_factory_min = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to3_factory_max compare = greater_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to3_factory_max = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to3_days_min compare = less_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to3_days_min = PREV.zsgs_ip_selected_payback_days } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to3_days_max compare = greater_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to3_days_max = PREV.zsgs_ip_selected_payback_days } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_state_flag = zsgs_ip_selected_direct }
+			check_variable = { zsgs_ip_selected_target = 2 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to2_factory_min compare = less_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to2_factory_min = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to2_factory_max compare = greater_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to2_factory_max = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to2_days_min compare = less_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to2_days_min = PREV.zsgs_ip_selected_payback_days } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to2_days_max compare = greater_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to2_days_max = PREV.zsgs_ip_selected_payback_days } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_state_flag = zsgs_ip_selected_direct }
+			check_variable = { zsgs_ip_selected_target = 1 }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to1_factory_min compare = less_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to1_factory_min = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = { check_variable = { var = zsgs_ip_selected_break_even_factories value = ROOT.zsgs_ip_payback_to1_factory_max compare = greater_than } }
+			ROOT = { set_variable = { zsgs_ip_payback_to1_factory_max = PREV.zsgs_ip_selected_break_even_factories } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to1_days_min compare = less_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to1_days_min = PREV.zsgs_ip_selected_payback_days } }
+		}
+		if = {
+			limit = {
+				ROOT = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+				check_variable = { var = zsgs_ip_selected_payback_days value = ROOT.zsgs_ip_payback_to1_days_max compare = greater_than }
+			}
+			ROOT = { set_variable = { zsgs_ip_payback_to1_days_max = PREV.zsgs_ip_selected_payback_days } }
+		}
+	}
+}
+
+zsgs_ip_select_display_plan = {
+	clr_state_flag = zsgs_ip_selected_direct
+	clr_state_flag = zsgs_ip_selected_low_margin
+	clr_state_flag = zsgs_ip_selected_needs_future_slots
+	set_variable = { zsgs_ip_selected_payback_days = 0 }
+	set_variable = { zsgs_ip_selected_full_plan_days = 0 }
+
+	if = {
+		limit = { ROOT = { has_country_flag = zsgs_ip_mode_civ } }
+		set_variable = { zsgs_ip_selected_target = zsgs_ip_civ_target }
+		set_variable = { zsgs_ip_selected_break_even_factories = zsgs_ip_civ_break_even_factories }
+		set_variable = { zsgs_ip_selected_payback_work = zsgs_ip_civ_payback_work }
+		set_variable = { zsgs_ip_selected_full_work = zsgs_ip_civ_full_work }
+		if = { limit = { has_state_flag = zsgs_ip_civ_direct } set_state_flag = zsgs_ip_selected_direct }
+	}
+	else = {
+		set_variable = { zsgs_ip_selected_target = zsgs_ip_mil_target }
+		set_variable = { zsgs_ip_selected_break_even_factories = zsgs_ip_mil_break_even_factories }
+		set_variable = { zsgs_ip_selected_payback_work = zsgs_ip_mil_payback_work }
+		set_variable = { zsgs_ip_selected_full_work = zsgs_ip_mil_full_work }
+		if = { limit = { has_state_flag = zsgs_ip_mil_direct } set_state_flag = zsgs_ip_selected_direct }
+	}
+
+	set_variable = { zsgs_ip_selected_remaining_slots = zsgs_ip_projected_slots }
+	subtract_from_variable = { zsgs_ip_selected_remaining_slots = zsgs_ip_selected_break_even_factories }
+	if = {
+		limit = {
+			NOT = { has_state_flag = zsgs_ip_selected_direct }
+			check_variable = { var = zsgs_ip_selected_remaining_slots value = 1 compare = less_than }
+		}
+		set_state_flag = zsgs_ip_selected_low_margin
+	}
+	if = {
+		limit = {
+			NOT = { has_state_flag = zsgs_ip_selected_direct }
+			check_variable = { var = zsgs_ip_selected_break_even_factories value = zsgs_ip_current_slots compare = greater_than }
+		}
+		set_state_flag = zsgs_ip_selected_needs_future_slots
+	}
+
+	if = {
+		limit = { ROOT = { check_variable = { var = zsgs_ip_line_daily_output value = 0 compare = greater_than } } }
+		set_temp_variable = { zsgs_ip_days_to_round = zsgs_ip_selected_payback_work }
+		divide_temp_variable = { zsgs_ip_days_to_round = ROOT.zsgs_ip_line_daily_output }
+		add_to_temp_variable = { zsgs_ip_days_to_round = 0.499 }
+		round_temp_variable = zsgs_ip_days_to_round
+		set_variable = { zsgs_ip_selected_payback_days = zsgs_ip_days_to_round }
+
+		set_temp_variable = { zsgs_ip_days_to_round = zsgs_ip_selected_full_work }
+		divide_temp_variable = { zsgs_ip_days_to_round = ROOT.zsgs_ip_line_daily_output }
+		add_to_temp_variable = { zsgs_ip_days_to_round = 0.499 }
+		round_temp_variable = zsgs_ip_days_to_round
+		set_variable = { zsgs_ip_selected_full_plan_days = zsgs_ip_days_to_round }
+	}
+
+	if = {
+		limit = { ROOT = { NOT = { has_country_flag = zsgs_ip_suppress_range_update } } }
+		zsgs_ip_update_payback_ranges = yes
+	}
+}
+
+zsgs_ip_backup_display_plan_flags = {
+	clr_state_flag = zsgs_ip_backup_direct
+	clr_state_flag = zsgs_ip_backup_to1
+	clr_state_flag = zsgs_ip_backup_to2
+	clr_state_flag = zsgs_ip_backup_to3
+	clr_state_flag = zsgs_ip_backup_to4
+	clr_state_flag = zsgs_ip_backup_to5
+	clr_state_flag = zsgs_ip_backup_selected_direct
+	clr_state_flag = zsgs_ip_backup_low_margin
+	clr_state_flag = zsgs_ip_backup_needs_future_slots
+
+	if = {
+		limit = { ROOT = { has_country_flag = zsgs_ip_mode_civ } }
+		if = { limit = { has_state_flag = zsgs_ip_civ_direct } set_state_flag = zsgs_ip_backup_direct }
+		else_if = { limit = { has_state_flag = zsgs_ip_civ_to1 } set_state_flag = zsgs_ip_backup_to1 }
+		else_if = { limit = { has_state_flag = zsgs_ip_civ_to2 } set_state_flag = zsgs_ip_backup_to2 }
+		else_if = { limit = { has_state_flag = zsgs_ip_civ_to3 } set_state_flag = zsgs_ip_backup_to3 }
+		else_if = { limit = { has_state_flag = zsgs_ip_civ_to4 } set_state_flag = zsgs_ip_backup_to4 }
+		else_if = { limit = { has_state_flag = zsgs_ip_civ_to5 } set_state_flag = zsgs_ip_backup_to5 }
+	}
+	else = {
+		if = { limit = { has_state_flag = zsgs_ip_mil_direct } set_state_flag = zsgs_ip_backup_direct }
+		else_if = { limit = { has_state_flag = zsgs_ip_mil_to1 } set_state_flag = zsgs_ip_backup_to1 }
+		else_if = { limit = { has_state_flag = zsgs_ip_mil_to2 } set_state_flag = zsgs_ip_backup_to2 }
+		else_if = { limit = { has_state_flag = zsgs_ip_mil_to3 } set_state_flag = zsgs_ip_backup_to3 }
+		else_if = { limit = { has_state_flag = zsgs_ip_mil_to4 } set_state_flag = zsgs_ip_backup_to4 }
+		else_if = { limit = { has_state_flag = zsgs_ip_mil_to5 } set_state_flag = zsgs_ip_backup_to5 }
+	}
+
+	if = { limit = { has_state_flag = zsgs_ip_selected_direct } set_state_flag = zsgs_ip_backup_selected_direct }
+	if = { limit = { has_state_flag = zsgs_ip_selected_low_margin } set_state_flag = zsgs_ip_backup_low_margin }
+	if = { limit = { has_state_flag = zsgs_ip_selected_needs_future_slots } set_state_flag = zsgs_ip_backup_needs_future_slots }
+}
+
+zsgs_ip_restore_display_plan_flags = {
+	clr_state_flag = zsgs_ip_civ_direct
+	clr_state_flag = zsgs_ip_civ_to1
+	clr_state_flag = zsgs_ip_civ_to2
+	clr_state_flag = zsgs_ip_civ_to3
+	clr_state_flag = zsgs_ip_civ_to4
+	clr_state_flag = zsgs_ip_civ_to5
+	clr_state_flag = zsgs_ip_mil_direct
+	clr_state_flag = zsgs_ip_mil_to1
+	clr_state_flag = zsgs_ip_mil_to2
+	clr_state_flag = zsgs_ip_mil_to3
+	clr_state_flag = zsgs_ip_mil_to4
+	clr_state_flag = zsgs_ip_mil_to5
+	clr_state_flag = zsgs_ip_selected_direct
+	clr_state_flag = zsgs_ip_selected_low_margin
+	clr_state_flag = zsgs_ip_selected_needs_future_slots
+
+	if = {
+		limit = { ROOT = { has_country_flag = zsgs_ip_mode_civ } }
+		if = { limit = { has_state_flag = zsgs_ip_backup_direct } set_state_flag = zsgs_ip_civ_direct }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to1 } set_state_flag = zsgs_ip_civ_to1 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to2 } set_state_flag = zsgs_ip_civ_to2 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to3 } set_state_flag = zsgs_ip_civ_to3 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to4 } set_state_flag = zsgs_ip_civ_to4 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to5 } set_state_flag = zsgs_ip_civ_to5 }
+	}
+	else = {
+		if = { limit = { has_state_flag = zsgs_ip_backup_direct } set_state_flag = zsgs_ip_mil_direct }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to1 } set_state_flag = zsgs_ip_mil_to1 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to2 } set_state_flag = zsgs_ip_mil_to2 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to3 } set_state_flag = zsgs_ip_mil_to3 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to4 } set_state_flag = zsgs_ip_mil_to4 }
+		else_if = { limit = { has_state_flag = zsgs_ip_backup_to5 } set_state_flag = zsgs_ip_mil_to5 }
+	}
+
+	if = { limit = { has_state_flag = zsgs_ip_backup_selected_direct } set_state_flag = zsgs_ip_selected_direct }
+	if = { limit = { has_state_flag = zsgs_ip_backup_low_margin } set_state_flag = zsgs_ip_selected_low_margin }
+	if = { limit = { has_state_flag = zsgs_ip_backup_needs_future_slots } set_state_flag = zsgs_ip_selected_needs_future_slots }
+
+	clr_state_flag = zsgs_ip_backup_direct
+	clr_state_flag = zsgs_ip_backup_to1
+	clr_state_flag = zsgs_ip_backup_to2
+	clr_state_flag = zsgs_ip_backup_to3
+	clr_state_flag = zsgs_ip_backup_to4
+	clr_state_flag = zsgs_ip_backup_to5
+	clr_state_flag = zsgs_ip_backup_selected_direct
+	clr_state_flag = zsgs_ip_backup_low_margin
+	clr_state_flag = zsgs_ip_backup_needs_future_slots
+}
+
+zsgs_ip_recalculate_clicked_state = {
+	clr_country_flag = zsgs_ip_click_state_invalid
+	clr_country_flag = zsgs_ip_click_plan_changed
+	clr_country_flag = zsgs_ip_click_needs_future_slots
+	event_target:zsgs_ip_clicked_state = {
+		zsgs_ip_backup_display_plan_flags = yes
+		set_variable = { zsgs_ip_click_old_target = zsgs_ip_selected_target }
+		set_variable = { zsgs_ip_click_old_break_even = zsgs_ip_selected_break_even_factories }
+		set_variable = { zsgs_ip_click_old_current_slots = zsgs_ip_current_slots }
+		set_variable = { zsgs_ip_click_old_direct = 0 }
+		if = {
+			limit = { has_state_flag = zsgs_ip_selected_direct }
+			set_variable = { zsgs_ip_click_old_direct = 1 }
+		}
+		zsgs_ip_capture_current_slots = yes
+	}
+
+	zsgs_ip_capture_country_snapshot = yes
+	set_country_flag = zsgs_ip_suppress_range_update
+	zsgs_ip_apply_slot_projection = yes
+	event_target:zsgs_ip_clicked_state = {
+		zsgs_ip_prepare_state_snapshot = yes
+		if = {
+			limit = { check_variable = { var = zsgs_ip_projected_slots value = 0 compare = greater_than } }
+			zsgs_ip_calculate_civ_plan = yes
+			zsgs_ip_calculate_mil_plan = yes
+			zsgs_ip_select_display_plan = yes
+		}
+	}
+	zsgs_ip_remove_slot_projection = yes
+	clr_country_flag = zsgs_ip_suppress_range_update
+
+	event_target:zsgs_ip_clicked_state = {
+		set_variable = { zsgs_ip_click_new_direct = 0 }
+		if = {
+			limit = { has_state_flag = zsgs_ip_selected_direct }
+			set_variable = { zsgs_ip_click_new_direct = 1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { check_variable = { var = zsgs_ip_click_old_target value = zsgs_ip_selected_target compare = equals } }
+					NOT = { check_variable = { var = zsgs_ip_click_old_break_even value = zsgs_ip_selected_break_even_factories compare = equals } }
+					NOT = { check_variable = { var = zsgs_ip_click_old_current_slots value = zsgs_ip_current_slots compare = equals } }
+					NOT = { check_variable = { var = zsgs_ip_click_old_direct value = zsgs_ip_click_new_direct compare = equals } }
+				}
+			}
+			ROOT = { set_country_flag = zsgs_ip_click_plan_changed }
+		}
+		if = {
+			limit = { has_state_flag = zsgs_ip_selected_needs_future_slots }
+			ROOT = { set_country_flag = zsgs_ip_click_needs_future_slots }
+		}
+
+		ROOT = {
+			set_variable = { zsgs_ip_click_old_target = PREV.zsgs_ip_click_old_target }
+			set_variable = { zsgs_ip_click_old_break_even = PREV.zsgs_ip_click_old_break_even }
+			set_variable = { zsgs_ip_click_old_current_slots = PREV.zsgs_ip_click_old_current_slots }
+			set_variable = { zsgs_ip_click_old_direct = PREV.zsgs_ip_click_old_direct }
+			set_variable = { zsgs_ip_click_target = PREV.zsgs_ip_selected_target }
+			set_variable = { zsgs_ip_click_break_even = PREV.zsgs_ip_selected_break_even_factories }
+			set_variable = { zsgs_ip_click_current_slots = PREV.zsgs_ip_current_slots }
+			set_variable = { zsgs_ip_click_projected_slots = PREV.zsgs_ip_projected_slots }
+			set_variable = { zsgs_ip_click_effective_infra = PREV.zsgs_ip_effective_infra }
+			set_variable = { zsgs_ip_click_new_direct = PREV.zsgs_ip_click_new_direct }
+
+			set_variable = { zsgs_ip_click_infra_to_queue = PREV.zsgs_ip_selected_target }
+			subtract_from_variable = { zsgs_ip_click_infra_to_queue = zsgs_ip_click_effective_infra }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_click_infra_to_queue value = 0 compare = less_than } }
+				set_variable = { zsgs_ip_click_infra_to_queue = 0 }
+			}
+
+			if = {
+				limit = { check_variable = { var = zsgs_ip_click_new_direct value = 1 compare = equals } }
+				set_variable = { zsgs_ip_click_factories_to_queue = zsgs_ip_click_current_slots }
+			}
+			else = {
+				set_variable = { zsgs_ip_click_factories_to_queue = PREV.zsgs_ip_selected_break_even_factories }
+				if = {
+					limit = { check_variable = { var = zsgs_ip_click_factories_to_queue value = zsgs_ip_click_current_slots compare = greater_than } }
+					set_variable = { zsgs_ip_click_factories_to_queue = zsgs_ip_click_current_slots }
+				}
+			}
+		}
+
+		zsgs_ip_restore_display_plan_flags = yes
+	}
+
+	if = {
+		limit = {
+			event_target:zsgs_ip_clicked_state = {
+				OR = {
+					NOT = { is_owned_and_controlled_by = ROOT }
+					NOT = { is_core_of = ROOT }
+				}
+			}
+		}
+		set_country_flag = zsgs_ip_click_state_invalid
+	}
+}
+
+zsgs_ip_execute_construction_package = {
+	if = {
+		limit = {
+			is_owned_and_controlled_by = ROOT
+			is_core_of = ROOT
+		}
+		zsgs_ip_capture_current_slots = yes
+		zsgs_ip_count_effective_infrastructure = yes
+		set_variable = { zsgs_ip_last_queued_infra = 0 }
+		set_variable = { zsgs_ip_last_queued_factories = 0 }
+
+		set_temp_variable = { zsgs_ip_levels_to_queue = zsgs_ip_selected_target }
+		subtract_from_temp_variable = { zsgs_ip_levels_to_queue = zsgs_ip_effective_infra }
+		while_loop_effect = {
+			limit = {
+				check_variable = { var = zsgs_ip_levels_to_queue value = 0 compare = greater_than }
+				free_building_slots = { building = infrastructure size > 0 }
+			}
+			add_building_construction = { type = infrastructure level = 1 instant_build = no }
+			add_to_variable = { zsgs_ip_last_queued_infra = 1 }
+			add_to_variable = { zsgs_ip_tracked_infra_outstanding = 1 }
+			subtract_from_temp_variable = { zsgs_ip_levels_to_queue = 1 }
+		}
+
+		if = {
+			limit = { ROOT = { check_variable = { var = zsgs_ip_click_new_direct value = 1 compare = equals } } }
+			set_temp_variable = { zsgs_ip_factories_to_queue = zsgs_ip_current_slots }
+		}
+		else = {
+			set_temp_variable = { zsgs_ip_factories_to_queue = zsgs_ip_selected_break_even_factories }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_factories_to_queue value = zsgs_ip_current_slots compare = greater_than } }
+				set_temp_variable = { zsgs_ip_factories_to_queue = zsgs_ip_current_slots }
+			}
+		}
+
+		while_loop_effect = {
+			limit = {
+				check_variable = { var = zsgs_ip_factories_to_queue value = 0 compare = greater_than }
+				free_building_slots = { building = industrial_complex size > 0 include_locked = no }
+			}
+			if = {
+				limit = { ROOT = { has_country_flag = zsgs_ip_mode_civ } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = no }
+				add_to_variable = { zsgs_ip_tracked_civ_outstanding = 1 }
+			}
+			else = {
+				add_building_construction = { type = arms_factory level = 1 instant_build = no }
+				add_to_variable = { zsgs_ip_tracked_mil_outstanding = 1 }
+			}
+			add_to_variable = { zsgs_ip_last_queued_factories = 1 }
+			add_to_variable = { zsgs_ip_tracked_factory_outstanding = 1 }
+			subtract_from_temp_variable = { zsgs_ip_factories_to_queue = 1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = zsgs_ip_last_queued_infra value = 0 compare = greater_than }
+					check_variable = { var = zsgs_ip_last_queued_factories value = 0 compare = greater_than }
+				}
+			}
+			set_state_flag = zsgs_ip_package_queued
+			ROOT = { set_country_flag = zsgs_ip_has_tracked_construction }
+		}
+	}
+}
+
+zsgs_ip_open_construction_dialog = {
+	zsgs_ip_recalculate_clicked_state = yes
+	if = {
+		limit = { has_country_flag = zsgs_ip_click_state_invalid }
+		country_event = { id = zsgs_industrial_planner.6 }
+	}
+	else_if = {
+		limit = { has_country_flag = zsgs_ip_click_plan_changed }
+		country_event = { id = zsgs_industrial_planner.5 }
+	}
+	else_if = {
+		limit = { has_country_flag = zsgs_ip_click_needs_future_slots }
+		country_event = { id = zsgs_industrial_planner.4 }
+	}
+	else_if = {
+		limit = { has_country_flag = zsgs_ip_construction_confirm_disabled }
+		event_target:zsgs_ip_clicked_state = { zsgs_ip_execute_construction_package = yes }
+	}
+	else = {
+		country_event = { id = zsgs_industrial_planner.3 }
+	}
+}

@@ -1,0 +1,158 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+				}
+				remove_ideas = {
+					cheap_doctrines_user_bonus
+					cheap_doctrines_user_bonus_sov_20
+					cheap_doctrines_user_bonus_sov_10
+					cheap_doctrines_user_bonus_fra
+				}
+
+				if = {
+					limit = {
+						OR = {
+							has_idea = SOV_politicized_military
+							has_idea = SOV_politicized_military_humanism
+							has_idea = SOV_politicized_military_keep
+							has_idea = SOV_politicized_military_keep_humanism
+							has_idea = SOV_politicized_military_battle_priests
+						}
+					}
+					add_ideas = cheap_doctrines_user_bonus_sov_20
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_idea = SOV_politicized_military_swap
+							has_idea = SOV_politicized_military_swap_humanism
+						}
+					}
+					add_ideas = cheap_doctrines_user_bonus_sov_10
+				}
+				else_if = {
+					limit = {
+						has_idea = FRA_victors_of_wwi
+					}
+					add_ideas = cheap_doctrines_user_bonus_fra
+				}
+				else = {
+					add_ideas = cheap_doctrines_user_bonus
+				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+				}
+
+				if = {
+					limit = {
+						OR = {
+							has_idea = SOV_politicized_military
+							has_idea = SOV_politicized_military_humanism
+							has_idea = SOV_politicized_military_keep
+							has_idea = SOV_politicized_military_keep_humanism
+							has_idea = SOV_politicized_military_battle_priests
+						}
+					}
+
+					if = {
+						limit = {
+							NOT = {
+								has_idea = cheap_doctrines_user_bonus_sov_20
+							}
+						}
+						remove_ideas = {
+							cheap_doctrines_user_bonus
+							cheap_doctrines_user_bonus_sov_10
+							cheap_doctrines_user_bonus_fra
+						}
+						add_ideas = cheap_doctrines_user_bonus_sov_20
+					}
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_idea = SOV_politicized_military_swap
+							has_idea = SOV_politicized_military_swap_humanism
+						}
+					}
+
+					if = {
+						limit = {
+							NOT = {
+								has_idea = cheap_doctrines_user_bonus_sov_10
+							}
+						}
+						remove_ideas = {
+							cheap_doctrines_user_bonus
+							cheap_doctrines_user_bonus_sov_20
+							cheap_doctrines_user_bonus_fra
+						}
+						add_ideas = cheap_doctrines_user_bonus_sov_10
+					}
+				}
+				else_if = {
+					limit = {
+						has_idea = FRA_victors_of_wwi
+					}
+
+					if = {
+						limit = {
+							NOT = {
+								has_idea = cheap_doctrines_user_bonus_fra
+							}
+						}
+						remove_ideas = {
+							cheap_doctrines_user_bonus
+							cheap_doctrines_user_bonus_sov_20
+							cheap_doctrines_user_bonus_sov_10
+						}
+						add_ideas = cheap_doctrines_user_bonus_fra
+					}
+				}
+				else = {
+					if = {
+						limit = {
+							NOT = {
+								has_idea = cheap_doctrines_user_bonus
+							}
+						}
+						remove_ideas = {
+							cheap_doctrines_user_bonus_sov_20
+							cheap_doctrines_user_bonus_sov_10
+							cheap_doctrines_user_bonus_fra
+						}
+						add_ideas = cheap_doctrines_user_bonus
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					player_effects_is_human_or_locked = no
+					OR = {
+						has_idea = cheap_doctrines_user_bonus
+						has_idea = cheap_doctrines_user_bonus_sov_20
+						has_idea = cheap_doctrines_user_bonus_sov_10
+						has_idea = cheap_doctrines_user_bonus_fra
+					}
+				}
+				remove_ideas = {
+					cheap_doctrines_user_bonus
+					cheap_doctrines_user_bonus_sov_20
+					cheap_doctrines_user_bonus_sov_10
+					cheap_doctrines_user_bonus_fra
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,187 @@
+# Growth curve, driven only by completion count n (0..10).
+# Cumulative multiplier: 0.025n^2 + 0.15n - 1  (n=0: -1, n=4: 0, n=10: +3)
+# Next step multiplier:  0.175 + 0.05n
+# Every stat = its initial penalty P * multiplier.
+investment_decisions_calculate_curve = {
+	set_temp_variable = { investment_decisions_curve = investment_decisions_n }
+	multiply_temp_variable = { investment_decisions_curve = investment_decisions_n }
+	multiply_temp_variable = { investment_decisions_curve = 0.025 }
+	set_temp_variable = { investment_decisions_linear = investment_decisions_n }
+	multiply_temp_variable = { investment_decisions_linear = 0.15 }
+	add_to_temp_variable = { investment_decisions_curve = investment_decisions_linear }
+	subtract_from_temp_variable = { investment_decisions_curve = 1 }
+
+	set_temp_variable = { investment_decisions_step = investment_decisions_n }
+	multiply_temp_variable = { investment_decisions_step = 0.05 }
+	add_to_temp_variable = { investment_decisions_step = 0.175 }
+}
+
+investment_decisions_recalculate_industry = {
+	set_temp_variable = { investment_decisions_n = investment_decisions_industry_count }
+	investment_decisions_calculate_curve = yes
+
+	set_variable = { investment_decisions_factory_output = investment_decisions_curve }
+	multiply_variable = { investment_decisions_factory_output = 0.20 }
+	set_variable = { investment_decisions_building_slots = investment_decisions_curve }
+	multiply_variable = { investment_decisions_building_slots = 0.10 }
+	set_variable = { investment_decisions_max_efficiency = investment_decisions_curve }
+	multiply_variable = { investment_decisions_max_efficiency = 0.05 }
+	set_variable = { investment_decisions_start_efficiency = investment_decisions_curve }
+	multiply_variable = { investment_decisions_start_efficiency = 0.05 }
+	set_variable = { investment_decisions_research_speed = investment_decisions_curve }
+	multiply_variable = { investment_decisions_research_speed = 0.10 }
+	set_variable = { investment_decisions_special_project_speed = investment_decisions_curve }
+	multiply_variable = { investment_decisions_special_project_speed = 0.10 }
+
+	set_variable = { investment_decisions_next_factory_output = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_factory_output = 0.20 }
+	set_variable = { investment_decisions_next_building_slots = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_building_slots = 0.10 }
+	set_variable = { investment_decisions_next_max_efficiency = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_max_efficiency = 0.05 }
+	set_variable = { investment_decisions_next_start_efficiency = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_start_efficiency = 0.05 }
+	set_variable = { investment_decisions_next_research_speed = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_research_speed = 0.10 }
+	set_variable = { investment_decisions_next_special_project_speed = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_special_project_speed = 0.10 }
+}
+
+investment_decisions_recalculate_navy = {
+	set_temp_variable = { investment_decisions_n = investment_decisions_navy_count }
+	investment_decisions_calculate_curve = yes
+
+	set_variable = { investment_decisions_naval_research_speed = investment_decisions_curve }
+	multiply_variable = { investment_decisions_naval_research_speed = 0.10 }
+	set_variable = { investment_decisions_dockyard_output = investment_decisions_curve }
+	multiply_variable = { investment_decisions_dockyard_output = 0.20 }
+	set_variable = { investment_decisions_naval_special_project_speed = investment_decisions_curve }
+	multiply_variable = { investment_decisions_naval_special_project_speed = 0.10 }
+	set_variable = { investment_decisions_naval_building_slots = investment_decisions_curve }
+	multiply_variable = { investment_decisions_naval_building_slots = 0.10 }
+
+	set_variable = { investment_decisions_next_naval_research_speed = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_naval_research_speed = 0.10 }
+	set_variable = { investment_decisions_next_dockyard_output = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_dockyard_output = 0.20 }
+	set_variable = { investment_decisions_next_naval_special_project_speed = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_naval_special_project_speed = 0.10 }
+	set_variable = { investment_decisions_next_naval_building_slots = investment_decisions_step }
+	multiply_variable = { investment_decisions_next_naval_building_slots = 0.10 }
+}
+
+investment_decisions_initialize_industry = {
+	if = {
+		limit = { NOT = { has_country_flag = investment_decisions_industry_v2 } }
+		set_country_flag = investment_decisions_industry_v2
+		# Saves from 1.0.0 had no counter: derive it from the old linear factory output (-0.10 + 0.03/run)
+		if = {
+			limit = { has_country_flag = investment_decisions_industry_initialized }
+			set_temp_variable = { investment_decisions_migrated = investment_decisions_factory_output }
+			add_to_temp_variable = { investment_decisions_migrated = 0.10 }
+			divide_temp_variable = { investment_decisions_migrated = 0.03 }
+			round_temp_variable = investment_decisions_migrated
+			clamp_temp_variable = { var = investment_decisions_migrated min = 0 max = 10 }
+			set_variable = { investment_decisions_industry_count = investment_decisions_migrated }
+		}
+		else = {
+			set_variable = { investment_decisions_industry_count = 0 }
+		}
+	}
+	investment_decisions_recalculate_industry = yes
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = investment_decisions_cumulative_industry } } }
+		add_dynamic_modifier = { modifier = investment_decisions_cumulative_industry }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+investment_decisions_initialize_navy = {
+	if = {
+		limit = { NOT = { has_country_flag = investment_decisions_navy_v2 } }
+		set_country_flag = investment_decisions_navy_v2
+		# Saves from 1.0.0 had no counter: derive it from the old linear dockyard output (-0.20 + 0.05/run)
+		if = {
+			limit = { has_country_flag = investment_decisions_navy_initialized }
+			set_temp_variable = { investment_decisions_migrated = investment_decisions_dockyard_output }
+			add_to_temp_variable = { investment_decisions_migrated = 0.20 }
+			divide_temp_variable = { investment_decisions_migrated = 0.05 }
+			round_temp_variable = investment_decisions_migrated
+			clamp_temp_variable = { var = investment_decisions_migrated min = 0 max = 10 }
+			set_variable = { investment_decisions_navy_count = investment_decisions_migrated }
+		}
+		else = {
+			set_variable = { investment_decisions_navy_count = 0 }
+		}
+	}
+	investment_decisions_recalculate_navy = yes
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = investment_decisions_cumulative_navy } } }
+		add_dynamic_modifier = { modifier = investment_decisions_cumulative_navy }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+investment_decisions_complete_industry = {
+	investment_decisions_initialize_industry = yes
+	add_to_variable = { investment_decisions_industry_count = 1 }
+	investment_decisions_recalculate_industry = yes
+	force_update_dynamic_modifier = yes
+	if = {
+		limit = { check_variable = { var = investment_decisions_industry_count value = 4 compare = equals } }
+		country_event = investment_decisions.1
+	}
+	else_if = {
+		limit = { check_variable = { var = investment_decisions_industry_count value = 6 compare = equals } }
+		country_event = investment_decisions.2
+	}
+	else_if = {
+		limit = { check_variable = { var = investment_decisions_industry_count value = 8 compare = equals } }
+		country_event = investment_decisions.3
+	}
+	else_if = {
+		limit = { check_variable = { var = investment_decisions_industry_count value = 10 compare = equals } }
+		country_event = investment_decisions.4
+	}
+}
+
+investment_decisions_complete_navy = {
+	investment_decisions_initialize_navy = yes
+	add_to_variable = { investment_decisions_navy_count = 1 }
+	investment_decisions_recalculate_navy = yes
+	force_update_dynamic_modifier = yes
+	if = {
+		limit = { check_variable = { var = investment_decisions_navy_count value = 4 compare = equals } }
+		country_event = investment_decisions.11
+	}
+	else_if = {
+		limit = { check_variable = { var = investment_decisions_navy_count value = 6 compare = equals } }
+		country_event = investment_decisions.12
+	}
+	else_if = {
+		limit = { check_variable = { var = investment_decisions_navy_count value = 8 compare = equals } }
+		country_event = investment_decisions.13
+	}
+	else_if = {
+		limit = { check_variable = { var = investment_decisions_navy_count value = 10 compare = equals } }
+		country_event = investment_decisions.14
+	}
+}
+
+investment_decisions_update_modifiers = {
+	if = {
+		limit = { is_ai = no }
+		investment_decisions_initialize_industry = yes
+		investment_decisions_initialize_navy = yes
+	}
+	else = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = investment_decisions_cumulative_industry } }
+			remove_dynamic_modifier = { modifier = investment_decisions_cumulative_industry }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = investment_decisions_cumulative_navy } }
+			remove_dynamic_modifier = { modifier = investment_decisions_cumulative_navy }
+		}
+	}
+}

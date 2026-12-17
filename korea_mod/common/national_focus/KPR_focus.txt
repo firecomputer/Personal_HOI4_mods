@@ -1,0 +1,94 @@
+focus_tree = {
+	id = kpr_focus
+
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = KPR }
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1600 }
+	initial_show_position = { focus = KPR_pyeongyang_armament }
+
+	focus = {
+		id = KPR_pyeongyang_armament
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 10
+		y = 0
+		cost = 25.714
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			527 = { add_building_construction = { type = arms_factory level = 10 instant_build = yes } }
+			add_timed_idea = { idea = KPR_pyeongyang_armament_spirit days = 1024 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_population_drive
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 10
+		y = 1
+		cost = 25.714
+		prerequisite = { focus = KPR_pyeongyang_armament }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 10 }
+			add_timed_idea = { idea = KPR_population_drive_spirit days = 95 }
+			add_timed_idea = { idea = KPR_population_construction_spirit days = 1024 }
+			country_event = { id = kor_pol.10 days = 30 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_universal_conscription
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 10
+		y = 2
+		cost = 25.714
+		prerequisite = { focus = KPR_population_drive }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = { add_timed_idea = { idea = KPR_universal_conscription_spirit days = 1024 } }
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_labor_mobilization
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 10
+		y = 3
+		cost = 25.714
+		prerequisite = { focus = KPR_universal_conscription }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { add_timed_idea = { idea = KPR_labor_mobilization_spirit days = 1024 } }
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_munitions_acceleration
+		icon = GFX_goal_generic_production
+		x = 10
+		y = 4
+		cost = 25.714
+		prerequisite = { focus = KPR_labor_mobilization }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { add_timed_idea = { idea = KPR_munitions_acceleration_spirit days = 1024 } }
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_delay_the_purges
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 5
+		cost = 25.714
+		prerequisite = { focus = KPR_munitions_acceleration }
+		search_filters = { FOCUS_FILTER_ARMY }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_drive_spirit days = 95 }
+			add_ideas = KPR_delay_the_purges_spirit
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

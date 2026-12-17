@@ -1,0 +1,59 @@
+add_namespace = nsftw_lw
+
+# 12개월: 체제 정비 (장기전의 고통 종료)
+country_event = {
+	id = nsftw_lw.1
+	title = nsftw_lw.1.t
+	desc = nsftw_lw.1.d
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = nsftw_lw.1.a
+		add_political_power = 100
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+}
+
+# 24개월: 단련된 군대
+country_event = {
+	id = nsftw_lw.2
+	title = nsftw_lw.2.t
+	desc = nsftw_lw.2.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = nsftw_lw.2.a
+		army_experience = 100
+		set_variable = { nsftw_counterattack_count = 0 }
+		nsftw_update_counterattack_cost = yes
+		custom_effect_tooltip = nsftw_lw.2.tt
+	}
+}
+
+# 36개월: 총반격의 시기
+country_event = {
+	id = nsftw_lw.3
+	title = nsftw_lw.3.t
+	desc = nsftw_lw.3.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = nsftw_lw.3.a
+		custom_effect_tooltip = nsftw_lw.3.tt
+	}
+}

@@ -1,0 +1,82 @@
+fastpoliticalpower = {
+
+	fast_politicalpower_1 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_political_power = yes }
+		available = { player_effects_can_choose_fast_political_power = yes }
+
+		complete_effect = {add_ideas = fast_politicalpower}
+		ai_will_do = {factor = 0}
+	}
+
+	fast_politicalpower_2 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_political_power = yes }
+		available = { player_effects_can_choose_fast_political_power = yes }
+
+		complete_effect = {add_ideas = fast_politicalpower2}
+		ai_will_do = {factor = 0}
+	}	
+
+	fast_politicalpower_3 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_political_power = yes }
+		available = { player_effects_can_choose_fast_political_power = yes }
+
+		complete_effect = {add_ideas = fast_politicalpower3}
+		ai_will_do = {factor = 0}
+	}
+
+	fast_politicalpower_4 = {
+		icon = generic_propaganda
+		visible = { player_effects_can_choose_fast_political_power = yes }
+		available = { player_effects_can_choose_fast_political_power = yes }
+
+		complete_effect = {add_ideas = fast_politicalpower4}
+		ai_will_do = { factor = 0 }
+	}
+
+	fast_politicalpower_5 = {
+		icon = generic_propaganda
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+			has_idea = fast_politicalpower
+		}
+		complete_effect = {remove_ideas = fast_politicalpower}
+		ai_will_do = {factor = 0}
+	}
+
+	fast_politicalpower_6 = {
+		icon = generic_propaganda
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+			has_idea = fast_politicalpower2
+		}
+		complete_effect = {remove_ideas = fast_politicalpower2}
+		ai_will_do = {factor = 0}
+	}
+
+	fast_politicalpower_7 = {
+		icon = generic_propaganda
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+			has_idea = fast_politicalpower3
+		}
+		complete_effect = {remove_ideas = fast_politicalpower3}
+		ai_will_do = {factor = 0}
+	}
+
+	fast_politicalpower_8 = {
+		icon = generic_propaganda
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+			has_idea = fast_politicalpower4
+		}
+		complete_effect = {remove_ideas = fast_politicalpower4}
+		ai_will_do = {factor = 0}
+	}
+}

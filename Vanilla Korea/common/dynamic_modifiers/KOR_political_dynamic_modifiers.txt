@@ -1,0 +1,32 @@
+# Political-branch dynamic modifiers. Variables are refreshed weekly by
+# KOR_political_update_variables (common/scripted_effects/KOR_political_effects.txt).
+
+# KOR_reconstruction_plan: 0.4% construction speed per factory, max 20%
+KOR_reconstruction = {
+	icon = GFX_modifiers_generic_construction
+	enable = { always = yes }
+	production_speed_buildings_factor = KOR_reconstruction_bonus
+}
+
+# KOR_fas_front_state: per country at war with KOR, +2% factory output (max 16%) and +0.5% conscription (max 4%)
+KOR_front_state = {
+	icon = GFX_modifiers_generic_military_industry
+	enable = { always = yes }
+	industrial_capacity_factory = KOR_front_ic
+	conscription = KOR_front_conscription
+}
+
+# KOR_com_chollima: factory efficiency growth rises 0.1% a week, max 8%
+KOR_chollima = {
+	icon = GFX_modifiers_generic_industry
+	enable = { always = yes }
+	production_factory_efficiency_gain_factor = KOR_chollima_bonus
+}
+
+# KOR_fas_investiture: on every KOR subject - hands 50% more civilian/military factories to KOR
+KOR_imperial_tribute = {
+	icon = GFX_modifiers_generic_fascist_corporatism
+	enable = { always = yes }
+	cic_to_overlord_factor = 0.5
+	mic_to_overlord_factor = 0.5
+}

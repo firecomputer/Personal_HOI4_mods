@@ -1,0 +1,978 @@
+# Hand-written political focuses. gen.py merges these blocks verbatim into KOR_focus.txt.
+# x is in tree columns (generated lanes use lane*2). Loc: localisation/*/KOR_political_l_*.yml
+# Ideas/decisions/events: common/ideas/KOR_political_ideas.txt, common/decisions/KOR_political_decisions.txt,
+# events/KOR_political_events.txt, common/scripted_effects/KOR_political_effects.txt
+#
+# Layout:  common lane x=78 (76/80 exclusive pair) | gate x=88
+#          fascism trunk 84, A 82, B 86            | communism trunk 92, A 90, B 94
+#          subservience (subject only) trunk 106, side 104/108
+
+###############################################################################
+# 광복과 건국 (common lane) - clears KOR_colonial_legacy within two focuses
+###############################################################################
+
+focus = {
+	id = KOR_take_over_gg
+	icon = GFX_goal_generic_demand_territory
+	prerequisite = { focus = KOR_political_effort }
+	x = 78
+	y = 1
+	cost = 5
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 50 }
+	completion_reward = {
+		if = {
+			limit = { has_idea = KOR_colonial_legacy_1 }
+			swap_ideas = { remove_idea = KOR_colonial_legacy_1 add_idea = KOR_colonial_legacy_2 }
+		}
+		custom_effect_tooltip = KOR_nation_building_unlock_tt
+	}
+}
+
+focus = {
+	id = KOR_abolish_assimilation
+	icon = GFX_focus_generic_education
+	prerequisite = { focus = KOR_take_over_gg }
+	x = 78
+	y = 2
+	cost = 5
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 50 }
+	completion_reward = {
+		if = {
+			limit = { has_idea = KOR_colonial_legacy_1 }
+			remove_ideas = KOR_colonial_legacy_1
+		}
+		if = {
+			limit = { has_idea = KOR_colonial_legacy_2 }
+			remove_ideas = KOR_colonial_legacy_2
+		}
+		add_ideas = KOR_hangul_education_1
+	}
+}
+
+focus = {
+	id = KOR_punish_collaborators
+	icon = GFX_focus_generic_court
+	prerequisite = { focus = KOR_abolish_assimilation }
+	mutually_exclusive = { focus = KOR_retain_officials }
+	x = 76
+	y = 3
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 3 }
+	completion_reward = {
+		add_stability = -0.10
+		add_political_power = -100
+		add_timed_idea = { idea = KOR_administrative_paralysis days = 365 }
+		add_ideas = KOR_clean_bureaucracy
+	}
+}
+
+focus = {
+	id = KOR_retain_officials
+	icon = GFX_goal_generic_dangerous_deal
+	prerequisite = { focus = KOR_abolish_assimilation }
+	mutually_exclusive = { focus = KOR_punish_collaborators }
+	x = 80
+	y = 3
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_collaborator_officials
+		add_political_power = 100
+		custom_effect_tooltip = KOR_purge_collaborators_unlock_tt
+	}
+}
+
+focus = {
+	id = KOR_liberation_army_returns
+	icon = GFX_goal_generic_allies_build_infantry
+	prerequisite = { focus = KOR_punish_collaborators focus = KOR_retain_officials }
+	x = 78
+	y = 4
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 20 }
+	completion_reward = {
+		division_template = {
+			name = "광복군"
+			division_names_group = KOR_INF_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"광복군\" start_experience_factor = 0.5 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"광복군\" start_experience_factor = 0.5 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"광복군\" start_experience_factor = 0.5 start_equipment_factor = 1"
+				owner = ROOT
+			}
+		}
+	}
+}
+
+focus = {
+	id = KOR_land_reform
+	icon = GFX_focus_generic_land_redistribution
+	prerequisite = { focus = KOR_liberation_army_returns }
+	x = 78
+	y = 5
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		country_event = KOR_VK_pol.1
+	}
+}
+
+focus = {
+	id = KOR_found_national_army
+	icon = GFX_focus_generic_soldier_salute
+	prerequisite = { focus = KOR_land_reform }
+	x = 78
+	y = 6
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 20 }
+	completion_reward = {
+		add_ideas = KOR_national_army
+	}
+}
+
+focus = {
+	id = KOR_reconstruction_plan
+	icon = GFX_goal_generic_construct_civ_factory
+	prerequisite = { focus = KOR_found_national_army }
+	x = 78
+	y = 7
+	cost = 8
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 20 }
+	completion_reward = {
+		add_dynamic_modifier = { modifier = KOR_reconstruction }
+		KOR_political_update_variables = yes
+		custom_effect_tooltip = KOR_reconstruction_tt
+	}
+}
+
+focus = {
+	id = KOR_nation_founded
+	icon = GFX_focus_generic_university_2
+	prerequisite = { focus = KOR_reconstruction_plan }
+	x = 78
+	y = 8
+	cost = 8
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 20 }
+	completion_reward = {
+		swap_ideas = { remove_idea = KOR_hangul_education_1 add_idea = KOR_hangul_education_2 }
+	}
+}
+
+###############################################################################
+# ideology gate
+###############################################################################
+
+focus = {
+	id = KOR_collectivist_ethos
+	icon = GFX_goal_generic_national_unity
+	prerequisite = { focus = KOR_political_effort }
+	mutually_exclusive = { focus = KOR_liberty_ethos }
+	x = 88
+	y = 1
+	cost = 6
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_timed_idea = { idea = collectivist_ethos_focus days = 1095 }
+	}
+}
+
+###############################################################################
+# 대조선제국 (fascism, 이은)
+###############################################################################
+
+focus = {
+	id = KOR_fas_nationalism
+	icon = GFX_goal_support_fascism
+	prerequisite = { focus = KOR_collectivist_ethos }
+	mutually_exclusive = { focus = KOR_com_internationalism }
+	x = 84
+	y = 2
+	cost = 5
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_timed_idea = { idea = nationalism days = 720 }
+		add_popularity = { ideology = fascism popularity = 0.15 }
+	}
+}
+
+focus = {
+	id = KOR_fas_emergency_powers
+	icon = GFX_goal_generic_political_pressure
+	prerequisite = { focus = KOR_fas_nationalism }
+	x = 84
+	y = 3
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_popularity = { ideology = fascism popularity = 0.15 }
+		custom_effect_tooltip = KOR_emergency_powers_unlock_tt
+	}
+}
+
+focus = {
+	id = KOR_fas_proclaim_empire
+	icon = GFX_focus_generic_monarchy_1
+	prerequisite = { focus = KOR_fas_emergency_powers }
+	available = {
+		OR = {
+			has_government = fascism
+			fascism > 0.4
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	x = 84
+	y = 4
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_government = fascism } }
+			set_politics = { ruling_party = fascism elections_allowed = no }
+		}
+		promote_character = KOR_yi_un
+		set_rule = { can_create_factions = yes }
+		add_ideas = KOR_fas_mobilization
+	}
+}
+
+# --- A: 황실 복고 - cores, diplomacy, occupied territory ---------------------
+
+focus = {
+	id = KOR_fas_imperial_restoration
+	icon = GFX_focus_generic_monarchy_2
+	prerequisite = { focus = KOR_fas_proclaim_empire }
+	mutually_exclusive = { focus = KOR_fas_military_revolution }
+	available = { has_government = fascism }
+	x = 82
+	y = 5
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_country_leader_trait = KOR_great_joseon_emperor
+	}
+}
+
+focus = {
+	id = KOR_fas_investiture
+	icon = GFX_goal_generic_major_alliance
+	prerequisite = { focus = KOR_fas_imperial_restoration }
+	available = { has_government = fascism }
+	x = 82
+	y = 6
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_investiture
+		set_country_flag = KOR_imperial_tribute
+		custom_effect_tooltip = KOR_imperial_tribute_tt
+		KOR_political_update_variables = yes
+	}
+}
+
+focus = {
+	id = KOR_fas_cross_the_strait
+	icon = GFX_focus_attack_japan
+	prerequisite = { focus = KOR_fas_investiture }
+	available = { has_government = fascism }
+	x = 82
+	y = 7
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_revenge_on_japan
+		528 = { add_core_of = ROOT }
+		1018 = { add_core_of = ROOT }
+	}
+}
+
+focus = {
+	id = KOR_fas_imperial_subjects
+	icon = GFX_goal_generic_occupy_states_ongoing_war
+	prerequisite = { focus = KOR_fas_cross_the_strait }
+	available = { has_government = fascism }
+	x = 82
+	y = 8
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_imperial_subjects
+		custom_effect_tooltip = KOR_imperial_subjects_unlock_tt
+	}
+}
+
+focus = {
+	id = KOR_fas_imperial_diplomacy
+	icon = GFX_goal_generic_more_territorial_claims
+	prerequisite = { focus = KOR_fas_imperial_subjects }
+	available = { has_government = fascism }
+	x = 82
+	y = 9
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_imperial_diplomacy
+	}
+}
+
+# --- B: 군국 총동원 - army, economy, occupied territory, manpower -------------
+
+focus = {
+	id = KOR_fas_military_revolution
+	icon = GFX_focus_generic_military_dictatorship
+	prerequisite = { focus = KOR_fas_proclaim_empire }
+	mutually_exclusive = { focus = KOR_fas_imperial_restoration }
+	available = { has_government = fascism }
+	x = 86
+	y = 5
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_country_leader_trait = KOR_supreme_marshal
+	}
+}
+
+focus = {
+	id = KOR_fas_front_state
+	icon = GFX_focus_generic_total_war
+	prerequisite = { focus = KOR_fas_military_revolution }
+	available = { has_government = fascism }
+	x = 86
+	y = 6
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_dynamic_modifier = { modifier = KOR_front_state }
+		KOR_political_update_variables = yes
+		custom_effect_tooltip = KOR_front_state_tt
+	}
+}
+
+focus = {
+	id = KOR_fas_military_government
+	icon = GFX_goal_generic_occupy_states_ongoing_war
+	prerequisite = { focus = KOR_fas_front_state }
+	available = { has_government = fascism }
+	x = 86
+	y = 7
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_military_government
+		custom_effect_tooltip = KOR_requisition_unlock_tt
+	}
+}
+
+focus = {
+	id = KOR_fas_spoils_economy
+	icon = GFX_focus_generic_military_industry
+	prerequisite = { focus = KOR_fas_military_government }
+	available = { has_government = fascism }
+	x = 86
+	y = 8
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_spoils_economy
+	}
+}
+
+focus = {
+	id = KOR_fas_universal_conscription
+	icon = GFX_focus_generic_manpower
+	prerequisite = { focus = KOR_fas_spoils_economy }
+	available = { has_government = fascism }
+	x = 86
+	y = 9
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_universal_conscription
+	}
+}
+
+focus = {
+	id = KOR_fas_shock_troops
+	icon = GFX_goal_generic_special_forces
+	prerequisite = { focus = KOR_fas_universal_conscription }
+	available = { has_government = fascism }
+	x = 86
+	y = 10
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_fas_shock_troops
+		division_template = {
+			name = "결사대"
+			division_names_group = KOR_INF_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"결사대\" start_experience_factor = 1 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"결사대\" start_experience_factor = 1 start_equipment_factor = 1"
+				owner = ROOT
+			}
+		}
+	}
+}
+
+# --- merge -------------------------------------------------------------------
+
+focus = {
+	id = KOR_fas_foundations_of_empire
+	icon = GFX_focus_generic_strike_at_democracy3
+	prerequisite = { focus = KOR_fas_imperial_diplomacy focus = KOR_fas_shock_troops }
+	available = { has_government = fascism }
+	x = 84
+	y = 11
+	cost = 8
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		745 = { add_core_of = ROOT }
+		716 = { add_core_of = ROOT }
+		328 = { add_core_of = ROOT }
+		717 = { add_core_of = ROOT }
+		if = {
+			limit = { has_completed_focus = KOR_fas_imperial_restoration }
+			add_ideas = KOR_fas_empire_imperial
+		}
+		else = {
+			add_ideas = KOR_fas_empire_military
+		}
+	}
+}
+
+focus = {
+	id = KOR_fas_primorye
+	icon = GFX_goal_generic_more_territorial_claims
+	prerequisite = { focus = KOR_fas_foundations_of_empire }
+	available = { has_government = fascism }
+	x = 84
+	y = 12
+	cost = 8
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		408 = { add_core_of = ROOT }
+		409 = { add_core_of = ROOT }
+	}
+}
+
+###############################################################################
+# 조선인민공화국 (communism) - deliberately mild
+###############################################################################
+
+focus = {
+	id = KOR_com_internationalism
+	icon = GFX_goal_support_communism
+	prerequisite = { focus = KOR_collectivist_ethos }
+	mutually_exclusive = { focus = KOR_fas_nationalism }
+	x = 92
+	y = 2
+	cost = 5
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_timed_idea = { idea = internationalism days = 720 }
+		add_popularity = { ideology = communism popularity = 0.15 }
+	}
+}
+
+focus = {
+	id = KOR_com_liberated_zones
+	icon = GFX_focus_generic_workers_and_farmers_rise
+	prerequisite = { focus = KOR_com_internationalism }
+	x = 92
+	y = 3
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_popularity = { ideology = communism popularity = 0.15 }
+		add_ideas = KOR_com_peoples_committees
+	}
+}
+
+focus = {
+	id = KOR_com_peoples_republic
+	icon = GFX_focus_generic_communist
+	prerequisite = { focus = KOR_com_liberated_zones }
+	available = {
+		OR = {
+			has_government = communism
+			communism > 0.4
+		}
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	x = 92
+	y = 4
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_government = communism } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+		}
+		set_rule = { can_create_factions = yes }
+	}
+}
+
+# --- A: 빨치산파 (김일성) ------------------------------------------------------
+
+focus = {
+	id = KOR_com_partisan_line
+	icon = GFX_focus_generic_red_flags
+	prerequisite = { focus = KOR_com_peoples_republic }
+	mutually_exclusive = { focus = KOR_com_skwp_line }
+	available = { has_government = communism }
+	x = 90
+	y = 5
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		promote_character = KOR_kim_il_sung
+		add_ideas = KOR_com_partisan_tradition
+	}
+}
+
+focus = {
+	id = KOR_com_guerrilla_reorganization
+	icon = GFX_goal_generic_special_forces
+	prerequisite = { focus = KOR_com_partisan_line }
+	available = { has_government = communism }
+	x = 90
+	y = 6
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		KOR_choe_hyon = {
+			add_unit_leader_trait = guerilla_fighter
+			add_skill_level = 1
+		}
+		division_template = {
+			name = "항일 유격대"
+			division_names_group = KOR_INF_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+			support = {
+				recon = { x = 0 y = 0 }
+			}
+		}
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"항일 유격대\" start_experience_factor = 0.6 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"항일 유격대\" start_experience_factor = 0.6 start_equipment_factor = 1"
+				owner = ROOT
+			}
+		}
+	}
+}
+
+focus = {
+	id = KOR_com_mountain_fortress
+	icon = GFX_goal_generic_defence
+	prerequisite = { focus = KOR_com_guerrilla_reorganization }
+	available = { has_government = communism }
+	x = 90
+	y = 7
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		every_owned_state = {
+			limit = {
+				OR = { state = 1082 state = 1083 state = 1092 state = 1093 state = 1028 }
+			}
+			add_building_construction = {
+				type = bunker
+				level = 2
+				instant_build = yes
+				province = { all_provinces = yes limit_to_border = yes }
+			}
+		}
+	}
+}
+
+focus = {
+	id = KOR_com_guerrilla_war
+	icon = GFX_goal_generic_army_doctrines
+	prerequisite = { focus = KOR_com_mountain_fortress }
+	available = { has_government = communism }
+	x = 90
+	y = 8
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_com_guerrilla_war
+	}
+}
+
+focus = {
+	id = KOR_com_self_reliance
+	icon = GFX_focus_generic_self_management
+	prerequisite = { focus = KOR_com_guerrilla_war }
+	available = { has_government = communism }
+	x = 90
+	y = 9
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_com_self_reliance
+	}
+}
+
+focus = {
+	id = KOR_com_chollima
+	icon = GFX_focus_generic_stalinist_industry
+	prerequisite = { focus = KOR_com_self_reliance }
+	available = { has_government = communism }
+	x = 90
+	y = 10
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_dynamic_modifier = { modifier = KOR_chollima }
+		KOR_political_update_variables = yes
+		custom_effect_tooltip = KOR_chollima_tt
+	}
+}
+
+focus = {
+	id = KOR_com_manchurian_base
+	icon = GFX_goal_generic_more_territorial_claims
+	prerequisite = { focus = KOR_com_chollima }
+	available = { has_government = communism }
+	x = 90
+	y = 11
+	cost = 8
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		745 = { add_core_of = ROOT }
+		716 = { add_core_of = ROOT }
+		328 = { add_core_of = ROOT }
+		717 = { add_core_of = ROOT }
+	}
+}
+
+# --- B: 남로당파 (박헌영) ------------------------------------------------------
+
+focus = {
+	id = KOR_com_skwp_line
+	icon = GFX_focus_KOR_VK_pak_hon_yong
+	prerequisite = { focus = KOR_com_peoples_republic }
+	mutually_exclusive = { focus = KOR_com_partisan_line }
+	available = { has_government = communism }
+	x = 94
+	y = 5
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		KOR_pak_hon_yong = {
+			add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = leninism
+					expire = "1965.1.1.1"
+					traits = { KOR_skwp_leader }
+					id = -1
+				}
+			}
+		}
+	}
+}
+
+focus = {
+	id = KOR_com_workers_councils
+	icon = GFX_focus_generic_worker_expansion
+	prerequisite = { focus = KOR_com_skwp_line }
+	available = { has_government = communism }
+	x = 94
+	y = 6
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_com_workers_councils
+	}
+}
+
+focus = {
+	id = KOR_com_export_revolution
+	icon = GFX_goal_generic_propaganda
+	prerequisite = { focus = KOR_com_workers_councils }
+	available = { has_government = communism }
+	x = 94
+	y = 7
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_ideas = KOR_com_export_revolution
+		custom_effect_tooltip = KOR_support_revolution_unlock_tt
+	}
+}
+
+focus = {
+	id = KOR_com_comintern_aid
+	icon = GFX_goal_generic_trade
+	prerequisite = { focus = KOR_com_export_revolution }
+	available = { has_government = communism }
+	x = 94
+	y = 8
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		if = {
+			limit = { SOV = { exists = yes has_government = communism NOT = { has_war_with = ROOT } } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = SOV }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = SOV }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 750 }
+		}
+	}
+}
+
+focus = {
+	id = KOR_com_eastern_revolution
+	icon = GFX_goal_generic_scientific_exchange
+	prerequisite = { focus = KOR_com_comintern_aid }
+	available = { has_government = communism }
+	x = 94
+	y = 9
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		add_to_tech_sharing_group = KOR_eastern_revolution_group
+		every_country = {
+			limit = {
+				exists = yes
+				has_government = communism
+				NOT = { tag = ROOT }
+				NOT = { has_war_with = ROOT }
+				capital_scope = { is_on_continent = asia }
+			}
+			add_to_tech_sharing_group = KOR_eastern_revolution_group
+		}
+		set_country_flag = KOR_eastern_revolution
+	}
+}
+
+# --- merge -------------------------------------------------------------------
+
+focus = {
+	id = KOR_com_socialist_state
+	icon = GFX_focus_generic_crush_capitalism
+	prerequisite = { focus = KOR_com_chollima focus = KOR_com_eastern_revolution }
+	available = { has_government = communism }
+	x = 92
+	y = 11
+	cost = 8
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		if = {
+			limit = { has_completed_focus = KOR_com_partisan_line }
+			add_ideas = KOR_com_state_partisan
+		}
+		else = {
+			add_ideas = KOR_com_state_workers
+		}
+	}
+}
+
+
+###############################################################################
+# 굴종 (subject only) - autonomy keeps falling.
+###############################################################################
+
+focus = {
+	id = KOR_sub_loyal_subject
+	icon = GFX_focus_generic_concessions
+	prerequisite = { focus = KOR_political_effort }
+	available = { is_subject = yes }
+	x = 106
+	y = 1
+	cost = 5
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		add_autonomy_ratio = { value = -0.1 localization = KOR_sub_autonomy_tt }
+		add_ideas = KOR_sub_subservience_1
+	}
+}
+
+focus = {
+	id = KOR_sub_volunteer_army
+	icon = GFX_focus_generic_manpower
+	prerequisite = { focus = KOR_sub_loyal_subject }
+	available = { is_subject = yes }
+	x = 104
+	y = 2
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		add_autonomy_ratio = { value = -0.1 localization = KOR_sub_autonomy_tt }
+		army_experience = 25
+		add_ideas = KOR_sub_volunteer_army
+	}
+}
+
+focus = {
+	id = KOR_sub_economic_integration
+	icon = GFX_focus_generic_industry_1
+	prerequisite = { focus = KOR_sub_loyal_subject }
+	available = { is_subject = yes }
+	x = 108
+	y = 2
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		add_autonomy_ratio = { value = -0.1 localization = KOR_sub_autonomy_tt }
+		add_ideas = KOR_sub_economic_integration
+	}
+}
+
+focus = {
+	id = KOR_sub_total_loyalty
+	icon = GFX_goal_generic_major_alliance
+	prerequisite = { focus = KOR_sub_volunteer_army }
+	prerequisite = { focus = KOR_sub_economic_integration }
+	available = { is_subject = yes }
+	x = 106
+	y = 3
+	cost = 7
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		add_autonomy_ratio = { value = -0.15 localization = KOR_sub_autonomy_tt }
+		swap_ideas = { remove_idea = KOR_sub_subservience_1 add_idea = KOR_sub_subservience_2 }
+	}
+}

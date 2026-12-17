@@ -1,0 +1,1132 @@
+difficulty_settings = {
+	difficulty_setting = {
+		key = "custom_diff_strong_gm_ger"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GER }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_gm_ita"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ITA }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_gm_sov"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SOV }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_gm_fra"
+		modifier = diff_strong_ai_generic_gm
+		countries = { FRA }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_gm_eng"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ENG }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_gm_usa"
+		modifier = diff_strong_ai_generic_gm
+		countries = { USA }
+		multiplier = 1.0
+	}
+	difficulty_setting = {
+		key = "custom_diff_strong_gm_jap"
+		modifier = diff_strong_ai_generic_gm
+		countries = { JAP }
+		multiplier = 1.0
+	}
+
+	#유럽
+
+	difficulty_setting = { #아일랜드
+		key = "custom_diff_strong_gm_ire"
+		modifier = diff_strong_ai_generic_gm
+		countries = { IRE }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #스페인
+		key = "custom_diff_strong_gm_spr"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SPR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #포르투갈
+		key = "custom_diff_strong_gm_por"
+		modifier = diff_strong_ai_generic_gm
+		countries = { POR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #네덜란드
+		key = "custom_diff_strong_gm_hol"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HOL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #벨기에
+		key = "custom_diff_strong_gm_bel"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BEL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #룩셈부르크
+		key = "custom_diff_strong_gm_lux"
+		modifier = diff_strong_ai_generic_gm
+		countries = { LUX }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #덴마크
+		key = "custom_diff_strong_gm_den"
+		modifier = diff_strong_ai_generic_gm
+		countries = { DEN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #아이슬란드
+		key = "custom_diff_strong_gm_ice"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ICE }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #노르웨이
+		key = "custom_diff_strong_gm_nor"
+		modifier = diff_strong_ai_generic_gm
+		countries = { NOR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #스웨덴
+		key = "custom_diff_strong_gm_swe"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SWE }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #핀란드
+		key = "custom_diff_strong_gm_fin"
+		modifier = diff_strong_ai_generic_gm
+		countries = { FIN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #사프미
+		key = "custom_diff_strong_gm_smi"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SMI }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #카렐리야
+		key = "custom_diff_strong_gm_kar"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KAR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #에스토니아
+		key = "custom_diff_strong_gm_est"
+		modifier = diff_strong_ai_generic_gm
+		countries = { EST }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #라트비아
+		key = "custom_diff_strong_gm_lat"
+		modifier = diff_strong_ai_generic_gm
+		countries = { LAT }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #리투아니아
+		key = "custom_diff_strong_gm_lit"
+		modifier = diff_strong_ai_generic_gm
+		countries = { LIT }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #폴란드
+		key = "custom_diff_strong_gm_pol"
+		modifier = diff_strong_ai_generic_gm
+		countries = { POL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #벨라루스
+		key = "custom_diff_strong_gm_blr"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BLR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #우크라이나
+		key = "custom_diff_strong_gm_ukr"
+		modifier = diff_strong_ai_generic_gm
+		countries = { UKR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #서독
+		key = "custom_diff_strong_gm_wgr"
+		modifier = diff_strong_ai_generic_gm
+		countries = { WGR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #동독
+		key = "custom_diff_strong_gm_ddr"
+		modifier = diff_strong_ai_generic_gm
+		countries = { DDR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #교황령
+		key = "custom_diff_strong_gm_pap"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PAP }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #스위스
+		key = "custom_diff_strong_gm_swi"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SWI }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #오스트리아
+		key = "custom_diff_strong_gm_aus"
+		modifier = diff_strong_ai_generic_gm
+		countries = { AUS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #헝가리
+		key = "custom_diff_strong_gm_hun"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HUN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #체코슬로바키아
+		key = "custom_diff_strong_gm_cze"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CZE }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #슬로바키아
+		key = "custom_diff_strong_gm_slo"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SLO }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #카르파티아 우크라이나
+		key = "custom_diff_strong_gm_rut"
+		modifier = diff_strong_ai_generic_gm
+		countries = { RUT }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #주데텐란트
+		key = "custom_diff_strong_gm_SDL"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SDL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #갈리치아-로도메리아
+		key = "custom_diff_strong_gm_GAL"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GAL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #루마니아
+		key = "custom_diff_strong_gm_rom"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ROM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #불가리아
+		key = "custom_diff_strong_gm_bul"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BUL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #유고슬라비아
+		key = "custom_diff_strong_gm_yug"
+		modifier = diff_strong_ai_generic_gm
+		countries = { YUG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #슬로베니아
+		key = "custom_diff_strong_gm_slv"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SLV }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #크로아티아
+		key = "custom_diff_strong_gm_cro"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CRO }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #보스니아
+		key = "custom_diff_strong_gm_bos"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BOS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #헤르체고비나
+		key = "custom_diff_strong_gm_hrz"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HRZ }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #트란실바니아
+		key = "custom_diff_strong_gm_tra"
+		modifier = diff_strong_ai_generic_gm
+		countries = { TRA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #몬테네그로
+		key = "custom_diff_strong_gm_mnt"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MNT }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #코소보
+		key = "custom_diff_strong_gm_kos"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KOS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #마케도니아
+		key = "custom_diff_strong_gm_mac"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MAC }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #알바니아
+		key = "custom_diff_strong_gm_alb"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ALB }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #그리스
+		key = "custom_diff_strong_gm_gre"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GRE }
+		multiplier = 1.0
+	}
+
+	#아시아, 오세아니아
+	difficulty_setting = { #호주
+		key = "custom_diff_strong_gm_ast"
+		modifier = diff_strong_ai_generic_gm
+		countries = { AST }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #뉴질랜드
+		key = "custom_diff_strong_gm_nzl"
+		modifier = diff_strong_ai_generic_gm
+		countries = { NZL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #한국
+		key = "custom_diff_strong_gm_kor"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KOR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #중국
+		key = "custom_diff_strong_gm_only_chi"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CHI }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #개조국민정부
+		key = "custom_diff_strong_gm_only_rng"
+		modifier = diff_strong_ai_generic_gm
+		countries = { RNG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #중공
+		key = "custom_diff_strong_gm_prc"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PRC }
+		multiplier = 1.0
+	}
+	
+
+	difficulty_setting = { #동북군
+		key = "custom_diff_strong_gm_xic"
+		modifier = diff_strong_ai_generic_gm
+		countries = { XIC }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #광동
+		key = "custom_diff_strong_gm_gdc"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GDC }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #광서
+		key = "custom_diff_strong_gm_gxc"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GXC }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #운남
+		key = "custom_diff_strong_gm_yun"
+		modifier = diff_strong_ai_generic_gm
+		countries = { YUN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #사천
+		key = "custom_diff_strong_gm_sic"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SIC }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #산동
+		key = "custom_diff_strong_gm_snd"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SND }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #기찰
+		key = "custom_diff_strong_gm_hbc"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HBC }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #산서
+		key = "custom_diff_strong_gm_shx"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SHX }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #청해
+		key = "custom_diff_strong_gm_xsm"
+		modifier = diff_strong_ai_generic_gm
+		countries = { XSM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #감숙
+		key = "custom_diff_strong_gm_gsm"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GSM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #영하
+		key = "custom_diff_strong_gm_nxm"
+		modifier = diff_strong_ai_generic_gm
+		countries = { NXM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #화전
+		key = "custom_diff_strong_gm_khm"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KHM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #신강
+		key = "custom_diff_strong_gm_sik"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SIK }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #쿠물
+		key = "custom_diff_strong_gm_kum"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KUM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #티베트
+		key = "custom_diff_strong_gm_tib"
+		modifier = diff_strong_ai_generic_gm
+		countries = { TIB }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #만주
+		key = "custom_diff_strong_gm_man"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MAN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #몽강
+		key = "custom_diff_strong_gm_men"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MEN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #몽골
+		key = "custom_diff_strong_gm_mon"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MON }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #탄누투바
+		key = "custom_diff_strong_gm_tan"
+		modifier = diff_strong_ai_generic_gm
+		countries = { TAN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #시암
+		key = "custom_diff_strong_gm_sia"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SIA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #말레이
+		key = "custom_diff_strong_gm_mal"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MAL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #인도네시아
+		key = "custom_diff_strong_gm_ins"
+		modifier = diff_strong_ai_generic_gm
+		countries = { INS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #필리핀
+		key = "custom_diff_strong_gm_phi"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PHI }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #필리핀 제2공화국
+		key = "custom_diff_strong_gm_psr"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PSR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #네팔
+		key = "custom_diff_strong_gm_nep"
+		modifier = diff_strong_ai_generic_gm
+		countries = { NEP }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #부탄
+		key = "custom_diff_strong_gm_bhu"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BHU }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #버마
+		key = "custom_diff_strong_gm_brm"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BRM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #인도
+		key = "custom_diff_strong_gm_raj"
+		modifier = diff_strong_ai_generic_gm
+		countries = { RAJ }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #파키스탄
+		key = "custom_diff_strong_gm_pak"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PAK }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #방글라데시
+		key = "custom_diff_strong_gm_ban"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BAN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #하이데라바드
+		key = "custom_diff_strong_gm_HYD"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HYD }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #마이소르
+		key = "custom_diff_strong_gm_MYS"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MYS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #라지푸트
+		key = "custom_diff_strong_gm_RJP"
+		modifier = diff_strong_ai_generic_gm
+		countries = { RJP }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #중앙인도
+		key = "custom_diff_strong_gm_CIP"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CIP }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #마드라스
+		key = "custom_diff_strong_gm_RAS"
+		modifier = diff_strong_ai_generic_gm
+		countries = { RAS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #북서변경주
+		key = "custom_diff_strong_gm_NWF"
+		modifier = diff_strong_ai_generic_gm
+		countries = { NWF }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #카슈미르
+		key = "custom_diff_strong_gm_KAS"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KAS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #마니푸르
+		key = "custom_diff_strong_gm_MPU"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MPU }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #구자라트
+		key = "custom_diff_strong_gm_WIS"
+		modifier = diff_strong_ai_generic_gm
+		countries = { WIS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #칼리스탄
+		key = "custom_diff_strong_gm_KHL"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KHL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #신드
+		key = "custom_diff_strong_gm_SIN"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SIN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #콜라푸르
+		key = "custom_diff_strong_gm_KOL"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KOL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #칼라트
+		key = "custom_diff_strong_gm_KLT"
+		modifier = diff_strong_ai_generic_gm
+		countries = { KLT }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #시킴
+		key = "custom_diff_strong_gm_SKK"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SKK }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #스리랑카
+		key = "custom_diff_strong_gm_SRL"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SRL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #아프간
+		key = "custom_diff_strong_gm_afg"
+		modifier = diff_strong_ai_generic_gm
+		countries = { AFG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #이란
+		key = "custom_diff_strong_gm_per"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PER }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #이라크
+		key = "custom_diff_strong_gm_irq"
+		modifier = diff_strong_ai_generic_gm
+		countries = { IRQ }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #시리아
+		key = "custom_diff_strong_gm_syr"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SYR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #레바논
+		key = "custom_diff_strong_gm_leb"
+		modifier = diff_strong_ai_generic_gm
+		countries = { LEB }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #요르단
+		key = "custom_diff_strong_gm_jor"
+		modifier = diff_strong_ai_generic_gm
+		countries = { JOR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #팔레스타인
+		key = "custom_diff_strong_gm_pal"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PAL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #터키
+		key = "custom_diff_strong_gm_tur"
+		modifier = diff_strong_ai_generic_gm
+		countries = { TUR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #사우디
+		key = "custom_diff_strong_gm_sau"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SAU }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #오만
+		key = "custom_diff_strong_gm_oma"
+		modifier = diff_strong_ai_generic_gm
+		countries = { OMA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #예멘
+		key = "custom_diff_strong_gm_yem"
+		modifier = diff_strong_ai_generic_gm
+		countries = { YEM }
+		multiplier = 1.0
+	}
+
+	#아프리카
+
+	difficulty_setting = { #남아공
+		key = "custom_diff_strong_gm_saf"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SAF }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #콩고
+		key = "custom_diff_strong_gm_cog"
+		modifier = diff_strong_ai_generic_gm
+		countries = { COG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #라이베리아
+		key = "custom_diff_strong_gm_lib"
+		modifier = diff_strong_ai_generic_gm
+		countries = { LIB }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #에리트레아
+		key = "custom_diff_strong_gm_eri"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ERI }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #소말리아
+		key = "custom_diff_strong_gm_som"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SOM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #에티오피아
+		key = "custom_diff_strong_gm_eth"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ETH }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #아우사 술탄국
+		key = "custom_diff_strong_gm_afa"
+		modifier = diff_strong_ai_generic_gm
+		countries = { AFA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #티그라이
+		key = "custom_diff_strong_gm_tig"
+		modifier = diff_strong_ai_generic_gm
+		countries = { TIG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #케만트
+		key = "custom_diff_strong_gm_qem"
+		modifier = diff_strong_ai_generic_gm
+		countries = { QEM }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #베니샹굴구무즈
+		key = "custom_diff_strong_gm_beg"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BEG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #감벨라
+		key = "custom_diff_strong_gm_gba"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GBA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #시다마
+		key = "custom_diff_strong_gm_sid"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SID }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #오로모
+		key = "custom_diff_strong_gm_oro"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ORO }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #하라르
+		key = "custom_diff_strong_gm_har"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HAR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #이탈리아령 동아프리카
+		key = "custom_diff_strong_gm_aoi"
+		modifier = diff_strong_ai_generic_gm
+		countries = { AOI }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #이집트
+		key = "custom_diff_strong_gm_egy"
+		modifier = diff_strong_ai_generic_gm
+		countries = { EGY }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #리비아
+		key = "custom_diff_strong_gm_lba"
+		modifier = diff_strong_ai_generic_gm
+		countries = { LBA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #모로코
+		key = "custom_diff_strong_gm_mor"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MOR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #알제리
+		key = "custom_diff_strong_gm_alg"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ALG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #튀니지
+		key = "custom_diff_strong_gm_tun"
+		modifier = diff_strong_ai_generic_gm
+		countries = { TUN }
+		multiplier = 1.0
+	}
+
+	#북아메리카
+
+	difficulty_setting = { #캐나다
+		key = "custom_diff_strong_gm_can"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CAN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #멕시코
+		key = "custom_diff_strong_gm_mex"
+		modifier = diff_strong_ai_generic_gm
+		countries = { MEX }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #과테말라
+		key = "custom_diff_strong_gm_gua"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GUA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #엘살바도르
+		key = "custom_diff_strong_gm_els"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ELS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #온두라스
+		key = "custom_diff_strong_gm_hon"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HON }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #니카라과
+		key = "custom_diff_strong_gm_nic"
+		modifier = diff_strong_ai_generic_gm
+		countries = { NIC }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #코스타리카
+		key = "custom_diff_strong_gm_cos"
+		modifier = diff_strong_ai_generic_gm
+		countries = { COS }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #파나마
+		key = "custom_diff_strong_gm_pan"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PAN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #쿠바
+		key = "custom_diff_strong_gm_cub"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CUB }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #아이티
+		key = "custom_diff_strong_gm_hai"
+		modifier = diff_strong_ai_generic_gm
+		countries = { HAI }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #도미니카 공화국
+		key = "custom_diff_strong_gm_dom"
+		modifier = diff_strong_ai_generic_gm
+		countries = { DOM }
+		multiplier = 1.0
+	}
+
+	#남아메리카
+
+	difficulty_setting = { #베네수엘라
+		key = "custom_diff_strong_gm_ven"
+		modifier = diff_strong_ai_generic_gm
+		countries = { VEN }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #콜롬비아
+		key = "custom_diff_strong_gm_col"
+		modifier = diff_strong_ai_generic_gm
+		countries = { COL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #에콰도르
+		key = "custom_diff_strong_gm_ecu"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ECU }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #페루
+		key = "custom_diff_strong_gm_pru"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PRU }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #브라질
+		key = "custom_diff_strong_gm_bra"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BRA }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #볼리비아
+		key = "custom_diff_strong_gm_bol"
+		modifier = diff_strong_ai_generic_gm
+		countries = { BOL }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #파라과이
+		key = "custom_diff_strong_gm_par"
+		modifier = diff_strong_ai_generic_gm
+		countries = { PAR }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #우루과이
+		key = "custom_diff_strong_gm_urg"
+		modifier = diff_strong_ai_generic_gm
+		countries = { URG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #아르헨티나
+		key = "custom_diff_strong_gm_arg"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ARG }
+		multiplier = 1.0
+	}
+
+	difficulty_setting = { #칠레
+		key = "custom_diff_strong_gm_chl"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CHL }
+		multiplier = 1.0
+	}
+
+	#국가판무관부
+
+	difficulty_setting = { #국가판무관부
+		key = "custom_diff_strong_gm_rk"
+		modifier = diff_strong_ai_generic_gm
+		countries = { RKB RKN RKG RKU RKO RKK RKT RKM RKL GEN RKH RKI RKC RGB RKA RNA RKV RAN RCO RUS RHD RAR ROA RAA }
+		multiplier = 1.0
+	}
+
+	##세력
+
+	#연합국
+
+	difficulty_setting = { #연합국
+		key = "custom_diff_strong_gm_Allies"
+		modifier = diff_strong_ai_generic_gm
+		countries = { ENG FRA POL BEL LUX HOL DEN NOR SWE ICE YUG GRE CAN USA MEX BRA ARG CHL PAL JOR COG SAF RAJ BRM MAL INS AST NZL }
+		multiplier = 1.0
+	}
+
+	#추축국
+
+	difficulty_setting = { #추축국
+		key = "custom_diff_strong_gm_Axis"
+		modifier = diff_strong_ai_generic_gm
+		countries = { GER ITA HUN ROM BUL SLO CRO ALB IRQ }
+		multiplier = 1.0
+	}
+
+	#코민테른
+
+	difficulty_setting = { #코민테른
+		key = "custom_diff_strong_gm_Comintern"
+		modifier = diff_strong_ai_generic_gm
+		countries = { SOV MON TAN }
+		multiplier = 1.0
+	}
+
+	#대동아공영권
+
+	difficulty_setting = { #대동아공영권
+		key = "custom_diff_strong_gm_GEACPS"
+		modifier = diff_strong_ai_generic_gm
+		countries = { JAP SIA MAN MEN RNG VIN LAO CAM PSR }
+		multiplier = 1.0
+	}
+
+	#국공합작
+
+	difficulty_setting = { #국공합작 # KUM KHM SIK
+		key = "custom_diff_strong_gm_chinese_united_front"
+		modifier = diff_strong_ai_generic_gm
+		countries = { CHI PRC SND HBC SHX NXM GSM XSM SIC XIC YUN GXC GDC }
+		multiplier = 1.0
+	}
+}

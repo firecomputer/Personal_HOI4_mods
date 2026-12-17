@@ -1,0 +1,367 @@
+# AUTOTEST ONLY - copied into events by tools/autotest.sh and removed after.
+add_namespace = id_autotest
+
+# Day 1: liking self-test, majors list, then a neighbour minor attacks GER.
+country_event = {
+	id = id_autotest.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		id_like_selftest_effect = yes
+		id_like_selftest_log = yes
+		id_balance_selftest_effect = yes
+		id_balance_selftest_log = yes
+		id_refresh_majors_list = yes
+		log = "ID_TEST majors [?global.id_majors^num]"
+		DEN = { declare_war_on = { target = GER type = annex_everything } }
+		log = "ID_TEST war_declared GER->DEN=[?GER.id_like@DEN]"
+		# M3 regression: pretend 12 months of major war; Feb 1 pulse at peace with majors starts demob.
+		set_variable = { id_demob_war_months = 12 }
+	}
+}
+
+# Day 3: war hook result (expect -40), faction members' grudge, then white peace.
+country_event = {
+	id = id_autotest.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "ID_TEST war_hook GER->DEN [?ROOT.id_like@DEN] (expect -40) records [?ROOT.id_like_list^num]"
+		DEN = { white_peace = { tag = GER } }
+	}
+}
+
+# Day 40 (after 1st monthly pulse): monthly update ran without breaking state.
+country_event = {
+	id = id_autotest.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "ID_TEST monthly GER->DEN [?ROOT.id_like@DEN] tick [?ROOT.id_like_tick] records [?ROOT.id_like_list^num]"
+		log = "ID_TEST demob active [?ROOT.id_demob_active] months_left [?ROOT.id_demob_months_left] floor [?ROOT.id_demob_div_floor]"
+	}
+}
+
+# Day 100: first quarterly decay passed (expect -39), demob step executed.
+country_event = {
+	id = id_autotest.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "ID_TEST decay GER->DEN [?ROOT.id_like@DEN] (expect -39) tick [?ROOT.id_like_tick]"
+		log = "ID_TEST demob steps [?ROOT.id_demob_steps_done] last [?ROOT.id_demob_last_step] amount [?ROOT.id_demob_last_amount]"
+		set_temp_variable = { id_t = 0 }
+		every_country = {
+			limit = { check_variable = { id_like_list^num > 0 } }
+			add_to_temp_variable = { id_t = 1 }
+		}
+		log = "ID_TEST countries_with_records [?id_t]"
+	}
+}
+
+# Day 300: Spanish Civil War (AI lend-lease / volunteers from majors).
+country_event = {
+	id = id_autotest.5
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_temp_variable = { id_t = 0 }
+		every_country = {
+			limit = { check_variable = { id_like_list^num > 0 } }
+			add_to_temp_variable = { id_t = 1 }
+		}
+		set_temp_variable = { id_n = 0 }
+		every_country = { add_to_temp_variable = { id_n = id_like_list^num } }
+		log = "ID_TEST checkpoint day [?global.id_autotest_day] countries_with_records [?id_t] total_records [?id_n]"
+		id_balance_log_world = yes
+		every_country = {
+			limit = {
+				OR = { original_tag = SPR original_tag = SPA }
+			}
+			log = "ID_TEST spain [?THIS.GetTag] records [?id_like_list^num] ->GER [?id_like@GER] ->ITA [?id_like@ITA] ->SOV [?id_like@SOV] ->FRA [?id_like@FRA]"
+		}
+		every_country = {
+			limit = { is_major = yes }
+			log = "ID_TEST major [?THIS.GetTag] records [?id_like_list^num]"
+			every_country = {
+				limit = { PREV = { is_lend_leasing = PREV } }
+				log = "ID_TEST lendlease [?PREV.GetTag] -> [?THIS.GetTag]"
+			}
+			every_country = {
+				limit = { is_lend_leasing = PREV }
+				log = "ID_TEST lendlease_rev [?THIS.GetTag] -> [?PREV.GetTag]"
+			}
+		}
+		every_country = {
+			limit = { check_variable = { id_like_list^num > 0 } }
+			for_each_scope_loop = {
+				array = id_like_list
+				PREV = { log = "ID_TEST rec [?THIS.GetTag]->[?PREV.GetTag] [?id_like@PREV]" }
+			}
+		}
+	}
+}
+
+# M5: world faction picture (days 40, 200, 400)
+country_event = {
+	id = id_autotest.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "ID_TEST snapshot day [?global.id_autotest_day]"
+		id_balance_log_world = yes
+		every_country = {
+			limit = { has_variable = id_last_fit is_in_faction = no is_major = no }
+			random_select_amount = 8
+			log = "ID_TEST minor_fit [?THIS.GetTag] [?id_last_fit]"
+		}
+	}
+}
+
+# M5 day 210: subject sync + forced leave scenarios
+country_event = {
+	id = id_autotest.7
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		# subject sync: ITA puppets ALB, next monthly pulse moves ALB to ITA's faction
+		if = {
+			limit = {
+				ITA = { exists = yes is_in_faction = yes }
+				ALB = { exists = yes is_subject = no NOT = { has_war_with = ITA } }
+			}
+			ITA = { puppet = ALB }
+			log = "ID_TEST puppet_setup ITA faction [?ITA.is_in_faction] ALB_in_faction_with_ITA_now"
+			set_global_flag = id_at_puppet_done
+		}
+		else = {
+			log = "ID_TEST puppet_setup skipped"
+		}
+		# forced leave: an AI minor member hates every member -> must leave
+		clear_variable = global.id_at_leaver
+		random_country = {
+			limit = {
+				is_in_faction = yes
+				is_faction_leader = no
+				is_subject = no
+				is_major = no
+				is_ai = yes
+				has_war = no
+			}
+			set_variable = { global.id_at_leaver = THIS }
+			every_faction_member = {
+				limit = { NOT = { tag = PREV } }
+				PREV = {
+					set_temp_variable = { id_like_delta = -100 }
+					id_like_change = yes
+				}
+			}
+			clr_country_flag = id_recent_faction_action
+			id_member_faction_leave_check = yes
+			log = "ID_TEST leave_test [?THIS.GetTag] fit [?id_last_fit] still_in_faction [?THIS.num_faction_members]"
+		}
+	}
+}
+
+# M5 day 245: subject sync result
+country_event = {
+	id = id_autotest.8
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_global_flag = id_at_puppet_done }
+			if = {
+				limit = { ALB = { is_in_faction_with = ITA } }
+				log = "ID_TEST puppet_sync PASS"
+			}
+			else = {
+				log = "ID_TEST puppet_sync FAIL"
+			}
+		}
+		if = {
+			limit = { has_variable = global.id_at_leaver }
+			if = {
+				limit = { var:global.id_at_leaver = { is_in_faction = no } }
+				log = "ID_TEST leave_result PASS [?global.id_at_leaver.GetTag]"
+			}
+			else = {
+				log = "ID_TEST leave_result FAIL [?global.id_at_leaver.GetTag]"
+			}
+		}
+	}
+}
+
+# M5 day 5: leaving is blocked while any faction member is at war.
+# ETH (at war with ITA in early 1936) and POR join ENG's faction; POR hates everyone.
+# 0.7.5: a member's war no longer blocks leaving (member + leader peace is enough).
+country_event = {
+	id = id_autotest.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				ETH = { has_war_with = ITA is_in_faction = no }
+				ENG = { is_faction_leader = yes has_war = no }
+				POR = { exists = yes is_in_faction = no has_war = no }
+			}
+			ENG = { add_to_faction = ETH add_to_faction = POR }
+			set_temp_variable = { id_at_peace = 0 }
+			ENG = { if = { limit = { id_faction_at_peace = yes } set_temp_variable = { id_at_peace = 1 } } }
+			POR = {
+				every_faction_member = {
+					limit = { NOT = { tag = PREV } }
+					PREV = {
+						set_temp_variable = { id_like_delta = -100 }
+						id_like_change = yes
+					}
+				}
+				id_member_faction_leave_check = yes
+			}
+			# 0.7.5: only the member and its leader need peace. ETH (a member) is at
+			# war, ENG and POR are not -> POR leaves anyway.
+			if = {
+				limit = { POR = { is_in_faction = no } }
+				log = "ID_TEST warleave_member_war_leave PASS (faction_at_peace [?id_at_peace], expect 0)"
+			}
+			else = {
+				log = "ID_TEST warleave_member_war_leave FAIL (faction_at_peace [?id_at_peace])"
+				POR = { leave_faction = yes }
+			}
+			ETH = {
+				set_country_flag = leave_faction_happily_flag
+				leave_faction = yes
+				clr_country_flag = leave_faction_happily_flag
+			}
+			# cleanup POR's test records
+			POR = {
+				for_each_scope_loop = {
+					array = id_like_list
+					PREV = { clear_variable = id_like@PREV }
+				}
+				clear_array = id_like_list
+			}
+		}
+		else = {
+			log = "ID_TEST warleave skipped"
+		}
+	}
+}
+
+# M5 day 260: forced hegemon. JAP loses its faction, ENG declared hegemon,
+# JAP likes ITA -> JAP must join ITA's counter-faction, never ENG's.
+country_event = {
+	id = id_autotest.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				JAP = { is_faction_leader = yes has_war = no }
+				ITA = { is_faction_leader = yes }
+				ENG = { is_faction_leader = yes }
+			}
+			JAP = { dismantle_faction = yes }
+			set_variable = { global.id_hegemon = ENG }
+			ITA = { JAP = {
+				set_temp_variable = { id_like_delta = 60 }
+				id_like_change = yes
+			} }
+			set_temp_variable = { id_mf_now = 1 }
+			JAP = {
+				clr_country_flag = id_recent_faction_action
+				id_major_faction_check = yes
+			}
+			set_temp_variable = { id_mf_now = 0 }
+			# 0.7.1: a major joins a counter-faction only if weaker than 0.3 x hegemon bloc
+			set_temp_variable = { id_at_h = ENG.id_bloc_pow }
+			multiply_temp_variable = { id_at_h = 0.3 }
+			set_temp_variable = { id_at_weak = 0 }
+			if = {
+				limit = { check_variable = { JAP.id_pow < id_at_h } }
+				set_temp_variable = { id_at_weak = 1 }
+			}
+			if = {
+				limit = { JAP = { is_in_faction_with = ITA } check_variable = { id_at_weak = 1 } }
+				log = "ID_TEST hegemon_counter_join PASS weak JAP -> ITA"
+			}
+			else_if = {
+				limit = { JAP = { is_faction_leader = yes } check_variable = { id_at_weak = 0 } }
+				log = "ID_TEST hegemon_counter_join PASS strong JAP created own (pow [?JAP.id_pow] vs 0.3 x [?ENG.id_bloc_pow])"
+			}
+			else_if = {
+				limit = { JAP = { is_in_faction_with = ENG } }
+				log = "ID_TEST hegemon_counter_join FAIL joined hegemon"
+			}
+			else_if = {
+				limit = { JAP = { is_in_faction = yes } }
+				log = "ID_TEST hegemon_counter_join FAIL weak [?id_at_weak]"
+			}
+			else = {
+				log = "ID_TEST hegemon_counter_join FAIL no faction"
+			}
+		}
+		else = {
+			log = "ID_TEST hegemon_counter_join skipped"
+		}
+	}
+}
+
+# M6 day 6: drift / wargoal self-test (after DEN white peace on day 3)
+country_event = {
+	id = id_autotest.11
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		id_m6_selftest_effect = yes
+		id_m6_selftest_log = yes
+	}
+}
+
+# M6 days 200/400: drift and wargoal totals, active wargoals from majors
+country_event = {
+	id = id_autotest.12
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		log = "ID_TEST m6 day [?global.id_autotest_day] drift [?global.id_stat_drift] wargoals [?global.id_stat_wargoals] tension [?threat]"
+		every_country = {
+			limit = { is_major = yes }
+			log = "ID_TEST m6_major [?THIS.GetTag] wg_cd [?THIS.id_wg_tick] last_best [?THIS.id_wg_last_best]"
+		}
+	}
+}
+
+# M6 day 20: FRA (AI) hates GER -> next monthly pulse must grant topple_government
+# through the normal AI path and notify GER (human).
+country_event = {
+	id = id_autotest.13
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		GER = { FRA = {
+			set_temp_variable = { id_like_delta = -60 }
+			id_like_change = yes
+			set_variable = { id_wg_tick = 2 }
+			clr_country_flag = id_wargoal_cooldown
+		} }
+		log = "ID_TEST ai_wargoal_setup FRA->GER [?FRA.id_like@GER]"
+	}
+}
+
+# M6 day 40: result
+country_event = {
+	id = id_autotest.14
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FRA = { has_wargoal_against = GER } }
+			log = "ID_TEST ai_wargoal PASS FRA -> GER notified [?GER.id_wg_from.GetTag]"
+		}
+		else = {
+			log = "ID_TEST ai_wargoal FAIL last_best [?FRA.id_wg_last_best] tick [?FRA.id_wg_tick]"
+		}
+	}
+}

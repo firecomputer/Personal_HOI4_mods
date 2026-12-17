@@ -1,0 +1,206 @@
+nsftw_war_policy_category = {
+
+	#########################################
+	# 전쟁 방침 선택 (전쟁당 1회)
+	#########################################
+
+	# 총력전: 플레이어는 자유 선택
+	# AI는 파시즘이면 즉시, 그 외에는 항복 진행도 30% 이상일 때 선택
+	nsftw_total_war = {
+		icon = generic_industry
+		priority = 100
+
+		visible = {
+			NOT = { has_country_flag = nsftw_choice_made }
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = nsftw_total_war_idea
+			set_country_flag = nsftw_choice_made
+			if = {
+				limit = { is_major = yes }
+				news_event = { id = nsftw_news.1 hours = 6 }
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_government = fascism
+			}
+			modifier = {
+				add = 100
+				surrender_progress > 0.3
+			}
+		}
+	}
+
+	# 장기 계획: 플레이어 전용 (AI는 선택하지 않음)
+	nsftw_long_term = {
+		icon = generic_research
+		priority = 99
+
+		visible = {
+			NOT = { has_country_flag = nsftw_choice_made }
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			add_ideas = nsftw_long_term_idea
+			set_country_flag = nsftw_choice_made
+			set_country_flag = nsftw_long_term_since
+			nsftw_update_counterattack_cost = yes
+			# 장기전의 고통은 선택 즉시 최대치로 적용
+			set_variable = { nsftw_lt_months = 0 }
+			nsftw_update_long_war_pain = yes
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	#########################################
+	# 계획 공세 (장기 계획 전용, 180일마다 재사용, 사용할수록 비용 증가)
+	#########################################
+
+	nsftw_counterattack = {
+		icon = generic_operation
+		priority = 80
+
+		visible = {
+			has_idea = nsftw_long_term_idea
+		}
+
+		available = {
+			has_war = yes
+			has_country_flag = {
+				flag = nsftw_long_term_since
+				days > 180
+			}
+		}
+
+		# 비용: 1회 75, 2회 100, 3회 이후 125
+		custom_cost_trigger = {
+			if = {
+				limit = { check_variable = { nsftw_counterattack_count < 1 } }
+				has_political_power > 74.99
+			}
+			else_if = {
+				limit = { check_variable = { nsftw_counterattack_count < 2 } }
+				has_political_power > 99.99
+			}
+			else = {
+				has_political_power > 124.99
+			}
+		}
+		custom_cost_text = nsftw_counterattack_cost
+
+		fire_only_once = no
+		days_re_enable = 180
+
+		complete_effect = {
+			if = {
+				limit = { check_variable = { nsftw_counterattack_count < 1 } }
+				add_political_power = -75
+			}
+			else_if = {
+				limit = { check_variable = { nsftw_counterattack_count < 2 } }
+				add_political_power = -100
+			}
+			else = {
+				add_political_power = -125
+			}
+			add_to_variable = { nsftw_counterattack_count = 1 }
+			nsftw_update_counterattack_cost = yes
+			add_timed_idea = {
+				idea = nsftw_counterattack_idea
+				days = 90
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	#########################################
+	# 총반격 (장기 계획 36개월 달성 시, 전쟁당 1회)
+	#########################################
+
+	nsftw_general_offensive = {
+		icon = generic_operation
+		priority = 81
+
+		visible = {
+			has_idea = nsftw_long_term_idea
+			has_country_flag = nsftw_lt_milestone_36
+			NOT = { has_country_flag = nsftw_general_offensive_done }
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			set_country_flag = nsftw_general_offensive_done
+			add_timed_idea = {
+				idea = nsftw_general_offensive_idea
+				days = 180
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	#########################################
+	# 신중한 작전 (장기 계획 전용, 120일마다 재사용)
+	#########################################
+
+	nsftw_deliberate_ops = {
+		icon = generic_army_support
+		priority = 79
+
+		visible = {
+			has_idea = nsftw_long_term_idea
+		}
+
+		available = {
+			has_war = yes
+		}
+
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 120
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = nsftw_deliberate_ops_idea
+				days = 60
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

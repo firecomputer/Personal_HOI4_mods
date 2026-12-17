@@ -1,0 +1,11 @@
+add_namespace = hard_barbarossa
+
+country_event = {
+	id = hard_barbarossa.1
+	title = hard_barbarossa.1.t
+	desc = hard_barbarossa.1.d
+	is_triggered_only = yes
+	fire_only_once = no
+
+	option = { name = hard_barbarossa.1.a }
+}

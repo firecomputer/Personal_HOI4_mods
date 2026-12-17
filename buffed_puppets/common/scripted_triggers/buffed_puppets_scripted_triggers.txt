@@ -1,0 +1,98 @@
+# Puppets switch to the restrained buff after growing beyond 150 total
+# factories.
+buffed_puppets_requires_restrained_buff = {
+	num_of_factories > 150
+}
+
+# Puppets with 51-150 total factories receive the intermediate buff.
+buffed_puppets_requires_intermediate_buff = {
+	AND = {
+		num_of_factories > 50
+		NOT = {
+			num_of_factories > 150
+		}
+	}
+}
+
+# State scope. Special project facilities share a single level cap per state
+# (level_cap = { state_max = 1 group_by = special_project_facility } in vanilla
+# 00_buildings.txt), so a state that already holds any of the four cannot take
+# another one.
+buffed_puppets_state_can_host_facility = {
+	NOT = {
+		OR = {
+			land_facility > 0
+			air_facility > 0
+			naval_facility > 0
+			nuclear_facility > 0
+		}
+	}
+
+	NOT = {
+		has_state_flag = buffed_puppets_facility_reserved
+	}
+}
+
+# The three size-scaled support tiers. Only these are swapped by the daily
+# normalisation pass.
+buffed_puppets_has_tier_buff = {
+	OR = {
+		has_idea = buffed_puppets_buffed_puppet
+		has_idea = buffed_puppets_intermediate_puppet
+		has_idea = buffed_puppets_restrained_major_puppet
+	}
+}
+
+# Annexation preparation is a separate track, not a tier. It must never be
+# converted into a support tier by the normalisation pass.
+buffed_puppets_has_annexation_preparation = {
+	has_idea = buffed_puppets_annexation_preparation
+}
+
+# Eligibility gate for the event and the decision: any already-decided subject.
+buffed_puppets_has_any_buff = {
+	OR = {
+		buffed_puppets_has_tier_buff = yes
+		buffed_puppets_has_annexation_preparation = yes
+	}
+}
+
+# Country scope. A supported AI puppet may run at most three investment
+# decisions at once, and at most three across all puppets of one overlord. Annexation Preparation is deliberately excluded.
+buffed_puppets_can_start_subject_investment = {
+	is_ai = yes
+	is_subject = yes
+	buffed_puppets_has_tier_buff = yes
+	OR = {
+		NOT = {
+			has_variable = buffed_puppets_active_investments
+		}
+		check_variable = {
+			var = buffed_puppets_active_investments
+			value = 3
+			compare = less_than
+		}
+	}
+	# Overlord-wide cap: all of one overlord's puppets share three programs.
+	OVERLORD = {
+		OR = {
+			NOT = {
+				has_variable = buffed_puppets_overlord_active_investments
+			}
+			check_variable = {
+				var = buffed_puppets_overlord_active_investments
+				value = 3
+				compare = less_than
+			}
+		}
+	}
+}
+
+buffed_puppets_has_human_overlord_investment_access = {
+	is_ai = yes
+	is_subject = yes
+	buffed_puppets_has_tier_buff = yes
+	OVERLORD = {
+		is_ai = no
+	}
+}

@@ -1,0 +1,68 @@
+puppet_investment_controls_category = {
+	icon = generic_political_actions
+	priority = 11
+	visible = { player_effects_is_human_or_locked = yes }
+}
+
+puppet_civilian_investment_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_military_investment_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_naval_investment_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_army_training_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_navy_training_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_air_training_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_exploitation_small_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_exploitation_medium_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}
+
+puppet_exploitation_large_category = {
+	visible = {
+		player_effects_is_human_or_locked = yes
+		NOT = { has_country_flag = pi_puppet_decisions_collapsed }
+	}
+}

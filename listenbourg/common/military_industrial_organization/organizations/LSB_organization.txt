@@ -1,0 +1,344 @@
+### Listenbourg 군수산업체 (MIO)
+###
+### AAT(Arms Against Tyranny) 가 켜져 있으면 tank_manufacturer / aircraft_manufacturer /
+### naval_manufacturer / materiel_manufacturer 네 아이디어 슬롯은 UI 에서 사라지고
+### MIO 로 대체된다. industrial_concern 만 아이디어로 남는다.
+### 근거: common/ideas/comchina.txt, siam.txt 의 설계사 아이디어가
+###   allowed = { NOT = { has_dlc = "Arms Against Tyranny" } } 로 잠겨 있고,
+### 아프간(common/ideas/afghanistan.txt)은 아이디어 슬롯이 country 와 industrial_concern 뿐이며
+### 나머지는 전부 AFG_organization.txt 에 MIO 로 들어가 있다.
+###
+### 00_generic_organization.txt 의 generic_* 조직은 전부
+###   allowed = { always = no # Archetype only - countries using it have their own versions }
+### 이다. 즉 어떤 국가도 그대로 받지 못한다. 국가마다 include 로 상속받아
+### allowed 를 덮어써야 한다. 리슨부르에는 그 파일이 없었으므로 설계사가 하나도 없었다.
+###
+### common/ideas/lsb_ideas.txt 의 설계사 아이디어는 그대로 둔다.
+### AAT 를 끄고 플레이하는 경우에는 그쪽이 쓰인다.
+
+###################### 전차 ######################
+
+LSB_mio_char_lourd = {
+	include = generic_heavy_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_char_moyen = {
+	include = generic_medium_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_1
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_char_rapide = {
+	include = generic_mobile_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_2
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_autos_blindees = {
+	include = generic_armored_car_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_2
+
+	allowed = {
+		tag = LSB
+		has_dlc = "La Resistance"
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_canons_assaut = {
+	include = generic_assault_guns_organization
+	icon = GFX_idea_generic_artillery_manufacturer_2
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_char_atlantique = {
+	include = generic_tank_organization
+	icon = GFX_idea_generic_tank_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_mechanize_everything
+		}
+	}
+}
+
+###################### 항공 ######################
+
+LSB_mio_avions_legers = {
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_1
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_avions_moyens = {
+	include = generic_medium_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_2
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_avions_lourds = {
+	include = generic_heavy_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_aviation_assaut = {
+	include = generic_cas_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_1
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_aeronavale = {
+	include = generic_naval_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_2
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_office_air = {
+	include = generic_general_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_air_force_from_scratch
+		}
+	}
+}
+
+###################### 장비 ######################
+
+LSB_mio_manufacture = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_fonderie = {
+	include = generic_artillery_organization
+	icon = GFX_idea_generic_artillery_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_transports = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_intendance = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_chemins_de_fer = {
+	include = generic_train_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_1
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_national_design_bureaux
+		}
+	}
+}
+
+LSB_mio_office_armement = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_total_industrial_mobilization
+		}
+	}
+}
+
+###################### 해군 ######################
+
+### 리슨부르는 내륙국으로 시작한다. 해군 MIO 는 이베리아 해안을 되찾은 뒤에 열린다.
+
+LSB_mio_chantiers = {
+	include = generic_battle_line_ship_organization
+	icon = GFX_idea_generic_naval_manufacturer_3
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_correct_the_maps
+		}
+	}
+}
+
+LSB_mio_escorteurs = {
+	include = generic_escort_ship_organization
+	icon = GFX_idea_generic_naval_manufacturer_2
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_correct_the_maps
+		}
+	}
+}
+
+LSB_mio_sous_marins = {
+	include = generic_submarine_organization
+	icon = GFX_idea_generic_naval_manufacturer_1
+
+	allowed = {
+		tag = LSB
+	}
+
+	available = {
+		LSB = {
+			has_completed_focus = LSB_correct_the_maps
+		}
+	}
+}
+

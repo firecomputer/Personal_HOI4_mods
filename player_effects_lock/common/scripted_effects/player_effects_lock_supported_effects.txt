@@ -1,0 +1,156 @@
+# Keep the doctrine-cost spirit matched to the country's current Soviet/French
+# starting spirit. This is the same selection logic as Cheap Doctrines for User,
+# exposed as one effect so the consolidated daily pass and the lock decision can
+# both invoke it.
+player_effects_sync_cheap_doctrines_bonus = {
+	if = {
+		limit = {
+			OR = {
+				has_idea = SOV_politicized_military
+				has_idea = SOV_politicized_military_humanism
+				has_idea = SOV_politicized_military_keep
+				has_idea = SOV_politicized_military_keep_humanism
+				has_idea = SOV_politicized_military_battle_priests
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { has_idea = cheap_doctrines_user_bonus_sov_20 }
+			}
+			remove_ideas = {
+				cheap_doctrines_user_bonus
+				cheap_doctrines_user_bonus_sov_10
+				cheap_doctrines_user_bonus_fra
+			}
+			add_ideas = cheap_doctrines_user_bonus_sov_20
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = SOV_politicized_military_swap
+				has_idea = SOV_politicized_military_swap_humanism
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { has_idea = cheap_doctrines_user_bonus_sov_10 }
+			}
+			remove_ideas = {
+				cheap_doctrines_user_bonus
+				cheap_doctrines_user_bonus_sov_20
+				cheap_doctrines_user_bonus_fra
+			}
+			add_ideas = cheap_doctrines_user_bonus_sov_10
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = FRA_victors_of_wwi
+		}
+
+		if = {
+			limit = {
+				NOT = { has_idea = cheap_doctrines_user_bonus_fra }
+			}
+			remove_ideas = {
+				cheap_doctrines_user_bonus
+				cheap_doctrines_user_bonus_sov_20
+				cheap_doctrines_user_bonus_sov_10
+			}
+			add_ideas = cheap_doctrines_user_bonus_fra
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				NOT = { has_idea = cheap_doctrines_user_bonus }
+			}
+			remove_ideas = {
+				cheap_doctrines_user_bonus_sov_20
+				cheap_doctrines_user_bonus_sov_10
+				cheap_doctrines_user_bonus_fra
+			}
+			add_ideas = cheap_doctrines_user_bonus
+		}
+	}
+}
+
+player_effects_remove_cheap_doctrines_bonus = {
+	remove_ideas = {
+		cheap_doctrines_user_bonus
+		cheap_doctrines_user_bonus_sov_20
+		cheap_doctrines_user_bonus_sov_10
+		cheap_doctrines_user_bonus_fra
+	}
+}
+
+player_effects_remove_all_in_choice = {
+	remove_ideas = {
+		all_in_political_idea
+		all_in_industry_idea
+		all_in_construction_idea
+		all_in_army_xp_idea
+		all_in_air_xp_idea
+		all_in_navy_xp_idea
+		all_in_dockyard_idea
+		all_in_stability_idea
+		all_in_war_support_idea
+	}
+	clr_country_flag = all_in_choice_made
+}
+
+# One authoritative synchronization pass for every supported player-only
+# national spirit and hidden technology. HOI4 keeps only the first generic
+# on_daily/on_weekly/on_startup entry, so the individual source-mod on_actions
+# cannot safely perform these jobs in this playset.
+player_effects_sync_supported_country_effects = {
+	buffed_puppets_normalize_resource_rebalancing = yes
+	buffed_bombing_update_country_modifiers = yes
+
+	if = {
+		limit = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		if = {
+			limit = {
+				NOT = { has_idea = BN_player_navy_spirit }
+			}
+			add_ideas = BN_player_navy_spirit
+		}
+
+		if = {
+			limit = {
+				NOT = { has_idea = jwga_player_diplomatic_freedom }
+			}
+			add_ideas = jwga_player_diplomatic_freedom
+		}
+
+		if = {
+			limit = {
+				NOT = { has_tech = bso_player_support_org_bonus }
+			}
+			set_technology = {
+				bso_player_support_org_bonus = 1
+				popup = no
+			}
+		}
+
+		player_effects_sync_cheap_doctrines_bonus = yes
+	}
+	else = {
+		remove_ideas = BN_player_navy_spirit
+		remove_ideas = jwga_player_diplomatic_freedom
+		player_effects_remove_cheap_doctrines_bonus = yes
+
+		if = {
+			limit = {
+				has_country_flag = all_in_choice_made
+			}
+			player_effects_remove_all_in_choice = yes
+		}
+	}
+}

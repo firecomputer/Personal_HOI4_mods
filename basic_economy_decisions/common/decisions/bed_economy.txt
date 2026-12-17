@@ -1,0 +1,104 @@
+bed_economy = {
+	bed_lower_rates = {
+		icon = generic_industry
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 0
+		complete_effect = {
+			bed_initialize_pressure = yes
+			if = { limit = { has_idea = bed_lower_rates_idea } remove_ideas = bed_lower_rates_idea }
+			add_timed_idea = { idea = bed_lower_rates_idea days = 90 }
+			add_to_variable = { bed_momentum = 1 }
+			bed_update_momentum = yes
+			bed_apply_growth_pressure = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	bed_stimulus = {
+		icon = generic_industry
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 0
+		complete_effect = {
+			bed_initialize_pressure = yes
+			if = { limit = { has_idea = bed_stimulus_idea } remove_ideas = bed_stimulus_idea }
+			add_timed_idea = { idea = bed_stimulus_idea days = 90 }
+			add_to_variable = { bed_momentum = 1 }
+			bed_update_momentum = yes
+			bed_apply_growth_pressure = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	bed_raise_rates = {
+		icon = generic_industry
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 0
+		complete_effect = {
+			bed_initialize_pressure = yes
+			if = { limit = { has_idea = bed_raise_rates_idea } remove_ideas = bed_raise_rates_idea }
+			add_timed_idea = { idea = bed_raise_rates_idea days = 90 }
+			add_to_variable = { bed_momentum = -1 }
+			add_to_variable = { bed_inflation = -5 }
+			clamp_variable = { var = bed_inflation min = 0 }
+			add_to_variable = { bed_pressure = -20 }
+			clamp_variable = { var = bed_pressure min = 0 }
+			add_to_variable = { bed_pressure_relief = 5 }
+			clamp_variable = { var = bed_pressure_relief max = 20 }
+			bed_update_momentum = yes
+			bed_update_pressure_idea = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	bed_austerity = {
+		icon = generic_industry
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 0
+		complete_effect = {
+			bed_initialize_pressure = yes
+			if = { limit = { has_idea = bed_austerity_idea } remove_ideas = bed_austerity_idea }
+			add_timed_idea = { idea = bed_austerity_idea days = 90 }
+			add_to_variable = { bed_momentum = -1 }
+			add_to_variable = { bed_inflation = -5 }
+			clamp_variable = { var = bed_inflation min = 0 }
+			add_to_variable = { bed_pressure = -20 }
+			clamp_variable = { var = bed_pressure min = 0 }
+			add_to_variable = { bed_pressure_relief = 5 }
+			clamp_variable = { var = bed_pressure_relief max = 20 }
+			bed_update_momentum = yes
+			bed_update_pressure_idea = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	bed_emergency_austerity = {
+		icon = generic_industry
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 0
+		available = { check_variable = { bed_pressure > 59 } }
+		complete_effect = {
+			bed_initialize_pressure = yes
+			add_to_variable = { bed_pressure = -30 }
+			clamp_variable = { var = bed_pressure min = 0 }
+			bed_update_pressure_idea = yes
+			if = { limit = { has_idea = bed_emergency_austerity_idea } remove_ideas = bed_emergency_austerity_idea }
+			add_timed_idea = { idea = bed_emergency_austerity_idea days = 90 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	bed_tax_relief = {
+		icon = generic_industry
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 0
+		available = { check_variable = { bed_pressure > 49 } }
+		complete_effect = {
+			bed_initialize_pressure = yes
+			add_to_variable = { bed_pressure = -20 }
+			clamp_variable = { var = bed_pressure min = 0 }
+			bed_update_pressure_idea = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

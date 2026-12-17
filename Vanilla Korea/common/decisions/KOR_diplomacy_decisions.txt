@@ -1,0 +1,154 @@
+# Diplomacy-tree decisions (tools/focus_gen/parts/diplomacy.txt)
+KOR_dip_demands = {
+
+	# 재요구 - after an owner refused KOR_dip_demand_south_manchuria
+	KOR_dip_redemand_south_manchuria = {
+		icon = generic_form_nation
+		cost = 25
+		fire_only_once = no
+		visible = {
+			has_completed_focus = KOR_dip_demand_south_manchuria
+			any_state = {
+				KOR_dip_south_manchuria_state = yes
+				NOT = { is_owned_by = ROOT }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = KOR_dip_pending_south_manchuria }
+			NOT = { has_country_flag = KOR_dip_refused_south_manchuria }
+		}
+		complete_effect = {
+			custom_effect_tooltip = KOR_dip_demand_south_manchuria_tt
+			hidden_effect = { KOR_dip_demand_south_manchuria = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# 재요구 - after an owner refused KOR_dip_demand_outer_manchuria
+	KOR_dip_redemand_outer_manchuria = {
+		icon = generic_form_nation
+		cost = 25
+		fire_only_once = no
+		visible = {
+			has_completed_focus = KOR_dip_demand_outer_manchuria
+			any_state = {
+				KOR_dip_outer_manchuria_state = yes
+				NOT = { is_owned_by = ROOT }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = KOR_dip_pending_outer_manchuria }
+			NOT = { has_country_flag = KOR_dip_refused_outer_manchuria }
+		}
+		complete_effect = {
+			custom_effect_tooltip = KOR_dip_demand_outer_manchuria_tt
+			hidden_effect = { KOR_dip_demand_outer_manchuria = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# 재요구 - after an owner refused KOR_dip_demand_kyushu
+	KOR_dip_redemand_kyushu = {
+		icon = generic_form_nation
+		cost = 25
+		fire_only_once = no
+		visible = {
+			has_completed_focus = KOR_dip_demand_kyushu
+			any_state = {
+				KOR_dip_kyushu_state = yes
+				NOT = { is_owned_by = ROOT }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = KOR_dip_pending_kyushu }
+			NOT = { has_country_flag = KOR_dip_refused_kyushu }
+		}
+		complete_effect = {
+			custom_effect_tooltip = KOR_dip_demand_kyushu_tt
+			hidden_effect = { KOR_dip_demand_kyushu = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+# Overlord side: human overlord of KOR grants a region it (or its subjects) fully holds
+KOR_dip_overlord_grants = {
+
+	KOR_dip_grant_south_manchuria = {
+		icon = generic_form_nation
+		cost = 0
+		fire_only_once = no
+		visible = {
+			is_ai = no
+			country_exists = KOR
+			KOR = { is_subject_of = ROOT }
+			any_state = {
+				KOR_dip_south_manchuria_state = yes
+				NOT = { is_owned_by = KOR }
+			}
+			NOT = {
+				any_state = {
+					KOR_dip_south_manchuria_state = yes
+					NOT = { KOR_dip_held_by_root_sphere = yes }
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = KOR_dip_grant_south_manchuria_tt
+			hidden_effect = { KOR_dip_grant_south_manchuria = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_dip_grant_outer_manchuria = {
+		icon = generic_form_nation
+		cost = 0
+		fire_only_once = no
+		visible = {
+			is_ai = no
+			country_exists = KOR
+			KOR = { is_subject_of = ROOT }
+			any_state = {
+				KOR_dip_outer_manchuria_state = yes
+				NOT = { is_owned_by = KOR }
+			}
+			NOT = {
+				any_state = {
+					KOR_dip_outer_manchuria_state = yes
+					NOT = { KOR_dip_held_by_root_sphere = yes }
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = KOR_dip_grant_outer_manchuria_tt
+			hidden_effect = { KOR_dip_grant_outer_manchuria = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_dip_grant_kyushu = {
+		icon = generic_form_nation
+		cost = 0
+		fire_only_once = no
+		visible = {
+			is_ai = no
+			country_exists = KOR
+			KOR = { is_subject_of = ROOT }
+			any_state = {
+				KOR_dip_kyushu_state = yes
+				NOT = { is_owned_by = KOR }
+			}
+			NOT = {
+				any_state = {
+					KOR_dip_kyushu_state = yes
+					NOT = { KOR_dip_held_by_root_sphere = yes }
+				}
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = KOR_dip_grant_kyushu_tt
+			hidden_effect = { KOR_dip_grant_kyushu = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

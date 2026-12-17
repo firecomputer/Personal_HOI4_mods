@@ -1,0 +1,729 @@
+###########################################################
+# Immersive Diplomacy - post-war demobilization (M3, PLAN §6)
+#
+# State (country variables, rebuilt from current state; no scheduled events):
+#   id_demob_war_months   months spent at war with a major in the current war
+#   id_demob_active       1 while a demobilization cycle runs
+#   id_demob_stage        next slot 1..7 (rotates)
+#   id_demob_months_left  months until the next step (does not tick while paused)
+#   id_demob_steps_done   steps executed in this cycle
+#   id_demob_last_step    type of last executed step (for the report event)
+#   id_demob_last_amount  amount of the last step (factories/divisions/equipment)
+#   id_demob_fac_cut / id_demob_div_cut  cut size, fixed at the first cut of a cycle
+#   id_demob_div_floor    division floor, measured at cycle start
+#   flag id_demob_paused  paused by id_demob_threat_pause
+#
+# Step types (DECISION-018: proportional cuts, army and industry twice per round):
+#   1 conscription law one step down (to limited_conscription)
+#   2 military factories above floor -> civilian, 1/4 of cycle-start excess per cut (min 2)
+#     floor = max(3, core population (k) / 8000), absolute (0.7.1, 0.8.0: /8000 min 3)
+#   3 divisions above floor disbanded, 1/4 of cycle-start excess per cut (min 2)
+#   4 economy law one step down (to civilian_economy)
+#   5 35% of each main land equipment stockpile scrapped (0.8.0: also with every
+#     division cut; slot 7 repeats while infantry stock > division floor x 1500)
+# Slot order: 1 conscription, 2 divisions, 3 factories, 4 economy,
+#             5 divisions, 6 factories, 7 equipment.
+# Slots with nothing to do fall through to the next slot in the same month.
+# Cycle ends when id_demob_has_work = no. Nothing is restored on rearmament.
+###########################################################
+
+@ID_DEMOB_WAR_MONTHS_MIN = 11  # strictly more than this = 12+ months at war with a major ("large war")
+@ID_DEMOB_INTERVAL = 3         # months between steps (PLAN §12: 90-180 days)
+@ID_DEMOB_FAC_POP_PER_FACTORY = 8000  # military factory floor = core population (k) / this, min @ID_DEMOB_FAC_MIN
+@ID_DEMOB_FAC_MIN = 3
+@ID_DEMOB_EQ_SCRAP = -0.35           # share of each stockpile scrapped per equipment cut (0.8.0)
+@ID_DEMOB_EQ_INF_PER_DIV = 1500      # infantry equipment floor = division floor x this (0.8.0)
+@ID_DEMOB_AFTERMATH_DAYS = 730       # arms industry penalty kept after a finished cycle (0.8.0)
+
+# ROOT = independent country. Called from on_monthly.
+id_monthly_demob_update = {
+	# 0) Peace pressure (0.7.1): a running cycle forces AI wars to a white peace
+	#    instead of letting them pause or cancel it.
+	if = {
+		limit = {
+			check_variable = { id_demob_active = 1 }
+			has_war = yes
+		}
+		id_demob_peace_pressure = yes
+	}
+
+	# 1) Large war measurement
+	if = {
+		limit = { has_war_with_major = yes }
+		# During a cycle the war is handled by peace pressure: AI keeps the cycle
+		# (ticks stop until peace), a player who refused peace cancelled it in id_demob.6.
+		if = {
+			limit = { NOT = { check_variable = { id_demob_active = 1 } } }
+			add_to_variable = { id_demob_war_months = 1 }
+		}
+	}
+	else = {
+		# War with majors over. Start a cycle if it was long and we are mobilized.
+		if = {
+			limit = {
+				check_variable = { id_demob_war_months > @ID_DEMOB_WAR_MONTHS_MIN }
+				NOT = { check_variable = { id_demob_active = 1 } }
+				id_demob_has_work = yes
+			}
+			id_start_demob_cycle = yes
+		}
+		clear_variable = id_demob_war_months
+
+		# 2) Running cycle
+		if = {
+			limit = { check_variable = { id_demob_active = 1 } }
+			id_tick_demob_cycle = yes
+		}
+	}
+}
+
+# THIS = country D in a demobilization cycle and at war (monthly, or id_demob.8
+# one day after a declaration). Civil wars are left alone.
+#   AI D     : white peace with every AI enemy; player enemies get id_demob.7.
+#   player D : id_demob.6 (accept white peace / refuse = cancel the cycle).
+id_demob_peace_pressure = {
+	set_temp_variable = { id_dm_d = THIS }
+	if = {
+		limit = {
+			has_civil_war = no
+			NOT = { has_country_flag = id_demob_peace_asked }
+			# 0.7.6: only wars of our own; faction/overlord wars are left running
+			any_enemy_country = { id_demob_enemy_is_own_war = yes }
+		}
+		if = {
+			limit = { is_ai = no }
+			set_country_flag = { flag = id_demob_peace_asked days = 60 value = 1 }
+			country_event = { id = id_demob.6 }
+		}
+		else = {
+			id_demob_white_peace_all = yes
+		}
+	}
+}
+
+# THIS = D. White peace with every enemy (players: offered via id_demob.7).
+# The enemy list is copied first: the war list changes while making peace.
+id_demob_white_peace_all = {
+	set_temp_variable = { id_dm_d = THIS }
+	clear_temp_array = id_demob_enemies
+	every_enemy_country = {
+		PREV = { add_to_temp_array = { id_demob_enemies = PREV } }
+	}
+	for_each_scope_loop = {
+		array = id_demob_enemies
+		# THIS = E, PREV = D
+		if = {
+			limit = {
+				exists = yes
+				has_war_with = PREV
+			}
+			if = {
+				# 0.7.6: an ally (faction, overlord, subject) fights E too. A white
+				# peace would be undone by the next call to arms, so stay in the war.
+				limit = { id_demob_enemy_is_own_war = no }
+				if = {
+					limit = { has_global_flag = id_autotest }
+					log = "ID_TEST demob_peace_skip_ally_war [?PREV.GetTag] - [?THIS.GetTag]"
+				}
+			}
+			else_if = {
+				limit = {
+					is_ai = no
+					PREV = { is_ai = yes }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = id_demob_peace_offered } }
+					set_country_flag = { flag = id_demob_peace_offered days = 90 value = 1 }
+					set_variable = { id_demob_peace_from = PREV }
+					country_event = { id = id_demob.7 }
+				}
+			}
+			else = {
+				PREV = { white_peace = PREV }
+				# 0.7.7: our subjects fought E only because of us
+				every_enemy_country = {
+					limit = { is_subject_of = var:id_dm_d }
+					white_peace = PREV
+				}
+				add_to_variable = { global.id_stat_demob_peace = 1 }
+				if = {
+					limit = { has_global_flag = id_autotest }
+					log = "ID_TEST demob_peace [?PREV.GetTag] - [?THIS.GetTag]"
+				}
+			}
+		}
+	}
+}
+
+id_start_demob_cycle = {
+	set_variable = { id_demob_active = 1 }
+	set_variable = { id_demob_stage = 1 }
+	set_variable = { id_demob_months_left = @ID_DEMOB_INTERVAL }
+	set_variable = { id_demob_steps_done = 0 }
+	clear_variable = id_demob_fac_cut
+	clear_variable = id_demob_div_cut
+	# division floor = max(6, core population (k) / 2000), fixed for the cycle
+	set_temp_variable = { id_demob_core_pop = 0 }
+	every_owned_state = {
+		limit = { is_core_of = PREV }
+		add_to_temp_variable = { id_demob_core_pop = state_population_k }
+	}
+	set_variable = { id_demob_div_floor = id_demob_core_pop }
+	divide_variable = { id_demob_div_floor = 2000 }
+	round_variable = id_demob_div_floor
+	clamp_variable = { var = id_demob_div_floor min = 6 }
+	# military factory floor = max(3, core population (k) / 8000), fixed for the cycle
+	# (0.7.1: absolute number, no longer half the civilian count)
+	set_variable = { id_demob_fac_floor = id_demob_core_pop }
+	divide_variable = { id_demob_fac_floor = @ID_DEMOB_FAC_POP_PER_FACTORY }
+	round_variable = id_demob_fac_floor
+	clamp_variable = { var = id_demob_fac_floor min = @ID_DEMOB_FAC_MIN }
+	# infantry equipment floor = division floor x 1500 (0.8.0)
+	set_variable = { id_demob_eq_floor = id_demob_div_floor }
+	multiply_variable = { id_demob_eq_floor = @ID_DEMOB_EQ_INF_PER_DIV }
+	clr_country_flag = id_demob_paused
+	id_sync_demob_idea = yes
+	if = {
+		limit = { is_ai = no }
+		country_event = { id = id_demob.1 }
+	}
+}
+
+# Monthly tick of an active cycle (no war with a major).
+id_tick_demob_cycle = {
+	if = {
+		limit = { id_demob_has_work = no }
+		id_finish_demob_cycle = yes
+	}
+	else_if = {
+		limit = { id_demob_threat_pause = yes }
+		if = {
+			limit = { NOT = { has_country_flag = id_demob_paused } }
+			set_country_flag = id_demob_paused
+			id_sync_demob_idea = yes
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = id_demob.3 }
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_country_flag = id_demob_paused }
+			clr_country_flag = id_demob_paused
+			id_sync_demob_idea = yes
+		}
+		add_to_variable = { id_demob_months_left = -1 }
+		if = {
+			limit = { check_variable = { id_demob_months_left < 1 } }
+			id_execute_demob_step = yes
+		}
+	}
+}
+
+# Executes the next step that has work, then schedules the following one.
+# Used by the monthly tick (deadline) and by the early-execution decision.
+id_execute_demob_step = {
+	set_temp_variable = { id_demob_tries = 0 }
+	set_temp_variable = { id_demob_done = 0 }
+	set_variable = { id_demob_last_step = 0 }
+	set_variable = { id_demob_last_amount = 0 }
+
+	while_loop_effect = {
+		limit = {
+			check_variable = { id_demob_tries < 7 }
+			check_variable = { id_demob_done = 0 }
+		}
+		add_to_temp_variable = { id_demob_tries = 1 }
+
+		if = {
+			limit = {
+				check_variable = { id_demob_stage = 1 }
+				id_demob_conscription_above_peace = yes
+			}
+			id_demob_step_conscription = yes
+			set_variable = { id_demob_last_step = 1 }
+			set_temp_variable = { id_demob_done = 1 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { id_demob_stage = 2 }
+					check_variable = { id_demob_stage = 5 }
+				}
+				id_demob_divisions_above_floor = yes
+			}
+			id_demob_step_divisions = yes
+			# 0.8.0: every division cut also scraps equipment
+			set_temp_variable = { id_demob_div_n = id_demob_last_amount }
+			id_demob_step_equipment = yes
+			set_variable = { id_demob_last_eq = id_demob_last_amount }
+			set_variable = { id_demob_last_amount = id_demob_div_n }
+			set_variable = { id_demob_last_step = 3 }
+			set_temp_variable = { id_demob_done = 1 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { id_demob_stage = 3 }
+					check_variable = { id_demob_stage = 6 }
+				}
+				id_demob_factories_above_floor = yes
+			}
+			id_demob_step_factories = yes
+			set_variable = { id_demob_last_step = 2 }
+			set_temp_variable = { id_demob_done = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { id_demob_stage = 4 }
+				id_demob_economy_above_peace = yes
+			}
+			id_demob_step_economy = yes
+			set_variable = { id_demob_last_step = 4 }
+			set_temp_variable = { id_demob_done = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { id_demob_stage = 7 }
+				id_demob_equipment_above_floor = yes
+			}
+			id_demob_step_equipment = yes
+			if = {
+				limit = { check_variable = { id_demob_last_amount > 0 } }
+				set_variable = { id_demob_last_step = 5 }
+				set_temp_variable = { id_demob_done = 1 }
+			}
+		}
+
+		if = {
+			limit = { check_variable = { id_demob_done = 1 } }
+			add_to_variable = { id_demob_steps_done = 1 }
+		}
+		# rotate 1..7
+		add_to_variable = { id_demob_stage = 1 }
+		if = {
+			limit = { check_variable = { id_demob_stage > 7 } }
+			set_variable = { id_demob_stage = 1 }
+		}
+	}
+
+	set_variable = { id_demob_months_left = @ID_DEMOB_INTERVAL }
+
+	if = {
+		limit = {
+			is_ai = no
+			check_variable = { id_demob_last_step > 0 }
+		}
+		country_event = { id = id_demob.2 }
+	}
+	if = {
+		limit = { id_demob_has_work = no }
+		id_finish_demob_cycle = yes
+	}
+}
+
+# Step 1: conscription one step toward limited_conscription.
+id_demob_step_conscription = {
+	if = {
+		limit = { has_idea = scraping_the_barrel }
+		add_ideas = all_adults_serve
+	}
+	else_if = {
+		limit = { has_idea = all_adults_serve }
+		add_ideas = service_by_requirement
+	}
+	else_if = {
+		limit = { has_idea = service_by_requirement }
+		add_ideas = extensive_conscription
+	}
+	else_if = {
+		limit = { has_idea = extensive_conscription }
+		add_ideas = limited_conscription
+	}
+}
+
+# Step 4: economy one step toward civilian_economy.
+id_demob_step_economy = {
+	if = {
+		limit = {
+			OR = {
+				has_idea = tot_economic_mobilisation
+				has_idea = totaler_krieg_economy
+			}
+		}
+		add_ideas = war_economy
+	}
+	else_if = {
+		limit = { has_idea = war_economy }
+		add_ideas = partial_economic_mobilisation
+	}
+	else_if = {
+		limit = { has_idea = partial_economic_mobilisation }
+		add_ideas = low_economic_mobilisation
+	}
+	else_if = {
+		limit = { has_idea = low_economic_mobilisation }
+		add_ideas = civilian_economy
+	}
+}
+
+# Step 2: convert military factories above the floor, 1/4 of the starting excess per cut (min 2).
+id_demob_step_factories = {
+	# room above floor = mil - id_demob_fac_floor (fixed at cycle start)
+	set_temp_variable = { id_demob_floor = @ID_DEMOB_FAC_MIN }
+	if = {
+		limit = { has_variable = id_demob_fac_floor }
+		set_temp_variable = { id_demob_floor = id_demob_fac_floor }
+	}
+	set_temp_variable = { id_demob_room = num_of_military_factories }
+	subtract_from_temp_variable = { id_demob_room = id_demob_floor }
+	round_temp_variable = id_demob_room
+	clamp_temp_variable = { var = id_demob_room min = 1 }
+	# cut size fixed at the first cut of the cycle: 1/4 of the excess then (min 2).
+	# Linear, so the cycle ends after ~4 cuts instead of an endless tail.
+	if = {
+		limit = { NOT = { has_variable = id_demob_fac_cut } }
+		set_variable = { id_demob_fac_cut = id_demob_room }
+		multiply_variable = { id_demob_fac_cut = 0.25 }
+		round_variable = id_demob_fac_cut
+		clamp_variable = { var = id_demob_fac_cut min = 2 }
+	}
+	set_temp_variable = { id_demob_n = id_demob_fac_cut }
+	if = {
+		limit = { check_variable = { id_demob_n > id_demob_room } }
+		set_temp_variable = { id_demob_n = id_demob_room }
+	}
+
+	set_temp_variable = { id_demob_i = 0 }
+	while_loop_effect = {
+		limit = {
+			check_variable = { id_demob_i < id_demob_n }
+			any_owned_state = {
+				is_controlled_by = PREV
+				arms_factory > 0
+			}
+		}
+		# core states first: owned non-core land keeps its arms industry longer
+		if = {
+			limit = {
+				any_owned_state = {
+					is_controlled_by = PREV
+					is_core_of = PREV
+					arms_factory > 0
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = PREV
+					arms_factory > 0
+				}
+				id_demob_convert_one_factory_in_state = yes
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				limit = { arms_factory > 0 }
+				id_demob_convert_one_factory_in_state = yes
+			}
+		}
+		add_to_temp_variable = { id_demob_i = 1 }
+	}
+	set_variable = { id_demob_last_amount = id_demob_i }
+}
+
+# THIS = state.
+id_demob_convert_one_factory_in_state = {
+	remove_building = { type = arms_factory level = 1 }
+	add_building_construction = {
+		type = industrial_complex
+		level = 1
+		instant_build = yes
+	}
+}
+
+# Step 3: disband divisions above the floor, 1/4 of the starting excess per cut (min 2).
+id_demob_step_divisions = {
+	set_temp_variable = { id_demob_floor = 6 }
+	if = {
+		limit = { has_variable = id_demob_div_floor }
+		set_temp_variable = { id_demob_floor = id_demob_div_floor }
+	}
+	set_temp_variable = { id_demob_room = num_divisions }
+	subtract_from_temp_variable = { id_demob_room = id_demob_floor }
+	round_temp_variable = id_demob_room
+	clamp_temp_variable = { var = id_demob_room min = 1 }
+	# cut size fixed at the first cut of the cycle: 1/4 of the excess then (min 2).
+	# Linear, so the cycle ends after ~4 cuts instead of an endless tail.
+	if = {
+		limit = { NOT = { has_variable = id_demob_div_cut } }
+		set_variable = { id_demob_div_cut = id_demob_room }
+		multiply_variable = { id_demob_div_cut = 0.25 }
+		round_variable = id_demob_div_cut
+		clamp_variable = { var = id_demob_div_cut min = 2 }
+	}
+	set_temp_variable = { id_demob_n = id_demob_div_cut }
+	if = {
+		limit = { check_variable = { id_demob_n > id_demob_room } }
+		set_temp_variable = { id_demob_n = id_demob_room }
+	}
+
+	set_temp_variable = { id_demob_i = 0 }
+	while_loop_effect = {
+		limit = {
+			check_variable = { id_demob_i < id_demob_n }
+			check_variable = { num_divisions > 0 }
+		}
+		random_country_division = {
+			destroy_unit = yes
+		}
+		add_to_temp_variable = { id_demob_i = 1 }
+	}
+	set_variable = { id_demob_last_amount = id_demob_i }
+}
+
+# Equipment cut (0.8.0): runs with every division cut and in slot 7 while the
+# infantry stock is above its floor. Scraps 35% of each main land equipment
+# stockpile; infantry equipment never below id_demob_eq_floor.
+# Amount = total pieces removed (id_demob_last_amount).
+id_demob_step_equipment = {
+	set_variable = { id_demob_last_amount = 0 }
+	id_demob_eq_floor_temp = yes
+
+	set_temp_variable = { id_demob_eq = num_equipment@infantry_equipment }
+	id_demob_scrap_temp_fraction = yes
+	# never below the infantry equipment floor
+	set_temp_variable = { id_demob_eq_min = num_equipment@infantry_equipment }
+	subtract_from_temp_variable = { id_demob_eq_min = id_demob_eq_floor_t }
+	multiply_temp_variable = { id_demob_eq_min = -1 }
+	clamp_temp_variable = { var = id_demob_eq_min max = 0 }
+	if = {
+		limit = { check_variable = { id_demob_eq < id_demob_eq_min } }
+		set_temp_variable = { id_demob_eq = id_demob_eq_min }
+	}
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@support_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = support_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@artillery_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@rocket_artillery_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = rocket_artillery_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@anti_tank_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = anti_tank_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@anti_air_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = anti_air_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@motorized_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@mechanized_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = mechanized_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@armored_car_equipment }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = armored_car_equipment amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@light_tank_chassis }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = light_tank_chassis amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@medium_tank_chassis }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = medium_tank_chassis amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@heavy_tank_chassis }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = heavy_tank_chassis amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+
+	set_temp_variable = { id_demob_eq = num_equipment@modern_tank_chassis }
+	id_demob_scrap_temp_fraction = yes
+	if = {
+		limit = { check_variable = { id_demob_eq < 0 } }
+		add_equipment_to_stockpile = { type = modern_tank_chassis amount = id_demob_eq }
+		subtract_from_variable = { id_demob_last_amount = id_demob_eq }
+	}
+}
+
+# Temp id_demob_eq_floor_t = infantry equipment floor (cycle value, else division floor x 1500).
+id_demob_eq_floor_temp = {
+	set_temp_variable = { id_demob_eq_floor_t = 6 }
+	multiply_temp_variable = { id_demob_eq_floor_t = @ID_DEMOB_EQ_INF_PER_DIV }
+	if = {
+		limit = { has_variable = id_demob_eq_floor }
+		set_temp_variable = { id_demob_eq_floor_t = id_demob_eq_floor }
+	}
+}
+
+# id_demob_eq: stock -> negative 35% (0 if under 10 pieces).
+id_demob_scrap_temp_fraction = {
+	multiply_temp_variable = { id_demob_eq = @ID_DEMOB_EQ_SCRAP }
+	round_temp_variable = id_demob_eq
+	if = {
+		limit = { check_variable = { id_demob_eq > -2 } }
+		set_temp_variable = { id_demob_eq = 0 }
+	}
+}
+
+id_finish_demob_cycle = {
+	clear_variable = id_demob_active
+	clear_variable = id_demob_stage
+	clear_variable = id_demob_months_left
+	clear_variable = id_demob_fac_cut
+	clear_variable = id_demob_div_cut
+	clear_variable = id_demob_div_floor
+	clear_variable = id_demob_fac_floor
+	clear_variable = id_demob_eq_floor
+	clr_country_flag = id_demob_paused
+	id_sync_demob_idea = yes
+	# 0.8.0: arms industry stays reduced for 2 years after a finished cycle
+	add_timed_idea = { idea = id_demob_aftermath days = @ID_DEMOB_AFTERMATH_DAYS }
+	if = {
+		limit = { is_ai = no }
+		country_event = { id = id_demob.5 }
+	}
+	# id_demob_steps_done is kept for the report event; reset on next start.
+}
+
+# New war with a major. Already reduced assets stay reduced.
+id_cancel_demob_cycle = {
+	clear_variable = id_demob_active
+	clear_variable = id_demob_stage
+	clear_variable = id_demob_months_left
+	clear_variable = id_demob_fac_cut
+	clear_variable = id_demob_div_cut
+	clear_variable = id_demob_div_floor
+	clear_variable = id_demob_fac_floor
+	clear_variable = id_demob_eq_floor
+	clr_country_flag = id_demob_paused
+	id_sync_demob_idea = yes
+	if = {
+		limit = { is_ai = no }
+		country_event = { id = id_demob.4 }
+	}
+	# id_demob_steps_done is kept for the report event; reset on next start.
+}
+
+# Silent cleanup (country became a subject).
+id_clear_demob_state = {
+	clear_variable = id_demob_active
+	clear_variable = id_demob_stage
+	clear_variable = id_demob_months_left
+	clear_variable = id_demob_fac_cut
+	clear_variable = id_demob_div_cut
+	clear_variable = id_demob_div_floor
+	clear_variable = id_demob_fac_floor
+	clear_variable = id_demob_eq_floor
+	clear_variable = id_demob_steps_done
+	clear_variable = id_demob_war_months
+	clear_variable = id_demob_last_step
+	clear_variable = id_demob_last_amount
+	clr_country_flag = id_demob_paused
+	id_sync_demob_idea = yes
+}
+
+# Exactly one of id_demobilization / id_demobilization_paused while active.
+id_sync_demob_idea = {
+	# mirror of flag id_demob_paused for localisation (flags can't be printed)
+	if = {
+		limit = { has_country_flag = id_demob_paused }
+		set_variable = { id_demob_paused_v = 1 }
+	}
+	else = {
+		clear_variable = id_demob_paused_v
+	}
+	if = {
+		limit = {
+			check_variable = { id_demob_active = 1 }
+			NOT = { has_country_flag = id_demob_paused }
+		}
+		if = {
+			limit = { has_idea = id_demobilization_paused }
+			remove_ideas = id_demobilization_paused
+		}
+		if = {
+			limit = { NOT = { has_idea = id_demobilization } }
+			add_ideas = id_demobilization
+		}
+	}
+	else_if = {
+		limit = { check_variable = { id_demob_active = 1 } }
+		if = {
+			limit = { has_idea = id_demobilization }
+			remove_ideas = id_demobilization
+		}
+		if = {
+			limit = { NOT = { has_idea = id_demobilization_paused } }
+			add_ideas = id_demobilization_paused
+		}
+	}
+	else = {
+		if = {
+			limit = { has_idea = id_demobilization }
+			remove_ideas = id_demobilization
+		}
+		if = {
+			limit = { has_idea = id_demobilization_paused }
+			remove_ideas = id_demobilization_paused
+		}
+	}
+}

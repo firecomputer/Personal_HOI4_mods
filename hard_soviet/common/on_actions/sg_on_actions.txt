@@ -1,0 +1,14 @@
+on_actions = {
+	# 게임 시작 시 독일(AI·플레이어 공통)에 전격전 체제 부여
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					country_exists = GER
+					GER = { NOT = { has_idea = sg_blitzkrieg_regime } }
+				}
+				GER = { add_ideas = sg_blitzkrieg_regime }
+			}
+		}
+	}
+}

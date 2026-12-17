@@ -1,0 +1,23 @@
+# Diplomacy-tree decision categories
+KOR_dip_demands = {
+	icon = generic_political_discourse
+	allowed = { original_tag = KOR }
+	visible = {
+		OR = {
+			has_completed_focus = KOR_dip_demand_south_manchuria
+			has_completed_focus = KOR_dip_demand_outer_manchuria
+			has_completed_focus = KOR_dip_demand_kyushu
+		}
+	}
+}
+
+# Overlord side: a human overlord of KOR may hand regions over to KOR
+KOR_dip_overlord_grants = {
+	icon = generic_political_discourse
+	allowed = { NOT = { original_tag = KOR } }
+	visible = {
+		is_ai = no
+		country_exists = KOR
+		KOR = { is_subject_of = ROOT }
+	}
+}

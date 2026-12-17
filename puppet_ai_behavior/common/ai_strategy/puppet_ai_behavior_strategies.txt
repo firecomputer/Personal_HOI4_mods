@@ -1,0 +1,199 @@
+pab_armor_directive_strategy = {
+	allowed = {
+		always = yes
+	}
+
+	enable = {
+		is_ai = yes
+		has_idea = pab_ai_favor_armor
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 75
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = 30
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = mechanized
+		value = 20
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 75
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 30
+	}
+}
+
+pab_aviation_directive_strategy = {
+	allowed = {
+		always = yes
+	}
+
+	enable = {
+		is_ai = yes
+		has_idea = pab_ai_favor_aviation
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = air_factory_balance
+		value = 50
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 160
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 80
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 20
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 40
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 30
+	}
+}
+
+pab_naval_directive_strategy = {
+	allowed = {
+		always = yes
+	}
+
+	enable = {
+		is_ai = yes
+		has_idea = pab_ai_favor_naval
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dockyard_to_military_factory_ratio
+		value = 40
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = screen_ship
+		value = 80
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = submarine
+		value = 50
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = capital_ship
+		value = 10
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = convoy
+		value = 40
+	}
+}
+
+pab_defense_directive_strategy = {
+	allowed = {
+		always = yes
+	}
+
+	enable = {
+		is_ai = yes
+		has_idea = pab_ai_favor_defense
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = 80
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = garrison
+		value = 40
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 50
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 25
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = 25
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_air
+		value = 20
+	}
+	ai_strategy = {
+		type = garrison_reinforcement_priority
+		value = 50
+	}
+	ai_strategy = {
+		type = spare_unit_factor
+		value = 25
+	}
+}
+
+pab_production_directive_strategy = {
+	allowed = {
+		always = yes
+	}
+
+	enable = {
+		is_ai = yes
+		has_idea = pab_ai_favor_production
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = -25
+	}
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 8
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 4
+	}
+}

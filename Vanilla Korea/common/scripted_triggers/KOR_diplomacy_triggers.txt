@@ -1,0 +1,25 @@
+# Scope: state. Regions KOR demands through the diplomacy branch (KOR_dip_*, events/KOR_diplomacy_events.txt).
+KOR_dip_south_manchuria_state = {
+	OR = { state = 745 state = 716 state = 328 state = 717 }
+}
+KOR_dip_outer_manchuria_state = {
+	OR = { state = 408 state = 409 }
+}
+KOR_dip_kyushu_state = {
+	OR = { state = 528 state = 1018 }
+}
+KOR_dip_demanded_state = {
+	OR = {
+		KOR_dip_south_manchuria_state = yes
+		KOR_dip_outer_manchuria_state = yes
+		KOR_dip_kyushu_state = yes
+	}
+}
+
+# Scope: state. ROOT = overlord. Owned by ROOT itself or by one of ROOT's subjects (KOR included).
+KOR_dip_held_by_root_sphere = {
+	OR = {
+		is_owned_by = ROOT
+		owner = { is_subject_of = ROOT }
+	}
+}

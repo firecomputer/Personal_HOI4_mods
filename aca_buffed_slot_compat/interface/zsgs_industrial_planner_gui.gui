@@ -1,0 +1,40 @@
+guiTypes = {
+	containerWindowType = {
+		name = "zsgs_ip_construction_speed_container"
+		position = { x = 55 y = 201 }
+		size = { width = 677 height = 1330 }
+
+		instantTextBoxType = {
+			name = "zsgs_ip_infrastructure_speed"
+			position = { x = 396 y = -78 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_infrastructure_factor|%0+]"
+			maxWidth = 50
+			maxHeight = 20
+			format = right
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "zsgs_ip_arms_factory_speed"
+			position = { x = 396 y = 18 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_arms_factory_factor|%0+]"
+			maxWidth = 50
+			maxHeight = 20
+			format = right
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "zsgs_ip_industrial_complex_speed"
+			position = { x = 442 y = 18 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_industrial_complex_factor|%0+]"
+			maxWidth = 50
+			maxHeight = 20
+			format = right
+			alwaystransparent = yes
+		}
+	}
+}

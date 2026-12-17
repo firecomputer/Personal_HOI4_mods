@@ -1,0 +1,24 @@
+b45_military_burden_category = {
+    icon = generic_economy
+    priority = 25
+    visible = { has_variable = b45_army_capacity }
+}
+b45_postwar = {
+    icon = generic_industry
+    priority = 20
+    visible = { b45_has_postwar_system = yes }
+}
+b45_independence = {
+    icon = generic_political_actions
+    priority = 15
+    visible = { b45_has_postwar_system = yes any_owned_state = { NOT = { is_core_of = ROOT } } }
+}
+b45_diplomacy = {
+    icon = generic_political_actions
+    priority = 10
+    visible = { b45_diplomacy_decision_user = yes }
+}
+b45_testing = {
+    icon = generic_research
+    visible = { is_debug = yes is_ai = no }
+}

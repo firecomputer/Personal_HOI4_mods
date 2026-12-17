@@ -1,0 +1,27 @@
+state = {
+	id = 1087
+	name = "STATE_1087"
+	manpower = 900000
+	state_category = megalopolis
+
+	resources = {
+		steel = 3
+		coal = 1
+	}
+
+	history = {
+		owner = KOR
+		add_core_of = KOR
+		add_core_of = KPR
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			7175 = { naval_base = 3 }
+		}
+		victory_points = { 4126 10 }
+		victory_points = { 7175 5 }
+	}
+
+	provinces = { 4126 7175 }
+	local_supplies = 0.0
+}

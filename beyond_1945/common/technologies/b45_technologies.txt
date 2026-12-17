@@ -1,0 +1,3445 @@
+# Passive postwar improvements; keep existing equipment and production lines.
+technologies = {
+
+	b45_industry_1950 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		allow = {
+			OR = {
+				has_tech = flexible_line
+				has_tech = streamlined_line
+			}
+		}
+		path = {
+			leads_to_tech = b45_industry_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 0 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1955 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 3 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1960 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 6 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1965 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 9 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1970 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 12 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1975 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 15 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1980 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 18 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1985 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 21 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1990 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 24 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_1995 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_industry_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 27 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_industry_2000 = {
+		production_factory_max_efficiency_factor = 0.02
+		industrial_capacity_factory = 0.025
+		industrial_capacity_dockyard = 0.025
+		production_speed_buildings_factor = 0.02
+		dependencies = {
+			b45_industry_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = industry_folder
+			position = { x = 30 y = 30 }
+		}
+		categories = { industry cat_production construction_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1950 = {
+		research_speed_factor = 0.01
+		allow = {
+			has_tech = advanced_computing_machine
+		}
+		path = {
+			leads_to_tech = b45_electronics_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 0 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1955 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 3 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1960 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 6 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1965 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 9 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1970 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 12 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1975 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 15 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1980 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 18 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1985 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 21 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1990 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 24 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_1995 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_electronics_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 27 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_electronics_2000 = {
+		research_speed_factor = 0.01
+		dependencies = {
+			b45_electronics_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 30 y = 30 }
+		}
+		categories = { electronics computing_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1950 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		allow = {
+			has_tech = advanced_infantry_weapons2
+		}
+		path = {
+			leads_to_tech = b45_infantry_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 0 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1955 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 3 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1960 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 6 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1965 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 9 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1970 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 12 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1975 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 15 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1980 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 18 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1985 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 21 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1990 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 24 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_1995 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_infantry_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 27 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_infantry_2000 = {
+		category_all_infantry = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_infantry_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = infantry_folder
+			position = { x = 30 y = 30 }
+		}
+		categories = { infantry_weapons infantry_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1950 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		allow = {
+			OR = {
+				has_tech = tech_engineers4
+				has_tech = tech_recon4
+				has_tech = tech_military_police4
+				has_tech = tech_maintenance_company4
+				has_tech = tech_field_hospital4
+				has_tech = tech_logistics_company4
+				has_tech = tech_signal_company4
+			}
+		}
+		path = {
+			leads_to_tech = b45_support_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 0 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1955 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 3 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1960 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 6 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1965 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 9 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1970 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 12 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1975 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 15 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1980 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 18 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1985 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 21 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1990 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 24 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_1995 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_support_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 27 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_support_2000 = {
+		category_support_battalions = {
+			soft_attack = 0.02
+			hard_attack = 0.03
+			defense = 0.02
+			breakthrough = 0.02
+			max_organisation = 1
+		}
+		dependencies = {
+			b45_support_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = support_folder
+			position = { x = 30 y = 30 }
+		}
+		categories = { support_tech }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1950 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		allow = {
+			OR = {
+				has_tech = main_battle_tank
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		path = {
+			leads_to_tech = b45_armor_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 0 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 0 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1955 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 3 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 3 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1960 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 6 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 6 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1965 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 9 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 9 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1970 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 12 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 12 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1975 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 15 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 15 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1980 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 18 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 18 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1985 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 21 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 21 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1990 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 24 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 24 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_1995 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_armor_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 27 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 27 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_armor_2000 = {
+		category_all_armor = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_armor_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = armour_folder
+			position = { x = 30 y = 30 }
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 30 y = 30 }
+		}
+		categories = { armor }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1950 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		allow = {
+			has_tech = artillery5
+		}
+		path = {
+			leads_to_tech = b45_artillery_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 0 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1955 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 3 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1960 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 6 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1965 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 9 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1970 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 12 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1975 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 15 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1980 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 18 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1985 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 21 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1990 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 24 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_1995 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_artillery_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 27 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_artillery_2000 = {
+		category_artillery = {
+			soft_attack = 0.025
+			hard_attack = 0.025
+			armor_value = 0.03
+			ap_attack = 0.03
+			reliability = 0.015
+		}
+		dependencies = {
+			b45_artillery_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = artillery_folder
+			position = { x = 30 y = 30 }
+		}
+		categories = { artillery }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1950 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1950
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		allow = {
+			OR = {
+				has_tech = fighter3
+				has_tech = advanced_small_airframe
+			}
+		}
+		path = {
+			leads_to_tech = b45_air_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 0 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 0 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1955 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1955
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 3 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 3 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1960 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1960
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 6 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 6 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1965 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1965
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 9 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 9 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1970 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1970
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 12 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 12 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1975 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1975
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 15 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 15 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1980 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1980
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 18 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 18 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1985 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1985
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 21 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 21 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1990 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1990
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 24 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 24 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_1995 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_1995
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_air_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 27 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 27 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_air_2000 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_air_2000
+				bonus = {
+					fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					heavy_fighter = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					interceptor = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					tactical_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					strategic_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					cas = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					naval_bomber = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					scout_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					maritime_patrol_plane = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					air_transport = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+					suicide = {
+						air_attack = 0.02
+						air_agility = 0.02
+						air_range = 0.03
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_air_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = air_techs_folder
+			position = { x = 30 y = 30 }
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 30 y = 30 }
+		}
+		categories = { air_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1950 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1950
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		allow = {
+			OR = {
+				has_tech = advanced_destroyer
+				has_tech = advanced_ship_hull_light
+			}
+		}
+		path = {
+			leads_to_tech = b45_naval_1955
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1950
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 0 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 0 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1955 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1955
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1950 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1960
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1955
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 3 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 3 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1960 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1960
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1955 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1965
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1960
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 6 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 6 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1965 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1965
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1960 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1970
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1965
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 9 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 9 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1970 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1970
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1965 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1975
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1970
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 12 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 12 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1975 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1975
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1970 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1980
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1975
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 15 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 15 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1980 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1980
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1975 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1985
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1980
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 18 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 18 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1985 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1985
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1980 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1990
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1985
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 21 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 21 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1990 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1990
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1985 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_1995
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1990
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 24 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 24 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_1995 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_1995
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1990 = 1
+		}
+		path = {
+			leads_to_tech = b45_naval_2000
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1995
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 27 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 27 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+
+	b45_naval_2000 = {
+		on_research_complete = {
+			add_equipment_bonus = {
+				name = b45_naval_2000
+				bonus = {
+					capital_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					screen_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					submarine = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					carrier = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+					support_ship = {
+						lg_attack = 0.025
+						hg_attack = 0.025
+						torpedo_attack = 0.025
+						sub_attack = 0.025
+						anti_air_attack = 0.025
+						armor_value = 0.025
+						instant = yes
+					}
+				}
+			}
+		}
+		dependencies = {
+			b45_naval_1995 = 1
+		}
+		research_cost = 2
+		start_year = 2000
+		folder = {
+			name = naval_folder
+			position = { x = 30 y = 30 }
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 30 y = 30 }
+		}
+		categories = { naval_equipment }
+		ai_will_do = { factor = 10 }
+	}
+}

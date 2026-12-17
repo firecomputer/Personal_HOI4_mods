@@ -1,0 +1,419 @@
+# 정치 트리 조각 (수작업 관리). 생성기가 KOR_focus.txt로 병합한다.
+# Reimu in Korea 신규 정치 트리: x 0~4, y 0~14 (산업·군사는 x 7부터)
+# 다른 조각이 거는 관문: KOR_proclaim_unified_government (2차 계획, 작전 트랙),
+#                       KOR_navy_supremacy (해군 루트), KOR_air_supremacy (공군 루트)
+
+focus = {
+	id = KOR_reimu_arrives
+	icon = GFX_goal_generic_national_unity
+	x = 2
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_ideas = KOR_reimu_arrives_spirit
+		add_timed_idea = { idea = KOR_population_boom_1 days = 1024 }
+		add_political_power = 75
+		add_stability = 0.05
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_constituent_assembly
+	icon = GFX_goal_support_democracy
+	x = 2
+	y = 1
+	cost = 10
+	prerequisite = { focus = KOR_reimu_arrives }
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	completion_reward = {
+		add_ideas = KOR_constituent_assembly_spirit
+		add_ideas = KOR_population_boom_2
+		add_political_power = 50
+		add_stability = 0.05
+		add_popularity = { ideology = democratic popularity = 0.05 }
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_donation_box
+	icon = GFX_goal_generic_political_pressure
+	x = 0
+	y = 2
+	cost = 10
+	prerequisite = { focus = KOR_constituent_assembly }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_timed_idea = { idea = KOR_population_boom_3 days = 1024 }
+		add_ideas = KOR_donation_box_spirit
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_land_reform
+	icon = GFX_goal_generic_consumer_goods
+	x = 0
+	y = 3
+	cost = 10
+	prerequisite = { focus = KOR_donation_box }
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		add_ideas = KOR_population_boom_4
+		add_ideas = KOR_land_reform_spirit
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_purge_collaborators
+	icon = GFX_goal_generic_dangerous_deal
+	x = 0
+	y = 4
+	cost = 10
+	prerequisite = { focus = KOR_land_reform }
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+	completion_reward = {
+		add_ideas = KOR_purge_collaborators_spirit
+		add_timed_idea = { idea = KOR_population_boom_5 days = 1024 }
+		add_political_power = 100
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_hakurei_barrier
+	icon = GFX_goal_generic_defence
+	x = 4
+	y = 2
+	cost = 10
+	prerequisite = { focus = KOR_constituent_assembly }
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_timed_idea = { idea = KOR_population_boom_6 days = 1024 }
+		add_ideas = KOR_hakurei_barrier_spirit
+		525 = {
+			add_building_construction = { type = bunker level = 3 province = 10036 instant_build = yes }
+			add_building_construction = { type = bunker level = 3 province = 7125 instant_build = yes }
+		}
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_youkai_extermination
+	icon = GFX_goal_generic_special_forces
+	x = 4
+	y = 3
+	cost = 10
+	prerequisite = { focus = KOR_hakurei_barrier }
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+	completion_reward = {
+		add_ideas = KOR_youkai_extermination_spirit
+		add_timed_idea = { idea = KOR_population_boom_7 days = 1024 }
+		army_experience = 25
+		add_war_support = 0.05
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_national_defense_force
+	icon = GFX_goal_generic_allies_build_infantry
+	x = 4
+	y = 4
+	cost = 10
+	prerequisite = { focus = KOR_youkai_extermination }
+	search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_ideas = KOR_national_defense_force_spirit
+		add_ideas = KOR_population_boom_8
+		add_manpower = 30000
+		add_tech_bonus = {
+			name = KOR_national_defense_force
+			bonus = 0.5
+			uses = 1
+			category = infantry_weapons
+		}
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_prepare_northern_expedition
+	icon = GFX_goal_generic_major_war
+	x = 2
+	y = 5
+	cost = 10
+	prerequisite = { focus = KOR_purge_collaborators }
+	prerequisite = { focus = KOR_national_defense_force }
+	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	completion_reward = {
+		add_war_support = 0.10
+		if = {
+			limit = {
+				country_exists = KPR
+				NOT = { has_war_with = KPR }
+			}
+			create_wargoal = { type = annex_everything target = KPR }
+		}
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_spell_card_rules
+	icon = GFX_goal_generic_army_doctrines
+	x = 2
+	y = 6
+	cost = 10
+	prerequisite = { focus = KOR_prepare_northern_expedition }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_ideas = KOR_spell_card_rules_spirit
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_march_north
+	icon = GFX_goal_generic_occupy_states_ongoing_war
+	x = 2
+	y = 7
+	cost = 10
+	prerequisite = { focus = KOR_spell_card_rules }
+	# KPR이 이미 사라졌으면(다른 나라가 합병 등) 막히지 않도록 korea_mod와 같은 OR 조건
+	available = {
+		OR = {
+			has_war_with = KPR
+			NOT = { country_exists = KPR }
+		}
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_MANPOWER }
+	completion_reward = {
+		add_timed_idea = { idea = KOR_march_north_spirit days = 365 }
+		add_manpower = 50000
+		army_experience = 25
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_proclaim_unified_government
+	icon = GFX_goal_generic_national_unity
+	x = 2
+	y = 8
+	cost = 10
+	prerequisite = { focus = KOR_march_north }
+	available = {
+		# KOR는 민주주의라 AI가 강화 회의에서 KPR을 합병하지 않는다. 항복 시점에 스크립트로 합병한다.
+		OR = {
+			KPR = { has_capitulated = yes }
+			NOT = { country_exists = KPR }
+		}
+	}
+	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_STABILITY }
+	completion_reward = {
+		add_ideas = KOR_unified_government_spirit
+		if = {
+			limit = { country_exists = KPR }
+			annex_country = { target = KPR transfer_troops = no }
+		}
+		add_political_power = 300
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_hakurei_diplomacy
+	icon = GFX_goal_generic_more_territorial_claims
+	x = 0
+	y = 9
+	cost = 10
+	prerequisite = { focus = KOR_proclaim_unified_government }
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+	completion_reward = {
+		add_ideas = KOR_hakurei_diplomacy_spirit
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_foreign_policy
+	icon = GFX_goal_generic_military_sphere
+	x = 0
+	y = 10
+	cost = 5
+	prerequisite = { focus = KOR_hakurei_diplomacy }
+	# korea_mod 이식 (대한민국 특색 외교). 통일 후 쿨다운 체계는 이 모드에 없어 제외.
+	available = {
+		has_political_power > 99
+	}
+	cancel_if_invalid = no
+	continue_if_invalid = yes
+	# 선택 시점(available 충족)에 차감: 완료 시 차감하면 그 사이 정치력을 쓴 AI가 음수로 떨어진다.
+	select_effect = { add_political_power = -100 }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	completion_reward = {
+		set_rule = {
+			can_create_collaboration_government = yes
+			can_create_factions = yes
+			can_declare_war_on_same_ideology = yes
+			can_join_opposite_factions = yes
+			can_only_justify_war_on_threat_country = no
+			can_puppet = yes
+			can_send_volunteers = yes
+		}
+		add_ideas = KOR_diplomatic_freedom_spirit
+	}
+	ai_will_do = { factor = 10 }
+}
+
+focus = {
+	id = KOR_gensokyo
+	icon = GFX_goal_generic_national_unity
+	x = 0
+	y = 11
+	cost = 10
+	prerequisite = { focus = KOR_foreign_policy }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# 국명 "환상향", 지도 색 rgb(255,84,241) - common/countries/cosmetic.txt KOR_gensokyo
+		set_cosmetic_tag = KOR_gensokyo
+		add_stability = 0.05
+		add_political_power = 100
+	}
+	ai_will_do = { factor = 50 }
+}
+
+focus = {
+	id = KOR_reclaim_manchuria
+	icon = GFX_goal_generic_territory_or_war
+	x = 0
+	y = 12
+	cost = 10
+	prerequisite = { focus = KOR_gensokyo }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	completion_reward = {
+		745 = { add_core_of = ROOT }
+		717 = { add_core_of = ROOT }
+		716 = { add_core_of = ROOT }
+		328 = { add_core_of = ROOT }
+		408 = { add_core_of = ROOT }
+		409 = { add_core_of = ROOT }
+		if = {
+			limit = {
+				country_exists = MAN
+				NOT = { has_war_with = MAN }
+			}
+			create_wargoal = { type = annex_everything target = MAN }
+		}
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_cross_the_strait
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	x = 0
+	y = 13
+	cost = 10
+	prerequisite = { focus = KOR_reclaim_manchuria }
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	completion_reward = {
+		528 = { add_core_of = ROOT }
+		1018 = { add_core_of = ROOT }
+		if = {
+			limit = {
+				country_exists = JAP
+				NOT = { has_war_with = JAP }
+			}
+			create_wargoal = { type = annex_everything target = JAP }
+		}
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_navy_supremacy
+	icon = GFX_goal_generic_build_navy
+	x = 2
+	y = 9
+	cost = 10
+	prerequisite = { focus = KOR_proclaim_unified_government }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_ideas = KOR_maritime_power_spirit
+		navy_experience = 25
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_air_supremacy
+	icon = GFX_goal_generic_build_airforce
+	x = 2
+	y = 10
+	cost = 10
+	prerequisite = { focus = KOR_navy_supremacy }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_ideas = KOR_flying_maiden_spirit
+		air_experience = 25
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_coexistence
+	icon = GFX_goal_generic_scientific_exchange
+	x = 4
+	y = 9
+	cost = 10
+	prerequisite = { focus = KOR_proclaim_unified_government }
+	search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+	completion_reward = {
+		add_ideas = KOR_coexistence_spirit
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_shrine_banquet
+	icon = GFX_goal_generic_propaganda
+	x = 4
+	y = 10
+	cost = 10
+	prerequisite = { focus = KOR_coexistence }
+	search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+	completion_reward = {
+		add_ideas = KOR_shrine_banquet_spirit
+	}
+	ai_will_do = { factor = 100 }
+}
+
+focus = {
+	id = KOR_guardian_of_paradise
+	icon = GFX_goal_support_democracy
+	x = 2
+	y = 14
+	cost = 10
+	prerequisite = { focus = KOR_cross_the_strait focus = KOR_air_supremacy focus = KOR_shrine_banquet }
+	available = {
+		date > 1942.1.1
+		has_country_leader = { character = KOR_reimu_hakurei ruling_only = yes }
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		add_ideas = KOR_guardian_of_paradise_spirit
+		add_country_leader_trait = KOR_reimu_guardian_trait
+		add_political_power = 150
+	}
+	ai_will_do = { factor = 100 }
+}

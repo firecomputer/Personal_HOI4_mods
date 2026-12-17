@@ -1,0 +1,40 @@
+ideas = {
+	country = {
+		# 플레이어 전용 지휘관 성장 보너스
+		CG_player_commander_growth = {
+			picture = generic_army_war_college
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				# 지휘관(장군/제독) 경험치 획득 +2500%
+				experience_gain_factor = 25.00
+
+				# 지형 특성 경험치 획득 +650%
+				terrain_trait_xp_gain_factor = 6.50
+
+				# 신규 육군 지휘관 시작 레벨/스킬
+				army_leader_start_level = 2
+				army_leader_start_attack_level = 1
+				army_leader_start_defense_level = 1
+				army_leader_start_planning_level = 1
+				army_leader_start_logistics_level = 1
+
+				# 신규 해군 지휘관 시작 레벨/스킬
+				navy_leader_start_level = 1
+				navy_leader_start_attack_level = 1
+				navy_leader_start_defense_level = 1
+				navy_leader_start_maneuvering_level = 1
+				navy_leader_start_coordination_level = 1
+			}
+		}
+	}
+}

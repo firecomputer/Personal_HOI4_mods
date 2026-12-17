@@ -1,0 +1,5 @@
+add_namespace = bpc_test
+country_event = {
+ id = bpc_test.1 hidden = yes is_triggered_only = yes
+ immediate = { log = "BPCTEST INFO day3 reached" log = "BPCTEST DONE" }
+}

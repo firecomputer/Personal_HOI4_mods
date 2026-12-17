@@ -1,0 +1,27 @@
+state = {
+	id = 1028
+	name = "KMOD_STATE_1028"
+	manpower = 1054000
+	state_category = megalopolis
+	resources = {
+		tungsten = 7
+		steel = 5
+		coal = 5
+	}
+
+	history = {
+		owner = KPR
+		add_core_of = KOR
+		add_core_of = KPR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 1
+		}
+		victory_points = { 6928 20 }
+		victory_points = { 3852 5 }
+		victory_points = { 3981 5 }
+	}
+
+	provinces = { 6928 852 3852 3981 10083 11770 }
+	local_supplies = 0.0
+}

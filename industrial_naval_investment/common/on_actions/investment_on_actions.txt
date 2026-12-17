@@ -1,0 +1,11 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = { investment_decisions_update_modifiers = yes }
+		}
+	}
+
+	on_weekly = {
+		effect = { investment_decisions_update_modifiers = yes }
+	}
+}

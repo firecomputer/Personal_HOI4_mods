@@ -1,0 +1,124 @@
+###########################################################
+# KOR 최종 선택 중점이 부여하는 국가 지도자 특성
+#   이승만 = 느린 성장, 제약 완화 / 김구 = 빠른 성장, 제약 유지
+###########################################################
+
+leader_traits = {
+
+	# 국부 (KOR_father_of_the_nation)
+	KOR_father_of_the_nation_trait = {
+		random = no
+		monthly_population = 0.25
+		conscription = 0.02
+		conscription_factor = 0.10
+		industrial_capacity_factory = -0.05
+		production_speed_buildings_factor = -0.05
+		factory_energy_consumption = -0.25
+		compliance_growth = 0.02
+		political_power_factor = 0.15
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 임시정부의 계승자 (KOR_heir_of_provisional_government)
+	KOR_heir_of_provisional_government_trait = {
+		random = no
+		industrial_capacity_factory = 0.05
+		consumer_goods_factor = -0.05
+		communism_drift = -0.04
+		neutrality_drift = -0.04
+		fascism_drift = -0.04
+		democratic_drift = 0.04
+		party_popularity_stability_factor = 0.10
+		army_attack_factor = 0.05
+		resistance_target = -0.50
+		political_power_factor = 0.15
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	#######################################################
+	# 통일 후 지도자 추대 (acclaim_rhee / acclaim_kim_gu)
+	#######################################################
+
+	# 이승만: 지휘력 획득 위주
+	KOR_rhee_first_president_trait = {
+		random = no
+		command_power_gain_mult = 0.30
+		max_command_power = 10
+		political_power_factor = 0.15
+	}
+
+	# 김구: 최대 지휘력 위주
+	KOR_kim_gu_baekbeom_trait = {
+		random = no
+		command_power_gain_mult = 0.05
+		max_command_power = 50
+		political_power_factor = 0.15
+	}
+
+	#######################################################
+	# 밈 정치 고문 3인 (기가차드급, common/characters/KOR_advisors.txt)
+	#######################################################
+
+	# 김벽돌 (국가 생산 총감독) — 건설 참모와 겹치지 않게 생산 위주
+	KOR_meme_nogada_trait = {
+		random = no
+		sprite = 10
+		industrial_capacity_factory = 0.05
+		industrial_capacity_dockyard = 0.05
+		consumer_goods_factor = -0.10
+		production_factory_efficiency_gain_factor = 0.03
+	}
+
+	# 이기관 (철도 행정가) — 카가노비치(iron_lazar)의 강화판
+	KOR_meme_railfan_trait = {
+		random = no
+		sprite = 13
+		production_speed_rail_way_factor = 0.50
+		production_speed_supply_node_factor = 0.50
+		fuel_gain_factor = 0.25
+		supply_consumption_factor = -0.10
+		democratic_drift = 0.05
+	}
+
+	# 박성실 (국민적 명망가) — 칼리닌(popular_figurehead)의 강화판
+	KOR_meme_godsaeng_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.25
+		war_support_factor = 0.20
+		political_power_factor = 0.15
+	}
+
+	#######################################################
+	# Hand-written political branch (tools/focus_gen/parts/political.txt)
+	#######################################################
+
+	# 대조선 황제 - KOR_fas_imperial_restoration (route A: cores, diplomacy, occupation)
+	KOR_great_joseon_emperor = {
+		random = no
+		political_power_factor = 0.10
+		compliance_growth = 0.05
+		justify_war_goal_time = -0.25
+	}
+
+	# 대원수 - KOR_fas_military_revolution (route B: army, economy, manpower)
+	KOR_supreme_marshal = {
+		random = no
+		command_power_gain_mult = 0.20
+		planning_speed = 0.10
+		army_org_factor = 0.05
+	}
+
+	# 남로당 총비서 - KOR_com_skwp_line
+	KOR_skwp_leader = {
+		random = no
+		production_speed_buildings_factor = 0.03
+		communism_drift = 0.05
+	}
+}

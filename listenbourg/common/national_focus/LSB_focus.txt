@@ -1,0 +1,1462 @@
+### Listenbourg 국가중점
+###
+### 중점 49개 (산업 22 / 정치 15 / 군사·정복 12).
+### 모든 중점 cost = 5 (35일). 49 × 35 = 1715일 ≈ 4.7년 -> 1940년 중후반 완주.
+### 바닐라 표준인 cost = 10 이면 1944년이 되어 "1941년 소련의 2배" 목표를 못 맞춘다.
+###
+### 본토는 단일 주가 아니다. 탄누 투바를 프로빈스당 1개씩 12개 주로 쪼갰다.
+###   329 (수도) / 1082~1092
+### 산업 중점의 효과는 전부
+###   every_owned_state = { limit = { LSB_is_home_state = yes } ... }
+### 로 12개 주에 동시에 적용된다. LSB_is_home_state 는
+### common/scripted_triggers/lsb_triggers.txt 에 있다.
+###
+### 왜 쪼갰나 (실측 기록):
+###   1. MAX_SHARED_SLOTS 는 주의 "총" 공유 슬롯을 자른다. state_category 기본치도 그 안이다.
+###      주 모디파이어(local_building_slots)로도 이 캡을 우회하지 못한다. 4,000 을 만들어도 25 에서 멈췄다.
+###   2. 슬롯을 뚫어도 common/buildings 의 level_cap = { state_max = 20 } 이 두 번째 벽이다.
+###      industrial_complex / arms_factory 모두 주당 20 이고 올릴 모디파이어가 없다.
+###   3. state_max 를 모드에서 올리면 전 국가에 새어 나간다. 그래서 폐기했다.
+###   결론: 주를 늘리는 것만이 국가별로 격리되는 유일한 축이다.
+###   12 × 20 = 민간 240 / 군수 240. 여기에 정복지와 오프맵이 얹힌다.
+###
+### 주당 슬롯 예산:
+###   megalopolis 기본 12 + 산업 중점 add_extra_state_shared_building_slots 합계 48 = 정확히 60.
+###   MAX_SHARED_SLOTS = 60 (common/defines/lsb_defines.lua) 과 딱 맞춘 값이다.
+###   주 모디파이어 LSB_industrial_heartland 는 같은 값을 툴팁으로 보여주는 역할이다.
+###     LSB_heartland_slots        — 합계 48  (local_building_slots)
+###     LSB_heartland_slots_factor — 합계 +1.51 (local_building_slots_factor)
+###
+### 중점은 공장과 자원을 둘 다 준다. 축이 다르기 때문이다.
+###   공장: 주당 민간 7 / 군수 9 (12개 주 합계 민간 84 / 군수 108).
+###     240/240 을 맨손으로 짓기에는 건설 버프가 있어도 시간이 모자란다.
+###     슬롯은 주당 60 중 17 만 쓰이므로 남는다. 남는 슬롯은 공장으로 채운다.
+###     플레이어가 20/20 까지 직접 올릴 몫은 민간 156 / 군수 132 로 남겨둔다.
+###   자원: 플레이어가 만들 수 없는 유일한 축이라 전부 중점이 준다 (수도 329 에 몰아준다).
+###     석탄 포함 7종이다. 석탄을 빼면 나머지 6종이 전부 무의미해진다.
+###   원본값 합계: 강철 650 / 알루미늄 500 / 텅스텐 320 / 석유 310 / 크롬 300 / 고무 290 / 석탄 270.
+###   석탄은 다른 6종과 성격이 완전히 다르다. 장비 생산에 안 쓰이고 전력(energy)이 된다.
+###     공장 1채 전력 소모 = min(6.6, 0.25 + 0.0225 x 총공장수)  -> 480공장이면 전부 상한 6.6.
+###     필요 전력 480 x 6.6 = 3,168. 공급 = 10 (기본) + 석탄 x 9.
+###     석탄 270 이 LSB_resource_miracle 로 540 이 되어 전력 4,870 을 낸다.
+###   석탄이 0 이면 공장을 240/240 지어도 전력 부족으로 대부분이 멈춘다.
+###   중점 7 의 LSB_resource_miracle(local_resources_factor = 1.00)로 실제로는 2배가 된다.
+###
+### 국가정신 LSB_industry_1~5 의 global_building_slots / global_building_slots_factor 는
+### 12개 주 전부에 걸린다. (인프라·대공·비행장·레이더는 공유 슬롯을 쓰지 않는 별도 축이다.)
+
+focus_tree = {
+	id = LSB_focus
+
+	country = {
+		factor = 0
+
+		modifier = {
+			add = 100
+			original_tag = LSB
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = {
+		focus = LSB_the_map_is_wrong
+	}
+
+	continuous_focus_position = { x = 50 y = 1400 }
+
+################################################################
+### 산업 21개
+###
+### 설계 방침: 중점은 공장·슬롯·자원 셋을 준다. 공장과 자원은 서로 다른 병목이다.
+###   본토 12개 주 x (민간 20 + 군수 20) = 240/240 슬롯이 열려 있다.
+###   중점이 그중 주당 민간 7 / 군수 9 를 대신 지어준다 (합계 84 / 108).
+###   240 채를 맨손으로 짓기에는 건설 버프가 있어도 시간이 모자라기 때문이다.
+###   나머지 주당 민간 13 / 군수 11 은 플레이어의 건설 큐 몫으로 남긴다.
+###   자원은 다르다. 탄누 투바에는 크롬 2 말고 아무것도 없고 플레이어가 만들 수도 없다.
+###   그래서 자원은 전액 중점이 준다. 이쪽이 진짜 병목이다.
+###
+### 자원은 LSB_resource_miracle(중점 7)의 local_resources_factor = 1.00 으로 2배가 된다.
+### 아래 수치는 전부 2배 되기 전의 원본값이다.
+################################################################
+
+	# 1
+	focus = {
+		id = LSB_the_map_is_wrong
+		icon = GFX_goal_generic_demand_territory
+		x = 4
+		y = 0
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			remove_ideas = LSB_the_wrong_continent
+			add_political_power = 150
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				set_state_category = megalopolis
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = LSB_industrial_heartland } } }
+					set_variable = { LSB_heartland_slots = 0 }
+					set_variable = { LSB_heartland_slots_factor = 0 }
+					add_dynamic_modifier = { modifier = LSB_industrial_heartland }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 2
+	focus = {
+		id = LSB_tuva_industrial_survey
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = LSB_the_map_is_wrong }
+		x = 4
+		y = 1
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = LSB_industry_0
+				add_idea = LSB_industry_1
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+				add_to_variable = { LSB_heartland_slots_factor = 0.17 }
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 3
+	focus = {
+		id = LSB_yenisei_hydro
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = LSB_tuva_industrial_survey }
+		x = 2
+		y = 2
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				# 발전소. state_max = 1 이라 주당 한 채가 끝이다.
+				# local_factory_energy_consumption_per_infrastructure = -0.075 로
+				# 그 주의 인프라 레벨만큼 공장 전력 소모를 깎는다.
+				add_building_construction = {
+					type = energy_infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 4 — 이 갈래만 공장 대신 연구·생산 보너스를 준다. 시동 공장은 2·3·5번에 있다.
+	focus = {
+		id = LSB_listenbourgeois_engineering
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = LSB_tuva_industrial_survey }
+		x = 6
+		y = 2
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = LSB_industry_bonus
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 5
+	focus = {
+		id = LSB_first_five_year_plan
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = LSB_yenisei_hydro }
+		prerequisite = { focus = LSB_listenbourgeois_engineering }
+		x = 4
+		y = 3
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = LSB_industry_1
+				add_idea = LSB_industry_2
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 3
+				add_to_variable = { LSB_heartland_slots = 3 }
+				add_to_variable = { LSB_heartland_slots_factor = 0.25 }
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 6
+	focus = {
+		id = LSB_kyzyl_arms_complex
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = LSB_first_five_year_plan }
+		x = 2
+		y = 4
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = LSB_production_bonus
+				bonus = 1.0
+				uses = 1
+				category = cat_production
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+################################################################
+### 자원 지선 (7 ~ 14). 공장과 함께 중점 보상의 두 축 중 하나다.
+### 7종: 크롬 / 강철 / 석유 / 고무 / 텅스텐 / 알루미늄 / 석탄.
+### add_resource 는 전부 수도 state 329 에 몰아준다.
+### 12개 주에 흩으면 시골 주 하나만 점령당해도 산업이 무너진다.
+################################################################
+
+	# 7 — 여기서 LSB_resource_miracle 이 붙는다. 이후 모든 자원 지급이 2배가 된다.
+	focus = {
+		id = LSB_chromium_expansion
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = LSB_first_five_year_plan }
+		x = 8
+		y = 4
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = LSB_resource_miracle
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+			329 = {
+				add_resource = { type = chromium  amount = 90 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 8
+	focus = {
+		id = LSB_steel_from_nothing
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = LSB_chromium_expansion }
+		x = 6
+		y = 5
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+			329 = {
+				add_resource = { type = steel  amount = 250 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 9 — 합성정유는 자원 지선의 일부라 공장 지급을 남겨둔다 (주당 1).
+	focus = {
+		id = LSB_synthetic_everything
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = LSB_chromium_expansion }
+		x = 8
+		y = 5
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = LSB_synth_bonus
+				bonus = 1.0
+				uses = 2
+				category = synth_resources
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			329 = {
+				add_resource = { type = oil     amount = 150 }
+				add_resource = { type = rubber  amount = 110 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 10
+	focus = {
+		id = LSB_tungsten_and_aluminium
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = LSB_chromium_expansion }
+		x = 10
+		y = 5
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+			329 = {
+				add_resource = { type = tungsten   amount = 100 }
+				add_resource = { type = aluminium  amount = 140 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 11
+	focus = {
+		id = LSB_sayan_deep_mining
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = LSB_steel_from_nothing }
+		x = 6
+		y = 6
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+			329 = {
+				add_resource = { type = chromium  amount = 60 }
+				add_resource = { type = tungsten  amount = 60 }
+				add_resource = { type = steel     amount = 80 }
+				add_resource = { type = coal      amount = 40 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 12
+	focus = {
+		id = LSB_yenisei_bauxite
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = LSB_tungsten_and_aluminium }
+		x = 10
+		y = 6
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+			329 = {
+				add_resource = { type = aluminium  amount = 140 }
+				add_resource = { type = steel      amount = 80 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 13 — 석탄. 전력(energy)의 유일한 공급원이다.
+	#      공장 1채당 전력 소모는 min(6.6, 0.25 + 0.0225 x 총공장수) 이고,
+	#      480공장이면 전부 상한 6.6 에 걸려 3,168 이 필요하다.
+	#      석탄 1 = 전력 9 (RESOURCE_TO_ENERGY_COEFFICIENT), 기본 생산은 10 뿐이다.
+	#      석탄이 없으면 공장 240/240 을 지어도 절반이 멈춘다.
+	focus = {
+		id = LSB_ulug_khem_coal
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = LSB_synthetic_everything }
+		x = 8
+		y = 6
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = LSB_excavation_bonus
+				bonus = 1.0
+				uses = 2
+				category = excavation_tech
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+			329 = {
+				add_resource = { type = coal      amount = 90 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 14 — 자원 지선 마무리. 7종 전부.
+	focus = {
+		id = LSB_the_impossible_vein
+		icon = GFX_goal_generic_secret_weapon
+		prerequisite = { focus = LSB_sayan_deep_mining }
+		prerequisite = { focus = LSB_ulug_khem_coal }
+		prerequisite = { focus = LSB_yenisei_bauxite }
+		x = 8
+		y = 7
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+			329 = {
+				add_resource = { type = steel      amount = 60 }
+				add_resource = { type = aluminium  amount = 60 }
+				add_resource = { type = tungsten   amount = 40 }
+				add_resource = { type = rubber     amount = 40 }
+				add_resource = { type = chromium   amount = 40 }
+				add_resource = { type = oil        amount = 60 }
+				add_resource = { type = coal      amount = 40 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+################################################################
+### 본선 후반 (14 ~ 21)
+################################################################
+
+	# 14
+	focus = {
+		id = LSB_second_five_year_plan
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = LSB_kyzyl_arms_complex }
+		prerequisite = { focus = LSB_chromium_expansion }
+		x = 4
+		y = 6
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = LSB_industry_2
+				add_idea = LSB_industry_3
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 3
+				add_to_variable = { LSB_heartland_slots = 3 }
+				add_to_variable = { LSB_heartland_slots_factor = 0.33 }
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 15 — 탄누 투바에는 철도가 단 한 칸도 없다. 이걸 안 하면 공장을 아무리 지어도
+	#      병력을 전선까지 보낼 보급이 나오지 않는다.
+	focus = {
+		id = LSB_trans_siberian_gauge
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = LSB_second_five_year_plan }
+		x = 1
+		y = 7
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			1082 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = 1676
+					instant_build = yes
+				}
+			}
+			1089 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = 10597
+					instant_build = yes
+				}
+			}
+			1091 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = 12610
+					instant_build = yes
+				}
+			}
+			build_railway = { level = 4  fallback = yes  start_province = 10627  target_province = 10597 }
+			build_railway = { level = 4  fallback = yes  start_province = 10627  target_province = 10646 }
+			build_railway = { level = 4  fallback = yes  start_province = 10627  target_province = 1676 }
+			build_railway = { level = 4  fallback = yes  start_province = 10627  target_province = 12610 }
+			build_railway = { level = 4  fallback = yes  start_province = 10627  target_province = 7703 }
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 16
+	focus = {
+		id = LSB_research_institute
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = LSB_second_five_year_plan }
+		x = 3
+		y = 7
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 17
+	focus = {
+		id = LSB_academy_of_listenbourg
+		icon = GFX_goal_generic_scientific_exchange
+		prerequisite = { focus = LSB_research_institute }
+		x = 3
+		y = 8
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_research_slot = 1
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 18
+	focus = {
+		id = LSB_assembly_line_revolution
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = LSB_second_five_year_plan }
+		x = 5
+		y = 7
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = LSB_production_bonus
+				bonus = 1.0
+				uses = 2
+				category = cat_production
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 19
+	focus = {
+		id = LSB_third_five_year_plan
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = LSB_trans_siberian_gauge }
+		prerequisite = { focus = LSB_assembly_line_revolution }
+		prerequisite = { focus = LSB_the_impossible_vein }
+		x = 4
+		y = 9
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = LSB_industry_3
+				add_idea = LSB_industry_4
+			}
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 3
+				add_to_variable = { LSB_heartland_slots = 3 }
+				add_to_variable = { LSB_heartland_slots_factor = 0.38 }
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			329 = {
+				add_resource = { type = steel      amount = 80 }
+				add_resource = { type = aluminium  amount = 60 }
+				add_resource = { type = coal      amount = 30 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 20
+	focus = {
+		id = LSB_total_industrial_mobilization
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = LSB_third_five_year_plan }
+		x = 4
+		y = 10
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = tot_economic_mobilisation
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 2
+				add_to_variable = { LSB_heartland_slots = 2 }
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			329 = {
+				add_resource = { type = tungsten  amount = 60 }
+				add_resource = { type = chromium  amount = 50 }
+				add_resource = { type = rubber    amount = 60 }
+				add_resource = { type = coal      amount = 30 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# 21
+	focus = {
+		id = LSB_the_atlantic_economy
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = LSB_total_industrial_mobilization }
+		x = 4
+		y = 11
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = LSB_industry_4
+				add_idea = LSB_industry_5
+			}
+			add_ideas = LSB_fortress_kyzyl
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_extra_state_shared_building_slots = 3
+				add_to_variable = { LSB_heartland_slots = 3 }
+				add_to_variable = { LSB_heartland_slots_factor = 0.38 }
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 1
+					instant_build = yes
+				}
+			}
+			329 = {
+				add_resource = { type = steel      amount = 100 }
+				add_resource = { type = aluminium  amount = 100 }
+				add_resource = { type = oil        amount = 100 }
+				add_resource = { type = rubber     amount = 80 }
+				add_resource = { type = tungsten   amount = 60 }
+				add_resource = { type = chromium   amount = 60 }
+				add_resource = { type = coal      amount = 40 }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+################################################################
+### 정치 15개
+################################################################
+
+	# P1
+	focus = {
+		id = LSB_government_in_exile_of_nowhere
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 0
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_political_power = 250
+			add_stability = 0.05
+			add_ideas = LSB_political_apparatus
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P2
+	focus = {
+		id = LSB_recall_the_diaspora
+		icon = GFX_goal_generic_more_territorial_claims
+		prerequisite = { focus = LSB_government_in_exile_of_nowhere }
+		x = 14
+		y = 1
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = LSB_diaspora
+			add_manpower = 250000
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P3
+	focus = {
+		id = LSB_the_listenbourg_lobby
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = LSB_government_in_exile_of_nowhere }
+		x = 18
+		y = 1
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 150
+			custom_effect_tooltip = LSB_political_advisors_unlocked_tt
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P4
+	focus = {
+		id = LSB_denounce_the_cartographers
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = LSB_recall_the_diaspora }
+		x = 12
+		y = 2
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 150
+			add_war_support = 0.10
+			# 이탈리아식 has_rule 가드. 규칙이 이미 풀려 있으면 건드리지 않는다.
+			if = {
+				limit = { has_rule = can_only_justify_war_on_threat_country }
+				set_rule = { can_only_justify_war_on_threat_country = no }
+			}
+			if = {
+				limit = { NOT = { has_rule = can_declare_war_on_same_ideology } }
+				set_rule = { can_declare_war_on_same_ideology = yes }
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P5 — 민주주의 외교 제한 전면 해제
+	focus = {
+		id = LSB_no_more_appeasement
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = LSB_denounce_the_cartographers }
+		x = 12
+		y = 3
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = -0.10
+			add_war_support = 0.10
+			hidden_effect = {
+				set_rule = { can_create_factions = yes }
+				set_rule = { can_send_volunteers = yes }
+				set_rule = { can_puppet = yes }
+				set_rule = { can_join_opposite_factions = yes }
+				set_rule = { can_guarantee_other_ideologies = yes }
+				set_rule = { can_create_collaboration_government = yes }
+				# 남의 팩션에는 들어가지 않는다. 대서양 조약 하나로만 논다.
+				set_rule = { can_join_factions = no }
+			}
+			custom_effect_tooltip = LSB_diplomatic_freedom_tt
+			add_ideas = LSB_diplomatic_freedom
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P6
+	focus = {
+		id = LSB_found_the_atlantic_pact
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = LSB_no_more_appeasement }
+		x = 12
+		y = 4
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			set_rule = { can_create_factions = yes }
+			create_faction_from_template = {
+				template = faction_template_generic_dominance
+				name = LSB_atlantic_pact
+				icon = GFX_faction_logo_generic_12
+			}
+			every_other_country = {
+				limit = { is_in_faction_with = ENG }
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = LSB_threatening_ambitions
+				}
+			}
+			add_political_power = 150
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P7
+	focus = {
+		id = LSB_general_staff_of_listenbourg
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = LSB_the_listenbourg_lobby }
+		x = 18
+		y = 2
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_command_power = 100
+			custom_effect_tooltip = LSB_staff_unlocked_tt
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P8
+	focus = {
+		id = LSB_supreme_high_command
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = LSB_general_staff_of_listenbourg }
+		x = 18
+		y = 3
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_command_power = 100
+			custom_effect_tooltip = LSB_high_command_unlocked_tt
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P9 — 대교리 자체는 grand_doctrine_overhaul 모드가 담당한다.
+	#      여기서는 이론가와 육군 경험치만 준다.
+	focus = {
+		id = LSB_institute_of_military_theory
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = LSB_supreme_high_command }
+		x = 18
+		y = 4
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 200
+			custom_effect_tooltip = LSB_theorist_unlocked_tt
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P10
+	focus = {
+		id = LSB_national_design_bureaux
+		icon = GFX_goal_generic_build_tank
+		prerequisite = { focus = LSB_the_listenbourg_lobby }
+		x = 21
+		y = 2
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = LSB_designers_unlocked_tt
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P11
+	focus = {
+		id = LSB_industrial_trust
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = LSB_national_design_bureaux }
+		x = 21
+		y = 3
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = LSB_industrial_concern_unlocked_tt
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P12
+	focus = {
+		id = LSB_universal_service_act
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = LSB_recall_the_diaspora }
+		prerequisite = { focus = LSB_found_the_atlantic_pact }
+		x = 15
+		y = 5
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 250000
+			# 법률 슬롯은 add_ideas 만으로 기존 법을 대체한다.
+			add_ideas = service_by_requirement
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P13
+	focus = {
+		id = LSB_the_nation_in_arms
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = LSB_universal_service_act }
+		x = 15
+		y = 6
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 500000
+			custom_effect_tooltip = LSB_mobilization_decisions_unlocked_tt
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P14
+	focus = {
+		id = LSB_war_economy_now
+		icon = GFX_goal_generic_consumer_goods
+		prerequisite = { focus = LSB_universal_service_act }
+		x = 17
+		y = 6
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 250
+			add_ideas = war_economy
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# P15
+	focus = {
+		id = LSB_the_listenbourg_century
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = LSB_the_nation_in_arms }
+		prerequisite = { focus = LSB_war_economy_now }
+		x = 16
+		y = 7
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 500000
+			add_political_power = 250
+			swap_ideas = {
+				remove_idea = LSB_political_apparatus
+				add_idea = LSB_political_apparatus_2
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+################################################################
+### 군사·정복 12개
+################################################################
+
+	# M1
+	focus = {
+		id = LSB_expand_the_army
+		icon = GFX_goal_generic_army_doctrines
+		x = 28
+		y = 0
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 150
+			add_ideas = LSB_army_reform
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M2
+	focus = {
+		id = LSB_mechanize_everything
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = LSB_expand_the_army }
+		x = 26
+		y = 1
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = LSB_armor_bonus
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			add_tech_bonus = {
+				name = LSB_motorized_bonus
+				bonus = 1.0
+				uses = 1
+				category = motorized_equipment
+			}
+			army_experience = 100
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M3
+	focus = {
+		id = LSB_air_force_from_scratch
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = LSB_expand_the_army }
+		x = 30
+		y = 1
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = LSB_air_bonus
+				bonus = 1.0
+				uses = 2
+				category = air_equipment
+			}
+			air_experience = 150
+			every_owned_state = {
+				limit = { LSB_is_home_state = yes }
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M4 — 대교리 트리는 건드리지 않는다. 숙련도 획득률만 올린다.
+	focus = {
+		id = LSB_doctrine_investment
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = LSB_mechanize_everything }
+		prerequisite = { focus = LSB_air_force_from_scratch }
+		x = 28
+		y = 2
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 300
+			add_ideas = LSB_doctrine_investment_idea
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M5
+	focus = {
+		id = LSB_the_kyzyl_maneuvers
+		icon = GFX_goal_generic_position_armies
+		prerequisite = { focus = LSB_doctrine_investment }
+		x = 28
+		y = 3
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 300
+			swap_ideas = {
+				remove_idea = LSB_army_reform
+				add_idea = LSB_army_reform_2
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M6
+	focus = {
+		id = LSB_claim_the_siberian_corridor
+		icon = GFX_goal_generic_more_territorial_claims
+		prerequisite = { focus = LSB_the_kyzyl_maneuvers }
+		x = 26
+		y = 4
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			LSB_claim_siberia_effect = yes
+			add_war_support = 0.10
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M7
+	focus = {
+		id = LSB_the_road_west
+		icon = GFX_goal_generic_more_territorial_claims
+		prerequisite = { focus = LSB_claim_the_siberian_corridor }
+		x = 26
+		y = 5
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			LSB_claim_the_west_effect = yes
+			add_war_support = 0.10
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M8
+	focus = {
+		id = LSB_liberate_the_mongols
+		icon = GFX_goal_generic_attack_allies
+		prerequisite = { focus = LSB_claim_the_siberian_corridor }
+		x = 23
+		y = 5
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			LSB_claim_mongolia_effect = yes
+			add_political_power = 100
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M9 — 정치력 딸깍 점령은 없다. 명분만 주고 전쟁은 직접 한다.
+	focus = {
+		id = LSB_break_the_soviet_union
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = LSB_the_road_west }
+		x = 26
+		y = 6
+		cost = 5
+
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = SOV
+			}
+			add_war_support = 0.20
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M10
+	focus = {
+		id = LSB_the_atlantic_claim
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = LSB_the_kyzyl_maneuvers }
+		x = 30
+		y = 4
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			LSB_claim_the_atlantic_effect = yes
+			add_war_support = 0.10
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M11 — 리슨부르는 내륙국으로 시작한다. 해군은 이베리아를 밟은 뒤에야 존재한다.
+	focus = {
+		id = LSB_correct_the_maps
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = LSB_the_atlantic_claim }
+		x = 30
+		y = 5
+		cost = 5
+
+		available = {
+			controls_state = 180
+			controls_state = 112
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			navy_experience = 300
+			180 = {
+				add_extra_state_shared_building_slots = 20
+				add_building_construction = {
+					type = dockyard
+					level = 10
+					instant_build = yes
+				}
+			}
+			112 = {
+				add_extra_state_shared_building_slots = 20
+				add_building_construction = {
+					type = dockyard
+					level = 10
+					instant_build = yes
+				}
+			}
+			add_ideas = LSB_the_maps_are_corrected
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	# M12
+	focus = {
+		id = LSB_listenbourg_is_real
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = LSB_break_the_soviet_union }
+		prerequisite = { focus = LSB_correct_the_maps }
+		x = 28
+		y = 7
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.25
+			add_war_support = 0.25
+			add_political_power = 500
+			add_manpower = 500000
+			every_other_country = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = LSB_threatening_ambitions
+				}
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+}

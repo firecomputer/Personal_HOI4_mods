@@ -1,0 +1,17 @@
+###########################################################
+# Immersive Diplomacy - unification demand triggers (0.7.7)
+###########################################################
+
+# THIS = B, temp id_un_a = A.
+id_unify_target_ok = {
+	exists = yes
+	NOT = { tag = var:id_un_a }
+	is_subject = no
+	has_capitulated = no
+	NOT = { has_war_with = var:id_un_a }
+	var:id_un_a = {
+		NOT = { has_wargoal_against = PREV }
+		NOT = { is_justifying_wargoal_against = PREV }
+	}
+}
+

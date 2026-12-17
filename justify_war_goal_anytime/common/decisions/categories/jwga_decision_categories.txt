@@ -1,0 +1,11 @@
+jwga_instant_wargoal_category = {
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		is_ai = no
+	}
+
+	priority = 100
+}

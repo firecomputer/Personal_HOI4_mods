@@ -1,0 +1,46 @@
+pab_clear_ai_directives = {
+	if = {
+		limit = {
+			has_idea = pab_ai_favor_defense
+		}
+		remove_ideas = pab_ai_favor_defense
+	}
+	if = {
+		limit = {
+			has_idea = pab_ai_favor_armor
+		}
+		remove_ideas = pab_ai_favor_armor
+	}
+	if = {
+		limit = {
+			has_idea = pab_ai_favor_aviation
+		}
+		remove_ideas = pab_ai_favor_aviation
+	}
+	if = {
+		limit = {
+			has_idea = pab_ai_favor_naval
+		}
+		remove_ideas = pab_ai_favor_naval
+	}
+	if = {
+		limit = {
+			has_idea = pab_ai_favor_production
+		}
+		remove_ideas = pab_ai_favor_production
+	}
+
+	# Legacy directives retained so old saves can be migrated safely.
+	if = {
+		limit = {
+			has_idea = pab_ai_favor_infantry
+		}
+		remove_ideas = pab_ai_favor_infantry
+	}
+	if = {
+		limit = {
+			has_idea = pab_ai_favor_offense
+		}
+		remove_ideas = pab_ai_favor_offense
+	}
+}

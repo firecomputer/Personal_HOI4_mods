@@ -1,0 +1,26 @@
+# 탄누 투바 분할주. 원본은 state 329 다. 분할 이유는 329-Tannu Tuva.txt 주석 참고.
+state = {
+	id = 1092
+	name = "STATE_1092"
+	manpower = 5000
+	state_category = rural
+
+	resources = {
+	}
+
+	history = {
+		owner = LSB
+		buildings = {
+			infrastructure = 1
+		}
+		add_core_of = LSB
+		# 소련 코어는 의도적으로 유지한다. 소련이 값싼 명분으로 우리를 치러 오게 만드는 것이 설계 목표다.
+		add_core_of = SOV
+	}
+
+	provinces = {
+		12625
+	}
+
+	local_supplies = 0.0
+}

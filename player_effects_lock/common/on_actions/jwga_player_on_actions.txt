@@ -1,0 +1,41 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+				}
+
+				if = {
+					limit = {
+						NOT = {
+							has_idea = jwga_player_diplomatic_freedom
+						}
+					}
+					add_ideas = jwga_player_diplomatic_freedom
+				}
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+					NOT = {
+						has_idea = jwga_player_diplomatic_freedom
+					}
+				}
+				add_ideas = jwga_player_diplomatic_freedom
+			}
+			else_if = {
+				limit = {
+					player_effects_is_human_or_locked = no
+					has_idea = jwga_player_diplomatic_freedom
+				}
+				remove_ideas = jwga_player_diplomatic_freedom
+			}
+		}
+	}
+}

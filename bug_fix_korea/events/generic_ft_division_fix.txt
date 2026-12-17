@@ -1,0 +1,33 @@
+add_namespace = generic_ft_division_fix
+
+# Give AI countries without divisions a basic infantry template.
+country_event = {
+	id = generic_ft_division_fix.1
+	title = generic_ft_division_fix.1.t
+	desc = generic_ft_division_fix.1.desc
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	hidden = yes
+
+	option = {
+		name = generic_ft_division_fix.1.a
+		ai_chance = { factor = 1 }
+		set_country_flag = generic_ft_template_fix_applied
+		division_template = {
+			name = "GFX Basic Infantry"
+			priority = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+		}
+	}
+}

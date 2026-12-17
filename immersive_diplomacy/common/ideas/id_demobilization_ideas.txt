@@ -1,0 +1,49 @@
+###########################################################
+# Immersive Diplomacy - post-war demobilization status (M3, PLAN §6)
+# Applied by id_sync_demob_idea (common/scripted_effects/id_demobilization_effects.txt).
+# Working values (PLAN §12).
+###########################################################
+
+ideas = {
+	country = {
+
+		# Active cycle: raising laws again is costly, peace dividend in stability.
+		id_demobilization = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				mobilization_laws_cost_factor = 0.5
+				economy_cost_factor = 0.5
+				stability_factor = 0.03
+				# 0.7.1: keeps AI from rebuilding arms industry during the cycle
+				production_speed_arms_factory_factor = -0.5
+				# 0.8.0: what is left of the arms industry produces half
+				industrial_capacity_factory = -0.5
+			}
+		}
+
+		# 0.8.0: 2 years after a finished cycle (timed idea from id_finish_demob_cycle).
+		id_demob_aftermath = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = -0.5
+				industrial_capacity_factory = -0.5
+			}
+		}
+
+		# Paused by a threat: no penalty, rearming allowed. Information only.
+		id_demobilization_paused = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+		}
+	}
+}

@@ -1,0 +1,14 @@
+on_actions = {
+	on_startup = {
+		effect = { every_country = { BAI_sync_country = yes } }
+	}
+	# Daily fallback covers scripted relation changes that bypass on-actions.
+	on_daily = {
+		effect = { BAI_sync_country = yes }
+	}
+	on_join_faction = { effect = { BAI_sync_all_countries = yes } }
+	on_leave_faction = { effect = { BAI_sync_all_countries = yes } }
+	on_puppet = { effect = { BAI_sync_all_countries = yes } }
+	on_release_as_puppet = { effect = { BAI_sync_all_countries = yes } }
+	on_subject_free = { effect = { BAI_sync_all_countries = yes } }
+}

@@ -1,0 +1,67 @@
+﻿l_korean:
+  generic_ft_general_event.1.t:0 "[ROOT.GetName]의 고문단 요청"
+  generic_ft_general_event.1.desc:0 "[ROOT.GetName]은/는 외국 군사 고문을 고용해 교육을 받길 원합니다. 유력한 후보 세 명을 찾아냈으니, 우리는 어떤 군사사상의 전통을 선택해야 할까요?"
+  generic_ft_general_event.1.a:0 "프랑스 학파."
+  generic_ft_general_event.1.b:0 "러시아 학파."
+  generic_ft_general_event.1.c:0 "독일 학파."
+
+  generic_ft_general_event.2.t:0 "[ROOT.GetName]의 모의 전투"
+  generic_ft_general_event.2.desc:0 "[ROOT.GetName]은/는 지형을 활용해 전장에서 우위를 점하는 데 특히 능합니다. 모의 전투를 열면 이 능력을 더욱 끌어올릴 수 있습니다. 어디에서 모의 전투를 진행할까요?"
+  generic_ft_general_event.2.a:0 "사막에서."
+  generic_ft_general_event.2.b:0 "열대우림에서."
+  generic_ft_general_event.2.c:0 "늪지에서."
+  generic_ft_general_event.2.d:0 "숲에서."
+  generic_ft_general_event.2.e:0 "언덕에서."
+  generic_ft_general_event.2.f:0 "산악에서."
+  generic_ft_general_event.2.g:0 "툰드라에서."
+
+  generic_ft_general_event.3.t:0 "[ROOT.GetName]의 참모단 요청"
+  generic_ft_general_event.3.desc:0 "[ROOT.GetName]은/는 우리 육군 지휘부의 최고위 장교 중 한 명인 야전원수입니다. 최근 해외에서 유럽의 원로 원수에게 수학하고 돌아왔습니다. 그 스승이 부릴 수 있는 인원 규모를 듣고, 참모의 질을 높여 임무를 더 잘 수행하고자 합니다."
+  generic_ft_general_event.3.a:0 "우수한 참모를 고용한다."
+  generic_ft_general_event.3.b:0 "대규모 참모단을 고용한다!"
+
+  generic_ft_general_event.4.t:0 "[ROOT.GetName]의 중형 함선 운용 능력"
+  generic_ft_general_event.4.desc:0 "[ROOT.GetName]은/는 구축함과 순양함을 모두 활용해 주력함을 지원하고 적의 교란 함선을 저지하는 데 매우 뛰어납니다. 가장 잘 묘사하는 특성은..."
+  generic_ft_general_event.4.a:0 "매우 통찰력이 있다."
+  generic_ft_general_event.4.b:0 "매우 방어적이다."
+  generic_ft_general_event.4.c:0 "매우 계산적이다."
+
+  generic_ft_general_event.5.t:0 "[ROOT.GetName]의 전복 훈련"
+  generic_ft_general_event.5.desc:0 "잠수함이 등장한 이후, [ROOT.GetName]은/는 잠수함을 현대 해군 환경에서 어떻게 활용할지에 대한 혁신적인 아이디어를 떠올렸습니다. 해군 교리를 발전시키기 위해 우리 잠수함 훈련을 마련했습니다."
+  generic_ft_general_event.5.a:0 "적의 수송선에 집중한다."
+  generic_ft_general_event.5.b:0 "전함 교란에 집중한다."
+
+  generic_ft_general_event.6.t:0 "[ROOT.GetName]의 결전 구상"
+  generic_ft_general_event.6.desc:0 "[ROOT.GetName]은/는 우리 해군을 구성하는 더 거대한 함선에 특히 열의를 보이고 있습니다. 해군 역량은 한정되어 있으니, 어디에 집중해야 할까요?"
+  generic_ft_general_event.6.a:0 "항공모함이 미래다!"
+  generic_ft_general_event.6.b:0 "전함이 여전히 최고다!"
+
+  generic_ft_general_event.7.t:0 "$unique_model_fascism_focus$"
+  generic_ft_general_event.7.desc:0 "[ROOT.GetFascistLeader]은/는 [ROOT.GetAdjectiveCap] 파시즘의 새로운 길을 열었으며, 이는 이탈리아 파시스트와 독일 국가사회주의자 모두와 미묘하게 다릅니다. [ROOT.GetFascistLeader]에게는 다른 모든 전체주의자와 구별되는 독특한 방식이 있는데, 그것은..."
+  generic_ft_general_event.7.a:0 "불타오르고 굽히지 않는 신념."
+  generic_ft_general_event.7.b:0 "이념에 대한 실용적 접근."
+  generic_ft_general_event.7.c:0 "하늘에서 직접 내려온 신성."
+
+  generic_ft_general_event.8.t:0 "[GetYear]년 선거"
+  generic_ft_general_event.8.desc:0 "[GetYear]년 선거가 [ROOT.GetName]에서 치러졌습니다. 입헌 민주 정당들은 급진 공산주의 및 파시스트 정당을 막아내며 성공적인 한 해를 보냈습니다. 그러나 최종적으로 정부를 장악한 정당은..."
+  generic_ft_general_event.8.a:0 "사회주의자들!"
+  generic_ft_general_event.8.b:0 "자유주의자들!"
+  generic_ft_general_event.8.c:0 "보수주의자들!"
+
+  generic_ft_general_event.9.t:0 "[GetYear]년 조기 선거"
+  generic_ft_general_event.9.desc:0 "[GetYear]년 선거가 [ROOT.GetName]에서 치러졌습니다. 입헌 민주 정당들은 급진 공산주의 및 파시스트 정당을 막아내며 성공적인 한 해를 보냈습니다. 그러나 최종적으로 정부를 장악한 정당은..."
+  generic_ft_general_event.9.a:0 "사회주의자들!"
+  generic_ft_general_event.9.b:0 "자유주의자들!"
+  generic_ft_general_event.9.c:0 "보수주의자들!"
+
+  generic_ft_general_event.10.t:0 "[ROOT.GetName]의 온건 정치"
+  generic_ft_general_event.10.desc:0 "[ROOT.GetName]의 정권은 절제와 입장 유보로 특징지어집니다. 지도자 [ROOT.GetNeutralLeader]은/는 신중한 인물로, 어느 순간에도 허를 찔리길 원치 않습니다."
+  generic_ft_general_event.10.a:0 "온건함이 길이다."
+  generic_ft_general_event.10.b:0 "중도주의가 가장 현명하다."
+  generic_ft_general_event.10.c:0 "우리는 민주주의로 개혁할 것이다."
+
+  generic_ft_division_fix.1.t:0 "사단 편제 초기화"
+  generic_ft_division_fix.1.desc:0 "기본 사단 편제를 생성합니다."
+  generic_ft_division_fix.1.a:0 "확인"
+
+

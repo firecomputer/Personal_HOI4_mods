@@ -1,0 +1,13 @@
+investment_decisions_industrial_category = {
+	icon = GFX_decision_category_generic_industry
+	visible = { is_ai = no }
+	visible_when_empty = no
+	priority = 21
+}
+
+investment_decisions_naval_category = {
+	icon = GFX_decision_category_generic_naval
+	visible = { is_ai = no }
+	visible_when_empty = no
+	priority = 20
+}

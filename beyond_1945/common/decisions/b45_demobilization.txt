@@ -1,0 +1,166 @@
+# Category description shows the live burden; the decision exists so the AI and player see mitigation.
+b45_military_burden_category = {
+    b45_review_military_burden = {
+        icon = generic_army_support
+        visible = { is_ai = no }
+        available = { always = yes }
+        cost = 0
+        days_re_enable = 7
+        complete_effect = { b45_update_military_burden_effect = yes }
+        ai_will_do = { factor = 0 }
+    }
+}
+
+b45_postwar = {
+    # 30 days per step. The target state is reserved at start and rechecked at the end.
+    b45_convert_military_industry = {
+        icon = generic_industry
+        visible = { b45_has_postwar_system = yes }
+        available = {
+            has_war = no
+            NOT = { has_country_flag = b45_conversion_active }
+            b45_has_conversion_target = yes
+        }
+        cost = 25
+        fire_only_once = no
+        days_remove = 30
+        cancel_trigger = {
+            OR = {
+                has_war = yes
+                AND = {
+                    has_variable = b45_conversion_state
+                    var:b45_conversion_state = { NOT = { is_controlled_by = ROOT } }
+                }
+            }
+        }
+        complete_effect = { b45_reserve_conversion_effect = yes }
+        remove_effect = { b45_finish_conversion_effect = yes }
+        cancel_effect = { b45_clear_conversion_effect = yes }
+        ai_will_do = {
+            base = 1
+            modifier = { add = 20 check_variable = { b45_army_excess > 0 } }
+            modifier = { add = 10 has_country_flag = b45_demobilization_pending }
+            modifier = { factor = 0 num_of_military_factories < 6 }
+        }
+    }
+
+    b45_adopt_peace_laws = {
+        icon = generic_political_discourse
+        visible = { b45_has_postwar_system = yes b45_peace_laws = no }
+        available = { has_war = no }
+        cost = 50
+        fire_only_once = no
+        days_re_enable = 30
+        complete_effect = {
+            b45_adopt_peace_laws_effect = yes
+            b45_demobilization_progress_effect = yes
+        }
+        ai_will_do = {
+            base = 5
+            modifier = { add = 100 has_country_flag = b45_demobilization_pending }
+            modifier = { factor = 0 threat > 0.5 }
+        }
+    }
+
+    # Fallback for installs without the international market (Arms Against Tyranny).
+    # Equipment moves only after the buyer accepts and both sides are rechecked.
+    b45_offer_surplus_infantry_equipment = {
+        icon = generic_trucks
+        target_root_trigger = {
+            b45_has_postwar_system = yes
+            NOT = { has_dlc = "Arms Against Tyranny" }
+            has_war = no
+            NOT = { has_country_flag = b45_arms_sale_pending }
+            b45_has_surplus_infantry_equipment = yes
+        }
+        target_trigger = { FROM = { b45_valid_equipment_buyer = yes } }
+        visible = { b45_has_postwar_system = yes NOT = { has_dlc = "Arms Against Tyranny" } }
+        available = {
+            has_war = no
+            NOT = { has_country_flag = b45_arms_sale_pending }
+            b45_has_surplus_infantry_equipment = yes
+            FROM = { b45_valid_equipment_buyer = yes }
+        }
+        cost = 0
+        fire_only_once = no
+        days_re_enable = 60
+        complete_effect = {
+            set_variable = { b45_sale_type = 1 }
+            set_country_flag = { flag = b45_arms_sale_pending days = 30 }
+            FROM = { country_event = { id = b45.30 hours = 6 } }
+        }
+        ai_will_do = {
+            base = 0
+            modifier = {
+                add = 5
+                FROM = { has_government = ROOT NOT = { has_equipment = { infantry_equipment > 1999 } } }
+            }
+        }
+    }
+    b45_offer_surplus_support_equipment = {
+        icon = generic_trucks
+        target_root_trigger = {
+            b45_has_postwar_system = yes
+            NOT = { has_dlc = "Arms Against Tyranny" }
+            has_war = no
+            NOT = { has_country_flag = b45_arms_sale_pending }
+            b45_has_surplus_support_equipment = yes
+        }
+        target_trigger = { FROM = { b45_valid_equipment_buyer = yes } }
+        visible = { b45_has_postwar_system = yes NOT = { has_dlc = "Arms Against Tyranny" } }
+        available = {
+            has_war = no
+            NOT = { has_country_flag = b45_arms_sale_pending }
+            b45_has_surplus_support_equipment = yes
+            FROM = { b45_valid_equipment_buyer = yes }
+        }
+        cost = 0
+        fire_only_once = no
+        days_re_enable = 60
+        complete_effect = {
+            set_variable = { b45_sale_type = 2 }
+            set_country_flag = { flag = b45_arms_sale_pending days = 30 }
+            FROM = { country_event = { id = b45.30 hours = 6 } }
+        }
+        ai_will_do = {
+            base = 0
+            modifier = {
+                add = 5
+                FROM = { has_government = ROOT NOT = { has_equipment = { support_equipment > 299 } } }
+            }
+        }
+    }
+    b45_offer_surplus_artillery_equipment = {
+        icon = generic_trucks
+        target_root_trigger = {
+            b45_has_postwar_system = yes
+            NOT = { has_dlc = "Arms Against Tyranny" }
+            has_war = no
+            NOT = { has_country_flag = b45_arms_sale_pending }
+            b45_has_surplus_artillery_equipment = yes
+        }
+        target_trigger = { FROM = { b45_valid_equipment_buyer = yes } }
+        visible = { b45_has_postwar_system = yes NOT = { has_dlc = "Arms Against Tyranny" } }
+        available = {
+            has_war = no
+            NOT = { has_country_flag = b45_arms_sale_pending }
+            b45_has_surplus_artillery_equipment = yes
+            FROM = { b45_valid_equipment_buyer = yes }
+        }
+        cost = 0
+        fire_only_once = no
+        days_re_enable = 60
+        complete_effect = {
+            set_variable = { b45_sale_type = 3 }
+            set_country_flag = { flag = b45_arms_sale_pending days = 30 }
+            FROM = { country_event = { id = b45.30 hours = 6 } }
+        }
+        ai_will_do = {
+            base = 0
+            modifier = {
+                add = 5
+                FROM = { has_government = ROOT NOT = { has_equipment = { artillery_equipment > 299 } } }
+            }
+        }
+    }
+}

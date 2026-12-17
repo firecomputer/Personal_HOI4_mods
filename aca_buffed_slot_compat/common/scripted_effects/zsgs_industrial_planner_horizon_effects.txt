@@ -1,0 +1,240 @@
+# ACA finite-horizon civilian planning.
+#
+# The automatic planner evaluates every infrastructure target from the current
+# effective level through level 5.  Each route is treated as one dependency
+# chain: finish the infrastructure prefix first, then construct civilian
+# factories in the state's currently unlocked slots.  Its value is cumulative
+# civilian-factory days inside the selected 180/1000-day horizon, so delaying an
+# early factory has a real opportunity cost. Long-term planning uses the slots
+# expected after two further industry-tech tiers; short-term planning uses only
+# slots that are currently unlocked.
+
+zsgs_ip_prepare_auto_horizon = {
+	# Upgraded saves default to the long-term model.
+	if = {
+		limit = {
+			NOT = { has_country_flag = zsgs_ip_auto_horizon_short }
+			NOT = { has_country_flag = zsgs_ip_auto_horizon_long }
+		}
+		set_country_flag = zsgs_ip_auto_horizon_long
+	}
+
+	set_variable = { zsgs_ip_auto_horizon_days = 1000 }
+	if = {
+		limit = { has_country_flag = zsgs_ip_auto_horizon_short }
+		set_variable = { zsgs_ip_auto_horizon_days = 180 }
+	}
+}
+
+zsgs_ip_clear_auto_horizon_plan = {
+	set_variable = { zsgs_ip_auto_plan_target = zsgs_ip_effective_infra }
+	set_variable = { zsgs_ip_auto_plan_value = 0 }
+	set_variable = { zsgs_ip_auto_plan_direct_value = 0 }
+	set_variable = { zsgs_ip_auto_plan_gain = 0 }
+	set_variable = { zsgs_ip_auto_plan_factories = 0 }
+	set_variable = { zsgs_ip_auto_plan_payback_factories = 0 }
+	set_variable = { zsgs_ip_auto_plan_infra_days = 0 }
+	set_variable = { zsgs_ip_auto_plan_first_factory_days = 0 }
+	set_variable = { zsgs_ip_auto_plan_direct_first_factory_days = 0 }
+	set_variable = { zsgs_ip_auto_plan_slots = 0 }
+}
+
+# Inputs prepared by the monthly state snapshot:
+# - zsgs_ip_current_slots (currently unlocked free industrial slots)
+# - zsgs_ip_projected_slots (long-term slots after two industry-tech tiers)
+# - zsgs_ip_effective_infra (completed plus ACA-queued infrastructure)
+# - zsgs_ip_civ_total_speed / zsgs_ip_infra_total_speed
+# - ROOT.zsgs_ip_line_daily_output and ROOT.zsgs_ip_auto_horizon_days
+zsgs_ip_calculate_auto_horizon_plan = {
+	zsgs_ip_clear_auto_horizon_plan = yes
+	set_temp_variable = { zsgs_ip_h_planning_slots = zsgs_ip_current_slots }
+	if = {
+		limit = {
+			ROOT = {
+				has_country_flag = zsgs_ip_mode_civ
+				has_country_flag = zsgs_ip_auto_horizon_long
+			}
+		}
+		set_temp_variable = { zsgs_ip_h_planning_slots = zsgs_ip_projected_slots }
+	}
+	set_variable = { zsgs_ip_auto_plan_slots = zsgs_ip_h_planning_slots }
+
+	if = {
+		limit = {
+			check_variable = { var = zsgs_ip_h_planning_slots value = 0 compare = greater_than }
+			ROOT = { check_variable = { var = zsgs_ip_line_daily_output value = 0 compare = greater_than } }
+		}
+
+		set_temp_variable = { zsgs_ip_h_civ_speed = zsgs_ip_civ_total_speed }
+		add_to_temp_variable = { zsgs_ip_h_civ_speed = 1 }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_h_civ_speed value = 0.01 compare = less_than } }
+			set_temp_variable = { zsgs_ip_h_civ_speed = 0.01 }
+		}
+		set_temp_variable = { zsgs_ip_h_infra_speed = zsgs_ip_infra_total_speed }
+		add_to_temp_variable = { zsgs_ip_h_infra_speed = 1 }
+		if = {
+			limit = { check_variable = { var = zsgs_ip_h_infra_speed value = 0.01 compare = less_than } }
+			set_temp_variable = { zsgs_ip_h_infra_speed = 0.01 }
+		}
+
+		# Direct-factory duration is reused while every infrastructure target is
+		# compared against the exact same slot count and horizon.
+		set_temp_variable = { zsgs_ip_h_direct_multiplier = zsgs_ip_effective_infra }
+		multiply_temp_variable = { zsgs_ip_h_direct_multiplier = 0.2 }
+		add_to_temp_variable = { zsgs_ip_h_direct_multiplier = 1 }
+		set_temp_variable = { zsgs_ip_h_direct_factory_days = 10800 }
+		divide_temp_variable = { zsgs_ip_h_direct_factory_days = zsgs_ip_h_civ_speed }
+		divide_temp_variable = { zsgs_ip_h_direct_factory_days = zsgs_ip_h_direct_multiplier }
+		divide_temp_variable = { zsgs_ip_h_direct_factory_days = ROOT.zsgs_ip_line_daily_output }
+
+		set_temp_variable = { zsgs_ip_h_target = zsgs_ip_effective_infra }
+		set_temp_variable = { zsgs_ip_h_accum_infra_days = 0 }
+		set_temp_variable = { zsgs_ip_h_target_iterations = 0 }
+
+		while_loop_effect = {
+			limit = {
+				check_variable = { var = zsgs_ip_h_target value = 6 compare = less_than }
+				check_variable = { var = zsgs_ip_h_target_iterations value = 6 compare = less_than }
+			}
+
+			set_temp_variable = { zsgs_ip_h_target_multiplier = zsgs_ip_h_target }
+			multiply_temp_variable = { zsgs_ip_h_target_multiplier = 0.2 }
+			add_to_temp_variable = { zsgs_ip_h_target_multiplier = 1 }
+			set_temp_variable = { zsgs_ip_h_factory_days = 10800 }
+			divide_temp_variable = { zsgs_ip_h_factory_days = zsgs_ip_h_civ_speed }
+			divide_temp_variable = { zsgs_ip_h_factory_days = zsgs_ip_h_target_multiplier }
+			divide_temp_variable = { zsgs_ip_h_factory_days = ROOT.zsgs_ip_line_daily_output }
+
+			set_temp_variable = { zsgs_ip_h_route_elapsed = zsgs_ip_h_accum_infra_days }
+			set_temp_variable = { zsgs_ip_h_route_first_factory_days = zsgs_ip_h_accum_infra_days }
+			add_to_temp_variable = { zsgs_ip_h_route_first_factory_days = zsgs_ip_h_factory_days }
+			set_temp_variable = { zsgs_ip_h_direct_elapsed = 0 }
+			set_temp_variable = { zsgs_ip_h_route_value = 0 }
+			set_temp_variable = { zsgs_ip_h_direct_value = 0 }
+			set_temp_variable = { zsgs_ip_h_completed_factories = 0 }
+			set_temp_variable = { zsgs_ip_h_payback_factories = 0 }
+			set_temp_variable = { zsgs_ip_h_slots_remaining = zsgs_ip_h_planning_slots }
+			set_temp_variable = { zsgs_ip_h_factory_iterations = 0 }
+
+			while_loop_effect = {
+				limit = {
+					check_variable = { var = zsgs_ip_h_slots_remaining value = 0 compare = greater_than }
+					check_variable = { var = zsgs_ip_h_factory_iterations value = 72 compare = less_than }
+				}
+				add_to_temp_variable = { zsgs_ip_h_route_elapsed = zsgs_ip_h_factory_days }
+				add_to_temp_variable = { zsgs_ip_h_direct_elapsed = zsgs_ip_h_direct_factory_days }
+
+				if = {
+					limit = { check_variable = { var = zsgs_ip_h_route_elapsed value = ROOT.zsgs_ip_auto_horizon_days compare = less_than } }
+					set_temp_variable = { zsgs_ip_h_factory_contribution = ROOT.zsgs_ip_auto_horizon_days }
+					subtract_from_temp_variable = { zsgs_ip_h_factory_contribution = zsgs_ip_h_route_elapsed }
+					add_to_temp_variable = { zsgs_ip_h_route_value = zsgs_ip_h_factory_contribution }
+					add_to_temp_variable = { zsgs_ip_h_completed_factories = 1 }
+				}
+				if = {
+					limit = { check_variable = { var = zsgs_ip_h_direct_elapsed value = ROOT.zsgs_ip_auto_horizon_days compare = less_than } }
+					set_temp_variable = { zsgs_ip_h_factory_contribution = ROOT.zsgs_ip_auto_horizon_days }
+					subtract_from_temp_variable = { zsgs_ip_h_factory_contribution = zsgs_ip_h_direct_elapsed }
+					add_to_temp_variable = { zsgs_ip_h_direct_value = zsgs_ip_h_factory_contribution }
+				}
+
+				add_to_temp_variable = { zsgs_ip_h_factory_iterations = 1 }
+				if = {
+					limit = {
+						check_variable = { var = zsgs_ip_h_payback_factories value = 1 compare = less_than }
+						check_variable = { var = zsgs_ip_h_route_value value = zsgs_ip_h_direct_value compare = greater_than }
+					}
+					set_temp_variable = { zsgs_ip_h_payback_factories = zsgs_ip_h_factory_iterations }
+				}
+				subtract_from_temp_variable = { zsgs_ip_h_slots_remaining = 1 }
+			}
+
+			# The first target is the direct-build national baseline for this state.
+			if = {
+				limit = { check_variable = { var = zsgs_ip_h_target value = zsgs_ip_effective_infra compare = equals } }
+				set_variable = { zsgs_ip_auto_plan_target = zsgs_ip_effective_infra }
+				set_variable = { zsgs_ip_auto_plan_value = zsgs_ip_h_route_value }
+				set_variable = { zsgs_ip_auto_plan_direct_value = zsgs_ip_h_route_value }
+				set_variable = { zsgs_ip_auto_plan_factories = zsgs_ip_h_completed_factories }
+				set_variable = { zsgs_ip_auto_plan_payback_factories = 0 }
+				set_variable = { zsgs_ip_auto_plan_infra_days = 0 }
+				set_variable = { zsgs_ip_auto_plan_first_factory_days = zsgs_ip_h_factory_days }
+				set_variable = { zsgs_ip_auto_plan_direct_first_factory_days = zsgs_ip_h_direct_factory_days }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_state_flag = zsgs_ip_no_auto_infra }
+					check_variable = { var = zsgs_ip_h_payback_factories value = 0 compare = greater_than }
+					NOT = { check_variable = { var = zsgs_ip_h_completed_factories value = zsgs_ip_h_payback_factories compare = less_than } }
+					check_variable = { var = zsgs_ip_h_route_value value = zsgs_ip_auto_plan_direct_value compare = greater_than }
+					OR = {
+						check_variable = { var = zsgs_ip_h_route_value value = zsgs_ip_auto_plan_value compare = greater_than }
+						AND = {
+							check_variable = { var = zsgs_ip_h_route_value value = zsgs_ip_auto_plan_value compare = equals }
+							check_variable = { var = zsgs_ip_h_target value = zsgs_ip_auto_plan_target compare = less_than }
+						}
+					}
+				}
+				set_variable = { zsgs_ip_auto_plan_target = zsgs_ip_h_target }
+				set_variable = { zsgs_ip_auto_plan_value = zsgs_ip_h_route_value }
+				set_variable = { zsgs_ip_auto_plan_factories = zsgs_ip_h_completed_factories }
+				set_variable = { zsgs_ip_auto_plan_payback_factories = zsgs_ip_h_payback_factories }
+				set_variable = { zsgs_ip_auto_plan_infra_days = zsgs_ip_h_accum_infra_days }
+				set_variable = { zsgs_ip_auto_plan_first_factory_days = zsgs_ip_h_route_first_factory_days }
+			}
+
+			# Extend the next candidate by exactly one infrastructure level.  The
+			# accumulated prefix allows level 5 to be selected as one virtual route.
+			if = {
+				limit = { check_variable = { var = zsgs_ip_h_target value = 5 compare = less_than } }
+				set_temp_variable = { zsgs_ip_h_infra_multiplier = zsgs_ip_h_target }
+				multiply_temp_variable = { zsgs_ip_h_infra_multiplier = 0.2 }
+				add_to_temp_variable = { zsgs_ip_h_infra_multiplier = 1 }
+				set_temp_variable = { zsgs_ip_h_next_infra_days = 6000 }
+				divide_temp_variable = { zsgs_ip_h_next_infra_days = zsgs_ip_h_infra_speed }
+				divide_temp_variable = { zsgs_ip_h_next_infra_days = zsgs_ip_h_infra_multiplier }
+				divide_temp_variable = { zsgs_ip_h_next_infra_days = ROOT.zsgs_ip_line_daily_output }
+				add_to_temp_variable = { zsgs_ip_h_accum_infra_days = zsgs_ip_h_next_infra_days }
+			}
+			add_to_temp_variable = { zsgs_ip_h_target = 1 }
+			add_to_temp_variable = { zsgs_ip_h_target_iterations = 1 }
+		}
+
+		set_variable = { zsgs_ip_auto_plan_gain = zsgs_ip_auto_plan_value }
+		subtract_from_variable = { zsgs_ip_auto_plan_gain = zsgs_ip_auto_plan_direct_value }
+	}
+}
+
+zsgs_ip_clear_auto_route_commitment = {
+	clr_state_flag = zsgs_ip_auto_route_active
+	set_variable = { zsgs_ip_auto_route_target = 0 }
+	set_variable = { zsgs_ip_auto_route_factories_remaining = 0 }
+	set_variable = { zsgs_ip_auto_route_days_remaining = 0 }
+}
+
+# Fixed deadlines are decremented every day and are never reset by the monthly
+# rolling horizon.  Invalid territorial commitments are discarded because ACA
+# cannot legally add their successor steps.
+zsgs_ip_tick_auto_route_commitments = {
+	every_owned_state = {
+		if = {
+			limit = {
+				has_state_flag = zsgs_ip_auto_route_active
+				OR = {
+					NOT = { is_owned_and_controlled_by = ROOT }
+					NOT = { is_core_of = ROOT }
+				}
+			}
+			zsgs_ip_clear_auto_route_commitment = yes
+		}
+		else_if = {
+			limit = { has_state_flag = zsgs_ip_auto_route_active }
+			subtract_from_variable = { zsgs_ip_auto_route_days_remaining = 1 }
+			if = {
+				limit = { check_variable = { var = zsgs_ip_auto_route_days_remaining value = 0 compare = less_than } }
+				set_variable = { zsgs_ip_auto_route_days_remaining = 0 }
+			}
+		}
+	}
+}

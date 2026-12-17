@@ -1,0 +1,45 @@
+# Military focus ideas, ported from korea_mod KOR_ideas.txt (values unchanged).
+# Granted by tools/focus_gen/parts/military.txt.
+ideas = {
+	country = {
+		# KOR_inf_soft_attack (korea_mod KOR_army_supremacy)
+		KOR_political_army_spirit = {
+			picture = generic_army_asia_1
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			modifier = {
+				army_strength_factor = 0.40
+				army_org_factor = 0.40
+				attrition = -0.50
+				naval_invasion_penalty = -0.50
+			}
+		}
+
+		# KOR_navy_rebuild (korea_mod KOR_navy_supremacy)
+		KOR_political_navy_spirit = {
+			picture = generic_naval_manufacturer_1
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			modifier = {
+				navy_org_factor = 0.50
+				navy_screen_attack_factor = 0.50
+				navy_screen_defence_factor = 0.50
+				screening_efficiency = 0.50
+				convoy_raiding_efficiency_factor = 0.50
+			}
+		}
+
+		# KOR_army_rebuild
+		KOR_competent_army = {
+			picture = generic_army_asia_2
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			modifier = {
+				army_strength_factor = 0.10
+				army_org_factor = 0.10
+				attrition = -0.10
+				supply_consumption_factor = -0.10
+			}
+		}
+	}
+}

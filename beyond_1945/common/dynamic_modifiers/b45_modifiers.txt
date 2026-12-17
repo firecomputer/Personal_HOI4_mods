@@ -1,0 +1,16 @@
+# Applied to every country from game start. Values come from b45_update_military_burden_effect.
+b45_military_burden = {
+    icon = GFX_idea_generic_industrial_concern_1
+    global_building_slots_factor = b45_burden_slots
+    production_speed_buildings_factor = b45_burden_construction
+    industrial_capacity_factory = b45_burden_factory
+    industrial_capacity_dockyard = b45_burden_dockyard
+}
+
+b45_independence_pressure = {
+    enable = { has_country_flag = b45_postwar_done }
+    icon = GFX_idea_generic_industrial_concern_1
+    required_garrison_factor = b45_garrison_requirement
+    resistance_damage_to_garrison = b45_garrison_damage
+    compliance_gain = b45_compliance_gain
+}

@@ -1,0 +1,150 @@
+###########################################################
+# Immersive Diplomacy - wargoal adapter + war-justification events (M6, PLAN §7)
+#
+# Who: AI independent majors, quarterly (staggered), at peace with majors and not
+#      defending. Evaluated after faction moves in the same monthly pulse (PLAN §7:
+#      faction re-evaluation before wargoals).
+# Targets: neighbours and majors only. Never a subject, a faction mate, a country we
+#      guarantee or have a non-aggression pact with, a country we already fight or
+#      hold/justify a wargoal on, or a minor inside a faction (no war escalation).
+# Score (temp id_wg_score, THIS = A, PREV = B):
+#      - liking A -> B                    (grudge counts, friendship subtracts)
+#      + threat A -> B / 2                (B major: power, border, hostility, aggression, tension)
+#      + B's aggression record (max 30)   (B minor: threat does not apply Major -> Minor)
+#   Wargoal when the best score >= 50. Major target with another ideology:
+#   topple_government, otherwise puppet_wargoal_focus.
+# Duplicates/cooldown: has_wargoal_against check, 365-day id_wargoal_cooldown per country.
+# The wargoal does not declare war: the vanilla AI decides (no ai_strategy push).
+###########################################################
+
+# THIS: country receiving the wargoal. PREV: target country (debug decision, M1).
+# Skips if a wargoal already exists or the cooldown is active (PLAN §7).
+id_grant_wargoal_on_prev = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = id_wargoal_cooldown }
+			NOT = { has_wargoal_against = PREV }
+			NOT = { has_war_with = PREV }
+		}
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = PREV
+		}
+		set_country_flag = { flag = id_wargoal_cooldown days = 180 value = 1 }
+	}
+}
+
+# THIS = A, PREV = B. Result: temp id_wg_score.
+id_calc_wargoal_score = {
+	set_temp_variable = { id_wg_score = 0 }
+	if = {
+		limit = { has_variable = id_like@PREV }
+		subtract_from_temp_variable = { id_wg_score = id_like@PREV }
+	}
+	if = {
+		limit = { PREV = { is_major = yes } }
+		id_calc_threat = yes
+		multiply_temp_variable = { id_threat = 0.5 }
+		add_to_temp_variable = { id_wg_score = id_threat }
+	}
+	else = {
+		PREV = { set_temp_variable = { id_wg_ag = id_aggr } }
+		clamp_temp_variable = { var = id_wg_ag min = 0 max = 30 }
+		add_to_temp_variable = { id_wg_score = id_wg_ag }
+	}
+}
+
+# THIS = A, PREV = B. Considers B and keeps the best (temp id_wg_best, var id_wg_target).
+id_wargoal_consider = {
+	if = {
+		limit = { id_wargoal_target_ok = yes }
+		id_calc_wargoal_score = yes
+		if = {
+			limit = { check_variable = { id_wg_score > id_wg_best } }
+			set_temp_variable = { id_wg_best = id_wg_score }
+			set_variable = { id_wg_target = PREV }
+		}
+	}
+}
+
+# THIS = A. Finds the best target and grants a wargoal (no seeker checks here).
+id_wargoal_eval = {
+	set_temp_variable = { id_wg_best = 49.99 }
+	clear_variable = id_wg_target
+	every_neighbor_country = {
+		# THIS = B, PREV = A
+		PREV = { id_wargoal_consider = yes }
+	}
+	for_each_scope_loop = {
+		array = global.id_majors
+		# THIS = B, PREV = A
+		if = {
+			limit = { exists = yes }
+			PREV = { id_wargoal_consider = yes }
+		}
+	}
+	set_variable = { id_wg_last_best = id_wg_best }
+	if = {
+		limit = {
+			has_variable = id_wg_target
+			NOT = { has_country_flag = id_wargoal_cooldown }
+		}
+		var:id_wg_target = {
+			# THIS = B, PREV = A
+			PREV = { id_grant_wargoal_typed = yes }
+		}
+	}
+}
+
+# THIS = A, PREV = B. Grants the wargoal, cooldown, notifies a human target.
+id_grant_wargoal_typed = {
+	if = {
+		limit = {
+			PREV = { is_major = yes }
+			NOT = { has_government = PREV }
+		}
+		create_wargoal = {
+			type = topple_government
+			target = PREV
+		}
+	}
+	else = {
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = PREV
+		}
+	}
+	set_country_flag = { flag = id_wargoal_cooldown days = 365 value = 1 }
+	add_to_variable = { global.id_stat_wargoals = 1 }
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST wargoal [?THIS.GetTag] -> [?PREV.GetTag] score [?id_wg_best]"
+	}
+	PREV = {
+		if = {
+			limit = { is_ai = no }
+			set_variable = { id_wg_from = PREV }
+			country_event = { id = id_wargoal.1 }
+		}
+	}
+}
+
+# ROOT = country (on_monthly, after the faction update).
+id_monthly_wargoal_update = {
+	if = {
+		limit = { id_wargoal_seeker_ok = yes }
+		if = {
+			limit = { NOT = { has_variable = id_wg_tick } }
+			set_temp_variable_to_random = id_wg_r
+			multiply_temp_variable = { id_wg_r = 2.99 }
+			round_temp_variable = id_wg_r
+			set_variable = { id_wg_tick = id_wg_r }
+		}
+		add_to_variable = { id_wg_tick = 1 }
+		if = {
+			limit = { check_variable = { id_wg_tick > 2 } }
+			set_variable = { id_wg_tick = 0 }
+			id_wargoal_eval = yes
+		}
+	}
+}

@@ -1,0 +1,172 @@
+###########################################
+# Friendly Stalin - ideas
+# 전시 기갑·차량 생산: build_cost_ic 는 dynamic modifier 에 못 넣으므로 아이디어로 분리.
+# 군수 생산 강화 / 탱코그라드 / 인력·노동 동원 완료 시 한 단계씩 상승 (순서 무관).
+###########################################
+
+ideas = {
+	country = {
+		SOV_FS_armor_production_1 = {
+			name = SOV_FS_armor_production
+			picture = generic_armor
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			removal_cost = -1
+
+			equipment_bonus = {
+				armor = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				armored_car_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				motorized_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.05
+				}
+			}
+		}
+
+		SOV_FS_armor_production_2 = {
+			name = SOV_FS_armor_production
+			picture = generic_armor
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			removal_cost = -1
+
+			equipment_bonus = {
+				armor = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				armored_car_equipment = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				motorized_equipment = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+			}
+		}
+
+		SOV_FS_armor_production_3 = {
+			name = SOV_FS_armor_production
+			picture = generic_armor
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			removal_cost = -1
+
+			equipment_bonus = {
+				armor = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				armored_car_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				motorized_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+				}
+			}
+		}
+
+		# 친절한 외교: 1939.1.1 까지 선전포고 불가
+		SOV_FS_friendly_diplomacy = {
+			picture = generic_neutrality_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			removal_cost = -1
+
+			cancel = { date > 1939.1.1 }
+
+			rule = {
+				can_not_declare_war = yes
+			}
+
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = -0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		# 그들은 공포를 알게 되리라: 중전차 생산 비용 (equipment_bonus 는 dynamic modifier 불가)
+		SOV_FS_heavy_tank_cost = {
+			picture = generic_armor
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			removal_cost = -1
+
+			equipment_bonus = {
+				heavy_tank_chassis = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+			}
+		}
+
+		# 공산주의의 건설: 소련 종속국에 부여 (현재·이후 종속국 모두, on_monthly_SOV 에서 부여)
+		SOV_FS_communist_construction_subject = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			removal_cost = -1
+
+			cancel = { NOT = { is_subject_of = SOV } }
+
+			modifier = {
+				autonomy_gain_global_factor = -0.25
+			}
+		}
+
+		# 소련 구성국: 소련 종속국 전체에 부여 (on_monthly_SOV 에서 부여)
+		SOV_FS_soviet_constituent = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			removal_cost = -1
+
+			cancel = { NOT = { is_subject_of = SOV } }
+
+			modifier = {
+				forced_surrender_limit = 2.0
+				resistance_target_on_our_occupied_states = 0.20
+				production_speed_industrial_complex_factor = -0.02
+				production_speed_buildings_factor = -0.45
+			}
+		}
+
+		# 단결된 당: 대숙청 중점 4개 완료 시 (1939 시작은 처음부터)
+		SOV_FS_united_party = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.10
+				political_power_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.10
+				consumer_goods_factor = -0.05
+			}
+		}
+	}
+}

@@ -1,0 +1,14 @@
+version="0.1"
+tags={
+	"Translation"
+	"Balance"
+	"Fixes"
+	"Events"
+	"Gameplay"
+	"Graphics"
+}
+name="学说再平衡：没有弱势学说"
+thumbnail="thumbnail.png"
+supported_version="1.19.*"
+path="/home/firecomputer/.local/share/Steam/steamapps/workshop/content/394360/3712491613"
+remote_file_id="3712491613"

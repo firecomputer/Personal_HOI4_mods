@@ -1,0 +1,93 @@
+add_namespace = bpc_test
+# 1936.1.3: unify China in one go and proclaim the People's Republic. No fought-Japan flag is set by hand.
+country_event = {
+ id = bpc_test.1 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { is_ai = yes } log = "BPCTEST PASS setup_PRC_is_ai" }
+ else = { log = "BPCTEST FAIL setup_PRC_is_ai" }
+
+ if = { limit = { bpc_soviet_valid = yes } log = "BPCTEST PASS setup_soviet_valid" }
+ else = { log = "BPCTEST FAIL setup_soviet_valid" }
+
+  every_country = { limit = { bpc_chinese_country = yes NOT = { tag = PRC } } PRC = { annex_country = { target = PREV transfer_troops = yes } } }
+  complete_national_focus = PRC_the_peoples_republic
+  country_event = { id = bpc_test.2 days = 1 }
+ }
+}
+# 1936.1.4: declare war on Japan.
+country_event = {
+ id = bpc_test.2 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { bpc_unified = yes } log = "BPCTEST PASS setup_unified" }
+ else = { log = "BPCTEST FAIL setup_unified" }
+
+ if = { limit = { NOT = { has_country_flag = bpc_fought_japan } } log = "BPCTEST PASS prewar_no_fought_flag" }
+ else = { log = "BPCTEST FAIL prewar_no_fought_flag" }
+
+  declare_war_on = { target = JAP type = annex_everything }
+  country_event = { id = bpc_test.3 days = 2 }
+ }
+}
+# 1936.1.6: the daily hook must have recorded the war.
+country_event = {
+ id = bpc_test.3 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { has_war_with = JAP } log = "BPCTEST PASS war_declared" }
+ else = { log = "BPCTEST FAIL war_declared" }
+
+ if = { limit = { has_country_flag = bpc_fought_japan } log = "BPCTEST PASS daily_hook_set_fought_flag" }
+ else = { log = "BPCTEST FAIL daily_hook_set_fought_flag" }
+
+  country_event = { id = bpc_test.4 days = 27 }
+ }
+}
+# 1936.2.2: the Feb pulse ran during the war; no victory yet. Then white peace.
+country_event = {
+ id = bpc_test.4 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { has_war_with = JAP } log = "BPCTEST PASS still_at_war_on_feb_pulse" }
+ else = { log = "BPCTEST FAIL still_at_war_on_feb_pulse" }
+
+ if = { limit = { NOT = { has_country_flag = bpc_victory } } log = "BPCTEST PASS no_victory_during_war" }
+ else = { log = "BPCTEST FAIL no_victory_during_war" }
+
+ if = { limit = { is_subject = no NOT = { has_country_flag = bpc_subordination } } log = "BPCTEST PASS no_subordination_during_war" }
+ else = { log = "BPCTEST FAIL no_subordination_during_war" }
+
+  every_state = { limit = { bpc_mainland_state = yes OR = { is_controlled_by = JAP CONTROLLER = { is_subject_of = JAP } } } log = "BPCTEST INFO prepeace Japanese-side control of mainland state [This.GetID]" }
+  white_peace = { tag = JAP }
+  country_event = { id = bpc_test.5 days = 1 }
+ }
+}
+country_event = {
+ id = bpc_test.5 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { NOT = { has_war_with = JAP } } log = "BPCTEST PASS white_peace_done" }
+ else = { log = "BPCTEST FAIL white_peace_done" }
+
+ if = { limit = { bpc_japan_expelled = yes } log = "BPCTEST PASS japan_expelled_after_peace" }
+ else = { log = "BPCTEST FAIL japan_expelled_after_peace" }
+
+  every_state = { limit = { bpc_mainland_state = yes OR = { is_controlled_by = JAP CONTROLLER = { is_subject_of = JAP } } } log = "BPCTEST INFO postpeace Japanese-side control of mainland state [This.GetID]" }
+  country_event = { id = bpc_test.6 days = 34 }
+ }
+}
+# 1936.3.7: the March pulse should grant victory and fire bpc.2.
+country_event = {
+ id = bpc_test.6 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { has_country_flag = bpc_victory } log = "BPCTEST PASS victory_after_white_peace" }
+ else = { log = "BPCTEST FAIL victory_after_white_peace" }
+
+ if = { limit = { has_country_flag = bpc_subordination } log = "BPCTEST PASS subordination_flag_set" }
+ else = { log = "BPCTEST FAIL subordination_flag_set" }
+
+ if = { limit = { has_idea = bpc_moscow_order } log = "BPCTEST PASS moscow_order_idea" }
+ else = { log = "BPCTEST FAIL moscow_order_idea" }
+
+ if = { limit = { is_subject_of = SOV NOT = { compare_autonomy_state > autonomy_puppet } } log = "BPCTEST PASS PRC_is_SOV_puppet" }
+ else = { log = "BPCTEST FAIL PRC_is_SOV_puppet" }
+
+  log = "BPCTEST DONE"
+ }
+}

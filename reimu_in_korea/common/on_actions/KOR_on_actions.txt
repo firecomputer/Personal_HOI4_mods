@@ -1,0 +1,18 @@
+# 생성기 출력 - 직접 수정 금지
+
+on_actions = {
+
+	# 매일/매월 on_action은 적용되지 않아 매주로 돌린다.
+	on_weekly_KOR = {
+		effect = {
+			# 괴뢰국 흡수: 새로 생긴 괴뢰국에도 매주 재부여
+			if = {
+				limit = { has_country_flag = KOR_puppet_integration }
+				every_subject_country = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = KOR_puppet_integration } } }
+					add_dynamic_modifier = { modifier = KOR_puppet_integration }
+				}
+			}
+		}
+	}
+}

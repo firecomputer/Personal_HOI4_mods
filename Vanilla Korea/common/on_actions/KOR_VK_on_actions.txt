@@ -1,0 +1,69 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { original_tag = KOR exists = yes }
+				KOR_VK_apply_balance = yes
+			}
+			# 1936.1.2: Japan releases KOR as a puppet unless it was released on 1936.1.1
+			if = {
+				limit = { date < 1936.1.2 country_exists = JAP }
+				JAP = { country_event = { id = KOR_VK_lib.1 days = 1 } }
+			}
+		}
+	}
+	on_ruling_party_change = {
+		effect = { KOR_VK_update_cosmetic = yes }
+	}
+	# ROOT = nation being released
+	on_release_as_free = {
+		effect = {
+			KOR_VK_update_cosmetic = yes
+			KOR_VK_apply_balance = yes
+			if = {
+				limit = { original_tag = KOR }
+				country_event = { id = KOR_VK_lib.2 days = 1 }
+			}
+		}
+	}
+	on_release_as_puppet = {
+		effect = {
+			KOR_VK_update_cosmetic = yes
+			KOR_VK_apply_balance = yes
+			if = {
+				limit = { original_tag = KOR }
+				KOR_VK_basic_army = yes
+				country_event = { id = KOR_VK_lib.2 days = 1 }
+			}
+		}
+	}
+	# ROOT = former subject, FROM = previous overlord
+	on_subject_free = {
+		effect = {
+			if = {
+				limit = { original_tag = KOR }
+				country_event = { id = KOR_VK_lib.2 days = 1 }
+			}
+		}
+	}
+	# fallback for government changes that skip on_ruling_party_change
+	on_weekly_KOR = {
+		effect = {
+			KOR_VK_update_cosmetic = yes
+			KOR_VK_apply_balance = yes
+			KOR_apply_colonial_legacy = yes
+			KOR_political_update_variables = yes
+			# state/VP names follow Korean ownership
+			KOR_VK_update_manchuria = yes
+			KOR_VK_update_kyushu = yes
+			# fallback: KOR exists = released; Gyeonggi arms factories once per game
+			if = {
+				limit = { NOT = { has_global_flag = KOR_VK_gyeonggi_arms } }
+				country_event = { id = KOR_VK_lib.2 days = 1 }
+			}
+		}
+	}
+	on_monthly_KOR = {
+		effect = { KOR_VK_update_pop_decline = yes }
+	}
+}

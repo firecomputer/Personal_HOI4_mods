@@ -1,0 +1,33 @@
+###########################################################
+# Immersive Diplomacy - regional resistance events (0.7.7)
+# ROOT = controller, var id_resist_state = flared state.
+###########################################################
+
+add_namespace = id_resist
+
+country_event = {
+	id = id_resist.1
+	title = id_resist.1.t
+	desc = id_resist.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = id_resist.1.a
+		ai_chance = { base = 1 }
+	}
+}
+
+# AI: forced suppression of every flared state it still controls.
+country_event = {
+	id = id_resist.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_controlled_state = {
+			limit = { has_state_flag = id_resist_hot }
+			id_resist_crackdown_effect = yes
+		}
+	}
+}

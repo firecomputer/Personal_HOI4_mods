@@ -1,0 +1,2082 @@
+# Hand-written military focuses, ported verbatim from korea_mod (army / navy / air trees).
+# gen.py merges these blocks into KOR_focus.txt. x/y are absolute tree columns/rows.
+# Loc: localisation/*/KOR_military_l_*.yml  Ideas: common/ideas/KOR_military_ideas.txt
+# Hidden techs: common/technologies/KOR_military_techs.txt
+# Changes from korea_mod: available gates on korea_mod-only focuses (KOR_plan_3,
+# KOR_proclaim_unified_government, KOR_navy/air_supremacy) removed; KPR ai modifiers removed;
+# KOR_army/navy/air_supremacy rewards moved onto the three tree starts.
+#
+# AI weights: korea_mod values x0.2 so the AI takes industry first (user 2026-12-02).
+# Layout: army x 0-43 y 0-5 | navy x 0-24 y 7-12 | air x 27-45 y 7-12
+
+
+focus = {
+	id = KOR_inf_soft_attack
+	icon = GFX_goal_generic_small_arms
+	x = 0
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_ideas = KOR_political_army_spirit
+		add_tech_bonus = {
+			name = KOR_army_research_bonus
+			bonus = 2.0
+			uses = 50
+			category = armor
+			category = support_tech
+			category = artillery
+			category = train_tech
+			category = infantry_weapons
+			category = motorized_equipment
+		}
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_soft_attack
+			bonus = {
+				infantry_equipment = { soft_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_inf_breakthrough
+	icon = GFX_goal_generic_small_arms
+	x = 0
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_inf_soft_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_breakthrough
+			bonus = {
+				infantry_equipment = { breakthrough = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_inf_hard_attack
+	icon = GFX_goal_generic_small_arms
+	x = 0
+	y = 2
+	cost = 5
+	prerequisite = { focus = KOR_inf_breakthrough }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_hard_attack
+			bonus = {
+				infantry_equipment = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_inf_defense
+	icon = GFX_goal_generic_defence
+	x = 2
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_defense
+			bonus = {
+				infantry_equipment = { defense = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_inf_supply
+	icon = GFX_goal_generic_defence
+	x = 2
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_inf_defense }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_inf_supply
+		hidden_effect = {
+			set_technology = { KOR_tech_inf_supply = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_inf_cost
+	icon = GFX_goal_generic_axis_build_infantry
+	x = 4
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_inf_cost
+			bonus = {
+				infantry_equipment = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_inf_research
+	icon = GFX_goal_generic_axis_build_infantry
+	x = 4
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_inf_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_inf_research
+			bonus = 0.5
+			uses = 2
+			category = infantry_weapons
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_army_infantry_complete
+	icon = GFX_goal_generic_small_arms
+	x = 2
+	y = 3
+	cost = 10
+	prerequisite = { focus = KOR_inf_hard_attack }
+	prerequisite = { focus = KOR_inf_supply }
+	prerequisite = { focus = KOR_inf_research }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		custom_effect_tooltip = tech_effect|KOR_tech_army_infantry_complete_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_infantry_complete_effect_1 = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_at_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 7
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_at_attack
+			bonus = {
+				anti_tank_equipment = { soft_attack = 0.25 hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_at_cost
+	icon = GFX_goal_generic_army_artillery
+	x = 7
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_at_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_at_cost
+			bonus = {
+				anti_tank_equipment = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_aa_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 9
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_aa_attack
+			bonus = {
+				anti_air_equipment = { air_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_aa_cost
+	icon = GFX_goal_generic_army_artillery
+	x = 9
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_aa_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_aa_cost
+			bonus = {
+				anti_air_equipment = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_signal_initiative
+	icon = GFX_goal_generic_radar
+	x = 11
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_signal_initiative
+		hidden_effect = {
+			set_technology = { KOR_tech_signal_initiative = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_armored_signal_initiative
+	icon = GFX_goal_generic_radar
+	x = 11
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_signal_initiative }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_armored_signal_initiative
+		hidden_effect = {
+			set_technology = { KOR_tech_armored_signal_initiative = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_logistics_supply
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 13
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_logistics_supply
+		hidden_effect = {
+			set_technology = { KOR_tech_logistics_supply = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_helicopter_supply
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 13
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_logistics_supply }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_helicopter_supply
+		hidden_effect = {
+			set_technology = { KOR_tech_helicopter_supply = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_engineer_entrenchment
+	icon = GFX_goal_generic_fortify_city
+	x = 15
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_engineer_entrenchment
+		hidden_effect = {
+			set_technology = { KOR_tech_engineer_entrenchment = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_maintenance_reliability
+	icon = GFX_goal_generic_production
+	x = 17
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_maintenance_reliability
+		hidden_effect = {
+			set_technology = { KOR_tech_maintenance_reliability = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_armored_maintenance_reliability
+	icon = GFX_goal_generic_production
+	x = 17
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_maintenance_reliability }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_armored_maintenance_reliability
+		hidden_effect = {
+			set_technology = { KOR_tech_armored_maintenance_reliability = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_regimental_support_attack
+	icon = GFX_goal_generic_special_forces
+	x = 19
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_regimental_support_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_regimental_support_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_line_mobile_artillery_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 19
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_regimental_support_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_line_mobile_artillery_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_line_mobile_artillery_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_artillery_width
+	icon = GFX_goal_generic_army_artillery
+	x = 21
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_artillery_width
+		hidden_effect = {
+			set_technology = { KOR_tech_artillery_width = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_rocket_width
+	icon = GFX_goal_generic_army_artillery
+	x = 21
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_artillery_width }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_rocket_width
+		hidden_effect = {
+			set_technology = { KOR_tech_rocket_width = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_mot_rocket_attack
+	icon = GFX_goal_generic_army_artillery
+	x = 21
+	y = 2
+	cost = 5
+	prerequisite = { focus = KOR_rocket_width }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_mot_rocket_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_mot_rocket_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_army_support_complete
+	icon = GFX_goal_generic_army_artillery
+	x = 14
+	y = 3
+	cost = 10
+	prerequisite = { focus = KOR_at_cost }
+	prerequisite = { focus = KOR_aa_cost }
+	prerequisite = { focus = KOR_armored_signal_initiative }
+	prerequisite = { focus = KOR_helicopter_supply }
+	prerequisite = { focus = KOR_engineer_entrenchment }
+	prerequisite = { focus = KOR_armored_maintenance_reliability }
+	prerequisite = { focus = KOR_line_mobile_artillery_attack }
+	prerequisite = { focus = KOR_mot_rocket_attack }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		add_equipment_bonus = {
+			name = KOR_army_support_complete
+			bonus = {
+				support_equipment = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+		add_equipment_bonus = {
+			name = KOR_army_support_complete
+			bonus = {
+				armored_support_vehicle = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_td_cost
+	icon = GFX_goal_generic_army_tanks
+	x = 24
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_td_cost
+			bonus = {
+				light_tank_destroyer_chassis = { build_cost_ic = -0.25 instant = yes }
+				medium_tank_destroyer_chassis = { build_cost_ic = -0.25 instant = yes }
+				heavy_tank_destroyer_chassis = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_td_hard_attack
+	icon = GFX_goal_generic_army_tanks
+	x = 24
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_td_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_td_hard_attack
+			bonus = {
+				light_tank_destroyer_chassis = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+				medium_tank_destroyer_chassis = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+				heavy_tank_destroyer_chassis = { hard_attack = 0.25 ap_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_spg_cost
+	icon = GFX_goal_generic_army_tanks
+	x = 26
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_spg_cost
+			bonus = {
+				light_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+				medium_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+				heavy_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+				modern_tank_artillery_chassis = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_spg_soft_attack
+	icon = GFX_goal_generic_army_tanks
+	x = 26
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_spg_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_spg_soft_attack
+			bonus = {
+				light_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+				medium_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+				heavy_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+				modern_tank_artillery_chassis = { soft_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_ht_cost
+	icon = GFX_goal_generic_army_tanks
+	x = 28
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_ht_cost
+			bonus = {
+				heavy_tank_chassis = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_ht_breakthrough
+	icon = GFX_goal_generic_army_tanks
+	x = 28
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_ht_cost }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_ht_breakthrough
+			bonus = {
+				heavy_tank_chassis = { breakthrough = 0.25 defense = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_tank_reliability
+	icon = GFX_goal_generic_army_tanks
+	x = 30
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_tank_reliability
+			bonus = {
+				armor = { reliability = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_light_tank_speed
+	icon = GFX_goal_generic_army_tanks
+	x = 30
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_tank_reliability }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_light_tank_speed
+			bonus = {
+				light_tank_chassis = { maximum_speed = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_flame_company_link
+	icon = GFX_goal_generic_army_tanks
+	x = 32
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_flame_company_link
+		hidden_effect = {
+			set_technology = { KOR_tech_flame_company_link = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_recon_company_link
+	icon = GFX_goal_generic_army_tanks
+	x = 32
+	y = 1
+	cost = 5
+	prerequisite = { focus = KOR_flame_company_link }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_recon_company_link
+		hidden_effect = {
+			set_technology = { KOR_tech_recon_company_link = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_signal_company_link
+	icon = GFX_goal_generic_army_tanks
+	x = 32
+	y = 2
+	cost = 5
+	prerequisite = { focus = KOR_recon_company_link }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_signal_company_link
+		hidden_effect = {
+			set_technology = { KOR_tech_signal_company_link = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_army_armor_complete
+	icon = GFX_goal_generic_army_tanks
+	x = 28
+	y = 3
+	cost = 10
+	prerequisite = { focus = KOR_td_hard_attack }
+	prerequisite = { focus = KOR_spg_soft_attack }
+	prerequisite = { focus = KOR_ht_breakthrough }
+	prerequisite = { focus = KOR_light_tank_speed }
+	prerequisite = { focus = KOR_signal_company_link }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		custom_effect_tooltip = tech_effect|KOR_tech_army_armor_complete_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_armor_complete_effect_1 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_armor_complete_effect_2
+		hidden_effect = {
+			set_technology = { KOR_tech_army_armor_complete_effect_2 = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_operations_width
+	icon = GFX_goal_generic_army_doctrines
+	x = 35
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_width
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_width = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_operations_resilience
+	icon = GFX_goal_generic_army_doctrines
+	x = 37
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_resilience
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_resilience = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_operations_planning
+	icon = GFX_goal_generic_army_doctrines
+	x = 39
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_planning
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_planning = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_operations_retention
+	icon = GFX_goal_generic_army_doctrines
+	x = 41
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_retention
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_retention = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_operations_security
+	icon = GFX_goal_generic_army_doctrines
+	x = 43
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_operations_security
+		hidden_effect = {
+			set_technology = { KOR_tech_operations_security = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_army_operations_complete
+	icon = GFX_goal_generic_army_doctrines
+	x = 39
+	y = 3
+	cost = 10
+	prerequisite = { focus = KOR_operations_width }
+	prerequisite = { focus = KOR_operations_resilience }
+	prerequisite = { focus = KOR_operations_planning }
+	prerequisite = { focus = KOR_operations_retention }
+	prerequisite = { focus = KOR_operations_security }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		army_experience = 25
+		custom_effect_tooltip = tech_effect|KOR_tech_army_operations_complete_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_operations_complete_effect_1 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_operations_complete_effect_2
+		hidden_effect = {
+			set_technology = { KOR_tech_army_operations_complete_effect_2 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_operations_complete_effect_3
+		hidden_effect = {
+			set_technology = { KOR_tech_army_operations_complete_effect_3 = 1 popup = no }
+		}
+	}
+	ai_will_do = {
+		factor = 2
+	}
+}
+
+
+focus = {
+	id = KOR_army_rebuild
+	icon = GFX_goal_generic_allies_build_infantry
+	x = 21
+	y = 4
+	cost = 10
+	prerequisite = { focus = KOR_army_infantry_complete focus = KOR_army_support_complete focus = KOR_army_armor_complete focus = KOR_army_operations_complete }
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+	completion_reward = {
+		add_ideas = KOR_competent_army
+		army_experience = 25
+	}
+	ai_will_do = { factor = 10 }
+}
+
+
+focus = {
+	id = KOR_army_innovation
+	icon = GFX_goal_generic_army_doctrines
+	x = 21
+	y = 5
+	cost = 10
+	prerequisite = { focus = KOR_army_infantry_complete }
+	prerequisite = { focus = KOR_army_support_complete }
+	prerequisite = { focus = KOR_army_armor_complete }
+	prerequisite = { focus = KOR_army_operations_complete }
+	prerequisite = { focus = KOR_army_rebuild }
+	search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_research_slot = 1
+		army_experience = 50
+		custom_effect_tooltip = tech_effect|KOR_tech_army_innovation_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_army_innovation_effect_1 = 1 popup = no }
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_army_innovation_effect_2
+		hidden_effect = {
+			set_technology = { KOR_tech_army_innovation_effect_2 = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 6 }
+}
+
+
+focus = {
+	id = KOR_navy_rebuild
+	icon = GFX_goal_generic_build_navy
+	x = 12
+	y = 7
+	cost = 10
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_ideas = KOR_political_navy_spirit
+		add_tech_bonus = {
+			name = KOR_navy_research_bonus
+			bonus = 2.0
+			uses = 50
+			category = naval_equipment
+			category = ship_modules_tech
+			category = naval_doctrine
+		}
+		navy_experience = 25
+	}
+	ai_will_do = { factor = 4 }
+}
+
+
+focus = {
+	id = KOR_dd_sub_attack
+	icon = GFX_goal_generic_navy_anti_submarine
+	x = 0
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_dd_sub_attack
+			bonus = {
+				destroyer = { sub_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_dd_cost
+	icon = GFX_goal_generic_navy_anti_submarine
+	x = 0
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_dd_sub_attack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_dd_cost
+			bonus = {
+				destroyer = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_cl_light_attack
+	icon = GFX_goal_generic_navy_cruiser
+	x = 2
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_cl_light_attack
+			bonus = {
+				ship_hull_cruiser = { lg_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_ca_armor
+	icon = GFX_goal_generic_navy_cruiser
+	x = 2
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_cl_light_attack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_ca_armor
+			bonus = {
+				ship_hull_cruiser = { armor_value = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_bb_heavy_attack
+	icon = GFX_goal_generic_navy_battleship
+	x = 4
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_bb_heavy_attack
+			bonus = {
+				capital_ship = { hg_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_capital_cost
+	icon = GFX_goal_generic_navy_battleship
+	x = 4
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_bb_heavy_attack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_capital_cost
+			bonus = {
+				capital_ship = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_surface_torpedo
+	icon = GFX_goal_generic_navy_cruiser
+	x = 6
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_surface_torpedo
+			bonus = {
+				screen_ship = { torpedo_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_surface_research
+	icon = GFX_goal_generic_navy_cruiser
+	x = 6
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_surface_torpedo }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_surface_research
+			bonus = 0.5
+			uses = 2
+			category = dd_tech
+			category = ca_tech
+			category = bb_tech
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_navy_surface_complete
+	icon = GFX_goal_generic_navy_cruiser
+	x = 3
+	y = 11
+	cost = 10
+	prerequisite = { focus = KOR_dd_cost }
+	prerequisite = { focus = KOR_ca_armor }
+	prerequisite = { focus = KOR_capital_cost }
+	prerequisite = { focus = KOR_surface_research }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 25
+		add_equipment_bonus = {
+			name = KOR_navy_surface_complete
+			bonus = {
+				ship_hull_light = { build_cost_ic = -0.15 instant = yes }
+				ship_hull_cruiser = { build_cost_ic = -0.15 instant = yes }
+				ship_hull_heavy = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_sub_visibility
+	icon = GFX_goal_generic_navy_submarine
+	x = 9
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_visibility
+			bonus = {
+				submarine = { sub_visibility = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_sub_torpedo
+	icon = GFX_goal_generic_navy_submarine
+	x = 9
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_sub_visibility }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_torpedo
+			bonus = {
+				submarine = { torpedo_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_sub_range
+	icon = GFX_goal_generic_navy_submarine
+	x = 11
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_range
+			bonus = {
+				submarine = { naval_range = 0.1 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_sub_cost
+	icon = GFX_goal_generic_navy_submarine
+	x = 11
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_sub_range }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_cost
+			bonus = {
+				submarine = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_convoy_raiding
+	icon = GFX_goal_generic_navy_submarine
+	x = 13
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_convoy_raiding
+		hidden_effect = {
+			set_technology = { KOR_tech_convoy_raiding = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_wolfpack
+	icon = GFX_goal_generic_wolf_pack
+	x = 13
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_convoy_raiding }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_wolfpack
+		hidden_effect = {
+			set_technology = { KOR_tech_wolfpack = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_sub_research
+	icon = GFX_goal_generic_navy_submarine
+	x = 13
+	y = 10
+	cost = 5
+	prerequisite = { focus = KOR_wolfpack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_sub_research
+			bonus = 0.5
+			uses = 2
+			category = ss_tech
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_navy_submarine_complete
+	icon = GFX_goal_generic_navy_submarine
+	x = 11
+	y = 11
+	cost = 10
+	prerequisite = { focus = KOR_sub_torpedo }
+	prerequisite = { focus = KOR_sub_cost }
+	prerequisite = { focus = KOR_sub_research }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 25
+		add_equipment_bonus = {
+			name = KOR_navy_submarine_complete
+			bonus = {
+				submarine = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_naval_base_speed
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 16
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_naval_base_speed
+		hidden_effect = {
+			set_technology = { KOR_tech_naval_base_speed = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_ship_repair
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 16
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_naval_base_speed }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_ship_repair
+		hidden_effect = {
+			set_technology = { KOR_tech_ship_repair = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_convoy_cost
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 18
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_convoy_cost
+			bonus = {
+				convoy = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_mine_laying
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 20
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_mine_laying
+		hidden_effect = {
+			set_technology = { KOR_tech_mine_laying = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_mine_sweeping
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 20
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_mine_laying }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_mine_sweeping
+		hidden_effect = {
+			set_technology = { KOR_tech_mine_sweeping = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_invasion_speed
+	icon = GFX_goal_generic_amphibious_assault
+	x = 22
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_invasion_speed
+		hidden_effect = {
+			set_technology = { KOR_tech_invasion_speed = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_marine_attack
+	icon = GFX_goal_generic_amphibious_assault
+	x = 22
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_invasion_speed }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_marine_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_marine_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_carrier_air
+	icon = GFX_goal_generic_navy_carrier
+	x = 24
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_carrier_air
+		hidden_effect = {
+			set_technology = { KOR_tech_carrier_air = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_carrier_cost
+	icon = GFX_goal_generic_navy_carrier
+	x = 24
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_carrier_air }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_carrier_cost
+			bonus = {
+				carrier = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_navy_support_complete
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 20
+	y = 11
+	cost = 10
+	prerequisite = { focus = KOR_ship_repair }
+	prerequisite = { focus = KOR_convoy_cost }
+	prerequisite = { focus = KOR_mine_sweeping }
+	prerequisite = { focus = KOR_marine_attack }
+	prerequisite = { focus = KOR_carrier_cost }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 25
+		add_equipment_bonus = {
+			name = KOR_navy_support_complete
+			bonus = {
+				convoy = { build_cost_ic = -0.15 instant = yes }
+				carrier = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_navy_innovation
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	x = 12
+	y = 12
+	cost = 10
+	prerequisite = { focus = KOR_navy_surface_complete }
+	prerequisite = { focus = KOR_navy_submarine_complete }
+	prerequisite = { focus = KOR_navy_support_complete }
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_research_slot = 1
+		navy_experience = 50
+		add_equipment_bonus = {
+			name = KOR_navy_innovation
+			bonus = {
+				ship_hull_light = { max_strength = 0.25 instant = yes }
+				ship_hull_cruiser = { max_strength = 0.25 instant = yes }
+				ship_hull_heavy = { max_strength = 0.25 instant = yes }
+				ship_hull_carrier = { max_strength = 0.25 instant = yes }
+				ship_hull_submarine = { max_strength = 0.25 instant = yes }
+			}
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_navy_innovation_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_navy_innovation_effect_1 = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 6 }
+}
+
+
+focus = {
+	id = KOR_air_foundation
+	icon = GFX_goal_generic_build_airforce
+	x = 36
+	y = 7
+	cost = 10
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_air_research_bonus
+			bonus = 2.0
+			uses = 50
+			category = air_equipment
+			category = plane_modules_tech
+			category = air_doctrine
+		}
+		air_experience = 25
+	}
+	ai_will_do = { factor = 4 }
+}
+
+
+focus = {
+	id = KOR_fighter_attack
+	icon = GFX_goal_generic_air_fighter
+	x = 27
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_fighter_attack
+			bonus = {
+				fighter = { air_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_fighter_agility
+	icon = GFX_goal_generic_air_fighter
+	x = 27
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_fighter_attack }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_fighter_agility
+			bonus = {
+				fighter = { air_agility = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_fighter_cost
+	icon = GFX_goal_generic_air_production
+	x = 29
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_fighter_cost
+			bonus = {
+				fighter = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_fighter_research
+	icon = GFX_goal_generic_air_production
+	x = 29
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_fighter_cost }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_fighter_research
+			bonus = 0.5
+			uses = 2
+			category = light_fighter
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_intercept
+	icon = GFX_goal_generic_air_fighter2
+	x = 31
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_intercept
+		hidden_effect = {
+			set_technology = { KOR_tech_intercept = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_ace_chance
+	icon = GFX_goal_generic_air_fighter2
+	x = 31
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_intercept }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_ace_chance
+		hidden_effect = {
+			set_technology = { KOR_tech_ace_chance = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_superiority_efficiency
+	icon = GFX_goal_generic_air_fighter2
+	x = 31
+	y = 10
+	cost = 5
+	prerequisite = { focus = KOR_ace_chance }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_superiority_efficiency
+		hidden_effect = {
+			set_technology = { KOR_tech_superiority_efficiency = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_superiority_complete
+	icon = GFX_goal_generic_air_fighter
+	x = 29
+	y = 11
+	cost = 10
+	prerequisite = { focus = KOR_fighter_agility }
+	prerequisite = { focus = KOR_fighter_research }
+	prerequisite = { focus = KOR_superiority_efficiency }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		air_experience = 25
+		add_equipment_bonus = {
+			name = KOR_air_superiority_complete
+			bonus = {
+				fighter = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_cas_attack
+	icon = GFX_goal_generic_air_bomber
+	x = 34
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_cas_attack
+			bonus = {
+				cas = { air_ground_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_cas_cost
+	icon = GFX_goal_generic_air_bomber
+	x = 34
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_cas_attack }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_cas_cost
+			bonus = {
+				cas = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_tac_bombing
+	icon = GFX_goal_generic_air_bomber
+	x = 36
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_tac_bombing
+			bonus = {
+				tactical_bomber = { air_bombing = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_strategic_bombing
+	icon = GFX_goal_generic_air_bomber
+	x = 36
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_tac_bombing }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_strategic_bombing
+		hidden_effect = {
+			set_technology = { KOR_tech_strategic_bombing = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_naval_bombing
+	icon = GFX_goal_generic_air_naval_bomber
+	x = 38
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_naval_bombing
+			bonus = {
+				naval_bomber = { naval_strike_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_bomber_defence
+	icon = GFX_goal_generic_air_bomber
+	x = 38
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_naval_bombing }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_bomber_defence
+			bonus = {
+				tactical_bomber = { air_defence = 0.25 instant = yes }
+				strategic_bomber = { air_defence = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_bomber_research
+	icon = GFX_goal_generic_air_bomber
+	x = 38
+	y = 10
+	cost = 5
+	prerequisite = { focus = KOR_bomber_defence }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_bomber_research
+			bonus = 0.5
+			uses = 2
+			category = tactical_bomber
+			category = cas_bomber
+			category = naval_bomber
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_bombing_complete
+	icon = GFX_goal_generic_air_bomber
+	x = 36
+	y = 11
+	cost = 10
+	prerequisite = { focus = KOR_cas_cost }
+	prerequisite = { focus = KOR_strategic_bombing }
+	prerequisite = { focus = KOR_bomber_research }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		air_experience = 25
+		add_equipment_bonus = {
+			name = KOR_air_bombing_complete
+			bonus = {
+				cas = { build_cost_ic = -0.15 instant = yes }
+				tactical_bomber = { build_cost_ic = -0.15 instant = yes }
+				strategic_bomber = { build_cost_ic = -0.15 instant = yes }
+				naval_bomber = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_base_speed
+	icon = GFX_goal_generic_construction
+	x = 41
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_air_base_speed
+		hidden_effect = {
+			set_technology = { KOR_tech_air_base_speed = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_radar_speed
+	icon = GFX_goal_generic_radar
+	x = 41
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_air_base_speed }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_radar_speed
+		hidden_effect = {
+			set_technology = { KOR_tech_radar_speed = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_experience
+	icon = GFX_goal_generic_air_doctrine
+	x = 43
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_air_experience
+		hidden_effect = {
+			set_technology = { KOR_tech_air_experience = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_weather
+	icon = GFX_goal_generic_air_doctrine
+	x = 43
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_air_experience }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_air_weather
+		hidden_effect = {
+			set_technology = { KOR_tech_air_weather = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_accidents
+	icon = GFX_goal_generic_air_doctrine
+	x = 45
+	y = 8
+	cost = 5
+	prerequisite = { focus = KOR_air_foundation }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_air_accidents
+		hidden_effect = {
+			set_technology = { KOR_tech_air_accidents = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_paratroopers
+	icon = GFX_goal_generic_special_forces
+	x = 45
+	y = 9
+	cost = 5
+	prerequisite = { focus = KOR_air_accidents }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_paratroopers
+		hidden_effect = {
+			set_technology = { KOR_tech_paratroopers = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_support_complete
+	icon = GFX_goal_generic_air_doctrine
+	x = 43
+	y = 11
+	cost = 10
+	prerequisite = { focus = KOR_radar_speed }
+	prerequisite = { focus = KOR_air_weather }
+	prerequisite = { focus = KOR_paratroopers }
+	search_filters = { FOCUS_FILTER_AIR_XP }
+	completion_reward = {
+		air_experience = 25
+		add_equipment_bonus = {
+			name = KOR_air_support_complete
+			bonus = {
+				medium_plane_scout_plane_airframe = { build_cost_ic = -0.15 instant = yes }
+				transport_plane_equipment = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 1.6 }
+}
+
+
+focus = {
+	id = KOR_air_innovation
+	icon = GFX_goal_generic_air_doctrine
+	x = 36
+	y = 12
+	cost = 10
+	prerequisite = { focus = KOR_air_superiority_complete }
+	prerequisite = { focus = KOR_air_bombing_complete }
+	prerequisite = { focus = KOR_air_support_complete }
+	search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_research_slot = 1
+		air_experience = 50
+	}
+	ai_will_do = { factor = 6 }
+}

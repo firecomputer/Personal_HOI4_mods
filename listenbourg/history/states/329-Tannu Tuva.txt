@@ -1,0 +1,43 @@
+# 탄누 투바 분할.
+#
+# 리슨부르는 주가 하나뿐이라 건물별 주당 상한(level_cap.state_max)에 정면으로 걸린다.
+# 바닐라 한 주는 민간 20 / 군수 20 이 끝이고, 슬롯을 아무리 열어도 이 벽은 열리지 않는다.
+# 실측으로 확인했다 (산업 중점 완주 후 40개에서 정지).
+#
+# 그래서 탄누 투바의 프로빈스 12개를 주 12개로 쪼갠다. 프로빈스당 한 주다.
+# 12 x (민간 20 + 군수 20) = 민간 240 / 군수 240. common/buildings/ 를 건드릴 필요가 없어진다.
+# 주 <-> 프로빈스 대응은 history/states/ 에만 있으므로 맵 파일 수정도 필요 없다.
+# 바닐라 최대 state id 는 1081 이다. 1082 부터 쓴다.
+state = {
+	id = 329
+	name = "STATE_329"
+	manpower = 30000
+	state_category = city
+
+	resources = {
+		chromium = 2
+		# 실제 투바는 울루그헴 탄전 위에 있다. 석탄만 시작부터 준다.
+		coal = 6
+	}
+
+	history = {
+		owner = LSB
+		buildings = {
+			infrastructure = 1
+			industrial_complex = 3
+			arms_factory = 2
+		}
+		victory_points = {
+			10627 5
+		}
+		add_core_of = LSB
+		# 소련 코어는 의도적으로 유지한다. 소련이 값싼 명분으로 우리를 치러 오게 만드는 것이 설계 목표다.
+		add_core_of = SOV
+	}
+
+	provinces = {
+		10627
+	}
+
+	local_supplies = 0.0
+}

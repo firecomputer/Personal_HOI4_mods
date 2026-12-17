@@ -1,0 +1,9 @@
+﻿l_korean:
+ SOV_five_year_plan_momentum:0 "5개년 계획 추진력"
+ SOV_five_year_plan_momentum_desc:0 "계획은 전망이 아니라 명령이다. 국가계획위원회가 모든 건설 현장을 밤낮으로 몰아붙인다."
+ SOV_mass_mobilization_readiness:0 "총동원 태세"
+ SOV_mass_mobilization_readiness_desc:0 "국방항공화학건설지원협회의 훈련과 영토 민병 제도가 거대한 예비 인력을 전선 한 걸음 앞에 대기시킨다."
+ SOV_five_year_plan_achievements_dynamic_modifier:0 "계획경제의 성과"
+ SOV_five_year_plan_achievements_dynamic_modifier_desc:0 "계획의 각 단계에서 얻은 경험과 성과가 소련의 산업 체계 전반에 축적되고 있다."
+ SOV_fyp_reward_fuel_gain_factor_from_states_tt:0 " $MODIFIER_FUEL_GAIN_FACTOR_FROM_STATES$: $RIGHT|+=%1$"
+ SOV_assassinate_stalin_good_tt:0 "스탈린 암살 시도\n성공률: §G100%§!\n £trigger_yes 기본: 50%\n £trigger_yes $SOV_infiltrate_the_nkvd$: +50%"

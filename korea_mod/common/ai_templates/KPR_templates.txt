@@ -1,0 +1,30 @@
+###########################################################
+# KPR AI: 시작 템플릿(보병 6개)을 그대로 보병 역할로 인식하게 한다.
+# vanilla infantry_generic은 generic.txt에서 KPR 차단.
+###########################################################
+
+infantry_KPR = {
+
+	available_for = {
+		KPR
+	}
+
+	role = infantry
+
+	upgrade_prio = {
+		base = 1
+	}
+
+	infantry_human_wave = {
+
+		upgrade_prio = {
+			base = 1
+		}
+
+		target_template = {
+			regiments = {
+				infantry = 12
+			}
+		}
+	}
+}

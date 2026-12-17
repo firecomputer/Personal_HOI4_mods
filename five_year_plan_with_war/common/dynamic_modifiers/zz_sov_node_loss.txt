@@ -1,0 +1,11 @@
+SOV_FYW_node_loss_mobilization = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_generic_land_1
+
+	army_org_factor = SOV_FYW_node_loss_org
+	army_strength_factor = SOV_FYW_node_loss_strength
+	army_org_regain = SOV_FYW_node_loss_org_regain
+	army_morale_factor = SOV_FYW_node_loss_morale
+	supply_factor = SOV_FYW_node_loss_supply
+}

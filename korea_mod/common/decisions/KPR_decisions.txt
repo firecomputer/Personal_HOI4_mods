@@ -1,0 +1,28 @@
+KPR_southern_question = {
+
+	# 반민특위 유지 루트: 내전 중인 남한 전체 합병
+	KPR_annex_south = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		fire_only_once = yes
+
+		available = {
+			country_exists = KOR
+			KOR = { has_country_flag = KOR_banmin_kept }
+		}
+
+		complete_effect = {
+			# 내전으로 갈라진 남한 공산 세력 먼저 흡수
+			every_country = {
+				limit = {
+					original_tag = KOR
+					NOT = { tag = KOR }
+				}
+				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+			}
+			annex_country = { target = KOR transfer_troops = yes }
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+}

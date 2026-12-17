@@ -1,0 +1,50 @@
+###########################################################
+# Immersive Diplomacy - common-enemy truce (0.7.2)
+###########################################################
+
+add_namespace = id_truce
+
+# Offer to a player: var:id_truce_from = the other side.
+country_event = {
+	id = id_truce.1
+	title = id_truce.1.t
+	desc = id_truce.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		has_variable = id_truce_from
+		var:id_truce_from = {
+			exists = yes
+			has_war_with = ROOT
+		}
+	}
+
+	option = {
+		name = id_truce.1.a
+		var:id_truce_from = { white_peace = ROOT }
+		clear_variable = id_truce_from
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = id_truce.1.b
+		clear_variable = id_truce_from
+		ai_chance = { base = 0 }
+	}
+}
+
+# Hidden check one day after a new war relation.
+country_event = {
+	id = id_truce.2
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_war = yes
+	}
+
+	immediate = {
+		id_common_enemy_truce = yes
+	}
+}

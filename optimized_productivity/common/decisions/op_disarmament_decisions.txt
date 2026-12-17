@@ -1,0 +1,25 @@
+op_disarmament_category = {
+	op_waive_disarmament = {
+		icon = generic_army_support
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			is_ai = no
+			has_idea = op_minor_disarmament
+		}
+
+		available = {
+			is_ai = no
+		}
+
+		complete_effect = {
+			set_country_flag = op_disarm_waived
+			remove_ideas = op_minor_disarmament
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

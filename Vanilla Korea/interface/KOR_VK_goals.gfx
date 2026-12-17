@@ -1,0 +1,37 @@
+# Focus icons for the hand-written political branch (박헌영 icon from workshop mod 2898629778)
+spriteTypes = {
+	spriteType = {
+		name = "GFX_focus_KOR_VK_pak_hon_yong"
+		texturefile = "gfx/interface/goals/KOR_VK_focus_pak_hon_yong.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_KOR_VK_pak_hon_yong_shine"
+		texturefile = "gfx/interface/goals/KOR_VK_focus_pak_hon_yong.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/KOR_VK_focus_pak_hon_yong.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/KOR_VK_focus_pak_hon_yong.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+}

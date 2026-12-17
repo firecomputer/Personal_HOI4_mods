@@ -1,0 +1,194 @@
+ideas = {
+ country = {
+  bpc_enemy_logistics = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   # Only the two expedition opponents; Japan receives no extra Chinese attack bonus.
+   targeted_modifier = { tag = NXM attack_bonus_against = 0.75 breakthrough_bonus_against = 0.75 }
+   targeted_modifier = { tag = SHX attack_bonus_against = 0.75 breakthrough_bonus_against = 0.75 }
+   modifier = {
+    equipment_capture_factor = 0.1
+    supply_consumption_factor = -0.25
+    out_of_supply_factor = -0.2
+   }
+  }
+  bpc_village_arsenals = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = {
+    training_time_army_factor = -0.75
+    # 25% of the former industry bonus; the other 75% is bpc_war_industry (war with Japan only).
+    industrial_capacity_factory = 0.025
+    production_factory_efficiency_gain_factor = 0.038
+    production_speed_buildings_factor = 0.063
+    production_factory_max_efficiency_factor = 0.038
+   }
+  }
+  bpc_war_industry = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = {
+    industrial_capacity_factory = 0.075
+    production_factory_efficiency_gain_factor = 0.112
+    production_speed_buildings_factor = 0.187
+    production_factory_max_efficiency_factor = 0.112
+   }
+  }
+  bpc_protracted_war = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = {
+    army_morale_factor = 0.25
+    army_strength_factor = 1.50
+    army_org_factor = 0.95
+    org_loss_at_low_org_factor = -0.80
+    experience_loss_factor = -0.80
+    max_dig_in_factor = 0.80
+    dig_in_speed_factor = 1.50
+    army_core_defence_factor = 0.25
+    attrition = -0.20
+    breakthrough_factor = -0.1
+    max_planning_factor = -0.15
+   }
+  }
+  bpc_continental_operations = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   # Japan's attack/defence edge applies only against CHI, not PRC.
+   targeted_modifier = { tag = CHI attack_bonus_against = 0.25 defense_bonus_against = 0.20 }
+   modifier = {
+    breakthrough_factor = 0.25
+    max_planning_factor = 0.2
+    planning_speed = 0.3
+    planning_decay_rate_factor = 0.15
+   }
+  }
+  bpc_imperial_logistics = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = {
+    training_time_army_factor = -0.50
+    industrial_capacity_factory = 0.15
+    # Nerf: overstretched supply lines across the continent.
+    supply_consumption_factor = 0.30
+    supply_factor = -0.25
+    out_of_supply_factor = 0.35
+    attrition = 0.45
+    army_fuel_consumption_factor = 0.25
+    air_fuel_consumption_factor = 0.25
+    navy_fuel_consumption_factor = 0.25
+   }
+  }
+  bpc_occupation_bridgeheads = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = {
+    army_defence_factor = 0.2
+    army_org_factor = 0.2
+    # Nerf: a protracted war drains manpower, morale and the home economy.
+    army_morale_factor = -0.15
+    conscription_factor = -0.15
+    resistance_growth = 0.15
+    required_garrison_factor = 0.15
+    consumer_goods_factor = 0.1
+   }
+  }
+  bpc_core_last_stand_1 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 0.333 army_strength_factor = 0.333 army_defence_factor = 0.042 dig_in_speed_factor = 0.125 max_dig_in_factor = 0.042 industrial_capacity_factory = 0.042 army_core_defence_factor = 0.025 org_loss_at_low_org_factor = -0.037 }
+  }
+  bpc_core_last_stand_2 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 0.667 army_strength_factor = 0.667 army_defence_factor = 0.083 dig_in_speed_factor = 0.25 max_dig_in_factor = 0.083 industrial_capacity_factory = 0.083 army_core_defence_factor = 0.05 org_loss_at_low_org_factor = -0.075 }
+  }
+  bpc_core_last_stand_3 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 1 army_strength_factor = 1 army_defence_factor = 0.125 dig_in_speed_factor = 0.375 max_dig_in_factor = 0.125 industrial_capacity_factory = 0.125 army_core_defence_factor = 0.075 org_loss_at_low_org_factor = -0.113 }
+  }
+  bpc_core_last_stand_4 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 1.333 army_strength_factor = 1.333 army_defence_factor = 0.167 dig_in_speed_factor = 0.5 max_dig_in_factor = 0.167 industrial_capacity_factory = 0.167 army_core_defence_factor = 0.1 org_loss_at_low_org_factor = -0.15 }
+  }
+  bpc_core_last_stand_5 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 1.667 army_strength_factor = 1.667 army_defence_factor = 0.208 dig_in_speed_factor = 0.625 max_dig_in_factor = 0.208 industrial_capacity_factory = 0.208 army_core_defence_factor = 0.125 org_loss_at_low_org_factor = -0.188 }
+  }
+  bpc_core_last_stand_6 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 2 army_strength_factor = 2 army_defence_factor = 0.25 dig_in_speed_factor = 0.75 max_dig_in_factor = 0.25 industrial_capacity_factory = 0.25 army_core_defence_factor = 0.15 org_loss_at_low_org_factor = -0.225 }
+  }
+  bpc_core_last_stand_7 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 2.333 army_strength_factor = 2.333 army_defence_factor = 0.292 dig_in_speed_factor = 0.875 max_dig_in_factor = 0.292 industrial_capacity_factory = 0.292 army_core_defence_factor = 0.175 org_loss_at_low_org_factor = -0.263 }
+  }
+  bpc_core_last_stand_8 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 2.667 army_strength_factor = 2.667 army_defence_factor = 0.333 dig_in_speed_factor = 1 max_dig_in_factor = 0.333 industrial_capacity_factory = 0.333 army_core_defence_factor = 0.2 org_loss_at_low_org_factor = -0.3 }
+  }
+  bpc_core_last_stand_9 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 3 army_strength_factor = 3 army_defence_factor = 0.375 dig_in_speed_factor = 1.125 max_dig_in_factor = 0.375 industrial_capacity_factory = 0.375 army_core_defence_factor = 0.225 org_loss_at_low_org_factor = -0.337 }
+  }
+  bpc_core_last_stand_10 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 3.333 army_strength_factor = 3.333 army_defence_factor = 0.417 dig_in_speed_factor = 1.25 max_dig_in_factor = 0.417 industrial_capacity_factory = 0.417 army_core_defence_factor = 0.25 org_loss_at_low_org_factor = -0.375 }
+  }
+  bpc_core_last_stand_11 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 3.667 army_strength_factor = 3.667 army_defence_factor = 0.458 dig_in_speed_factor = 1.375 max_dig_in_factor = 0.458 industrial_capacity_factory = 0.458 army_core_defence_factor = 0.275 org_loss_at_low_org_factor = -0.413 }
+  }
+  bpc_core_last_stand_12 = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { army_org_factor = 4 army_strength_factor = 4 army_defence_factor = 0.5 dig_in_speed_factor = 1.5 max_dig_in_factor = 0.5 industrial_capacity_factory = 0.5 army_core_defence_factor = 0.3 org_loss_at_low_org_factor = -0.45 }
+  }
+  bpc_war_of_resistance = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = {
+    industrial_capacity_factory = 0.30
+    army_attack_factor = 0.20
+    conscription_factor = 0.20
+   }
+  }
+  bpc_moscow_order = {
+   picture = generic_infantry_bonus
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = {
+    autonomy_gain = -1
+   }
+  }
+ }
+}

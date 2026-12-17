@@ -1,0 +1,242 @@
+###########################################################
+# Immersive Diplomacy - faction adapter
+# Only this file touches engine faction effects (PLAN §3.4, §11.1).
+# If a future DLC changes the faction API, change only this file.
+###########################################################
+
+# THIS: country. Creates own faction from the mod template.
+id_create_own_faction = {
+	if = {
+		limit = { id_can_create_own_faction = yes }
+		set_rule = { can_create_factions = yes }
+		create_faction_from_template = id_faction_template_balance
+		id_set_own_faction_name = yes
+		set_country_flag = { flag = id_recent_faction_action days = 30 value = 1 }
+	}
+}
+
+# THIS = faction leader L, PREV = country C joining (M5).
+# Every mod join goes through here (AI accept, major counter-faction, player event),
+# so the historical lock (id_faction_join_locked, 0.7.3) is enforced here.
+id_faction_add_member = {
+	if = {
+		limit = { PREV = { id_faction_join_locked = yes } }
+		PREV = { set_country_flag = { flag = id_faction_eval_cd days = 180 value = 1 } }
+		if = {
+			limit = { has_global_flag = id_autotest }
+			log = "ID_TEST join_locked [?PREV.GetTag] -> [?THIS.GetTag]"
+		}
+	}
+	else = {
+		add_to_faction = PREV
+		PREV = {
+			set_country_flag = { flag = id_recent_faction_action days = 180 value = 1 }
+			clr_country_flag = id_faction_eval_cd
+			clear_variable = id_nofac_months
+		}
+		add_to_variable = { global.id_stat_joins = 1 }
+		if = {
+			limit = { has_global_flag = id_autotest }
+			log = "ID_TEST join [?PREV.GetTag] -> [?THIS.GetTag]"
+		}
+	}
+}
+
+# THIS = member C leaving, PREV = its faction leader L (M5).
+# Vanilla on_leave_faction gives the faction_traitor opinion; liking L -> C -20.
+# A major that leaves founds its own faction at once (never left factionless).
+id_faction_leave = {
+	PREV = {
+		set_temp_variable = { id_like_delta = -20 }
+		id_like_change = yes
+	}
+	leave_faction = yes
+	set_country_flag = { flag = id_recent_faction_action days = 180 value = 1 }
+	set_country_flag = { flag = id_faction_eval_cd days = 90 value = 1 }
+	add_to_variable = { global.id_stat_leaves = 1 }
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST leave [?THIS.GetTag] from [?PREV.GetTag] fit [?id_fit]"
+	}
+	if = {
+		limit = {
+			is_major = yes
+			is_subject = no
+		}
+		clr_country_flag = id_recent_faction_action
+		# 0.7.1: if the engine has not processed the leave yet, found next month
+		# (id_major_faction_check) instead of drifting into a counter-faction.
+		if = {
+			limit = { id_can_create_own_faction = yes }
+			id_create_own_faction = yes
+			add_to_variable = { global.id_stat_creates = 1 }
+		}
+		else = {
+			set_country_flag = { flag = id_fac_found_pending days = 365 value = 1 }
+		}
+	}
+}
+
+# THIS: faction leader. Static name by capital continent + ideology.
+# Faction name localisation cannot use dynamic scopes (Faction/Leader promotions unknown, tested 1.19.4.2).
+id_set_own_faction_name = {
+	if = {
+		limit = { has_government = democratic capital_scope = { is_on_continent = europe } }
+		set_faction_name = id_faction_name_europe_democratic
+	}
+	else_if = {
+		limit = { has_government = communism capital_scope = { is_on_continent = europe } }
+		set_faction_name = id_faction_name_europe_communism
+	}
+	else_if = {
+		limit = { has_government = fascism capital_scope = { is_on_continent = europe } }
+		set_faction_name = id_faction_name_europe_fascism
+	}
+	else_if = {
+		limit = { has_government = neutrality capital_scope = { is_on_continent = europe } }
+		set_faction_name = id_faction_name_europe_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic capital_scope = { is_on_continent = north_america } }
+		set_faction_name = id_faction_name_north_america_democratic
+	}
+	else_if = {
+		limit = { has_government = communism capital_scope = { is_on_continent = north_america } }
+		set_faction_name = id_faction_name_north_america_communism
+	}
+	else_if = {
+		limit = { has_government = fascism capital_scope = { is_on_continent = north_america } }
+		set_faction_name = id_faction_name_north_america_fascism
+	}
+	else_if = {
+		limit = { has_government = neutrality capital_scope = { is_on_continent = north_america } }
+		set_faction_name = id_faction_name_north_america_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic capital_scope = { is_on_continent = south_america } }
+		set_faction_name = id_faction_name_south_america_democratic
+	}
+	else_if = {
+		limit = { has_government = communism capital_scope = { is_on_continent = south_america } }
+		set_faction_name = id_faction_name_south_america_communism
+	}
+	else_if = {
+		limit = { has_government = fascism capital_scope = { is_on_continent = south_america } }
+		set_faction_name = id_faction_name_south_america_fascism
+	}
+	else_if = {
+		limit = { has_government = neutrality capital_scope = { is_on_continent = south_america } }
+		set_faction_name = id_faction_name_south_america_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic capital_scope = { is_on_continent = australia } }
+		set_faction_name = id_faction_name_australia_democratic
+	}
+	else_if = {
+		limit = { has_government = communism capital_scope = { is_on_continent = australia } }
+		set_faction_name = id_faction_name_australia_communism
+	}
+	else_if = {
+		limit = { has_government = fascism capital_scope = { is_on_continent = australia } }
+		set_faction_name = id_faction_name_australia_fascism
+	}
+	else_if = {
+		limit = { has_government = neutrality capital_scope = { is_on_continent = australia } }
+		set_faction_name = id_faction_name_australia_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic capital_scope = { is_on_continent = africa } }
+		set_faction_name = id_faction_name_africa_democratic
+	}
+	else_if = {
+		limit = { has_government = communism capital_scope = { is_on_continent = africa } }
+		set_faction_name = id_faction_name_africa_communism
+	}
+	else_if = {
+		limit = { has_government = fascism capital_scope = { is_on_continent = africa } }
+		set_faction_name = id_faction_name_africa_fascism
+	}
+	else_if = {
+		limit = { has_government = neutrality capital_scope = { is_on_continent = africa } }
+		set_faction_name = id_faction_name_africa_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic capital_scope = { is_on_continent = asia } }
+		set_faction_name = id_faction_name_asia_democratic
+	}
+	else_if = {
+		limit = { has_government = communism capital_scope = { is_on_continent = asia } }
+		set_faction_name = id_faction_name_asia_communism
+	}
+	else_if = {
+		limit = { has_government = fascism capital_scope = { is_on_continent = asia } }
+		set_faction_name = id_faction_name_asia_fascism
+	}
+	else_if = {
+		limit = { has_government = neutrality capital_scope = { is_on_continent = asia } }
+		set_faction_name = id_faction_name_asia_neutrality
+	}
+	else_if = {
+		limit = { has_government = democratic capital_scope = { is_on_continent = middle_east } }
+		set_faction_name = id_faction_name_middle_east_democratic
+	}
+	else_if = {
+		limit = { has_government = communism capital_scope = { is_on_continent = middle_east } }
+		set_faction_name = id_faction_name_middle_east_communism
+	}
+	else_if = {
+		limit = { has_government = fascism capital_scope = { is_on_continent = middle_east } }
+		set_faction_name = id_faction_name_middle_east_fascism
+	}
+	else_if = {
+		limit = { has_government = neutrality capital_scope = { is_on_continent = middle_east } }
+		set_faction_name = id_faction_name_middle_east_neutrality
+	}
+}
+
+# 0.7.4 historical lock enforcement. THIS = country that joined a faction through
+# any path (vanilla hooks). Checked the next day: leaving inside the hook itself
+# could break the engine's faction creation.
+id_faction_lock_check_soon = {
+	if = {
+		limit = { id_faction_join_locked = yes }
+		country_event = { id = id_faction.9 days = 1 }
+	}
+}
+
+# THIS = country. Leaves without the vanilla traitor opinion.
+id_faction_lock_enforce = {
+	if = {
+		limit = { id_faction_lock_violated = yes }
+		set_country_flag = leave_faction_happily_flag
+		leave_faction = yes
+		clr_country_flag = leave_faction_happily_flag
+		add_to_variable = { global.id_stat_lock_kicks = 1 }
+		if = {
+			limit = { has_global_flag = id_autotest }
+			log = "ID_TEST lock_kick [?THIS.GetTag]"
+		}
+	}
+}
+
+# 0.7.5 faction switch. THIS = new leader L, PREV = member C of another faction.
+# C leaves its faction (liking old leader -> C -20, as any leave), then joins L.
+id_faction_switch = {
+	PREV = {
+		every_country = {
+			limit = {
+				is_faction_leader = yes
+				is_in_faction_with = PREV
+				NOT = { tag = PREV }
+			}
+			# THIS = old leader, PREV = C
+			PREV = { id_faction_leave = yes }
+		}
+	}
+	id_faction_add_member = yes
+	add_to_variable = { global.id_stat_switches = 1 }
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST switch [?PREV.GetTag] -> [?THIS.GetTag] in_new [?PREV.is_in_faction]"
+	}
+}

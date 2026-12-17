@@ -1,0 +1,194 @@
+# Effects used by the repeating postwar diplomacy decisions. ROOT is the deciding country.
+
+b45_found_faction_effect = {
+    set_rule = { can_create_factions = yes }
+    if = {
+        limit = { is_in_faction = no }
+        create_faction = b45_faction_name
+    }
+    set_country_flag = b45_faction_reset
+    clr_country_flag = b45_defeated
+    set_country_flag = { flag = b45_faction_change_cooldown days = 1095 }
+}
+
+b45_dissolve_defeated_faction_effect = {
+    if = {
+        limit = { is_faction_leader = yes }
+        dismantle_faction = yes
+    }
+    set_rule = { can_create_factions = no }
+    clr_country_flag = b45_defeated
+    set_country_flag = { flag = b45_faction_change_cooldown days = 1095 }
+}
+
+b45_leave_faction_effect = {
+    if = {
+        limit = { is_in_faction = yes is_faction_leader = no }
+        faction_leader = { remove_from_faction = ROOT }
+    }
+    set_country_flag = { flag = b45_faction_change_cooldown days = 1095 }
+}
+
+# Ask the nearest same-ideology major faction leader; it answers through b45.20.
+b45_request_protection_effect = {
+    set_country_flag = { flag = b45_faction_request_cooldown days = 180 }
+    set_temp_variable = { b45_nearest_protector_distance = 1000000 }
+    clear_variable = b45_protector_choice
+    every_country = {
+        limit = { b45_is_protector_for_root = yes }
+        capital_scope = {
+            set_temp_variable = { b45_protector_distance = distance_to@ROOT.capital }
+        }
+        if = {
+            limit = {
+                check_variable = {
+                    var = b45_protector_distance
+                    value = b45_nearest_protector_distance
+                    compare = less_than
+                }
+            }
+            set_temp_variable = { b45_nearest_protector_distance = b45_protector_distance }
+            ROOT = { set_variable = { b45_protector_choice = PREV } }
+        }
+    }
+    if = {
+        limit = { has_variable = b45_protector_choice }
+        var:b45_protector_choice = { country_event = { id = b45.20 hours = 1 } }
+        clear_variable = b45_protector_choice
+    }
+}
+
+b45_finish_ideology_shift_effect = {
+    add_stability = -0.1
+    set_country_flag = { flag = b45_ideology_shift_cooldown days = 1095 }
+    clr_country_flag = b45_ideology_shift_selected
+}
+
+b45_adopt_democracy_effect = {
+    set_popularities = { democratic = 60 communism = 15 fascism = 10 neutrality = 15 }
+    set_politics = { ruling_party = democratic elections_allowed = yes }
+    b45_finish_ideology_shift_effect = yes
+}
+
+b45_adopt_communism_effect = {
+    set_popularities = { democratic = 15 communism = 60 fascism = 10 neutrality = 15 }
+    set_politics = { ruling_party = communism elections_allowed = no }
+    b45_finish_ideology_shift_effect = yes
+}
+
+b45_adopt_fascism_effect = {
+    set_popularities = { democratic = 15 communism = 10 fascism = 60 neutrality = 15 }
+    set_politics = { ruling_party = fascism elections_allowed = no }
+    b45_finish_ideology_shift_effect = yes
+}
+
+b45_adopt_neutrality_effect = {
+    set_popularities = { democratic = 15 communism = 15 fascism = 10 neutrality = 60 }
+    set_politics = { ruling_party = neutrality elections_allowed = no }
+    b45_finish_ideology_shift_effect = yes
+}
+
+# Runs once per month at most (global day guard). A global cooldown prevents
+# monthly pulses from converting every major in turn.
+b45_monthly_global_effect = {
+    if = {
+        limit = {
+            OR = {
+                NOT = { has_variable = global.b45_next_global_update }
+                check_variable = { var = global.num_days value = global.b45_next_global_update compare = greater_than_or_equals }
+            }
+        }
+        set_variable = { global.b45_next_global_update = global.num_days }
+        add_to_variable = { global.b45_next_global_update = 28 }
+        b45_count_world_ideologies_effect = yes
+        b45_select_ideology_challengers_effect = yes
+    }
+}
+
+b45_select_ideology_challengers_effect = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = b45_ideology_rebalance_cooldown }
+            any_country = { b45_is_ideology_challenger = yes }
+        }
+        set_global_flag = { flag = b45_ideology_rebalance_cooldown days = 1095 }
+        every_country = {
+            limit = { b45_is_ideology_challenger = yes }
+            random_select_amount = 2
+            set_country_flag = { flag = b45_ideology_shift_selected days = 1095 }
+        }
+    }
+}
+
+b45_prepare_preventive_war_effect = {
+    set_country_flag = { flag = b45_preventive_war_cooldown days = 730 }
+    clear_variable = b45_preventive_war_target
+    random_neighbor_country = {
+        limit = { b45_is_preventive_war_target = yes NOT = { has_government = ROOT } }
+        ROOT = { set_variable = { b45_preventive_war_target = PREV } }
+    }
+    if = {
+        limit = { NOT = { has_variable = b45_preventive_war_target } }
+        random_neighbor_country = {
+            limit = { b45_is_preventive_war_target = yes }
+            ROOT = { set_variable = { b45_preventive_war_target = PREV } }
+        }
+    }
+    if = {
+        limit = { has_variable = b45_preventive_war_target }
+        create_wargoal = { type = puppet_wargoal_focus target = var:b45_preventive_war_target }
+        if = {
+            limit = { is_ai = yes }
+            country_event = { id = b45.21 days = 90 }
+        }
+        else = { clear_variable = b45_preventive_war_target }
+    }
+    else = { add_war_support = 0.05 }
+}
+
+b45_sponsor_coup_effect = {
+    set_country_flag = { flag = b45_coup_sponsor_cooldown days = 1095 }
+    save_event_target_as = b45_coup_sponsor
+    clear_variable = b45_coup_target
+    random_neighbor_country = {
+        limit = { b45_is_coup_target = yes }
+        ROOT = { set_variable = { b45_coup_target = PREV } }
+    }
+    if = {
+        limit = { NOT = { has_variable = b45_coup_target } }
+        random_country = {
+            limit = { b45_is_coup_target = yes }
+            ROOT = { set_variable = { b45_coup_target = PREV } }
+        }
+    }
+    if = {
+        limit = { has_variable = b45_coup_target }
+        var:b45_coup_target = {
+            set_country_flag = { flag = b45_coup_target_cooldown days = 1095 }
+            start_civil_war = {
+                ideology = ROOT
+                size = 0.35
+                b45_initialize_country_effect = yes
+                set_country_flag = b45_faction_reset
+                set_country_flag = { flag = b45_coup_target_cooldown days = 1095 }
+                if = {
+                    limit = { event_target:b45_coup_sponsor = { is_faction_leader = yes } }
+                    event_target:b45_coup_sponsor = { add_to_faction = PREV }
+                }
+            }
+        }
+        clear_variable = b45_coup_target
+    }
+    else = { add_political_power = 50 }
+}
+
+# Repeating cycle: reopen every diplomacy step after the cycle cooldown.
+b45_reset_diplomacy_cycle_effect = {
+    clr_country_flag = b45_dip_order_done
+    clr_country_flag = b45_dip_alignment_done
+    clr_country_flag = b45_dip_upheaval_done
+    clr_country_flag = b45_dip_politics_done
+    clr_country_flag = b45_dip_posture_done
+    clr_country_flag = b45_dip_cycle_done
+    clr_country_flag = b45_dip_step_cooldown
+}

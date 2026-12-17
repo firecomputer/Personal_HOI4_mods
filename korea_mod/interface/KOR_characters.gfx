@@ -1,0 +1,14 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_Portrait_KOR_Syngman_Rhee"
+		texturefile = "gfx/leaders/KOR/Portrait_KOR_Prince_Rhee.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_KOR_Gu_Kim"
+		texturefile = "gfx/leaders/KOR/Portrait_KOR_Gu_Kim.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_KPR_Kim_Il_Sung"
+		texturefile = "gfx/leaders/KPR/Portrait_KPR_Kim_Il_Sung.dds"
+	}
+}

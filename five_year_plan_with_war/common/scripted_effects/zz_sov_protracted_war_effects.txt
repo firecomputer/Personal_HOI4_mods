@@ -1,0 +1,123 @@
+###########################################
+# 장기 항전 / 적 후방의 저항 (hard_barbarossa 에서 이식, 수치 동일 / 이 모드에서는 미검증)
+# hard_barbarossa 모드와 동시에 켜면 효과가 두 번 들어간다.
+###########################################
+
+SOV_FYW_update_war_spirits = {
+	if = {
+		limit = { has_war_with = GER }
+		if = {
+			limit = { NOT = { has_idea = SOV_FYW_occupied_resistance } }
+			add_ideas = SOV_FYW_occupied_resistance
+		}
+		if = {
+			limit = { has_capitulated = no }
+			if = {
+				limit = { NOT = { has_idea = SOV_FYW_protracted_war } }
+				add_ideas = SOV_FYW_protracted_war
+			}
+		}
+		else = { remove_ideas = SOV_FYW_protracted_war }
+		if = {
+			limit = {
+				has_idea = SOV_FYW_protracted_war
+				NOT = { has_idea = nsftw_total_war_idea }
+			}
+			if = {
+				limit = { NOT = { has_idea = SOV_FYW_protracted_infantry_production } }
+				add_ideas = SOV_FYW_protracted_infantry_production
+			}
+		}
+		else_if = {
+			limit = { has_idea = SOV_FYW_protracted_infantry_production }
+			remove_ideas = SOV_FYW_protracted_infantry_production
+		}
+	}
+	else = {
+		remove_ideas = SOV_FYW_protracted_war
+		remove_ideas = SOV_FYW_protracted_infantry_production
+		remove_ideas = SOV_FYW_occupied_resistance
+		clear_variable = SOV_FYW_resistance_stage
+	}
+}
+
+SOV_FYW_increase_occupied_resistance = {
+	every_state = {
+		limit = {
+			is_core_of = SOV
+			is_controlled_by = GER
+			has_active_resistance = yes
+		}
+		if = {
+			limit = { check_variable = { SOV_FYW_resistance_increase = 5 } }
+			add_resistance = 5
+		}
+		else_if = {
+			limit = { check_variable = { SOV_FYW_resistance_increase = 8 } }
+			add_resistance = 8
+		}
+		else = { add_resistance = 10 }
+	}
+}
+
+SOV_FYW_check_resistance_milestones = {
+	if = {
+		limit = { NOT = { has_variable = SOV_FYW_resistance_stage } }
+		set_variable = { SOV_FYW_resistance_stage = 0 }
+	}
+	set_temp_variable = { SOV_FYW_resistance_escalated = 0 }
+	if = {
+		limit = {
+			check_variable = { SOV_FYW_resistance_stage < 1 }
+			check_variable = { var = surrender_progress value = 0.20 compare = greater_than_or_equals }
+		}
+		set_variable = { SOV_FYW_resistance_stage = 1 }
+		set_temp_variable = { SOV_FYW_resistance_increase = 5 }
+		SOV_FYW_increase_occupied_resistance = yes
+		set_temp_variable = { SOV_FYW_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { SOV_FYW_resistance_stage < 2 }
+			check_variable = { var = surrender_progress value = 0.40 compare = greater_than_or_equals }
+		}
+		set_variable = { SOV_FYW_resistance_stage = 2 }
+		set_temp_variable = { SOV_FYW_resistance_increase = 5 }
+		SOV_FYW_increase_occupied_resistance = yes
+		set_temp_variable = { SOV_FYW_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { SOV_FYW_resistance_stage < 3 }
+			check_variable = { var = surrender_progress value = 0.60 compare = greater_than_or_equals }
+		}
+		set_variable = { SOV_FYW_resistance_stage = 3 }
+		set_temp_variable = { SOV_FYW_resistance_increase = 8 }
+		SOV_FYW_increase_occupied_resistance = yes
+		set_temp_variable = { SOV_FYW_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { SOV_FYW_resistance_stage < 4 }
+			check_variable = { var = surrender_progress value = 0.80 compare = greater_than_or_equals }
+		}
+		set_variable = { SOV_FYW_resistance_stage = 4 }
+		set_temp_variable = { SOV_FYW_resistance_increase = 8 }
+		SOV_FYW_increase_occupied_resistance = yes
+		set_temp_variable = { SOV_FYW_resistance_escalated = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { SOV_FYW_resistance_stage < 5 }
+			check_variable = { var = surrender_progress value = 0.95 compare = greater_than_or_equals }
+		}
+		set_variable = { SOV_FYW_resistance_stage = 5 }
+		set_temp_variable = { SOV_FYW_resistance_increase = 10 }
+		SOV_FYW_increase_occupied_resistance = yes
+		set_temp_variable = { SOV_FYW_resistance_escalated = 1 }
+	}
+	if = {
+		limit = { check_variable = { SOV_FYW_resistance_escalated = 1 } }
+		country_event = { id = sov_fyw_war.1 }
+	}
+}

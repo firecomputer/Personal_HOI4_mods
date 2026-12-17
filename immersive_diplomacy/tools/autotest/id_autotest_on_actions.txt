@@ -1,0 +1,99 @@
+# AUTOTEST ONLY - copied into common/on_actions by tools/autotest.sh and removed after.
+on_actions = {
+	on_startup = {
+		effect = {
+			log = "ID_TEST startup"
+			set_global_flag = id_autotest
+			set_variable = { global.id_autotest_day = 0 }
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					has_global_flag = id_autotest
+				}
+				add_to_variable = { global.id_autotest_day = 1 }
+				log = "ID_TEST day [?global.id_autotest_day]"
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 1 } }
+					country_event = { id = id_autotest.1 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 3 } }
+					country_event = { id = id_autotest.2 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 40 } }
+					country_event = { id = id_autotest.3 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 100 } }
+					country_event = { id = id_autotest.4 }
+				}
+				if = {
+					limit = {
+						OR = {
+							check_variable = { global.id_autotest_day = 40 }
+							check_variable = { global.id_autotest_day = 200 }
+							check_variable = { global.id_autotest_day = 400 }
+						}
+					}
+					country_event = { id = id_autotest.6 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 5 } }
+					country_event = { id = id_autotest.9 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 20 } }
+					country_event = { id = id_autotest.13 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 40 } }
+					country_event = { id = id_autotest.14 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 6 } }
+					country_event = { id = id_autotest.11 }
+				}
+				if = {
+					limit = {
+						OR = {
+							check_variable = { global.id_autotest_day = 200 }
+							check_variable = { global.id_autotest_day = 400 }
+						}
+					}
+					country_event = { id = id_autotest.12 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 260 } }
+					country_event = { id = id_autotest.10 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = @DONE_DAY@ } }
+					log = "ID_TEST DONE"
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 210 } }
+					country_event = { id = id_autotest.7 }
+				}
+				if = {
+					limit = { check_variable = { global.id_autotest_day = 245 } }
+					country_event = { id = id_autotest.8 }
+				}
+				if = {
+					limit = {
+						OR = {
+							check_variable = { global.id_autotest_day = 300 }
+							check_variable = { global.id_autotest_day = 750 }
+							check_variable = { global.id_autotest_day = 1450 }
+						}
+					}
+					country_event = { id = id_autotest.5 }
+				}
+			}
+		}
+	}
+}

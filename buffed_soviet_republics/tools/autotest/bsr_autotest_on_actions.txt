@@ -1,0 +1,17 @@
+# AUTOTEST ONLY - copied into common/on_actions by tools/autotest.sh and removed after.
+on_actions = {
+	on_startup = {
+		effect = {
+			log = "BSR_TEST startup"
+			set_variable = { global.bsr_t_day = 0 }
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			add_to_variable = { global.bsr_t_day = 1 }
+			if = { limit = { check_variable = { global.bsr_t_day = 3 } } country_event = { id = bsr_autotest.1 } }
+			if = { limit = { check_variable = { global.bsr_t_day = 4 } } country_event = { id = bsr_autotest.2 } }
+			if = { limit = { check_variable = { global.bsr_t_day = 6 } } country_event = { id = bsr_autotest.3 } }
+		}
+	}
+}

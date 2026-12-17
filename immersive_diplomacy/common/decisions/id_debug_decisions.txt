@@ -1,0 +1,511 @@
+###########################################################
+# Immersive Diplomacy - debug decisions (M1, PLAN §11.4)
+# Hidden unless launched with -debug or global flag id_debug_enabled.
+###########################################################
+
+id_debug_category = {
+
+	id_debug_crisis_plus_20 = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_temp_variable = { id_crisis_delta = 20 }
+			id_add_crisis = yes
+		}
+	}
+
+	id_debug_crisis_minus_20 = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_temp_variable = { id_crisis_delta = -20 }
+			id_add_crisis = yes
+		}
+	}
+
+	id_debug_crisis_reset = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_reset_crisis = yes
+		}
+	}
+
+	id_debug_crisis_report = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			country_event = { id = id_debug.2 }
+		}
+	}
+
+	id_debug_create_faction = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = {
+			id_can_create_own_faction = yes
+		}
+		complete_effect = {
+			id_create_own_faction = yes
+		}
+	}
+
+	id_debug_wargoal_neighbor = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = {
+			NOT = { has_country_flag = id_wargoal_cooldown }
+			any_neighbor_country = {
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		complete_effect = {
+			random_neighbor_country = {
+				limit = {
+					NOT = { is_in_faction_with = ROOT }
+					NOT = { is_subject_of = ROOT }
+					NOT = { has_war_with = ROOT }
+				}
+				ROOT = { id_grant_wargoal_on_prev = yes }
+			}
+		}
+	}
+
+	id_debug_clear_locks = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			clr_country_flag = id_recent_faction_action
+			clr_country_flag = id_wargoal_cooldown
+			every_country = {
+				limit = { has_country_flag = id_faction_eval_cd }
+				clr_country_flag = id_faction_eval_cd
+			}
+		}
+	}
+
+	id_debug_crisis_monthly_now = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_monthly_crisis_update = yes
+			country_event = { id = id_debug.2 }
+		}
+	}
+
+	id_debug_fire_subject_event = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = { num_subjects > 0 }
+		complete_effect = {
+			random_subject_country = {
+				ROOT = { set_variable = { id_crisis_event_country = PREV } }
+			}
+			country_event = { id = id_crisis.1 }
+		}
+	}
+
+	id_debug_fire_uprising_event = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			clear_variable = id_crisis_event_country
+			every_possible_country = {
+				random_select_amount = 1
+				limit = {
+					exists = no
+					NOT = { tag = ROOT }
+					any_core_state = {
+						is_owned_by = ROOT
+						NOT = { is_core_of = ROOT }
+					}
+				}
+				ROOT = { set_variable = { id_crisis_event_country = PREV } }
+			}
+			if = {
+				limit = { has_variable = id_crisis_event_country }
+				country_event = { id = id_crisis.2 }
+			}
+		}
+	}
+
+	# --- M3 demobilization (PLAN §11.4) ---
+
+	# "Major war ended": starts a cycle now, regardless of war length.
+	id_debug_demob_start = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = {
+			NOT = { check_variable = { id_demob_active = 1 } }
+		}
+		complete_effect = {
+			id_start_demob_cycle = yes
+		}
+	}
+
+	id_debug_demob_step_now = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = {
+			check_variable = { id_demob_active = 1 }
+		}
+		complete_effect = {
+			id_execute_demob_step = yes
+		}
+	}
+
+	id_debug_demob_cancel = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = {
+			check_variable = { id_demob_active = 1 }
+		}
+		complete_effect = {
+			id_cancel_demob_cycle = yes
+		}
+	}
+
+	id_debug_demob_report = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_variable = { id_debug_eq_inf = num_equipment@infantry_equipment }
+			set_variable = { id_debug_eq_art = num_equipment@artillery_equipment }
+			set_variable = { id_debug_mil = num_of_military_factories }
+			set_variable = { id_debug_civ = num_of_civilian_factories }
+			set_variable = { id_debug_div = num_divisions }
+			country_event = { id = id_debug.3 }
+		}
+	}
+
+	# --- M3 quick tests: force each transition without waiting in-game ---
+
+	# Pretend we fought a major for 12 months. Next monthly update (or the
+	# "monthly now" decision) at peace starts the cycle through the real path.
+	id_debug_demob_war_months_12 = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_variable = { id_demob_war_months = 12 }
+		}
+	}
+
+	# Runs the real monthly demobilization logic once for us (start / pause /
+	# resume / cancel / countdown), then reports.
+	id_debug_demob_monthly_now = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_monthly_demob_update = yes
+			set_variable = { id_debug_eq_inf = num_equipment@infantry_equipment }
+			set_variable = { id_debug_eq_art = num_equipment@artillery_equipment }
+			set_variable = { id_debug_mil = num_of_military_factories }
+			set_variable = { id_debug_civ = num_of_civilian_factories }
+			set_variable = { id_debug_div = num_divisions }
+			country_event = { id = id_debug.3 }
+		}
+	}
+
+	# AI test, step 1: start a cycle for every AI major at peace with majors.
+	id_debug_demob_start_ai_majors = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			every_country = {
+				limit = {
+					is_ai = yes
+					is_major = yes
+					is_subject = no
+					has_war_with_major = no
+					NOT = { check_variable = { id_demob_active = 1 } }
+				}
+				id_start_demob_cycle = yes
+			}
+		}
+	}
+
+	# AI test, step 2: 3 monthly updates (= one deadline) for every AI country
+	# with an active cycle. Each should execute exactly one step.
+	id_debug_demob_advance_ai = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			every_country = {
+				limit = {
+					is_ai = yes
+					check_variable = { id_demob_active = 1 }
+				}
+				id_monthly_demob_update = yes
+				id_monthly_demob_update = yes
+				id_monthly_demob_update = yes
+			}
+		}
+	}
+
+	# --- M3 war-state tests without allowdiplo / tag switching ---
+	# (allowdiplo war declaration on a country already at war with us crashed the game)
+
+	# A neighbouring minor not at war with us declares war on us -> defensive war (pause test).
+	id_debug_demob_get_attacked = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = {
+			any_neighbor_country = {
+				id_debug_safe_war_partner = yes
+				is_major = no
+			}
+		}
+		complete_effect = {
+			random_neighbor_country = {
+				limit = {
+					id_debug_safe_war_partner = yes
+					is_major = no
+				}
+				declare_war_on = { target = ROOT type = annex_everything }
+			}
+		}
+	}
+
+	# We declare war on a major not at war with us (cancel test).
+	id_debug_demob_war_with_major = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = {
+			any_country = {
+				id_debug_safe_war_partner = yes
+				is_major = yes
+			}
+		}
+		complete_effect = {
+			random_country = {
+				limit = {
+					id_debug_safe_war_partner = yes
+					is_major = yes
+				}
+				ROOT = { declare_war_on = { target = PREV type = annex_everything } }
+			}
+		}
+	}
+
+	# White peace with every enemy (resume test / cleanup).
+	id_debug_white_peace_all = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		available = { has_war = yes }
+		complete_effect = {
+			every_enemy_country = {
+				white_peace = { tag = ROOT }
+			}
+		}
+	}
+
+	# AI result table for the 7 starting majors: no tag switching needed.
+	id_debug_demob_report_majors = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			country_event = { id = id_debug.4 }
+		}
+	}
+
+	# --- M4 liking: one-click self-test (8 checks, pass = 1) ---
+	# Uses two random existing countries B, C. Cleans up its own records.
+	# Note: test 5/6 run the decay pass, which also decays ROOT's real records once.
+	id_debug_like_selftest = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_like_selftest_effect = yes
+			country_event = { id = id_debug.6 }
+		}
+	}
+
+	# Liking table with the 7 starting majors (both directions) + record count.
+	id_debug_like_report = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			GER = { ROOT = {
+				set_variable = { id_dbg_to_GER = id_like@PREV }
+				set_variable = { id_dbg_from_GER = PREV.id_like@ROOT }
+			} }
+			ENG = { ROOT = {
+				set_variable = { id_dbg_to_ENG = id_like@PREV }
+				set_variable = { id_dbg_from_ENG = PREV.id_like@ROOT }
+			} }
+			FRA = { ROOT = {
+				set_variable = { id_dbg_to_FRA = id_like@PREV }
+				set_variable = { id_dbg_from_FRA = PREV.id_like@ROOT }
+			} }
+			ITA = { ROOT = {
+				set_variable = { id_dbg_to_ITA = id_like@PREV }
+				set_variable = { id_dbg_from_ITA = PREV.id_like@ROOT }
+			} }
+			JAP = { ROOT = {
+				set_variable = { id_dbg_to_JAP = id_like@PREV }
+				set_variable = { id_dbg_from_JAP = PREV.id_like@ROOT }
+			} }
+			SOV = { ROOT = {
+				set_variable = { id_dbg_to_SOV = id_like@PREV }
+				set_variable = { id_dbg_from_SOV = PREV.id_like@ROOT }
+			} }
+			USA = { ROOT = {
+				set_variable = { id_dbg_to_USA = id_like@PREV }
+				set_variable = { id_dbg_from_USA = PREV.id_like@ROOT }
+			} }
+			set_variable = { id_dbg_like_n = id_like_list^num }
+			country_event = { id = id_debug.5 }
+		}
+	}
+
+	# +30 liking from us toward a random major and from it toward us (hook-free data).
+	id_debug_like_add_major = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			random_country = {
+				limit = { is_major = yes NOT = { tag = ROOT } }
+				ROOT = {
+					set_temp_variable = { id_like_delta = 30 }
+					id_like_change = yes
+					PREV = { id_like_change = yes }
+				}
+			}
+		}
+	}
+
+	# Runs our monthly relation update now (sources + decay tick).
+	id_debug_like_monthly_now = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_monthly_relation_update = yes
+		}
+	}
+
+	# --- M5 balance of power ---
+
+	# One-click self-test: 9 checks on threat scope, fit, war risk, acceptance, refresh.
+	id_debug_balance_selftest = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_balance_selftest_effect = yes
+			id_balance_selftest_log = yes
+			country_event = { id = id_debug.7 }
+		}
+	}
+
+	# World balance table: blocs, hegemon, faction counters, our threat/fit view.
+	id_debug_balance_report = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_refresh_majors_list = yes
+			id_balance_refresh_now = yes
+			id_debug_balance_fill = yes
+			country_event = { id = id_debug.8 }
+		}
+	}
+
+	# Runs every AI country's faction step now: majors skip the 6-month grace,
+	# minors ignore cooldowns, members reconsider. Then shows the table.
+	id_debug_faction_eval_now = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_refresh_majors_list = yes
+			id_balance_refresh_now = yes
+			every_country = {
+				limit = { has_country_flag = id_faction_eval_cd }
+				clr_country_flag = id_faction_eval_cd
+			}
+			set_temp_variable = { id_mf_now = 1 }
+			every_country = {
+				limit = { exists = yes is_ai = yes }
+				set_variable = { id_fac_tick = 2 }
+				id_monthly_faction_update = yes
+			}
+			set_temp_variable = { id_mf_now = 0 }
+			id_balance_refresh_now = yes
+			id_balance_selftest_log_world = yes
+			id_debug_balance_fill = yes
+			country_event = { id = id_debug.8 }
+		}
+	}
+
+	# --- M6 ideology drift and war justification ---
+
+	# One-click self-test: 8 checks (drift pull/push/beneficiary/influence, wargoal filter/score/cooldown).
+	id_debug_m6_selftest = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_m6_selftest_effect = yes
+			id_m6_selftest_log = yes
+			country_event = { id = id_debug.9 }
+		}
+	}
+
+	# Runs the quarterly ideology drift for every country with liking records now.
+	id_debug_drift_now = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_refresh_majors_list = yes
+			id_balance_refresh_now = yes
+			every_country = {
+				limit = { exists = yes }
+				id_drift_quarterly = yes
+			}
+		}
+	}
+
+	# Every AI major that may seek a wargoal evaluates now (cooldowns kept).
+	id_debug_wargoal_eval_now = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			id_refresh_majors_list = yes
+			id_balance_refresh_now = yes
+			every_country = {
+				limit = { id_wargoal_seeker_ok = yes }
+				id_wargoal_eval = yes
+			}
+		}
+	}
+}

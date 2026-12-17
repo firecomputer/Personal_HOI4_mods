@@ -1,0 +1,42 @@
+###########################################################
+# Immersive Diplomacy - historical faction lock, AI side (0.7.4, DECISION-035)
+# Keeps vanilla AI from pairing Austria with a faction before 1940
+# (GER_anschluss is bypassed when Austria sits in another faction).
+# Enforcement is in id_faction_lock_enforce; this only lowers the AI's wish.
+###########################################################
+
+id_lock_aus_no_alliances = {
+	allowed = { original_tag = AUS }
+	enable = { NOT = { date > 1940.1.1 } }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = "ITA" value = -1000 }
+	ai_strategy = { type = alliance id = "ENG" value = -1000 }
+	ai_strategy = { type = alliance id = "FRA" value = -1000 }
+	ai_strategy = { type = alliance id = "SOV" value = -1000 }
+	ai_strategy = { type = alliance id = "JAP" value = -1000 }
+	ai_strategy = { type = alliance id = "USA" value = -1000 }
+	ai_strategy = { type = alliance id = "HUN" value = -1000 }
+	ai_strategy = { type = alliance id = "CZE" value = -1000 }
+	ai_strategy = { type = alliance id = "YUG" value = -1000 }
+}
+
+id_lock_majors_no_alliance_with_aus = {
+	allowed = {
+		OR = {
+			original_tag = ITA
+			original_tag = ENG
+			original_tag = FRA
+			original_tag = SOV
+			original_tag = JAP
+			original_tag = USA
+			original_tag = HUN
+			original_tag = CZE
+			original_tag = YUG
+		}
+	}
+	enable = { NOT = { date > 1940.1.1 } }
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = "AUS" value = -1000 }
+}

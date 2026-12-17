@@ -1,0 +1,9 @@
+﻿l_english:
+ SOV_five_year_plan_momentum:0 "Five-Year Plan Momentum"
+ SOV_five_year_plan_momentum_desc:0 "The plan is not a forecast but a command. Gosplan drives every construction site day and night."
+ SOV_mass_mobilization_readiness:0 "Mass Mobilization Readiness"
+ SOV_mass_mobilization_readiness_desc:0 "Osoaviakhim training and territorial militia programmes keep an enormous pool of men one step away from the front."
+ SOV_five_year_plan_achievements_dynamic_modifier:0 "Achievements of the Planned Economy"
+ SOV_five_year_plan_achievements_dynamic_modifier_desc:0 "Experience and achievements from every stage of the plan accumulate throughout the Soviet industrial system."
+ SOV_fyp_reward_fuel_gain_factor_from_states_tt:0 " $MODIFIER_FUEL_GAIN_FACTOR_FROM_STATES$: $RIGHT|+=%1$"
+ SOV_assassinate_stalin_good_tt:0 "An assassination attempt is carried out on Stalin\nChance to succeed = §G100%§!\n £trigger_yes base: 50 %\n £trigger_yes $SOV_infiltrate_the_nkvd$: +50%"

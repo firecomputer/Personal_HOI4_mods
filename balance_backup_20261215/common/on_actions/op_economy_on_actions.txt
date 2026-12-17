@@ -1,0 +1,77 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			op_init_south_american_states = yes
+			every_country = {
+				op_update_production_nerfs = yes
+			}
+			if = {
+				limit = { NOT = { has_global_flag = op_economy_initialized } }
+				set_global_flag = op_economy_initialized
+				set_variable = { global.op_world_gdp = 0 }
+				set_variable = { global.op_world_pop_m = 0 }
+				every_country = {
+					op_init_country_gdp = yes
+				}
+				op_recalc_world_pc = yes
+				every_country = {
+					op_calc_per_capita = yes
+					op_update_disarmament = yes
+				}
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { has_global_flag = op_economy_initialized }
+				if = {
+					limit = { NOT = { has_country_flag = op_gdp_initialized } }
+					op_init_country_gdp = yes
+					op_recalc_world_pc = yes
+					op_calc_per_capita = yes
+				}
+				else = {
+					op_update_country_gdp = yes
+				}
+				op_update_disarmament = yes
+			}
+			op_update_production_nerfs = yes
+		}
+	}
+
+	# ROOT = country going to war
+	on_war = {
+		effect = {
+			op_update_disarmament = yes
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			op_update_disarmament = yes
+			FROM = { op_update_disarmament = yes }
+		}
+	}
+
+	on_peace = {
+		effect = {
+			op_update_disarmament = yes
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			op_update_disarmament = yes
+			FROM = { op_update_disarmament = yes }
+		}
+	}
+
+	# ROOT = annexer, FROM = annexed
+	on_annex = {
+		effect = {
+			FROM = { op_remove_country_gdp = yes }
+		}
+	}
+}

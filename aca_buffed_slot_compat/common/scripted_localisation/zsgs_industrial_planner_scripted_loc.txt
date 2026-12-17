@@ -1,0 +1,734 @@
+defined_text = {
+	name = GetZsgsPlanFactoryName
+	text = {
+		trigger = { has_country_flag = zsgs_ip_mode_civ }
+		localization_key = zsgs_ip_factory_civ
+	}
+	text = { localization_key = zsgs_ip_factory_mil }
+}
+
+defined_text = {
+	name = GetZsgsGroupto5Line
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_group_to5_line
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto5Names
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 2 } }
+		localization_key = zsgs_ip_group_to5_list_2
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 3 } }
+		localization_key = zsgs_ip_group_to5_list_3
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 4 } }
+		localization_key = zsgs_ip_group_to5_list_4
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 5 } }
+		localization_key = zsgs_ip_group_to5_list_5
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 6 } }
+		localization_key = zsgs_ip_group_to5_list_6
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 7 } }
+		localization_key = zsgs_ip_group_to5_list_7
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 8 } }
+		localization_key = zsgs_ip_group_to5_list_8
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 9 } }
+		localization_key = zsgs_ip_group_to5_list_9
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to5_states^num = 10 } }
+		localization_key = zsgs_ip_group_to5_list_10
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto5Etc
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to5 value = 10 compare = greater_than } }
+		localization_key = zsgs_ip_group_etc
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto4Line
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_group_to4_line
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto4Names
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 2 } }
+		localization_key = zsgs_ip_group_to4_list_2
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 3 } }
+		localization_key = zsgs_ip_group_to4_list_3
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 4 } }
+		localization_key = zsgs_ip_group_to4_list_4
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 5 } }
+		localization_key = zsgs_ip_group_to4_list_5
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 6 } }
+		localization_key = zsgs_ip_group_to4_list_6
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 7 } }
+		localization_key = zsgs_ip_group_to4_list_7
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 8 } }
+		localization_key = zsgs_ip_group_to4_list_8
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 9 } }
+		localization_key = zsgs_ip_group_to4_list_9
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to4_states^num = 10 } }
+		localization_key = zsgs_ip_group_to4_list_10
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto4Etc
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to4 value = 10 compare = greater_than } }
+		localization_key = zsgs_ip_group_etc
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto3Line
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_group_to3_line
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto3Names
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 2 } }
+		localization_key = zsgs_ip_group_to3_list_2
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 3 } }
+		localization_key = zsgs_ip_group_to3_list_3
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 4 } }
+		localization_key = zsgs_ip_group_to3_list_4
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 5 } }
+		localization_key = zsgs_ip_group_to3_list_5
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 6 } }
+		localization_key = zsgs_ip_group_to3_list_6
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 7 } }
+		localization_key = zsgs_ip_group_to3_list_7
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 8 } }
+		localization_key = zsgs_ip_group_to3_list_8
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 9 } }
+		localization_key = zsgs_ip_group_to3_list_9
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to3_states^num = 10 } }
+		localization_key = zsgs_ip_group_to3_list_10
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto3Etc
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to3 value = 10 compare = greater_than } }
+		localization_key = zsgs_ip_group_etc
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto2Line
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_group_to2_line
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto2Names
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 2 } }
+		localization_key = zsgs_ip_group_to2_list_2
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 3 } }
+		localization_key = zsgs_ip_group_to2_list_3
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 4 } }
+		localization_key = zsgs_ip_group_to2_list_4
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 5 } }
+		localization_key = zsgs_ip_group_to2_list_5
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 6 } }
+		localization_key = zsgs_ip_group_to2_list_6
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 7 } }
+		localization_key = zsgs_ip_group_to2_list_7
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 8 } }
+		localization_key = zsgs_ip_group_to2_list_8
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 9 } }
+		localization_key = zsgs_ip_group_to2_list_9
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to2_states^num = 10 } }
+		localization_key = zsgs_ip_group_to2_list_10
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto2Etc
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to2 value = 10 compare = greater_than } }
+		localization_key = zsgs_ip_group_etc
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto1Line
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_group_to1_line
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto1Names
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 2 } }
+		localization_key = zsgs_ip_group_to1_list_2
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 3 } }
+		localization_key = zsgs_ip_group_to1_list_3
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 4 } }
+		localization_key = zsgs_ip_group_to1_list_4
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 5 } }
+		localization_key = zsgs_ip_group_to1_list_5
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 6 } }
+		localization_key = zsgs_ip_group_to1_list_6
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 7 } }
+		localization_key = zsgs_ip_group_to1_list_7
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 8 } }
+		localization_key = zsgs_ip_group_to1_list_8
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 9 } }
+		localization_key = zsgs_ip_group_to1_list_9
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_to1_states^num = 10 } }
+		localization_key = zsgs_ip_group_to1_list_10
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupto1Etc
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to1 value = 10 compare = greater_than } }
+		localization_key = zsgs_ip_group_etc
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupdirectLine
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_direct value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_group_direct_line
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupdirectNames
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 2 } }
+		localization_key = zsgs_ip_group_direct_list_2
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 3 } }
+		localization_key = zsgs_ip_group_direct_list_3
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 4 } }
+		localization_key = zsgs_ip_group_direct_list_4
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 5 } }
+		localization_key = zsgs_ip_group_direct_list_5
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 6 } }
+		localization_key = zsgs_ip_group_direct_list_6
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 7 } }
+		localization_key = zsgs_ip_group_direct_list_7
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 8 } }
+		localization_key = zsgs_ip_group_direct_list_8
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 9 } }
+		localization_key = zsgs_ip_group_direct_list_9
+	}
+	text = {
+		trigger = { check_variable = { zsgs_ip_group_direct_states^num = 10 } }
+		localization_key = zsgs_ip_group_direct_list_10
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsGroupdirectEtc
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_direct value = 10 compare = greater_than } }
+		localization_key = zsgs_ip_group_etc
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+defined_text = {
+	name = GetZsgsPaybackSection
+	text = {
+		trigger = {
+			OR = {
+				check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than }
+				check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than }
+				check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than }
+				check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than }
+				check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than }
+			}
+		}
+		localization_key = zsgs_ip_payback_section
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsPaybackto5Line
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to5_factory_min value = zsgs_ip_payback_to5_factory_max compare = equals }
+			check_variable = { var = zsgs_ip_payback_to5_days_min value = zsgs_ip_payback_to5_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to5_line_single
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to5_factory_min value = zsgs_ip_payback_to5_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to5_line_single_factory
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to5_days_min value = zsgs_ip_payback_to5_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to5_line_single_days
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+		}
+		localization_key = zsgs_ip_payback_to5_line
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to5_factory_min value = zsgs_ip_payback_to5_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to5_line_no_time_single
+	}
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to5 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_payback_to5_line_no_time
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+defined_text = {
+	name = GetZsgsPaybackto4Line
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to4_factory_min value = zsgs_ip_payback_to4_factory_max compare = equals }
+			check_variable = { var = zsgs_ip_payback_to4_days_min value = zsgs_ip_payback_to4_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to4_line_single
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to4_factory_min value = zsgs_ip_payback_to4_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to4_line_single_factory
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to4_days_min value = zsgs_ip_payback_to4_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to4_line_single_days
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+		}
+		localization_key = zsgs_ip_payback_to4_line
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to4_factory_min value = zsgs_ip_payback_to4_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to4_line_no_time_single
+	}
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to4 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_payback_to4_line_no_time
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+defined_text = {
+	name = GetZsgsPaybackto3Line
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to3_factory_min value = zsgs_ip_payback_to3_factory_max compare = equals }
+			check_variable = { var = zsgs_ip_payback_to3_days_min value = zsgs_ip_payback_to3_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to3_line_single
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to3_factory_min value = zsgs_ip_payback_to3_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to3_line_single_factory
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to3_days_min value = zsgs_ip_payback_to3_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to3_line_single_days
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+		}
+		localization_key = zsgs_ip_payback_to3_line
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to3_factory_min value = zsgs_ip_payback_to3_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to3_line_no_time_single
+	}
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to3 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_payback_to3_line_no_time
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+defined_text = {
+	name = GetZsgsPaybackto2Line
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to2_factory_min value = zsgs_ip_payback_to2_factory_max compare = equals }
+			check_variable = { var = zsgs_ip_payback_to2_days_min value = zsgs_ip_payback_to2_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to2_line_single
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to2_factory_min value = zsgs_ip_payback_to2_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to2_line_single_factory
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to2_days_min value = zsgs_ip_payback_to2_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to2_line_single_days
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+		}
+		localization_key = zsgs_ip_payback_to2_line
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to2_factory_min value = zsgs_ip_payback_to2_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to2_line_no_time_single
+	}
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to2 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_payback_to2_line_no_time
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+defined_text = {
+	name = GetZsgsPaybackto1Line
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to1_factory_min value = zsgs_ip_payback_to1_factory_max compare = equals }
+			check_variable = { var = zsgs_ip_payback_to1_days_min value = zsgs_ip_payback_to1_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to1_line_single
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to1_factory_min value = zsgs_ip_payback_to1_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to1_line_single_factory
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to1_days_min value = zsgs_ip_payback_to1_days_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to1_line_single_days
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+		}
+		localization_key = zsgs_ip_payback_to1_line
+	}
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than }
+			check_variable = { var = zsgs_ip_payback_to1_factory_min value = zsgs_ip_payback_to1_factory_max compare = equals }
+		}
+		localization_key = zsgs_ip_payback_to1_line_no_time_single
+	}
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_group_to1 value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_payback_to1_line_no_time
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+defined_text = {
+	name = GetZsgsMarkerPaybackLine
+	text = {
+		trigger = { FROM = { has_state_flag = zsgs_ip_selected_direct } }
+		localization_key = zsgs_ip_marker_payback_direct
+	}
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_marker_payback_exact
+	}
+	text = { localization_key = zsgs_ip_marker_payback_no_time }
+}
+
+defined_text = {
+	name = GetZsgsMarkerFullPlanLine
+	text = {
+		trigger = {
+			check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than }
+			FROM = { has_state_flag = zsgs_ip_selected_direct }
+		}
+		localization_key = zsgs_ip_marker_full_plan_direct
+	}
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_marker_full_plan_infra
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsMarkerMarginLine
+	text = {
+		trigger = { FROM = { has_state_flag = zsgs_ip_selected_low_margin } }
+		localization_key = zsgs_ip_marker_margin_low
+	}
+	text = {
+		trigger = { NOT = { FROM = { has_state_flag = zsgs_ip_selected_direct } } }
+		localization_key = zsgs_ip_marker_margin_normal
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsMarkerFutureSlotsLine
+	text = {
+		trigger = { FROM = { has_state_flag = zsgs_ip_selected_needs_future_slots } }
+		localization_key = zsgs_ip_marker_future_slots
+	}
+	text = { localization_key = zsgs_ip_empty }
+}
+
+defined_text = {
+	name = GetZsgsMarkerBasisLine
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_assigned_civs value = 0 compare = greater_than } }
+		localization_key = zsgs_ip_marker_basis
+	}
+	text = { localization_key = zsgs_ip_marker_no_civs }
+}
+
+defined_text = {
+	name = GetZsgsClickPackageLine
+	text = {
+		trigger = {
+			has_country_flag = zsgs_ip_mode_civ
+			check_variable = { var = zsgs_ip_click_new_direct value = 1 compare = equals }
+		}
+		localization_key = zsgs_ip_click_package_direct_civ
+	}
+	text = {
+		trigger = {
+			has_country_flag = zsgs_ip_mode_mil
+			check_variable = { var = zsgs_ip_click_new_direct value = 1 compare = equals }
+		}
+		localization_key = zsgs_ip_click_package_direct_mil
+	}
+	text = {
+		trigger = { has_country_flag = zsgs_ip_mode_civ }
+		localization_key = zsgs_ip_click_package_infra_civ
+	}
+	text = { localization_key = zsgs_ip_click_package_infra_mil }
+}
+
+defined_text = {
+	name = GetZsgsClickOldPlanLine
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_click_old_direct value = 1 compare = equals } }
+		localization_key = zsgs_ip_click_old_plan_direct
+	}
+	text = { localization_key = zsgs_ip_click_old_plan_infra }
+}
+
+defined_text = {
+	name = GetZsgsClickCurrentPlanLine
+	text = {
+		trigger = { check_variable = { var = zsgs_ip_click_new_direct value = 1 compare = equals } }
+		localization_key = zsgs_ip_click_current_plan_direct
+	}
+	text = { localization_key = zsgs_ip_click_current_plan_infra }
+}
+
+defined_text = {
+	name = GetZsgsBlockedMarkerReason
+	text = {
+		trigger = {
+			FROM = { check_variable = { var = zsgs_ip_projected_slots value = 1 compare = less_than } }
+		}
+		localization_key = zsgs_ip_blocked_no_projected_slots
+	}
+	text = {
+		trigger = {
+			FROM = {
+				check_variable = { var = zsgs_ip_current_slots value = 1 compare = less_than }
+				has_state_flag = zsgs_ip_selected_direct
+			}
+		}
+		localization_key = zsgs_ip_blocked_waiting_slots
+	}
+	text = { localization_key = zsgs_ip_blocked_unavailable }
+}

@@ -1,0 +1,74 @@
+on_actions = {
+	# This must sort before every mod-provided generic on_daily entry. HOI4 keeps
+	# the first one instead of merging them, so all supported synchronization is
+	# deliberately consolidated here.
+	on_daily = {
+		effect = {
+			# Remember every actively played country before it is handed to the AI.
+			# This makes observer persistence automatic; the decision remains useful
+			# for immediate locking and for opting back in after a manual unlock.
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = player_effects_lock_opted_out }
+				}
+				set_country_flag = player_effects_locked
+			}
+
+			# The flag is the authoritative save-state, while the idea is a visible
+			# marker. Repair either half if another script or an old save lost it.
+			if = {
+				limit = { has_country_flag = player_effects_locked }
+				if = {
+					limit = { NOT = { has_idea = player_effects_lock_idea } }
+					add_ideas = player_effects_lock_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = player_effects_lock_idea }
+				set_country_flag = player_effects_locked
+			}
+
+			player_effects_sync_supported_country_effects = yes
+
+			# Migrate old saves and react to puppet factory-count changes.
+			buffed_puppets_normalize_buff = yes
+
+			# Save migration for countries locked before puppet compatibility was
+			# added. Process every existing subject even if the original mod marked
+			# the relationship handled at startup without granting a buff.
+			if = {
+				limit = { player_effects_is_locked_ai = yes }
+				clr_country_flag = pi_puppet_decisions_collapsed
+				clr_country_flag = ROOT_hide_puppet_ai_decisions_flag
+
+				every_subject_country = {
+					if = {
+						limit = { buffed_puppets_has_any_buff = no }
+						buffed_puppets_add_appropriate_buff = yes
+					}
+
+					ROOT = {
+						set_country_flag = buffed_puppets_subject_relation_processed@PREV
+					}
+				}
+			}
+
+			if = {
+				limit = { player_effects_is_human_or_locked = yes }
+
+				every_subject_country = {
+					limit = {
+						ROOT = {
+							NOT = {
+								has_country_flag = buffed_puppets_subject_relation_processed@PREV
+							}
+						}
+					}
+
+					buffed_puppets_try_offer_buff = yes
+				}
+			}
+		}
+	}
+}

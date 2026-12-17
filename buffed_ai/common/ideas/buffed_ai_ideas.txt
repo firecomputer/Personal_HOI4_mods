@@ -1,0 +1,76 @@
+ideas = {
+	country = {
+		BAI_war_of_exhaustion = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 1.85
+				army_defence_factor = 1.05
+        # Higher attack power causes harsh attrition
+				supply_consumption_factor = 0.50
+				experience_loss_factor = 1.50
+				attrition = 0.50
+				production_lack_of_resource_penalty_factor = 1.50
+				# Higher HP and Org offsets combat losses while attrition and supply costs remain high.
+				army_strength_factor = 0.55
+        army_org_factor = 1.50
+        army_org_regain = 0.30
+        army_morale_factor = 0.30
+        org_loss_at_low_org_factor = -0.30
+        org_loss_when_moving = -0.30
+				ai_focus_aggressive_factor = 5.00
+				max_planning_factor = 0.15
+				planning_speed = 0.30
+        # Gets harder research environment at a cost of having strong army
+				research_speed_factor = -0.50
+				special_project_speed_factor = -0.55
+			}
+		}
+		BAI_allied_ai_attrition = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { attrition = 0.50 }
+		}
+		BAI_player_army_buff = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+        # Lower attack power, but higher long survival bonus.
+        army_attack_factor = -0.10
+        army_defence_factor = -0.50
+				army_org_factor = 0.50
+				army_strength_factor = 0.50
+				attrition = -0.80
+				land_reinforce_rate = 0.10
+				initiative_factor = 0.15
+				combat_width_factor = -0.35
+        max_command_power = 50.00
+        command_power_gain_mult = 0.50
+        factory_energy_consumption = -0.30
+			}
+		}
+		# Surrender limit is 0.8 x (1 + sum) clamped to 20%-100%; +0.25 puts every country (Except for France's -0.5 included) at 100%.
+		BAI_surrender_limit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { surrender_limit = 0.25 }
+		}
+		# Stacked on top of the +0.75 for Ethiopia only: its focus/event chain reads surrender_progress.
+		# Net with vanilla ETH -0.15: 0.8 x (1 - 0.15 + 0.25 - 0.4) = 56%.
+		BAI_ethiopia_surrender_limit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { surrender_limit = -0.40 }
+		}
+	}
+}

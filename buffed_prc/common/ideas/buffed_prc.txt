@@ -1,0 +1,77 @@
+ideas = {
+	country = {
+		buffed_prc_all_china_support = {
+			name = buffed_prc_all_china_support
+			picture = generic_production_bonus
+			allowed = { original_tag = PRC }
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 1.20
+				conscription = 0.10
+				weekly_manpower = 10000
+				industrial_capacity_factory = 0.30
+				production_factory_max_efficiency_factor = 0.75
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_start_efficiency_factor = 0.10
+				construction_speed_factor = 0.25
+				training_time_factor = -0.70
+				army_org_factor = 0.50
+				army_strength_factor = 0.75
+				research_speed_factor = 0.10
+				special_project_speed_factor = 0.05
+			}
+		}
+
+		buffed_prc_supply_network = {
+			name = buffed_prc_supply_network
+			picture = generic_production_bonus
+			allowed = { original_tag = PRC }
+			removal_cost = -1
+
+			modifier = {
+				supply_consumption_factor = -0.20
+				out_of_supply_factor = -0.30
+				org_loss_at_low_org_factor = -0.25
+				no_supply_grace = 72
+				production_speed_supply_node_factor = 2.50
+				production_speed_rail_way_factor = 1.25
+			}
+		}
+
+		buffed_prc_resource_industry = {
+			name = buffed_prc_resource_industry
+			picture = generic_production_bonus
+			allowed = { original_tag = PRC }
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 1.00
+				country_resource_oil = 50
+				country_resource_rubber = 75
+				country_resource_aluminium = 150
+				country_resource_chromium = 60
+				country_resource_tungsten = 50
+				country_resource_steel = 250
+				country_resource_coal = 250
+			}
+		}
+
+		buffed_chi_overextended_command = {
+			name = buffed_chi_overextended_command
+			picture = generic_army
+			allowed = { NOT = { original_tag = PRC } }
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = -0.90
+				army_org_factor = -0.15
+				army_org_loss_when_moving = 0.15
+				attrition = 1.00
+				army_strength_factor = -0.15
+				army_defence_factor = 0.10
+				max_dig_in = 3
+			}
+		}
+	}
+}

@@ -1,0 +1,43 @@
+###########################################################
+# 분단 한국 시나리오(KPR 존재)에서 중국 세력 조정
+# CHI: 공격은 못 하지만 버티고, 손실이 적다
+# PRC: 전 중국의 지지를 받는 인민군
+###########################################################
+
+ideas = {
+	country = {
+
+		CHI_popular_support = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.90
+				army_defence_factor = -0.15
+				attrition = -0.05
+				supply_consumption_factor = -0.05
+				conscription_factor = 0.75
+				conscription = 0.005
+        surrender_limit = 0.50
+			}
+		}
+
+		PRC_all_china_support = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.15
+				army_defence_factor = 0.05
+				army_attack_factor = -0.10
+				production_factory_start_efficiency_factor = 0.10
+				army_strength_factor = 0.25
+				attrition = -0.35
+				supply_consumption_factor = -0.15
+        surrender_limit = 0.50
+			}
+		}
+	}
+}

@@ -1,0 +1,267 @@
+###########################################################
+# 통일 후 밈 참모단 (시작 시 등록, 시작부터 사용 가능)
+# 바닐라 기본 참모(history/general/generic_advisors.txt)는 그대로 남는다:
+#   기본 참모 생성은 communist_revolutionary / democratic_reformer / fascist_demagogue /
+#   head_of_intelligence 특성만 검사하므로 이 파일은 그 네 특성을 쓰지 않는다.
+# 정치 고문 = 전용 특성(common/country_leader/KOR_traits.txt), 이론가 = 육군 통달 3종,
+# 나머지 = 소련 인물의 바닐라 특성을 본뜸 (각 항목 주석)
+###########################################################
+
+characters = {
+	# 니콜라이 보즈네센스키 (captain_of_industry)
+	KOR_meme_kim_byeokdol = {
+		name = KOR_meme_kim_byeokdol
+		portraits = {
+			civilian = { small = GFX_idea_asia_generic_1 }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = KOR_meme_kim_byeokdol
+			allowed = { original_tag = KOR }
+			traits = { KOR_meme_nogada_trait }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 라자르 카가노비치 (iron_lazar)
+	KOR_meme_lee_gigwan = {
+		name = KOR_meme_lee_gigwan
+		portraits = {
+			civilian = { small = GFX_idea_asia_generic_2 }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = KOR_meme_lee_gigwan
+			allowed = { original_tag = KOR }
+			traits = { KOR_meme_railfan_trait }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 미하일 칼리닌 (popular_figurehead)
+	KOR_meme_park_seongsil = {
+		name = KOR_meme_park_seongsil
+		portraits = {
+			civilian = { small = GFX_idea_asia_generic_3 }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = KOR_meme_park_seongsil
+			allowed = { original_tag = KOR }
+			traits = { KOR_meme_godsaeng_trait }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# (사용자 지정)
+	KOR_meme_hwang_geunchul = {
+		name = KOR_meme_hwang_geunchul
+		portraits = {
+			army = { small = GFX_idea_generic_army_asia_1 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = KOR_meme_hwang_geunchul
+			allowed = { original_tag = KOR }
+			traits = { army_commando_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 파벨 지가레프 (air_airborne)
+	KOR_meme_kim_gongsu = {
+		name = KOR_meme_kim_gongsu
+		portraits = {
+			army = { small = GFX_idea_generic_air_asia_1 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = KOR_meme_kim_gongsu
+			allowed = { original_tag = KOR }
+			traits = { air_airborne_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 콘스탄틴 로코솝스키 (army_armored_3)
+	KOR_meme_choi_muhan = {
+		name = KOR_meme_choi_muhan
+		portraits = {
+			army = { small = GFX_idea_generic_army_asia_2 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = KOR_meme_choi_muhan
+			allowed = { original_tag = KOR }
+			traits = { army_armored_3 }
+			cost = 200
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 알렉산드르 바실렙스키 (army_regrouping_2)
+	KOR_meme_lee_jonbeo = {
+		name = KOR_meme_lee_jonbeo
+		portraits = {
+			army = { small = GFX_idea_generic_army_asia_3 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = KOR_meme_lee_jonbeo
+			allowed = { original_tag = KOR }
+			traits = { army_regrouping_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 이반 코네프 (army_concealment_2)
+	KOR_meme_park_wijang = {
+		name = KOR_meme_park_wijang
+		portraits = {
+			army = { small = GFX_idea_generic_army_asia_4 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = KOR_meme_park_wijang
+			allowed = { original_tag = KOR }
+			traits = { army_concealment_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 세르게이 후댜코프 (air_close_air_support_2)
+	KOR_meme_na_jiwon = {
+		name = KOR_meme_na_jiwon
+		portraits = {
+			army = { small = GFX_idea_generic_air_asia_2 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = KOR_meme_na_jiwon
+			allowed = { original_tag = KOR }
+			traits = { air_close_air_support_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 대규모 돌격 통달
+	KOR_meme_cha_dolgyeok = {
+		name = KOR_meme_cha_dolgyeok
+		portraits = {
+			army = { small = GFX_idea_generic_army_asia_5 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = KOR_meme_cha_dolgyeok
+			allowed = { original_tag = KOR }
+			traits = { mass_assault_expert }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 화력 우세 통달
+	KOR_meme_shin_podae = {
+		name = KOR_meme_shin_podae
+		portraits = {
+			army = { small = GFX_idea_generic_army_art_asian_2d }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = KOR_meme_shin_podae
+			allowed = { original_tag = KOR }
+			traits = { superior_firepower_expert }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 기동전 통달
+	KOR_meme_han_kaltoe = {
+		name = KOR_meme_han_kaltoe
+		portraits = {
+			army = { small = GFX_idea_asia_generic_land_1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = KOR_meme_han_kaltoe
+			allowed = { original_tag = KOR }
+			traits = { mobile_warfare_expert }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 세묜 티모셴코 (army_chief_reform_2)
+	KOR_meme_kang_yugyeok = {
+		name = KOR_meme_kang_yugyeok
+		portraits = {
+			army = { small = GFX_idea_asia_generic_land_2 }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = KOR_meme_kang_yugyeok
+			allowed = { original_tag = KOR }
+			traits = { army_chief_reform_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 바실리 블류헤르 (army_chief_maneuver_2)
+	KOR_meme_oh_haenggun = {
+		name = KOR_meme_oh_haenggun
+		portraits = {
+			army = { small = GFX_idea_asia_generic_land_3 }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = KOR_meme_oh_haenggun
+			allowed = { original_tag = KOR }
+			traits = { army_chief_maneuver_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 니콜라이 쿠즈네초프 (navy_chief_reform_2)
+	KOR_meme_park_gappan = {
+		name = KOR_meme_park_gappan
+		portraits = {
+			navy = { small = GFX_idea_asia_generic_navy_1 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = KOR_meme_park_gappan
+			allowed = { original_tag = KOR }
+			traits = { navy_chief_reform_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# 이반 유마셰프 (navy_chief_decisive_battle_2)
+	KOR_meme_lee_gyeoljeon = {
+		name = KOR_meme_lee_gyeoljeon
+		portraits = {
+			navy = { small = GFX_idea_asia_generic_navy_2 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = KOR_meme_lee_gyeoljeon
+			allowed = { original_tag = KOR }
+			traits = { navy_chief_decisive_battle_2 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+}

@@ -1,0 +1,42 @@
+player_effects_is_human_or_locked = {
+	OR = {
+		is_ai = no
+		has_country_flag = player_effects_locked
+		has_idea = player_effects_lock_idea
+	}
+}
+
+player_effects_is_locked_ai = {
+	is_ai = yes
+	has_country_flag = player_effects_locked
+}
+
+# A speed choice is made only by the human player before locking. Once any
+# option is active, observer-mode AI must not add or replace another tier.
+player_effects_can_choose_fast_research = {
+	is_ai = no
+	NOT = { has_country_flag = player_effects_locked }
+	NOT = {
+		OR = {
+			has_idea = fast_research_idea_50
+			has_idea = fast_research_idea_100
+			has_idea = fast_research
+			has_idea = fast_research2
+			has_idea = fast_research3
+			has_idea = fast_research4
+		}
+	}
+}
+
+player_effects_can_choose_fast_political_power = {
+	is_ai = no
+	NOT = { has_country_flag = player_effects_locked }
+	NOT = {
+		OR = {
+			has_idea = fast_politicalpower
+			has_idea = fast_politicalpower2
+			has_idea = fast_politicalpower3
+			has_idea = fast_politicalpower4
+		}
+	}
+}

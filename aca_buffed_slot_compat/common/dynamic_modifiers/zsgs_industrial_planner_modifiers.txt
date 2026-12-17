@@ -1,0 +1,9 @@
+zsgs_ip_project_slots_20 = {
+	enable = { always = yes }
+	global_building_slots_factor = 0.20
+}
+
+zsgs_ip_project_slots_40 = {
+	enable = { always = yes }
+	global_building_slots_factor = 0.40
+}

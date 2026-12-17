@@ -1,0 +1,35 @@
+nsftw_last_stand = {
+	icon = GFX_idea_generic_morale_bonus
+
+	army_core_defence_factor = nsftw_last_stand_defence
+	army_org_factor = nsftw_last_stand_org
+	army_morale_factor = nsftw_last_stand_recovery
+	army_org_regain = nsftw_last_stand_recovery
+	org_loss_at_low_org_factor = nsftw_last_stand_org_loss
+	research_speed_factor = nsftw_last_stand_research
+	industrial_capacity_factory = nsftw_last_stand_factory
+	surrender_limit = nsftw_last_stand_surrender
+}
+
+# 시간은 우리 편: 장기 계획 유지 개월 수에 비례 (최대 36개월)
+nsftw_time_on_our_side = {
+	icon = GFX_idea_generic_research_bonus
+
+	army_defence_factor = nsftw_lt_def
+	experience_gain_army_factor = nsftw_lt_xp
+	land_reinforce_rate = nsftw_lt_reinforce
+	army_org_factor = nsftw_lt_org
+	army_org_regain = nsftw_lt_org_regain
+	army_strength_factor = nsftw_lt_strength
+	research_speed_factor = nsftw_lt_research
+}
+
+# 장기전의 고통: 장기 계획 선택 직후 최대, 12개월에 걸쳐 0으로 감소
+nsftw_long_war_pain = {
+	icon = GFX_idea_generic_morale_bonus
+
+	industrial_capacity_factory = nsftw_lp_ic
+	army_attack_factor = nsftw_lp_attack
+	consumer_goods_factor = nsftw_lp_consumer
+	stability_factor = nsftw_lp_stab
+}

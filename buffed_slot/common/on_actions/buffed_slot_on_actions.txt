@@ -1,0 +1,61 @@
+on_actions = {
+	# on_startup has no country ROOT, so select all actively played countries.
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					exists = yes
+					is_ai = no
+				}
+				remove_ideas = buffed_slot_ai_limit
+				add_ideas = buffed_slot_player_bonus
+			}
+			every_country = {
+				limit = {
+					exists = yes
+					is_ai = yes
+				}
+				remove_ideas = buffed_slot_player_bonus
+				add_ideas = buffed_slot_ai_limit
+			}
+			every_country = {
+				buffed_slot_sync_ally_relief = yes
+			}
+		}
+	}
+
+	# Keep the bonus attached to the human player after tag switches, hot joins,
+	# or countries changing between human and AI control.
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				if = {
+					limit = { has_idea = buffed_slot_ai_limit }
+					remove_ideas = buffed_slot_ai_limit
+				}
+				if = {
+					limit = { NOT = { has_idea = buffed_slot_player_bonus } }
+					add_ideas = buffed_slot_player_bonus
+				}
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+				}
+				if = {
+					limit = { has_idea = buffed_slot_player_bonus }
+					remove_ideas = buffed_slot_player_bonus
+				}
+				if = {
+					limit = { NOT = { has_idea = buffed_slot_ai_limit } }
+					add_ideas = buffed_slot_ai_limit
+				}
+			}
+
+			buffed_slot_sync_ally_relief = yes
+		}
+	}
+}

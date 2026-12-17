@@ -1,0 +1,62 @@
+# Political-branch helpers. Scope: KOR. Called weekly from on_weekly_KOR and on focus completion.
+
+# Refreshes the variables behind KOR_political_dynamic_modifiers.txt and the subject tribute modifier.
+KOR_political_update_variables = {
+	if = {
+		limit = { has_completed_focus = KOR_reconstruction_plan }
+		set_variable = { KOR_reconstruction_bonus = num_of_factories }
+		multiply_variable = { KOR_reconstruction_bonus = 0.004 }
+		clamp_variable = { var = KOR_reconstruction_bonus min = 0 max = 0.2 }
+	}
+	if = {
+		limit = { has_completed_focus = KOR_fas_front_state }
+		set_variable = { KOR_enemy_count = 0 }
+		every_country = {
+			limit = { has_war_with = ROOT }
+			ROOT = { add_to_variable = { KOR_enemy_count = 1 } }
+		}
+		set_variable = { KOR_front_ic = KOR_enemy_count }
+		multiply_variable = { KOR_front_ic = 0.02 }
+		clamp_variable = { var = KOR_front_ic min = 0 max = 0.16 }
+		set_variable = { KOR_front_conscription = KOR_enemy_count }
+		multiply_variable = { KOR_front_conscription = 0.005 }
+		clamp_variable = { var = KOR_front_conscription min = 0 max = 0.04 }
+	}
+	if = {
+		limit = { has_completed_focus = KOR_com_chollima }
+		add_to_variable = { KOR_chollima_bonus = 0.001 }
+		clamp_variable = { var = KOR_chollima_bonus min = 0 max = 0.08 }
+	}
+	if = {
+		limit = { has_country_flag = KOR_imperial_tribute }
+		every_subject_country = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = KOR_imperial_tribute } } }
+			add_dynamic_modifier = { modifier = KOR_imperial_tribute }
+		}
+	}
+	every_country = {
+		limit = {
+			has_dynamic_modifier = { modifier = KOR_imperial_tribute }
+			NOT = { is_subject_of = ROOT }
+		}
+		remove_dynamic_modifier = { modifier = KOR_imperial_tribute }
+	}
+}
+
+# First week KOR exists: colonial legacy, unless the common lane already cleared it.
+KOR_apply_colonial_legacy = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = KOR_colonial_legacy_applied }
+		}
+		set_country_flag = KOR_colonial_legacy_applied
+		if = {
+			limit = { NOT = { has_completed_focus = KOR_take_over_gg } }
+			add_ideas = KOR_colonial_legacy_1
+		}
+		else_if = {
+			limit = { NOT = { has_completed_focus = KOR_abolish_assimilation } }
+			add_ideas = KOR_colonial_legacy_2
+		}
+	}
+}

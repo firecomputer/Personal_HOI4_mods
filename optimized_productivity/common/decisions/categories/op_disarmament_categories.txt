@@ -1,0 +1,8 @@
+op_disarmament_category = {
+	icon = generic_political_actions
+
+	visible = {
+		is_ai = no
+		has_idea = op_minor_disarmament
+	}
+}

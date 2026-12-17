@@ -1,0 +1,23 @@
+on_actions = {
+	# Attach to every country; the modifier's enable trigger limits it to players.
+	on_startup = {
+		effect = {
+			every_country = {
+				add_dynamic_modifier = { modifier = buffed_veterans_player_modifier }
+			}
+		}
+	}
+
+	# Catch countries created later (releases, tag switch) and old saves.
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					buffed_veterans_is_player_country = yes
+					NOT = { has_dynamic_modifier = { modifier = buffed_veterans_player_modifier } }
+				}
+				add_dynamic_modifier = { modifier = buffed_veterans_player_modifier }
+			}
+		}
+	}
+}

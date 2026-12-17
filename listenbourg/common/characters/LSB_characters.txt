@@ -1,0 +1,345 @@
+# Listenbourg 인물
+#
+# 설계 원칙: HOI4 는 advisor 의 traits = { } 안 특성을 전부 중첩 적용하고,
+# 같은 모디파이어도 합산한다. 따라서 슬롯당 바닐라 최상급 특성을 몰아 넣었다.
+# 초상화는 전부 바닐라 GFX 를 재사용한다 (신규 .dds / interface 파일 없음).
+
+characters = {
+
+	##########################################################
+	# 국가 지도자
+	##########################################################
+	LSB_hugo_lurenzy = {
+		name = LSB_hugo_lurenzy
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_europe_generic_land_13"
+				small = "GFX_idea_generic_political_advisor_europe_1"
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			expire = "1965.1.1.1"
+			traits = { }
+			id = -1
+		}
+	}
+
+	##########################################################
+	# 정치고문 3슬롯 — 중점 LSB_the_listenbourg_lobby 로 해금
+	##########################################################
+
+	# 산업 총감독: 건설 속도 계열을 전부 모았다.
+	LSB_industry_overseer_char = {
+		name = LSB_industry_overseer_char
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_2" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = LSB_industry_overseer
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_the_listenbourg_lobby }
+			visible = { has_completed_focus = LSB_the_listenbourg_lobby }
+			traits = {
+				captain_of_industry
+				war_industrialist
+				fortification_engineer
+				naval_architect
+				quartermaster_general
+				armaments_organizer
+				linchpin_of_infrastructure
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	# 재무장관: SWI_humanitarian 의 political_power_factor = 0.5 가 게임 내 최강 PP 특성이다.
+	LSB_finance_minister_char = {
+		name = LSB_finance_minister_char
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_3" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = LSB_finance_minister
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_the_listenbourg_lobby }
+			visible = { has_completed_focus = LSB_the_listenbourg_lobby }
+			traits = {
+				SWI_humanitarian
+				strict_austerity_adherent
+				financial_expert
+				economist
+				peoples_commissar_of_finance
+				chair_of_the_unions
+				silent_workhorse
+				TAOG_home_affairs
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	# 내무장관: 건물 슬롯과 인구 증가를 담당한다.
+	# cultural_preserver 의 global_building_slots_factor = 0.4 가 최강 건물슬롯 특성.
+	LSB_interior_minister_char = {
+		name = LSB_interior_minister_char
+		portraits = { civilian = { small = "GFX_idea_generic_political_advisor_europe_4" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = LSB_interior_minister
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_the_listenbourg_lobby }
+			visible = { has_completed_focus = LSB_the_listenbourg_lobby }
+			traits = {
+				cultural_preserver
+				JUNO_miister_of_lands_and_colonization_2
+				uniter_of_akhand_bharat
+				the_masses_opium
+				ROM_conductor
+				INS_the_proclamator
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	##########################################################
+	# 이론가 — 중점 LSB_institute_of_military_theory
+	# 대교리 파일 자체는 손대지 않는다 (grand_doctrine_overhaul 모드 담당).
+	# 여기서는 대교리 비용 감소와 숙련도 획득만 지원한다.
+	# land_doctrine_cost_factor 합산 = -0.55
+	##########################################################
+	LSB_theorist_char = {
+		name = LSB_theorist_char
+		portraits = { civilian = { small = "GFX_idea_generic_army_europe_1" } }
+		advisor = {
+			slot = theorist
+			idea_token = LSB_theorist
+			ledger = army
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_institute_of_military_theory }
+			visible = { has_completed_focus = LSB_institute_of_military_theory }
+			traits = {
+				well_renowned_military_theorist
+				military_modernizer
+				council_of_theorists
+				military_theorist
+				SIA_the_soldier_regent
+				mobile_warfare_expert
+				PHI_special_forces_proponent
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	##########################################################
+	# 육·해·공 참모 — 중점 LSB_general_staff_of_listenbourg
+	##########################################################
+
+	LSB_army_chief_char = {
+		name = LSB_army_chief_char
+		portraits = { army = { small = "GFX_idea_generic_army_chief_off_western_european_2d" } }
+		advisor = {
+			slot = army_chief
+			idea_token = LSB_army_chief
+			ledger = army
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_general_staff_of_listenbourg }
+			visible = { has_completed_focus = LSB_general_staff_of_listenbourg }
+			traits = {
+				army_chief_offensive_3
+				army_chief_defensive_3
+				army_chief_organizational_3
+				army_chief_maneuver_3
+				army_chief_reform_3
+				army_chief_drill_3
+				army_chief_planning_3
+				army_chief_morale_3
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	LSB_navy_chief_char = {
+		name = LSB_navy_chief_char
+		portraits = { navy = { small = "GFX_idea_generic_navy_europe_1" } }
+		advisor = {
+			slot = navy_chief
+			idea_token = LSB_navy_chief
+			ledger = navy
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_general_staff_of_listenbourg }
+			visible = { has_completed_focus = LSB_general_staff_of_listenbourg }
+			traits = {
+				navy_chief_decisive_battle_3
+				navy_chief_naval_aviation_3
+				navy_chief_commerce_raiding_3
+				navy_chief_reform_3
+				navy_chief_maneuver_3
+				navy_chief_naval_gunnery_designer_3
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	LSB_air_chief_char = {
+		name = LSB_air_chief_char
+		portraits = { army = { small = "GFX_idea_generic_air_europe_1" } }
+		advisor = {
+			slot = air_chief
+			idea_token = LSB_air_chief
+			ledger = air
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_general_staff_of_listenbourg }
+			visible = { has_completed_focus = LSB_general_staff_of_listenbourg }
+			traits = {
+				air_chief_reform_3
+				air_chief_safety_3
+				air_chief_night_operations_3
+				air_chief_ground_support_3
+				air_chief_all_weather_3
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	##########################################################
+	# 최고사령부 3슬롯 — 중점 LSB_supreme_high_command
+	##########################################################
+
+	LSB_high_command_army_char = {
+		name = LSB_high_command_army_char
+		portraits = { army = { small = "GFX_idea_generic_army_europe_2" } }
+		advisor = {
+			slot = high_command
+			idea_token = LSB_high_command_army
+			ledger = army
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_supreme_high_command }
+			visible = { has_completed_focus = LSB_supreme_high_command }
+			traits = {
+				army_armored_3
+				army_artillery_3
+				army_infantry_3
+				army_CombinedArms_3
+				army_cavalry_3
+				army_entrenchment_3
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	LSB_high_command_support_char = {
+		name = LSB_high_command_support_char
+		portraits = { army = { small = "GFX_idea_generic_army_europe_3" } }
+		advisor = {
+			slot = high_command
+			idea_token = LSB_high_command_support
+			ledger = army
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_supreme_high_command }
+			visible = { has_completed_focus = LSB_supreme_high_command }
+			traits = {
+				army_regrouping_3
+				army_logistics_3
+				army_concealment_3
+				army_radio_intelligence_3
+				army_commando_3
+				army_german_ground_commander
+				special_operations_specialist
+				surveyor
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	LSB_high_command_airnavy_char = {
+		name = LSB_high_command_airnavy_char
+		portraits = { army = { small = "GFX_idea_generic_air_europe_2" } }
+		advisor = {
+			slot = high_command
+			idea_token = LSB_high_command_airnavy
+			ledger = air
+			cost = 50
+			allowed = { original_tag = LSB }
+			available = { has_completed_focus = LSB_supreme_high_command }
+			visible = { has_completed_focus = LSB_supreme_high_command }
+			traits = {
+				air_close_air_support_3
+				air_air_superiority_3
+				air_airborne_3
+				navy_capital_ship_3
+				navy_screen_3
+				navy_submarine_3
+				navy_amphibious_assault_3
+			}
+			ai_will_do = { factor = 0 }
+		}
+	}
+
+	##########################################################
+	# 장군
+	##########################################################
+
+	LSB_marechal_dorigny = {
+		name = LSB_marechal_dorigny
+		portraits = {
+			army = {
+				large = "GFX_portrait_europe_generic_land_13"
+				small = "GFX_idea_generic_army_europe_4"
+			}
+		}
+		field_marshal = {
+			traits = { organizer defensive_doctrine }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 6
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+
+	LSB_general_vasseur = {
+		name = LSB_general_vasseur
+		portraits = {
+			army = {
+				large = "GFX_portrait_europe_generic_land_13"
+				small = "GFX_idea_generic_army_europe_5"
+			}
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+
+	LSB_general_kaltyg = {
+		name = LSB_general_kaltyg
+		portraits = {
+			army = {
+				large = "GFX_portrait_europe_generic_land_13"
+				small = "GFX_idea_generic_army_europe_6"
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer winter_specialist }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+}

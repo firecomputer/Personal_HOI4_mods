@@ -1,0 +1,48 @@
+ideas = {
+	country = {
+		# All countries: slower industrial build-up
+		op_industrial_constraints = {
+			picture = generic_economic_crisis
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = -0.5
+				production_speed_arms_factory_factor = -0.3
+				consumer_goods_factor = 0.10
+			}
+		}
+
+		# Human players only: offsets the v1.4 define nerf back to v1.3 levels
+		# (mil 2.5/1.75, nav 1.4/1.0, max eff 30->35, eff gain 0.2->0.5)
+		op_player_industrial_support = {
+			picture = generic_production_bonus
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.43
+				industrial_capacity_dockyard = 0.42
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 1.5
+			}
+		}
+
+		# Countries with capital in South America
+		op_south_american_underdevelopment = {
+			picture = generic_agrarian_society
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				global_building_slots_factor = -0.5
+				production_speed_buildings_factor = -0.5
+				industrial_capacity_factory = -0.3
+				industrial_capacity_dockyard = -0.5
+				production_factory_max_efficiency_factor = -0.2
+				research_speed_factor = -0.2
+				consumer_goods_factor = 0.15
+			}
+		}
+	}
+}

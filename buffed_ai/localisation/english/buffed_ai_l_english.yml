@@ -1,0 +1,12 @@
+﻿l_english:
+ BAI_war_of_exhaustion:0 "Powerful but Exhaustible Army"
+ BAI_war_of_exhaustion_desc:0 "Strong attacks, defenses, and HP come at the cost of higher supply use and faster losses of veterans and equipment. Higher HP limits combat losses, but attrition and resource shortages hinder replacement during a long war. Applies only to AI countries that are not allied with or subject to a player."
+ BAI_allied_ai_attrition:0 "Allied AI Attrition"
+ BAI_allied_ai_attrition_desc:0 "Increases attrition for AI countries allied with or subject to a player."
+ BAI_player_army_buff:0 "Player Army Buff"
+ BAI_player_army_buff_desc:0 "Increases organization, division HP, reinforcement rate, and initiative while reducing attrition and combat width. Applies only to player countries."
+ BAI_exploitation_occupation:0 "Occupation Exploitation"
+ BAI_surrender_limit:0 "Total Resistance"
+ BAI_surrender_limit_desc:0 "Does not capitulate until every core victory point is lost. Applies to every country."
+ BAI_ethiopia_surrender_limit:0 "Fragile Empire"
+ BAI_ethiopia_surrender_limit_desc:0 "More than cancels Total Resistance, leaving the surrender limit below vanilla. Ethiopia's focuses and events read surrender progress, so this applies only to Ethiopia."

@@ -1,0 +1,10 @@
+﻿l_korean:
+ jwga_player_diplomatic_freedom:0 "유저 국가 외교 자유"
+ jwga_player_diplomatic_freedom_desc:0 "플레이어가 지휘하는 국가는 동일한 이념을 가진 국가 및 세계 긴장도를 발생시키지 않은 국가에도 전쟁 명분을 정당화하고 의용군을 파견할 수 있으며, 전쟁 명분 정당화, 의용군 파병 및 무기대여 관련 보정을 받습니다."
+
+ jwga_instant_wargoal_category:0 "즉시 전쟁 목표"
+ jwga_instant_wargoal_category_desc:0 "긴장도 없이 즉시 전쟁 목표를 얻습니다."
+ jwga_instant_wargoal_annex:0 "[FROM.GetName] 대상 전쟁 목표 획득"
+ jwga_instant_wargoal_annex_desc:0 "[FROM.GetNameDef]에 대한 합병 전쟁 목표를 즉시 얻습니다. 세계 긴장도가 발생하지 않습니다."
+ jwga_toggle_show_all_targets:0 "대상 목록 전환 (인접/전체)"
+ jwga_toggle_show_all_targets_desc:0 "전쟁 목표 대상 목록을 인접 국가 위주 목록과 전체 국가 목록 사이에서 전환합니다."

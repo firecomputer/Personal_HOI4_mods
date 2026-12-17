@@ -1,0 +1,26 @@
+###########################################################
+# Immersive Diplomacy - post-war demobilization decisions (M3, PLAN §6.2)
+# The step also runs by itself at the deadline (monthly tick). The decision
+# lets a player do it earlier. AI never uses it: AI demobilizes at the deadline.
+###########################################################
+
+id_demob_category = {
+
+	id_demob_execute_early = {
+		icon = generic_army_support
+		cost = 0
+		days_re_enable = 30
+
+		available = {
+			NOT = { has_country_flag = id_demob_paused }
+			has_war_with_major = no
+		}
+
+		complete_effect = {
+			add_political_power = 15
+			id_execute_demob_step = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+}

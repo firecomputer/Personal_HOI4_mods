@@ -1,0 +1,72 @@
+ideas = {
+	country = {
+		bed_deflation = {
+			picture = generic_economic_crisis
+			modifier = { political_power_gain = -0.10 consumer_goods_factor = 0.05 production_speed_buildings_factor = -0.05 }
+		}
+		bed_momentum_1 = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.03 production_speed_buildings_factor = 0.02 industrial_capacity_factory = 0.02 }
+		}
+		bed_momentum_2 = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.06 production_speed_buildings_factor = 0.04 industrial_capacity_factory = 0.04 }
+		}
+		bed_momentum_3 = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.09 production_speed_buildings_factor = 0.06 industrial_capacity_factory = 0.06 }
+		}
+		bed_momentum_4 = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.12 production_speed_buildings_factor = 0.08 industrial_capacity_factory = 0.08 }
+		}
+		bed_momentum_5 = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.15 production_speed_buildings_factor = 0.10 industrial_capacity_factory = 0.10 }
+		}
+		bed_momentum_6 = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.18 production_speed_buildings_factor = 0.12 industrial_capacity_factory = 0.12 }
+		}
+		bed_momentum_7 = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.21 production_speed_buildings_factor = 0.14 industrial_capacity_factory = 0.14 }
+		}
+		bed_economic_boom = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.05 production_speed_buildings_factor = 0.10 industrial_capacity_factory = 0.10 industrial_capacity_dockyard = 0.05 }
+		}
+		bed_pressure_high = {
+			picture = generic_economic_crisis
+			modifier = { industrial_capacity_factory = -0.05 }
+		}
+		bed_pressure_severe = {
+			picture = generic_economic_crisis
+			modifier = { industrial_capacity_factory = -0.10 production_speed_buildings_factor = -0.05 }
+		}
+		bed_lower_rates_idea = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.05 production_speed_buildings_factor = 0.05 }
+		}
+		bed_stimulus_idea = {
+			picture = generic_economic_recovery
+			modifier = { consumer_goods_factor = -0.05 industrial_capacity_factory = 0.03 industrial_capacity_dockyard = 0.01 }
+		}
+		bed_raise_rates_idea = {
+			picture = generic_economic_crisis
+			modifier = { consumer_goods_factor = 0.05 production_speed_buildings_factor = -0.05 }
+		}
+		bed_austerity_idea = {
+			picture = generic_economic_crisis
+			modifier = { consumer_goods_factor = 0.05 industrial_capacity_factory = -0.03 industrial_capacity_dockyard = -0.01 }
+		}
+		bed_emergency_austerity_idea = {
+			picture = generic_economic_crisis
+			modifier = { production_speed_buildings_factor = -0.10 industrial_capacity_factory = -0.10 }
+		}
+		bed_work_stoppage = {
+			picture = generic_economic_crisis
+			modifier = { industrial_capacity_factory = -0.10 }
+		}
+	}
+}

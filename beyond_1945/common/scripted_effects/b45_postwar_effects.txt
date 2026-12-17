@@ -1,0 +1,349 @@
+# Beyond 1945 – military burden (all countries, from game start) and postwar transition.
+# No effect in this file removes factories, divisions, ships or equipment.
+# All effects run in the scope of the country they change.
+
+###########################################################################
+# Military burden: recalculated on startup, monthly, on war/peace transitions
+# and after civilian conversion. Independent of b45_system_enabled.
+# Coefficients are provisional balance values.
+###########################################################################
+b45_update_military_burden_effect = {
+    # Capacity counts only owned AND controlled states: traded or occupied industry is excluded.
+    set_temp_variable = { b45_owned_civ = 0 }
+    set_temp_variable = { b45_owned_mil = 0 }
+    set_temp_variable = { b45_owned_dock = 0 }
+    every_owned_state = {
+        limit = { is_controlled_by = PREV }
+        add_to_temp_variable = { b45_owned_civ = building_level@industrial_complex }
+        add_to_temp_variable = { b45_owned_mil = building_level@arms_factory }
+        add_to_temp_variable = { b45_owned_dock = building_level@dockyard }
+    }
+    set_temp_variable = { b45_owned_industry = b45_owned_civ }
+    add_to_temp_variable = { b45_owned_industry = b45_owned_mil }
+
+    # Army: divisions against owned civilian + military factories (1 division per factory, min 12).
+    set_variable = { b45_army_size = num_divisions }
+    set_variable = { b45_army_capacity = b45_owned_industry }
+    clamp_variable = { var = b45_army_capacity min = 12 }
+    set_variable = { b45_army_excess = b45_army_size }
+    divide_variable = { b45_army_excess = b45_army_capacity }
+    subtract_from_variable = { b45_army_excess = 1 }
+    clamp_variable = { var = b45_army_excess min = 0 max = 3 }
+
+    # Navy: weighted combat ships (country-wide, so fleet splitting changes nothing; convoys excluded).
+    set_variable = { b45_navy_size = num_ships_with_type@carrier }
+    add_to_variable = { b45_navy_size = num_ships_with_type@battleship }
+    add_to_variable = { b45_navy_size = num_ships_with_type@battle_cruiser }
+    multiply_variable = { b45_navy_size = 3 }
+    set_temp_variable = { b45_ship_part = num_ships_with_type@heavy_cruiser }
+    multiply_temp_variable = { b45_ship_part = 2 }
+    add_to_variable = { b45_navy_size = b45_ship_part }
+    add_to_variable = { b45_navy_size = num_ships_with_type@light_cruiser }
+    set_temp_variable = { b45_ship_part = num_ships_with_type@destroyer }
+    add_to_temp_variable = { b45_ship_part = num_ships_with_type@submarine }
+    multiply_temp_variable = { b45_ship_part = 0.5 }
+    add_to_variable = { b45_navy_size = b45_ship_part }
+    # Navy capacity: 6 per owned dockyard + 0.5 per owned factory (min 10).
+    set_variable = { b45_navy_capacity = b45_owned_dock }
+    multiply_variable = { b45_navy_capacity = 6 }
+    set_temp_variable = { b45_ship_part = b45_owned_industry }
+    multiply_temp_variable = { b45_ship_part = 0.5 }
+    add_to_variable = { b45_navy_capacity = b45_ship_part }
+    clamp_variable = { var = b45_navy_capacity min = 10 }
+    set_variable = { b45_navy_excess = b45_navy_size }
+    divide_variable = { b45_navy_excess = b45_navy_capacity }
+    subtract_from_variable = { b45_navy_excess = 1 }
+    clamp_variable = { var = b45_navy_excess min = 0 max = 3 }
+
+    # War softens but never removes the burden.
+    set_temp_variable = { b45_war_factor = 1 }
+    if = { limit = { has_war = yes } set_temp_variable = { b45_war_factor = 0.75 } }
+
+    set_variable = { b45_total_burden = b45_army_excess }
+    add_to_variable = { b45_total_burden = b45_navy_excess }
+    multiply_variable = { b45_total_burden = b45_war_factor }
+
+    # Capped penalties: production and construction never stop or go negative.
+    set_variable = { b45_burden_slots = b45_total_burden }
+    multiply_variable = { b45_burden_slots = -0.10 }
+    clamp_variable = { var = b45_burden_slots min = -0.25 max = 0 }
+    set_variable = { b45_burden_construction = b45_total_burden }
+    multiply_variable = { b45_burden_construction = -0.15 }
+    clamp_variable = { var = b45_burden_construction min = -0.40 max = 0 }
+    set_variable = { b45_burden_factory = b45_army_excess }
+    multiply_variable = { b45_burden_factory = -0.15 }
+    multiply_variable = { b45_burden_factory = b45_war_factor }
+    clamp_variable = { var = b45_burden_factory min = -0.40 max = 0 }
+    set_variable = { b45_burden_dockyard = b45_navy_excess }
+    multiply_variable = { b45_burden_dockyard = -0.15 }
+    multiply_variable = { b45_burden_dockyard = b45_war_factor }
+    clamp_variable = { var = b45_burden_dockyard min = -0.40 max = 0 }
+
+    # Guard: save/load, new countries and repeated calls never stack the modifier.
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = b45_military_burden } } }
+        add_dynamic_modifier = { modifier = b45_military_burden }
+    }
+}
+
+###########################################################################
+# Postwar transition
+###########################################################################
+# Shared by the postwar entry and countries released after 1945.
+b45_initialize_country_effect = {
+    set_country_flag = b45_postwar_done
+    set_country_flag = b45_v2_migrated
+    set_variable = { b45_independence_desire = 0 }
+    set_variable = { b45_garrison_requirement = 0 }
+    set_variable = { b45_garrison_damage = 0 }
+    set_variable = { b45_compliance_gain = 0 }
+    if = {
+        limit = { NOT = { has_dynamic_modifier = { modifier = b45_independence_pressure } } }
+        add_dynamic_modifier = { modifier = b45_independence_pressure }
+    }
+    set_rule = { can_create_factions = no }
+}
+
+# One-time per country. Opens missions, conversion and sales; removes nothing.
+b45_enter_postwar_effect = {
+    if = {
+        limit = { has_war = no NOT = { has_country_flag = b45_postwar_done } }
+        # Flag first (inside initialize): peace/release hooks cannot re-enter.
+        b45_initialize_country_effect = yes
+        if = { limit = { is_in_faction = no } set_country_flag = b45_faction_reset }
+        set_country_flag = b45_demobilization_pending
+        set_variable = { b45_demobilization_days_left = 180 }
+        b45_update_military_burden_effect = yes
+        country_event = { id = b45.2 days = 1 }
+    }
+}
+
+###########################################################################
+# Demobilization mission (180 peace days; the counter pauses during war)
+###########################################################################
+b45_adopt_peace_laws_effect = {
+    if = {
+        limit = { NOT = { has_idea = civilian_economy } NOT = { has_idea = low_economic_mobilisation } }
+        add_ideas = low_economic_mobilisation
+    }
+    if = {
+        limit = { NOT = { has_idea = volunteer_only } NOT = { has_idea = limited_conscription } NOT = { has_idea = disarmed_nation } }
+        add_ideas = limited_conscription
+    }
+}
+
+b45_demobilization_success_effect = {
+    if = {
+        limit = { NOT = { has_country_flag = b45_demobilization_rewarded } }
+        set_country_flag = b45_demobilization_rewarded
+        if = {
+            limit = { has_country_flag = b45_demobilization_expired }
+            # Late completion: reduced reward, no reconstruction bonus.
+            add_stability = 0.05
+            add_political_power = 50
+        }
+        else = {
+            add_stability = 0.10
+            add_political_power = 100
+            add_timed_idea = { idea = b45_reconstruction days = 730 }
+        }
+    }
+    set_country_flag = b45_demobilization_finished
+    clr_country_flag = b45_demobilization_pending
+    clr_country_flag = b45_demobilization_expired
+}
+
+# Deadline only marks the mission as missed: no law change, no disbanding, no asset loss.
+b45_demobilization_expire_effect = {
+    if = {
+        limit = { NOT = { has_country_flag = b45_demobilization_expired } }
+        set_country_flag = b45_demobilization_expired
+        clr_country_flag = b45_demobilization_pending
+        # One-time notice; the continuing penalty is the military burden itself.
+        country_event = { id = b45.4 days = 1 }
+    }
+}
+
+b45_demobilization_progress_effect = {
+    if = {
+        limit = {
+            OR = { has_country_flag = b45_demobilization_pending has_country_flag = b45_demobilization_expired }
+            NOT = { has_country_flag = b45_demobilization_finished }
+        }
+        b45_update_military_burden_effect = yes
+        if = {
+            limit = { b45_demobilization_goals_met = yes }
+            b45_demobilization_success_effect = yes
+        }
+        else_if = {
+            limit = { has_country_flag = b45_demobilization_pending has_war = no }
+            subtract_from_variable = { b45_demobilization_days_left = 7 }
+            if = {
+                limit = { NOT = { check_variable = { b45_demobilization_days_left > 0 } } }
+                set_variable = { b45_demobilization_days_left = 0 }
+                b45_demobilization_expire_effect = yes
+            }
+        }
+    }
+}
+
+###########################################################################
+# Gradual civilian conversion: 1 military factory -> 1 civilian factory per 30 days.
+# The military factory is removed first and the civilian one built in the freed slot;
+# if the civilian factory does not appear, the military factory is restored.
+###########################################################################
+b45_reserve_conversion_effect = {
+    random_owned_controlled_state = {
+        limit = {
+            arms_factory > 0
+            NOT = { has_state_flag = b45_conversion_target }
+        }
+        set_state_flag = b45_conversion_target
+        ROOT = { set_variable = { b45_conversion_state = PREV } }
+    }
+    set_country_flag = b45_conversion_active
+}
+
+b45_clear_conversion_effect = {
+    if = {
+        limit = { has_variable = b45_conversion_state }
+        var:b45_conversion_state = { clr_state_flag = b45_conversion_target }
+    }
+    clear_variable = b45_conversion_state
+    clr_country_flag = b45_conversion_active
+}
+
+b45_finish_conversion_effect = {
+    if = {
+        limit = {
+            has_country_flag = b45_conversion_active
+            has_variable = b45_conversion_state
+            has_war = no
+            var:b45_conversion_state = {
+                is_owned_by = ROOT
+                is_controlled_by = ROOT
+                arms_factory > 0
+            }
+        }
+        var:b45_conversion_state = {
+            set_temp_variable = { b45_civ_before = building_level@industrial_complex }
+            # Swap inside the same slot: full states and burden slot cuts do not block conversion.
+            remove_building = { type = arms_factory level = 1 }
+            add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+            if = {
+                limit = { check_variable = { var = building_level@industrial_complex value = b45_civ_before compare = greater_than } }
+                ROOT = { add_to_variable = { b45_converted_factories = 1 } }
+            }
+            else = {
+                # Civilian factory did not appear: restore the military factory in the freed slot.
+                add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+            }
+        }
+    }
+    b45_clear_conversion_effect = yes
+    b45_update_military_burden_effect = yes
+}
+
+###########################################################################
+# Weekly postwar tick (only when b45_system_enabled)
+###########################################################################
+b45_country_tick_effect = {
+    b45_migrate_legacy_effect = yes
+    if = {
+        limit = { has_war = no }
+        b45_enter_postwar_effect = yes
+        b45_demobilization_progress_effect = yes
+        # Dismantle only when every member is at peace: never break a fighting faction.
+        if = {
+            limit = {
+                has_country_flag = b45_postwar_done
+                is_faction_leader = yes
+                NOT = { has_country_flag = b45_faction_reset }
+                all_other_country = { OR = { NOT = { is_in_faction_with = ROOT } has_war = no } }
+            }
+            every_other_country = {
+                limit = { is_in_faction_with = ROOT }
+                set_country_flag = b45_faction_reset
+            }
+            set_country_flag = b45_faction_reset
+            dismantle_faction = yes
+        }
+    }
+}
+
+# Saves made with the old reset/disband design: drop legacy state, never restore or re-pay.
+b45_migrate_legacy_effect = {
+    if = {
+        limit = { has_country_flag = b45_postwar_done NOT = { has_country_flag = b45_v2_migrated } }
+        set_country_flag = b45_v2_migrated
+        clear_array = b45_original_divisions
+        if = {
+            limit = { has_country_flag = b45_demobilization_finished }
+            set_country_flag = b45_demobilization_rewarded
+        }
+        if = {
+            limit = { has_country_flag = b45_demobilization_pending NOT = { has_variable = b45_demobilization_days_left } }
+            set_variable = { b45_demobilization_days_left = 180 }
+        }
+        if = {
+            limit = { has_country_flag = b45_demobilization_expired }
+            clr_country_flag = b45_demobilization_pending
+        }
+    }
+}
+
+###########################################################################
+# Fallback equipment sale settlement. ROOT = buyer, FROM = seller.
+# Both sides are rechecked here; equipment and payment move together or not at all.
+###########################################################################
+b45_settle_equipment_sale_effect = {
+    set_temp_variable = { b45_sale_price = 40 }
+    if = { limit = { FROM = { check_variable = { b45_sale_type = 1 } } } set_temp_variable = { b45_sale_price = 50 } }
+    if = {
+        limit = {
+            NOT = { has_war_with = FROM }
+            check_variable = { var = political_power value = b45_sale_price compare = greater_than_or_equals }
+            FROM = {
+                exists = yes
+                has_war = no
+                has_country_flag = b45_arms_sale_pending
+                b45_has_surplus_for_sale = yes
+            }
+        }
+        FROM = {
+            if = {
+                limit = { check_variable = { b45_sale_type = 1 } }
+                send_equipment = { target = ROOT type = infantry_equipment amount = 1000 old_prioritised = yes }
+                add_political_power = 50
+            }
+            else_if = {
+                limit = { check_variable = { b45_sale_type = 2 } }
+                send_equipment = { target = ROOT type = support_equipment amount = 200 old_prioritised = yes }
+                add_political_power = 40
+            }
+            else = {
+                send_equipment = { target = ROOT type = artillery_equipment amount = 200 old_prioritised = yes }
+                add_political_power = 40
+            }
+            if = {
+                limit = { NOT = { has_idea = b45_arms_export_revenue } }
+                add_timed_idea = { idea = b45_arms_export_revenue days = 180 }
+            }
+            add_to_variable = { b45_equipment_sales = 1 }
+            clr_country_flag = b45_arms_sale_pending
+            country_event = { id = b45.31 hours = 1 }
+        }
+        if = {
+            limit = { check_variable = { b45_sale_price = 50 } }
+            add_political_power = -50
+        }
+        else = { add_political_power = -40 }
+        b45_update_military_burden_effect = yes
+    }
+    else = {
+        FROM = {
+            clr_country_flag = b45_arms_sale_pending
+            country_event = { id = b45.32 hours = 1 }
+        }
+    }
+}

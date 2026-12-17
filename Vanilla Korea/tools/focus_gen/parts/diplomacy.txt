@@ -1,0 +1,97 @@
+###############################################################################
+# 외교 트리 - independent of the political tree and of subject/overlord status.
+# Demand South Manchuria / Outer Manchuria / Kyushu from whoever holds them
+# (events/KOR_diplomacy_events.txt). AI owners always accept. On acceptance the
+# states pass to KOR, become KOR cores, and every other core on them is removed.
+# Loc: localisation/*/KOR_diplomacy_l_*.yml
+###############################################################################
+# the states pass to KOR, become KOR cores, and every other core on them is removed.
+###############################################################################
+
+focus = {
+	id = KOR_dip_diplomatic_effort
+	icon = GFX_focus_generic_diplomatic_treaty
+	x = 124
+	y = 0
+	cost = 5
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		add_political_power = 50
+	}
+}
+
+focus = {
+	id = KOR_dip_demand_south_manchuria
+	icon = GFX_goal_generic_more_territorial_claims
+	prerequisite = { focus = KOR_dip_diplomatic_effort }
+	x = 122
+	y = 1
+	cost = 7
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dip_demand_south_manchuria_tt
+		hidden_effect = { KOR_dip_demand_south_manchuria = yes }
+	}
+}
+
+focus = {
+	id = KOR_dip_demand_outer_manchuria
+	icon = GFX_goal_generic_demand_territory
+	prerequisite = { focus = KOR_dip_diplomatic_effort }
+	x = 124
+	y = 1
+	cost = 7
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dip_demand_outer_manchuria_tt
+		hidden_effect = { KOR_dip_demand_outer_manchuria = yes }
+	}
+}
+
+focus = {
+	id = KOR_dip_demand_kyushu
+	icon = GFX_goal_generic_territory_or_war
+	prerequisite = { focus = KOR_dip_diplomatic_effort }
+	x = 126
+	y = 1
+	cost = 7
+	search_filters = { FOCUS_FILTER_ANNEXATION }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		custom_effect_tooltip = KOR_dip_demand_kyushu_tt
+		hidden_effect = { KOR_dip_demand_kyushu = yes }
+	}
+}
+
+focus = {
+	id = KOR_dip_governorate
+	icon = GFX_focus_generic_concessions
+	prerequisite = { focus = KOR_dip_demand_south_manchuria focus = KOR_dip_demand_outer_manchuria focus = KOR_dip_demand_kyushu }
+	available = {
+		OR = {
+			has_country_flag = KOR_dip_secured_south_manchuria
+			has_country_flag = KOR_dip_secured_outer_manchuria
+			has_country_flag = KOR_dip_secured_kyushu
+		}
+	}
+	x = 124
+	y = 2
+	cost = 7
+	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INDUSTRY }
+	available_if_capitulated = yes
+	ai_will_do = { factor = 5 }
+	completion_reward = {
+		add_ideas = KOR_dip_governorate
+		every_owned_state = {
+			limit = { KOR_dip_demanded_state = yes }
+			add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+		}
+	}
+}

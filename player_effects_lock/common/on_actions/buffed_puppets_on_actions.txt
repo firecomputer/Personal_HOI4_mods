@@ -1,0 +1,106 @@
+on_actions = {
+	# Do not treat subjects that already exist when the game starts as newly
+	# acquired. This covers every autonomy type, including dominions and
+	# satellites.
+	on_startup = {
+		effect = {
+			# Apply the resource rebalance immediately in new games and migrate
+			# existing saves without waiting for the first daily tick.
+			every_country = {
+				buffed_puppets_normalize_resource_rebalancing = yes
+			}
+
+			every_country = {
+				limit = {
+					is_subject = yes
+				}
+
+				OVERLORD = {
+					set_country_flag = buffed_puppets_subject_relation_processed@PREV
+				}
+			}
+		}
+	}
+
+	# Some focuses and events create subject relationships without firing the
+	# normal puppet/autonomy on-actions. Scan only human-controlled overlords and
+	# offer the event for any eligible, unprocessed relationship.
+	on_daily = {
+		effect = {
+			# HOI4 loads only one generic daily action from this playset. Keep every
+			# supported player-only effect synchronized from this authoritative pass.
+			player_effects_sync_supported_country_effects = yes
+
+			# Migrate old saves and react to factory-count changes.
+			buffed_puppets_normalize_buff = yes
+
+			# Save migration for countries locked before puppet compatibility was
+			# added. Process every existing subject even if the original mod marked
+			# the relationship handled at startup without granting a buff.
+			if = {
+				limit = { player_effects_is_locked_ai = yes }
+				clr_country_flag = pi_puppet_decisions_collapsed
+				clr_country_flag = ROOT_hide_puppet_ai_decisions_flag
+
+				every_subject_country = {
+					if = {
+						limit = { buffed_puppets_has_any_buff = no }
+						buffed_puppets_add_appropriate_buff = yes
+					}
+
+					ROOT = {
+						set_country_flag = buffed_puppets_subject_relation_processed@PREV
+					}
+				}
+			}
+
+			if = {
+				limit = { player_effects_is_human_or_locked = yes }
+
+				every_subject_country = {
+					limit = {
+						ROOT = {
+							NOT = {
+								has_country_flag = buffed_puppets_subject_relation_processed@PREV
+							}
+						}
+					}
+
+					buffed_puppets_try_offer_buff = yes
+				}
+			}
+		}
+	}
+
+	# ROOT is the new subject and FROM is its overlord.
+	on_puppet = {
+		effect = {
+			buffed_puppets_try_offer_buff = yes
+		}
+	}
+
+	# ROOT is the released subject and FROM is its overlord.
+	on_release_as_puppet = {
+		effect = {
+			buffed_puppets_try_offer_buff = yes
+		}
+	}
+
+	# ROOT is the subject and FROM is its overlord. This also catches custom
+	# autonomy types created or changed by focuses, decisions, and events.
+	on_subject_autonomy_level_change = {
+		effect = {
+			buffed_puppets_try_offer_buff = yes
+		}
+	}
+
+	# Allow an immediate new prompt if the country becomes a subject again.
+	on_subject_free = {
+		effect = {
+			FROM = {
+				clr_country_flag = buffed_puppets_recent_buff_prompt@ROOT
+				clr_country_flag = buffed_puppets_subject_relation_processed@ROOT
+			}
+		}
+	}
+}

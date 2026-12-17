@@ -1,0 +1,129 @@
+###########################################################
+# Immersive Diplomacy - debug events (M1)
+# Console: event id_debug.1  -> toggle debug decisions without -debug launch flag
+###########################################################
+
+add_namespace = id_debug
+
+# Toggle debug decisions
+country_event = {
+	id = id_debug.1
+	title = id_debug.1.t
+	desc = id_debug.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = id_debug.1.a
+		if = {
+			limit = { has_global_flag = id_debug_enabled }
+			clr_global_flag = id_debug_enabled
+		}
+		else = {
+			set_global_flag = id_debug_enabled
+		}
+	}
+}
+
+# Status report
+country_event = {
+	id = id_debug.2
+	title = id_debug.2.t
+	desc = id_debug.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_variable = id_crisis } }
+				set_variable = { id_crisis = 0 }
+			}
+			if = {
+				limit = { NOT = { has_variable = id_crisis_tier } }
+				set_variable = { id_crisis_tier = 0 }
+			}
+		}
+	}
+
+	option = {
+		name = id_debug.2.a
+	}
+}
+
+# Demobilization status report (M3)
+country_event = {
+	id = id_debug.3
+	title = id_debug.3.t
+	desc = id_debug.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = id_debug.3.a
+	}
+}
+
+# Demobilization table of the starting majors (M3 AI test)
+country_event = {
+	id = id_debug.4
+	title = id_debug.4.t
+	desc = id_debug.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = id_debug.4.a
+	}
+}
+
+# Liking table (M4)
+country_event = {
+	id = id_debug.5
+	title = id_debug.5.t
+	desc = id_debug.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = id_debug.5.a }
+}
+
+# Liking self-test (M4)
+country_event = {
+	id = id_debug.6
+	title = id_debug.6.t
+	desc = id_debug.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = id_debug.6.a }
+}
+
+
+# Balance self-test (M5)
+country_event = {
+	id = id_debug.7
+	title = id_debug.7.t
+	desc = id_debug.7.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = id_debug.7.a }
+}
+
+# World balance table (M5)
+country_event = {
+	id = id_debug.8
+	title = id_debug.8.t
+	desc = id_debug.8.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = id_debug.8.a }
+}
+
+# Drift / wargoal self-test (M6)
+country_event = {
+	id = id_debug.9
+	title = id_debug.9.t
+	desc = id_debug.9.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = id_debug.9.a }
+}

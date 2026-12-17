@@ -1,0 +1,21 @@
+# korea_mod에서 이식한 KPR 설정 (common/on_actions/KOR_ww_on_actions.txt 중 KPR 부분)
+# 1940.1.1부터 KPR 징병 고갈. 매일 on_action 대신 매주로 확인한다.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { date > 1939.12.31 country_exists = KPR }
+				KPR = { add_ideas = KPR_conscription_exhaustion }
+			}
+		}
+	}
+
+	on_weekly_KPR = {
+		effect = {
+			if = {
+				limit = { date > 1939.12.31 NOT = { has_idea = KPR_conscription_exhaustion } }
+				add_ideas = KPR_conscription_exhaustion
+			}
+		}
+	}
+}

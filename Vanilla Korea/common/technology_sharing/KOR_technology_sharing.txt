@@ -1,0 +1,12 @@
+# KOR_com_eastern_revolution: KOR and Asian communist states share research
+technology_sharing_group = {
+	id = KOR_eastern_revolution_group
+	name = KOR_eastern_revolution_group
+	desc = KOR_eastern_revolution_group_desc
+	picture = GFX_technology_sharing_default
+	research_sharing_per_country_bonus = 0.04
+
+	available = {
+		has_government = communism
+	}
+}

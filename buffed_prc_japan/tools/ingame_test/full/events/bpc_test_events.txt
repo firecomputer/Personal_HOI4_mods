@@ -1,0 +1,502 @@
+add_namespace = bpc_test
+# Day 2: record world, set up Taiwan and Korea fixtures, check startup state.
+country_event = {
+ id = bpc_test.1 hidden = yes is_triggered_only = yes
+ immediate = {
+  log = "BPCTEST INFO setup"
+ if = { limit = { has_global_flag = bpc_enabled } log = "BPCTEST PASS startup_flag_bpc_enabled" }
+ else = { log = "BPCTEST FAIL startup_flag_bpc_enabled" }
+
+ if = { limit = { PRC = { has_idea = bpc_enemy_logistics has_idea = bpc_village_arsenals has_idea = bpc_protracted_war } } log = "BPCTEST PASS startup_PRC_ideas" }
+ else = { log = "BPCTEST FAIL startup_PRC_ideas" }
+
+ if = { limit = { JAP = { has_idea = bpc_continental_operations has_idea = bpc_imperial_logistics has_idea = bpc_occupation_bridgeheads } } log = "BPCTEST PASS startup_JAP_ideas" }
+ else = { log = "BPCTEST FAIL startup_JAP_ideas" }
+
+ if = { limit = { PRC = { NOT = { has_war_with = JAP } } } log = "BPCTEST PASS startup_PRC_not_at_war_with_JAP" }
+ else = { log = "BPCTEST FAIL startup_PRC_not_at_war_with_JAP" }
+
+ if = { limit = { country_exists = SHX } set_global_flag = bpc_test_start_SHX
+  if = { limit = { SHX = { is_subject = yes } } log = "BPCTEST INFO start SHX exists (subject of [SHX.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start SHX exists (independent)" }
+ }
+ if = { limit = { country_exists = XSM } set_global_flag = bpc_test_start_XSM
+  if = { limit = { XSM = { is_subject = yes } } log = "BPCTEST INFO start XSM exists (subject of [XSM.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start XSM exists (independent)" }
+ }
+ if = { limit = { country_exists = NXM } set_global_flag = bpc_test_start_NXM
+  if = { limit = { NXM = { is_subject = yes } } log = "BPCTEST INFO start NXM exists (subject of [NXM.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start NXM exists (independent)" }
+ }
+ if = { limit = { country_exists = SIK } set_global_flag = bpc_test_start_SIK
+  if = { limit = { SIK = { is_subject = yes } } log = "BPCTEST INFO start SIK exists (subject of [SIK.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start SIK exists (independent)" }
+ }
+ if = { limit = { country_exists = YUN } set_global_flag = bpc_test_start_YUN
+  if = { limit = { YUN = { is_subject = yes } } log = "BPCTEST INFO start YUN exists (subject of [YUN.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start YUN exists (independent)" }
+ }
+ if = { limit = { country_exists = GXC } set_global_flag = bpc_test_start_GXC
+  if = { limit = { GXC = { is_subject = yes } } log = "BPCTEST INFO start GXC exists (subject of [GXC.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start GXC exists (independent)" }
+ }
+ if = { limit = { country_exists = MAN } set_global_flag = bpc_test_start_MAN
+  if = { limit = { MAN = { is_subject = yes } } log = "BPCTEST INFO start MAN exists (subject of [MAN.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start MAN exists (independent)" }
+ }
+ if = { limit = { country_exists = MEN } set_global_flag = bpc_test_start_MEN
+  if = { limit = { MEN = { is_subject = yes } } log = "BPCTEST INFO start MEN exists (subject of [MEN.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start MEN exists (independent)" }
+ }
+ if = { limit = { country_exists = RNG } set_global_flag = bpc_test_start_RNG
+  if = { limit = { RNG = { is_subject = yes } } log = "BPCTEST INFO start RNG exists (subject of [RNG.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start RNG exists (independent)" }
+ }
+ if = { limit = { country_exists = HBC } set_global_flag = bpc_test_start_HBC
+  if = { limit = { HBC = { is_subject = yes } } log = "BPCTEST INFO start HBC exists (subject of [HBC.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start HBC exists (independent)" }
+ }
+ if = { limit = { country_exists = SND } set_global_flag = bpc_test_start_SND
+  if = { limit = { SND = { is_subject = yes } } log = "BPCTEST INFO start SND exists (subject of [SND.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start SND exists (independent)" }
+ }
+ if = { limit = { country_exists = SIC } set_global_flag = bpc_test_start_SIC
+  if = { limit = { SIC = { is_subject = yes } } log = "BPCTEST INFO start SIC exists (subject of [SIC.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start SIC exists (independent)" }
+ }
+ if = { limit = { country_exists = GDC } set_global_flag = bpc_test_start_GDC
+  if = { limit = { GDC = { is_subject = yes } } log = "BPCTEST INFO start GDC exists (subject of [GDC.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start GDC exists (independent)" }
+ }
+ if = { limit = { country_exists = XIC } set_global_flag = bpc_test_start_XIC
+  if = { limit = { XIC = { is_subject = yes } } log = "BPCTEST INFO start XIC exists (subject of [XIC.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start XIC exists (independent)" }
+ }
+ if = { limit = { country_exists = KHM } set_global_flag = bpc_test_start_KHM
+  if = { limit = { KHM = { is_subject = yes } } log = "BPCTEST INFO start KHM exists (subject of [KHM.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start KHM exists (independent)" }
+ }
+ if = { limit = { country_exists = GSM } set_global_flag = bpc_test_start_GSM
+  if = { limit = { GSM = { is_subject = yes } } log = "BPCTEST INFO start GSM exists (subject of [GSM.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start GSM exists (independent)" }
+ }
+ if = { limit = { country_exists = KUM } set_global_flag = bpc_test_start_KUM
+  if = { limit = { KUM = { is_subject = yes } } log = "BPCTEST INFO start KUM exists (subject of [KUM.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start KUM exists (independent)" }
+ }
+ if = { limit = { country_exists = CHI } set_global_flag = bpc_test_start_CHI
+  if = { limit = { CHI = { is_subject = yes } } log = "BPCTEST INFO start CHI exists (subject of [CHI.Overlord.GetTag])" }
+  else = { log = "BPCTEST INFO start CHI exists (independent)" }
+ }
+
+  every_country = { limit = { any_owned_state = { bpc_mainland_state = yes } NOT = { tag = PRC } } log = "BPCTEST INFO start mainland owner [This.GetTag]" }
+  # Non-Chinese Soviet puppet holding a PRC core: MON takes Hulunbuir (761) and must never be asked.
+  SOV = { puppet = MON }
+  MON = { transfer_state = 761 }
+ if = { limit = { MON = { is_subject_of = SOV } 761 = { is_owned_by = MON is_core_of = PRC } } log = "BPCTEST PASS setup_MON_soviet_puppet_owns_761_PRC_core" }
+ else = { log = "BPCTEST FAIL setup_MON_soviet_puppet_owns_761_PRC_core" }
+  # Chinese Soviet puppet: XIC becomes a Soviet puppet and must still be annexed.
+  SOV = { puppet = XIC }
+ if = { limit = { XIC = { is_subject_of = SOV } } log = "BPCTEST PASS setup_XIC_soviet_puppet" }
+ else = { log = "BPCTEST FAIL setup_XIC_soviet_puppet" }
+  # Taiwan fixture: PRC fought Japan, is at peace, owns Taiwan.
+  PRC = { set_country_flag = bpc_fought_japan transfer_state = 524 }
+ if = { limit = { 524 = { is_owned_by = PRC } } log = "BPCTEST PASS setup_PRC_owns_Taiwan" }
+ else = { log = "BPCTEST FAIL setup_PRC_owns_Taiwan" }
+
+  # Korea fixture: Japan releases Korea; Korea takes Chuho (717), a PRC core.
+  JAP = { release = KOR }
+  KOR = { transfer_state = 717 }
+ if = { limit = { country_exists = KOR } log = "BPCTEST PASS setup_KOR_exists" }
+ else = { log = "BPCTEST FAIL setup_KOR_exists" }
+
+ if = { limit = { 717 = { is_owned_by = KOR is_core_of = PRC } } log = "BPCTEST PASS setup_KOR_owns_717_with_PRC_core" }
+ else = { log = "BPCTEST FAIL setup_KOR_owns_717_with_PRC_core" }
+
+  country_event = { id = bpc_test.2 days = 40 }
+  country_event = { id = bpc_test.3 days = 28 }
+  country_event = { id = bpc_test.9 days = 505 }
+ }
+}
+# Feb 11: Taiwan and Korea checks (JAP/PRC monthly ran on the 1st).
+country_event = {
+ id = bpc_test.2 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { 524 = { is_owned_by = JAP is_controlled_by = JAP } } log = "BPCTEST PASS taiwan_returned_to_JAP" }
+ else = { log = "BPCTEST FAIL taiwan_returned_to_JAP" }
+
+ if = { limit = { PRC = { NOT = { has_country_flag = bpc_taiwan_demand_pending } } } log = "BPCTEST PASS taiwan_pending_flag_cleared" }
+ else = { log = "BPCTEST FAIL taiwan_pending_flag_cleared" }
+
+ if = { limit = { 717 = { is_owned_by = KOR NOT = { is_core_of = PRC } } } log = "BPCTEST PASS korea_PRC_core_removed" }
+ else = { log = "BPCTEST FAIL korea_PRC_core_removed" }
+
+ if = { limit = { 717 = { is_core_of = CHI } } log = "BPCTEST PASS korea_CHI_core_kept" }
+ else = { log = "BPCTEST FAIL korea_CHI_core_kept" }
+
+  # Stop the Taiwan fixture from feeding the victory path.
+  PRC = { clr_country_flag = bpc_fought_japan clr_country_flag = bpc_victory }
+ }
+}
+# Monthly world log.
+country_event = {
+ id = bpc_test.3 hidden = yes is_triggered_only = yes
+ immediate = {
+  if = { limit = { PRC = { has_country_flag = bpc_active_demand } } log = "BPCTEST INFO month PRC active demand" }
+  every_country = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO month current target [This.GetTag]" }
+  if = { limit = { PRC = { has_war_with = JAP } } log = "BPCTEST INFO month PRC at war with JAP" }
+  every_country = { limit = { has_war_with = PRC } log = "BPCTEST INFO month PRC at war with [This.GetTag]" }
+ if = { limit = { country_exists = SHX } log = "BPCTEST INFO month SHX alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_SHX } log = "BPCTEST INFO month SHX gone" }
+ if = { limit = { country_exists = XSM } log = "BPCTEST INFO month XSM alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_XSM } log = "BPCTEST INFO month XSM gone" }
+ if = { limit = { country_exists = NXM } log = "BPCTEST INFO month NXM alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_NXM } log = "BPCTEST INFO month NXM gone" }
+ if = { limit = { country_exists = SIK } log = "BPCTEST INFO month SIK alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_SIK } log = "BPCTEST INFO month SIK gone" }
+ if = { limit = { country_exists = YUN } log = "BPCTEST INFO month YUN alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_YUN } log = "BPCTEST INFO month YUN gone" }
+ if = { limit = { country_exists = GXC } log = "BPCTEST INFO month GXC alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_GXC } log = "BPCTEST INFO month GXC gone" }
+ if = { limit = { country_exists = MAN } log = "BPCTEST INFO month MAN alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_MAN } log = "BPCTEST INFO month MAN gone" }
+ if = { limit = { country_exists = MEN } log = "BPCTEST INFO month MEN alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_MEN } log = "BPCTEST INFO month MEN gone" }
+ if = { limit = { country_exists = RNG } log = "BPCTEST INFO month RNG alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_RNG } log = "BPCTEST INFO month RNG gone" }
+ if = { limit = { country_exists = HBC } log = "BPCTEST INFO month HBC alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_HBC } log = "BPCTEST INFO month HBC gone" }
+ if = { limit = { country_exists = SND } log = "BPCTEST INFO month SND alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_SND } log = "BPCTEST INFO month SND gone" }
+ if = { limit = { country_exists = SIC } log = "BPCTEST INFO month SIC alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_SIC } log = "BPCTEST INFO month SIC gone" }
+ if = { limit = { country_exists = GDC } log = "BPCTEST INFO month GDC alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_GDC } log = "BPCTEST INFO month GDC gone" }
+ if = { limit = { country_exists = XIC } log = "BPCTEST INFO month XIC alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_XIC } log = "BPCTEST INFO month XIC gone" }
+ if = { limit = { country_exists = KHM } log = "BPCTEST INFO month KHM alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_KHM } log = "BPCTEST INFO month KHM gone" }
+ if = { limit = { country_exists = GSM } log = "BPCTEST INFO month GSM alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_GSM } log = "BPCTEST INFO month GSM gone" }
+ if = { limit = { country_exists = KUM } log = "BPCTEST INFO month KUM alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_KUM } log = "BPCTEST INFO month KUM gone" }
+ if = { limit = { country_exists = CHI } log = "BPCTEST INFO month CHI alive" }
+ else_if = { limit = { has_global_flag = bpc_test_start_CHI } log = "BPCTEST INFO month CHI gone" }
+ if = { limit = { JAP = { divisions_in_state = { state = 328 size > 0 } } } log = "BPCTEST INFO month JAP divisions in state 328 owned by [328.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 610 size > 0 } } } log = "BPCTEST INFO month JAP divisions in state 610 owned by [610.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 714 size > 0 } } } log = "BPCTEST INFO month JAP divisions in state 714 owned by [714.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 715 size > 0 } } } log = "BPCTEST INFO month JAP divisions in state 715 owned by [715.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 716 size > 0 } } } log = "BPCTEST INFO month JAP divisions in state 716 owned by [716.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 761 size > 0 } } } log = "BPCTEST INFO month JAP divisions in state 761 owned by [761.Owner.GetTag]" }
+
+  if = { limit = { country_exists = GDC GDC = { is_subject = yes } } log = "BPCTEST INFO month GDC subject of [GDC.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = GDC } log = "BPCTEST INFO month GDC at war with [This.GetTag]" }
+  if = { limit = { PRC = { has_completed_focus = PRC_the_peoples_republic } } log = "BPCTEST INFO month PRC proclaimed People's Republic" }
+  if = { limit = { PRC = { bpc_unified = yes } } log = "BPCTEST INFO month PRC unified" }
+  if = { limit = { date < 1938.5.10 } country_event = { id = bpc_test.3 days = 30 } }
+ }
+}
+# 1937.5 checkpoint: demand phase.
+country_event = {
+ id = bpc_test.9 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { has_global_flag = bpc_test_start_SHX }
+ if = { limit = { NOT = { country_exists = SHX } } log = "BPCTEST PASS demand_SHX_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_SHX_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_XSM }
+ if = { limit = { NOT = { country_exists = XSM } } log = "BPCTEST PASS demand_XSM_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_XSM_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_NXM }
+ if = { limit = { NOT = { country_exists = NXM } } log = "BPCTEST PASS demand_NXM_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_NXM_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_YUN }
+ if = { limit = { NOT = { country_exists = YUN } } log = "BPCTEST PASS demand_YUN_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_YUN_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_GXC }
+ if = { limit = { NOT = { country_exists = GXC } } log = "BPCTEST PASS demand_GXC_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_GXC_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_MAN }
+ if = { limit = { NOT = { country_exists = MAN } } log = "BPCTEST PASS demand_MAN_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_MAN_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_MEN }
+ if = { limit = { NOT = { country_exists = MEN } } log = "BPCTEST PASS demand_MEN_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_MEN_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_RNG }
+ if = { limit = { NOT = { country_exists = RNG } } log = "BPCTEST PASS demand_RNG_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_RNG_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_HBC }
+ if = { limit = { NOT = { country_exists = HBC } } log = "BPCTEST PASS demand_HBC_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_HBC_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_SND }
+ if = { limit = { NOT = { country_exists = SND } } log = "BPCTEST PASS demand_SND_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_SND_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_SIC }
+ if = { limit = { NOT = { country_exists = SIC } } log = "BPCTEST PASS demand_SIC_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_SIC_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_GDC country_exists = GDC GDC = { is_subject_of = CHI } }
+ if = { limit = { GDC = { has_country_flag = bpc_refused } } log = "BPCTEST PASS GDC_chi_puppet_refused" }
+ else = { log = "BPCTEST FAIL GDC_chi_puppet_refused" }
+ if = { limit = { PRC = { OR = { has_wargoal_against = GDC has_war_with = GDC } } } log = "BPCTEST PASS PRC_wargoal_or_war_vs_GDC" }
+ else = { log = "BPCTEST FAIL PRC_wargoal_or_war_vs_GDC" }
+ }
+ else_if = { limit = { has_global_flag = bpc_test_start_GDC }
+ if = { limit = { NOT = { country_exists = GDC } } log = "BPCTEST PASS demand_GDC_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_GDC_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_KHM }
+ if = { limit = { NOT = { country_exists = KHM } } log = "BPCTEST PASS demand_KHM_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_KHM_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_GSM }
+ if = { limit = { NOT = { country_exists = GSM } } log = "BPCTEST PASS demand_GSM_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_GSM_annexed_by_PRC" }
+ }
+ if = { limit = { has_global_flag = bpc_test_start_KUM }
+ if = { limit = { NOT = { country_exists = KUM } } log = "BPCTEST PASS demand_KUM_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_KUM_annexed_by_PRC" }
+ }
+ if = { limit = { NOT = { country_exists = SIK } } log = "BPCTEST PASS demand_SIK_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL demand_SIK_annexed_by_PRC" }
+ if = { limit = { NOT = { country_exists = XIC } } log = "BPCTEST PASS soviet_puppet_XIC_annexed_by_PRC" }
+ else = { log = "BPCTEST FAIL soviet_puppet_XIC_annexed_by_PRC" }
+ if = { limit = { KOR = { exists = yes owns_state = 717 NOT = { has_country_flag = bpc_demand_sent } } } log = "BPCTEST PASS nonchinese_KOR_not_annexed" }
+ else = { log = "BPCTEST FAIL nonchinese_KOR_not_annexed" }
+ if = { limit = { MON = { exists = yes owns_state = 761 NOT = { has_country_flag = bpc_demand_sent } } } log = "BPCTEST PASS nonchinese_soviet_puppet_MON_not_annexed" }
+ else = { log = "BPCTEST FAIL nonchinese_soviet_puppet_MON_not_annexed" }
+ if = { limit = { 761 = { is_core_of = PRC } } log = "BPCTEST PASS MON_kept_PRC_core" }
+ else = { log = "BPCTEST FAIL MON_kept_PRC_core" }
+ if = { limit = { CHI = { has_country_flag = bpc_refused } } log = "BPCTEST PASS CHI_refused" }
+ else = { log = "BPCTEST FAIL CHI_refused" }
+
+
+ if = { limit = { PRC = { OR = { has_wargoal_against = CHI has_war_with = CHI } } } log = "BPCTEST PASS PRC_wargoal_or_war_vs_CHI" }
+ else = { log = "BPCTEST FAIL PRC_wargoal_or_war_vs_CHI" }
+
+
+ if = { limit = { JAP = { divisions_in_state = { state = 328 size > 0 } } } log = "BPCTEST WARN JAP divisions remain in state 328 owned by [328.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 610 size > 0 } } } log = "BPCTEST WARN JAP divisions remain in state 610 owned by [610.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 714 size > 0 } } } log = "BPCTEST WARN JAP divisions remain in state 714 owned by [714.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 715 size > 0 } } } log = "BPCTEST WARN JAP divisions remain in state 715 owned by [715.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 716 size > 0 } } } log = "BPCTEST WARN JAP divisions remain in state 716 owned by [716.Owner.GetTag]" }
+ if = { limit = { JAP = { divisions_in_state = { state = 761 size > 0 } } } log = "BPCTEST WARN JAP divisions remain in state 761 owned by [761.Owner.GetTag]" }
+
+ if = { limit = { country_exists = SHX } SHX = {
+  log = "BPCTEST INFO final SHX alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final SHX subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final SHX at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final SHX demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final SHX current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final SHX owns mainland" }
+ } }
+ if = { limit = { country_exists = XSM } XSM = {
+  log = "BPCTEST INFO final XSM alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final XSM subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final XSM at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final XSM demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final XSM current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final XSM owns mainland" }
+ } }
+ if = { limit = { country_exists = NXM } NXM = {
+  log = "BPCTEST INFO final NXM alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final NXM subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final NXM at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final NXM demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final NXM current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final NXM owns mainland" }
+ } }
+ if = { limit = { country_exists = SIK } SIK = {
+  log = "BPCTEST INFO final SIK alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final SIK subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final SIK at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final SIK demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final SIK current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final SIK owns mainland" }
+ } }
+ if = { limit = { country_exists = YUN } YUN = {
+  log = "BPCTEST INFO final YUN alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final YUN subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final YUN at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final YUN demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final YUN current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final YUN owns mainland" }
+ } }
+ if = { limit = { country_exists = GXC } GXC = {
+  log = "BPCTEST INFO final GXC alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final GXC subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final GXC at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final GXC demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final GXC current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final GXC owns mainland" }
+ } }
+ if = { limit = { country_exists = MAN } MAN = {
+  log = "BPCTEST INFO final MAN alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final MAN subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final MAN at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final MAN demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final MAN current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final MAN owns mainland" }
+ } }
+ if = { limit = { country_exists = MEN } MEN = {
+  log = "BPCTEST INFO final MEN alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final MEN subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final MEN at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final MEN demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final MEN current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final MEN owns mainland" }
+ } }
+ if = { limit = { country_exists = RNG } RNG = {
+  log = "BPCTEST INFO final RNG alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final RNG subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final RNG at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final RNG demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final RNG current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final RNG owns mainland" }
+ } }
+ if = { limit = { country_exists = HBC } HBC = {
+  log = "BPCTEST INFO final HBC alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final HBC subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final HBC at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final HBC demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final HBC current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final HBC owns mainland" }
+ } }
+ if = { limit = { country_exists = SND } SND = {
+  log = "BPCTEST INFO final SND alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final SND subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final SND at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final SND demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final SND current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final SND owns mainland" }
+ } }
+ if = { limit = { country_exists = SIC } SIC = {
+  log = "BPCTEST INFO final SIC alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final SIC subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final SIC at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final SIC demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final SIC current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final SIC owns mainland" }
+ } }
+ if = { limit = { country_exists = GDC } GDC = {
+  log = "BPCTEST INFO final GDC alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final GDC subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final GDC at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final GDC demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final GDC current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final GDC owns mainland" }
+ } }
+ if = { limit = { country_exists = XIC } XIC = {
+  log = "BPCTEST INFO final XIC alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final XIC subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final XIC at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final XIC demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final XIC current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final XIC owns mainland" }
+ } }
+ if = { limit = { country_exists = KHM } KHM = {
+  log = "BPCTEST INFO final KHM alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final KHM subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final KHM at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final KHM demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final KHM current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final KHM owns mainland" }
+ } }
+ if = { limit = { country_exists = GSM } GSM = {
+  log = "BPCTEST INFO final GSM alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final GSM subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final GSM at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final GSM demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final GSM current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final GSM owns mainland" }
+ } }
+ if = { limit = { country_exists = KUM } KUM = {
+  log = "BPCTEST INFO final KUM alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final KUM subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final KUM at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final KUM demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final KUM current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final KUM owns mainland" }
+ } }
+ if = { limit = { country_exists = CHI } CHI = {
+  log = "BPCTEST INFO final CHI alive states=[?num_owned_states]"
+  if = { limit = { is_subject = yes } log = "BPCTEST INFO final CHI subject of [This.Overlord.GetTag]" }
+  every_country = { limit = { has_war_with = PREV } log = "BPCTEST INFO final CHI at war with [This.GetTag]" }
+  if = { limit = { has_country_flag = bpc_demand_sent } log = "BPCTEST INFO final CHI demand_sent" }
+  if = { limit = { has_country_flag = bpc_current_target } log = "BPCTEST INFO final CHI current_target" }
+  if = { limit = { any_owned_state = { bpc_mainland_state = yes } } log = "BPCTEST INFO final CHI owns mainland" }
+ } }
+  if = { limit = { country_exists = CHI } log = "BPCTEST INFO final CHI exists" } else = { log = "BPCTEST INFO final CHI gone" }
+  every_country = { limit = { any_owned_state = { bpc_mainland_state = yes } NOT = { tag = PRC } } log = "BPCTEST INFO final mainland owner [This.GetTag]" }
+  log = "BPCTEST INFO checkpoint 1937.5 done"
+  country_event = { id = bpc_test.10 days = 363 }
+ }
+}
+# 1938.5 final: real-game state, then unification fixture.
+country_event = {
+ id = bpc_test.10 hidden = yes is_triggered_only = yes
+ immediate = {
+  every_country = { limit = { bpc_chinese_country = yes NOT = { tag = PRC } } log = "BPCTEST INFO final chinese tag remains [This.GetTag]" }
+  if = { limit = { has_war_with = JAP } log = "BPCTEST INFO final PRC at war with JAP" }
+  if = { limit = { has_completed_focus = PRC_the_peoples_republic } log = "BPCTEST INFO final focus PRC_the_peoples_republic done" }
+  else = { log = "BPCTEST INFO final focus PRC_the_peoples_republic NOT done" }
+  log = "BPCTEST INFO final PRC states=[?num_owned_states] divisions=[?num_divisions]"
+  # Real state: unified must equal (focus done AND no other Chinese tag).
+  if = { limit = { has_completed_focus = PRC_the_peoples_republic NOT = { any_country = { bpc_chinese_country = yes NOT = { tag = PRC } } } }
+ if = { limit = { bpc_unified = yes } log = "BPCTEST PASS real_unified_matches_conditions" }
+ else = { log = "BPCTEST FAIL real_unified_matches_conditions" }
+ }
+  else = {
+ if = { limit = { NOT = { bpc_unified = yes } } log = "BPCTEST PASS real_unified_matches_conditions" }
+ else = { log = "BPCTEST FAIL real_unified_matches_conditions" }
+ }
+ if = { limit = { KOR = { exists = yes NOT = { has_country_flag = bpc_demand_sent } } } log = "BPCTEST PASS still_KOR_not_annexed" }
+ else = { log = "BPCTEST FAIL still_KOR_not_annexed" }
+
+ if = { limit = { MON = { exists = yes NOT = { has_country_flag = bpc_demand_sent } } } log = "BPCTEST PASS still_MON_not_annexed" }
+ else = { log = "BPCTEST FAIL still_MON_not_annexed" }
+
+  # Fixture step 1: proclaim; if other Chinese tags remain, still not unified.
+  if = { limit = { NOT = { has_completed_focus = PRC_the_peoples_republic } } complete_national_focus = PRC_the_peoples_republic }
+  if = { limit = { NOT = { NOT = { any_country = { bpc_chinese_country = yes NOT = { tag = PRC } } } } }
+ if = { limit = { NOT = { bpc_unified = yes } } log = "BPCTEST PASS fixture_focus_only_not_unified" }
+ else = { log = "BPCTEST FAIL fixture_focus_only_not_unified" }
+ }
+  country_event = { id = bpc_test.11 days = 1 }
+ }
+}
+country_event = {
+ id = bpc_test.11 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { has_completed_focus = PRC_the_peoples_republic } log = "BPCTEST PASS fixture_focus_completed" }
+ else = { log = "BPCTEST FAIL fixture_focus_completed" }
+
+  # Fixture step 2: annex every other Chinese-family country.
+  every_country = { limit = { bpc_chinese_country = yes NOT = { tag = PRC } } PRC = { annex_country = { target = PREV transfer_troops = no } } }
+  country_event = { id = bpc_test.12 days = 1 }
+ }
+}
+country_event = {
+ id = bpc_test.12 hidden = yes is_triggered_only = yes
+ immediate = {
+ if = { limit = { NOT = { any_country = { bpc_chinese_country = yes NOT = { tag = PRC } } } } log = "BPCTEST PASS fixture_no_chinese_tags_left" }
+ else = { log = "BPCTEST FAIL fixture_no_chinese_tags_left" }
+
+ if = { limit = { bpc_unified = yes } log = "BPCTEST PASS fixture_unified_after_annex" }
+ else = { log = "BPCTEST FAIL fixture_unified_after_annex" }
+
+ if = { limit = { country_exists = KOR country_exists = MON bpc_unified = yes } log = "BPCTEST PASS fixture_KOR_MON_do_not_block" }
+ else = { log = "BPCTEST FAIL fixture_KOR_MON_do_not_block" }
+
+  log = "BPCTEST DONE"
+ }
+}

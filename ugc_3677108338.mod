@@ -1,0 +1,15 @@
+version="0.8"
+tags={
+	"Balance"
+	"Fixes"
+	"Gameplay"
+	"Translation"
+}
+dependencies={
+	"更多陆军学说拓展"
+}
+name="军官团精神重置"
+thumbnail="thumbnail.png"
+supported_version="1.19.*"
+path="/home/firecomputer/.local/share/Steam/steamapps/workshop/content/394360/3677108338"
+remote_file_id="3677108338"

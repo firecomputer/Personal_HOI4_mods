@@ -1,0 +1,31 @@
+division_template = {
+	name = "Régiment d'Exil"		# 망명 정부가 굴릴 수 있는 전부. 보병 2대대.
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	##### Armée Nationale Listenbourgeoise #####
+	division = {
+		name = "1er Régiment d'Exil"
+		location = 10627
+		division_template = "Régiment d'Exil"
+		start_equipment_factor = 0.6
+	}
+}
+
+##### 공군·해군 없음 #####
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "LSB"
+		}
+		requested_factories = 1
+		progress = 0.2
+		efficiency = 50
+	}
+}

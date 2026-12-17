@@ -1,0 +1,8 @@
+technologies = {
+	KOR_VK_support_org_bonus = {
+		allow = { always = no }
+		category_support_battalions = {
+			max_organisation = 60
+		}
+	}
+}

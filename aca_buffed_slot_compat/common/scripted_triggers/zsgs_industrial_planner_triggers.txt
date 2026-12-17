@@ -1,0 +1,23 @@
+zsgs_ip_snapshot_state = {
+	is_owned_and_controlled_by = ROOT
+	is_core_of = ROOT
+	check_variable = { var = zsgs_ip_projected_slots value = 0 compare = greater_than }
+}
+
+# A state may retain construction from the previous automatic mode. That old
+# type must not block the newly selected mode, while the same mode still keeps
+# at most one ACA package in the state.
+zsgs_ip_auto_current_mode_state_open = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = zsgs_ip_mode_civ }
+			check_variable = { var = zsgs_ip_tracked_civ_outstanding value = 1 compare = less_than }
+			check_variable = { var = zsgs_ip_tracked_mil_outstanding value = 1 compare = less_than }
+			check_variable = { var = zsgs_ip_tracked_infra_outstanding value = 1 compare = less_than }
+		}
+		AND = {
+			ROOT = { has_country_flag = zsgs_ip_mode_mil }
+			check_variable = { var = zsgs_ip_tracked_mil_outstanding value = 1 compare = less_than }
+		}
+	}
+}

@@ -1,0 +1,17 @@
+op_economic_development = {
+	icon = GFX_idea_generic_economic_increase
+
+	research_speed_factor = op_mod_research
+	industrial_capacity_factory = op_mod_factory
+	industrial_capacity_dockyard = op_mod_factory
+	production_factory_max_efficiency_factor = op_mod_efficiency
+	production_speed_buildings_factor = op_mod_construction
+	consumer_goods_factor = op_mod_consumer
+}
+
+# State scope. Every state on the South American continent
+op_south_american_land = {
+	icon = GFX_idea_generic_agrarian_society
+
+	local_building_slots_factor = -0.5
+}

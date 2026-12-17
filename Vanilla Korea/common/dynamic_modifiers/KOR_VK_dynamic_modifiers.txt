@@ -1,0 +1,7 @@
+# KOR_population_1-7 decline: from 1942.7 the monthly population bonus loses 10 percentage
+# points a month (700% -> 690% -> ...), never below 0. Value set monthly by KOR_VK_update_pop_decline.
+KOR_VK_pop_decline = {
+	icon = GFX_modifiers_generic_manpower
+	enable = { always = yes }
+	monthly_population = KOR_VK_pop_decline_value
+}

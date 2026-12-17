@@ -1,0 +1,407 @@
+puppet_investment_controls_category = {
+	pi_collapse_puppet_decisions = {
+		icon = generic_political_actions
+		visible = { NOT = { has_country_flag = pi_puppet_decisions_collapsed } }
+		available = { is_ai = no }
+		cost = 0
+		days_re_enable = 1
+		fire_only_once = no
+		complete_effect = { set_country_flag = pi_puppet_decisions_collapsed }
+		ai_will_do = { factor = 0 }
+	}
+
+	pi_expand_puppet_decisions = {
+		icon = generic_political_actions
+		visible = { has_country_flag = pi_puppet_decisions_collapsed }
+		available = { is_ai = no }
+		cost = 0
+		days_re_enable = 1
+		fire_only_once = no
+		complete_effect = { clr_country_flag = pi_puppet_decisions_collapsed }
+		ai_will_do = { factor = 0 }
+	}
+}
+
+puppet_civilian_investment_category = {
+	pi_civ_invest_small = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 4 FROM = { NOT = { has_country_flag = pi_civ_investment_active } } }
+		cost = 5
+		days_remove = 15
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.05 }
+		complete_effect = { FROM = { set_country_flag = pi_civ_investment_active add_dynamic_modifier = { modifier = pi_civ_small_subject_modifier } } }
+		remove_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_civ_small_subject_modifier } clr_country_flag = pi_civ_investment_active add_autonomy_score = { value = -30 } add_offsite_building = { type = industrial_complex level = 1 } } }
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_civ_small_subject_modifier } clr_country_flag = pi_civ_investment_active } }
+		ai_will_do = { factor = 0 }
+	}
+	pi_civ_invest_medium = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 24 FROM = { NOT = { has_country_flag = pi_civ_investment_active } } }
+		cost = 25
+		days_remove = 60
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.10 }
+		complete_effect = { FROM = { set_country_flag = pi_civ_investment_active add_dynamic_modifier = { modifier = pi_civ_medium_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_invest_resource_reward_medium_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_civ_medium_subject_modifier }
+				clr_country_flag = pi_civ_investment_active
+				add_autonomy_score = { value = -50 }
+				add_offsite_building = { type = industrial_complex level = 3 }
+				hidden_effect = { pi_add_all_resources_medium = yes }
+			}
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_civ_medium_subject_modifier } clr_country_flag = pi_civ_investment_active } }
+		ai_will_do = { factor = 0 }
+	}
+	pi_civ_invest_large = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 49 FROM = { NOT = { has_country_flag = pi_civ_investment_active } } }
+		cost = 50
+		days_remove = 60
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.15 }
+		complete_effect = { FROM = { set_country_flag = pi_civ_investment_active add_dynamic_modifier = { modifier = pi_civ_large_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_invest_resource_reward_large_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_civ_large_subject_modifier }
+				clr_country_flag = pi_civ_investment_active
+				add_autonomy_score = { value = -80 }
+				add_offsite_building = { type = industrial_complex level = 5 }
+				hidden_effect = { pi_add_all_resources_large = yes }
+			}
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_civ_large_subject_modifier } clr_country_flag = pi_civ_investment_active } }
+		ai_will_do = { factor = 0 }
+	}
+	pi_civ_invest_huge = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 199 FROM = { NOT = { has_country_flag = pi_civ_investment_active } } }
+		cost = 200
+		days_remove = 90
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.25 }
+		complete_effect = { FROM = { set_country_flag = pi_civ_investment_active add_dynamic_modifier = { modifier = pi_civ_huge_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_invest_resource_reward_huge_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_civ_huge_subject_modifier }
+				clr_country_flag = pi_civ_investment_active
+				add_autonomy_score = { value = -120 }
+				add_offsite_building = { type = industrial_complex level = 10 }
+				hidden_effect = { pi_add_all_resources_huge = yes }
+			}
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_civ_huge_subject_modifier } clr_country_flag = pi_civ_investment_active } }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 400
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}
+
+puppet_military_investment_category = {
+	pi_mil_invest_small = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 4 FROM = { NOT = { has_country_flag = pi_mil_investment_active } } }
+		cost = 5
+		days_remove = 15
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.05 }
+		complete_effect = { FROM = { set_country_flag = pi_mil_investment_active add_dynamic_modifier = { modifier = pi_mil_small_subject_modifier } } }
+		remove_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_mil_small_subject_modifier } clr_country_flag = pi_mil_investment_active add_autonomy_score = { value = -30 } add_offsite_building = { type = arms_factory level = 2 } } }
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_mil_small_subject_modifier } clr_country_flag = pi_mil_investment_active } }
+		ai_will_do = { factor = 0 }
+	}
+	pi_mil_invest_medium = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 24 FROM = { NOT = { has_country_flag = pi_mil_investment_active } } }
+		cost = 25
+		days_remove = 60
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.10 }
+		complete_effect = { FROM = { set_country_flag = pi_mil_investment_active add_dynamic_modifier = { modifier = pi_mil_medium_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_invest_resource_reward_medium_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_mil_medium_subject_modifier }
+				clr_country_flag = pi_mil_investment_active
+				add_autonomy_score = { value = -50 }
+				add_offsite_building = { type = arms_factory level = 5 }
+				hidden_effect = { pi_add_all_resources_medium = yes }
+			}
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_mil_medium_subject_modifier } clr_country_flag = pi_mil_investment_active } }
+		ai_will_do = { factor = 0 }
+	}
+	pi_mil_invest_large = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 49 FROM = { NOT = { has_country_flag = pi_mil_investment_active } } }
+		cost = 50
+		days_remove = 60
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.15 }
+		complete_effect = { FROM = { set_country_flag = pi_mil_investment_active add_dynamic_modifier = { modifier = pi_mil_large_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_invest_resource_reward_large_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_mil_large_subject_modifier }
+				clr_country_flag = pi_mil_investment_active
+				add_autonomy_score = { value = -80 }
+				add_offsite_building = { type = arms_factory level = 10 }
+				hidden_effect = { pi_add_all_resources_large = yes }
+			}
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_mil_large_subject_modifier } clr_country_flag = pi_mil_investment_active } }
+		ai_will_do = { factor = 0 }
+	}
+	pi_mil_invest_huge = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 199 FROM = { NOT = { has_country_flag = pi_mil_investment_active } } }
+		cost = 200
+		days_remove = 90
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.25 }
+		complete_effect = { FROM = { set_country_flag = pi_mil_investment_active add_dynamic_modifier = { modifier = pi_mil_huge_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_invest_resource_reward_huge_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_mil_huge_subject_modifier }
+				clr_country_flag = pi_mil_investment_active
+				add_autonomy_score = { value = -120 }
+				add_offsite_building = { type = arms_factory level = 18 }
+				hidden_effect = { pi_add_all_resources_huge = yes }
+			}
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_mil_huge_subject_modifier } clr_country_flag = pi_mil_investment_active } }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 400
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}
+
+puppet_naval_investment_category = {
+	pi_naval_invest = {
+		icon = generic_naval
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes FROM = { NOT = { has_country_flag = pi_naval_investment_active } } }
+		days_remove = 60
+		days_re_enable = 1
+		fire_only_once = no
+		modifier = { consumer_goods_factor = 0.15 }
+		complete_effect = { FROM = { set_country_flag = pi_naval_investment_active } }
+		remove_effect = {
+			custom_effect_tooltip = pi_invest_resource_reward_large_tt
+			FROM = {
+				clr_country_flag = pi_naval_investment_active
+				add_autonomy_score = { value = -100 }
+				add_offsite_building = { type = dockyard level = 5 }
+				hidden_effect = { pi_add_all_resources_large = yes }
+			}
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { clr_country_flag = pi_naval_investment_active } }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 300
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}
+
+puppet_army_training_category = {
+	pi_army_training = {
+		icon = generic_army
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 4 }
+		cost = 5
+		days_remove = 15
+		fire_only_once = no
+		modifier = { experience_gain_army = 0.1 }
+		complete_effect = { FROM = { add_dynamic_modifier = { modifier = pi_army_training_subject_modifier } } }
+		remove_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_army_training_subject_modifier } } }
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_army_training_subject_modifier } } }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}
+
+puppet_navy_training_category = {
+	pi_navy_training = {
+		icon = generic_naval
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 4 }
+		cost = 5
+		days_remove = 15
+		fire_only_once = no
+		modifier = { experience_gain_navy = 0.1 }
+		complete_effect = { FROM = { add_dynamic_modifier = { modifier = pi_navy_training_subject_modifier } } }
+		remove_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_navy_training_subject_modifier } } }
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_navy_training_subject_modifier } } }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}
+
+puppet_air_training_category = {
+	pi_air_training = {
+		icon = generic_air
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 4 }
+		cost = 5
+		days_remove = 15
+		fire_only_once = no
+		modifier = { experience_gain_air = 0.1 }
+		complete_effect = { FROM = { add_dynamic_modifier = { modifier = pi_air_training_subject_modifier } } }
+		remove_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_air_training_subject_modifier } } }
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_air_training_subject_modifier } } }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}
+
+puppet_exploitation_small_category = {
+	pi_exploit_small = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 4 }
+		cost = 5
+		days_remove = 60
+		fire_only_once = no
+		modifier = { consumer_goods_factor = -0.03 }
+		complete_effect = { FROM = { add_dynamic_modifier = { modifier = pi_exploit_small_subject_modifier } } }
+		remove_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_exploit_small_subject_modifier } add_autonomy_score = { value = 25 } } add_offsite_building = { type = industrial_complex level = 1 } add_offsite_building = { type = arms_factory level = 1 } }
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_exploit_small_subject_modifier } } }
+		ai_will_do = { factor = 0 }
+	}
+}
+
+puppet_exploitation_medium_category = {
+	pi_exploit_medium = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 24 }
+		cost = 25
+		days_remove = 60
+		fire_only_once = no
+		modifier = { consumer_goods_factor = -0.05 }
+		complete_effect = { FROM = { add_dynamic_modifier = { modifier = pi_exploit_medium_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_exploit_resource_reward_medium_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_exploit_medium_subject_modifier }
+				add_autonomy_score = { value = 50 }
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			add_offsite_building = { type = dockyard level = 1 }
+			hidden_effect = { pi_add_all_resources_medium = yes }
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_exploit_medium_subject_modifier } } }
+		ai_will_do = { factor = 0 }
+	}
+}
+
+puppet_exploitation_large_category = {
+	pi_exploit_large = {
+		icon = generic_industry
+		target_array = ROOT.subjects
+		target_trigger = { FROM = { is_subject_of = ROOT is_puppet = yes } }
+		available = { player_effects_is_human_or_locked = yes has_political_power > 49 }
+		cost = 50
+		days_remove = 90
+		fire_only_once = no
+		modifier = { consumer_goods_factor = -0.10 }
+		complete_effect = { FROM = { add_dynamic_modifier = { modifier = pi_exploit_large_subject_modifier } } }
+		remove_effect = {
+			custom_effect_tooltip = pi_exploit_resource_reward_large_tt
+			FROM = {
+				remove_dynamic_modifier = { modifier = pi_exploit_large_subject_modifier }
+				add_autonomy_score = { value = 75 }
+			}
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 6 }
+			add_offsite_building = { type = dockyard level = 2 }
+			hidden_effect = { pi_add_all_resources_large = yes }
+		}
+		cancel_trigger = { OR = { NOT = { has_subject = FROM } FROM = { OR = { has_capitulated = yes exists = no } } } }
+		cancel_effect = { FROM = { remove_dynamic_modifier = { modifier = pi_exploit_large_subject_modifier } } }
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 200
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}

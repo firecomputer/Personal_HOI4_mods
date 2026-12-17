@@ -1,0 +1,292 @@
+###########################################################
+# Immersive Diplomacy - imperial crisis response decisions (M2, PLAN §5.3)
+#
+#   hard suppression      AI favorite. Short-term control, equipment + PP cost,
+#                         crisis only slightly lowered.
+#   political investment  PP for crisis relief and subject autonomy relief.
+#   industrial investment 90 days of consumer goods burden, then crisis relief
+#                         and 180 days without crisis rise.
+#   expand autonomy       subjects freer, crisis relief. AI avoids.
+#   release subject       targeted. Big crisis relief, real loss. AI very rare.
+###########################################################
+
+id_crisis_category = {
+
+	id_crisis_hard_suppression = {
+		icon = generic_police_action
+		cost = 25
+		days_re_enable = 30
+
+		available = {
+			hidden_trigger = {
+				set_temp_variable = { id_suppress_need = id_crisis_tier }
+				multiply_temp_variable = { id_suppress_need = 500 }
+			}
+			has_equipment = { infantry_equipment > id_suppress_need }
+			NOT = { has_idea = id_hard_suppression }
+		}
+
+		complete_effect = {
+			set_temp_variable = { id_suppress_need = id_crisis_tier }
+			multiply_temp_variable = { id_suppress_need = -500 }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = id_suppress_need
+			}
+			add_timed_idea = { idea = id_hard_suppression days = 30 }
+			# Repression erodes cooperation: -2 compliance in every non-core state we control.
+			every_controlled_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+					has_resistance = yes
+				}
+				add_compliance = -2
+			}
+			# No crisis relief: control, not a solution. Grievance raises the target
+			# (DECISION-012/013): +10 now, +1/month while active.
+			set_temp_variable = { id_grievance_delta = 10 }
+			id_add_crisis_grievance = yes
+		}
+
+		ai_will_do = {
+			# AI acts only from tier 1 (category is visible earlier for information)
+			modifier = {
+				factor = 0
+				check_variable = { id_crisis_tier < 1 }
+			}
+			base = 50
+			modifier = {
+				factor = 2
+				check_variable = { id_crisis_tier > 1 }
+			}
+			# nothing to suppress: crisis comes only from subjects / annexed land
+			modifier = {
+				factor = 0.1
+				num_occupied_states < 1
+			}
+			modifier = {
+				factor = 0.3
+				check_variable = { id_crisis_grievance > 19 }
+			}
+		}
+	}
+
+	id_crisis_political_investment = {
+		icon = generic_political_discourse
+		cost = 100
+		days_re_enable = 180
+
+		complete_effect = {
+			set_temp_variable = { id_crisis_delta = -10 }
+			id_add_crisis = yes
+			set_temp_variable = { id_grievance_delta = -8 }
+			id_add_crisis_grievance = yes
+			every_subject_country = {
+				add_autonomy_ratio = { value = -0.03 localization = id_crisis_autonomy_relief_loc }
+			}
+		}
+
+		ai_will_do = {
+			# AI acts only from tier 1 (category is visible earlier for information)
+			modifier = {
+				factor = 0
+				check_variable = { id_crisis_tier < 1 }
+			}
+			base = 5
+			modifier = {
+				factor = 4
+				has_political_power > 200
+			}
+			modifier = {
+				factor = 4
+				check_variable = { id_crisis_grievance > 14 }
+			}
+		}
+	}
+
+	id_crisis_industrial_investment = {
+		icon = generic_construction
+		cost = 25
+		days_remove = 90
+		days_re_enable = 180
+
+		available = {
+			num_of_civilian_factories > 19
+		}
+
+		modifier = {
+			consumer_goods_factor = 0.10
+		}
+
+		remove_effect = {
+			set_temp_variable = { id_crisis_delta = -12 }
+			id_add_crisis = yes
+			set_temp_variable = { id_grievance_delta = -15 }
+			id_add_crisis_grievance = yes
+			set_country_flag = { flag = id_crisis_rise_blocked days = 180 value = 1 }
+		}
+
+		ai_will_do = {
+			# AI acts only from tier 1 (category is visible earlier for information)
+			modifier = {
+				factor = 0
+				check_variable = { id_crisis_tier < 1 }
+			}
+			base = 3
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+			modifier = {
+				factor = 3
+				num_of_civilian_factories > 59
+			}
+		}
+	}
+
+	id_crisis_expand_autonomy = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 180
+
+		available = {
+			num_subjects > 0
+		}
+
+		complete_effect = {
+			every_subject_country = {
+				add_autonomy_ratio = { value = 0.15 localization = id_crisis_autonomy_grant_loc }
+			}
+			set_temp_variable = { id_crisis_delta = -15 }
+			id_add_crisis = yes
+			set_temp_variable = { id_grievance_delta = -10 }
+			id_add_crisis_grievance = yes
+		}
+
+		ai_will_do = {
+			# AI acts only from tier 1 (category is visible earlier for information)
+			modifier = {
+				factor = 0
+				check_variable = { id_crisis_tier < 1 }
+			}
+			base = 1
+		}
+	}
+
+	id_crisis_release_subject = {
+		icon = generic_independence
+		cost = 0
+		days_re_enable = 90
+
+		target_array = subjects
+		target_trigger = {
+			FROM = { is_subject_of = ROOT }
+		}
+
+		complete_effect = {
+			set_autonomy = {
+				target = FROM
+				autonomy_state = autonomy_free
+			}
+			set_temp_variable = { id_crisis_delta = -25 }
+			id_add_crisis = yes
+		}
+
+		ai_will_do = {
+			# AI acts only from tier 1 (category is visible earlier for information)
+			modifier = {
+				factor = 0
+				check_variable = { id_crisis_tier < 1 }
+			}
+			base = 0
+			modifier = {
+				add = 0.5
+				check_variable = { id_crisis_tier = 4 }
+				has_stability < 0.3
+			}
+		}
+	}
+}
+
+# 0.7.7 regional resistance (DECISION-038). Own category: visible while a state is flared.
+id_resist_category = {
+	# 0.7.7 regional resistance (DECISION-038). Target = a flared state we control.
+	id_resist_negotiate = {
+		icon = generic_political_discourse
+		cost = 50
+		state_target = yes
+		target_root_trigger = { has_country_flag = id_resist_any }
+		target_trigger = {
+			FROM = {
+				has_state_flag = id_resist_hot
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				clr_state_flag = id_resist_hot
+				add_dynamic_modifier = { modifier = id_resist_negotiated days = 180 }
+			}
+			add_to_variable = { global.id_stat_resist_negotiate = 1 }
+		}
+
+		# AI never negotiates (always cracks down via id_resist.2)
+		ai_will_do = { base = 0 }
+	}
+
+	id_resist_crackdown = {
+		icon = generic_police_action
+		cost = 10
+		state_target = yes
+		target_root_trigger = { has_country_flag = id_resist_any }
+		target_trigger = {
+			FROM = {
+				has_state_flag = id_resist_hot
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_effect = {
+			FROM = { id_resist_crackdown_effect = yes }
+		}
+
+		# AI uses hidden event id_resist.2 instead
+		ai_will_do = { base = 0 }
+	}
+}
+
+# 0.7.7 unification demand (DECISION-039). Player only; AI demands monthly.
+id_unify_category = {
+
+	id_unify_demand = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 365
+
+		target_root_trigger = {
+			is_ai = no
+			is_subject = no
+			has_civil_war = no
+			has_war = no
+			NOT = { has_country_flag = id_unify_cd }
+		}
+		target_trigger = {
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				NOT = { has_war_with = ROOT }
+				any_owned_state = { is_core_of = ROOT }
+			}
+		}
+
+		complete_effect = {
+			set_temp_variable = { id_un_a = ROOT }
+			FROM = { id_unify_demand = yes }
+		}
+
+		ai_will_do = { base = 0 }
+	}
+}
+

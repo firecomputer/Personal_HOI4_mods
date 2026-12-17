@@ -1,0 +1,226 @@
+###########################################################
+# 조선민주주의인민공화국 (KPR) 중점 트리 — Reimu in Korea 신규 (수작업)
+# 시작 정신(KPR_purge_penalty, KPR_human_wave)은 korea_mod에서 이식.
+# 숙청 불이익은 KPR_end_the_purges가 해제한다.
+# cost 1 = 7일
+# 모든 중점이 +2.50 인구 정신을 준다: 1,024일 한시 8개 / 영구 3개. tools/popsim.py 참고
+###########################################################
+
+focus_tree = {
+	id = kpr_focus
+
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = KPR }
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1200 }
+	initial_show_position = { focus = KPR_peoples_committee }
+
+	focus = {
+		id = KPR_peoples_committee
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KPR_population_boom_1
+			add_political_power = 50
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_pyongyang_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = { focus = KPR_peoples_committee }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_2 days = 1024 }
+			527 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_northern_heavy_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 1
+		cost = 10
+		prerequisite = { focus = KPR_peoples_committee }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_3 days = 1024 }
+			1028 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			1082 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_chollima
+		icon = GFX_goal_generic_production
+		x = 4
+		y = 2
+		cost = 10
+		prerequisite = { focus = KPR_pyongyang_arsenal }
+		prerequisite = { focus = KPR_northern_heavy_industry }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_4 days = 1024 }
+			add_timed_idea = { idea = KPR_chollima_spirit days = 730 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_end_the_purges
+		icon = GFX_goal_generic_army_doctrines
+		x = 4
+		y = 3
+		cost = 10
+		prerequisite = { focus = KPR_chollima }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KPR_population_boom_5
+			remove_ideas = KPR_purge_penalty
+			army_experience = 10
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	focus = {
+		id = KPR_peoples_army
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = { focus = KPR_end_the_purges }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_6 days = 1024 }
+			army_experience = 25
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_0
+				amount = 2000
+				producer = KPR
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_soviet_advisors
+		icon = GFX_goal_generic_military_sphere
+		x = 6
+		y = 4
+		cost = 10
+		prerequisite = { focus = KPR_end_the_purges }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_7 days = 1024 }
+			add_timed_idea = { idea = KPR_soviet_advisors_spirit days = 730 }
+			add_tech_bonus = {
+				name = KPR_soviet_advisors
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_liberation_war
+		icon = GFX_goal_generic_major_war
+		x = 4
+		y = 5
+		cost = 10
+		prerequisite = { focus = KPR_peoples_army }
+		prerequisite = { focus = KPR_soviet_advisors }
+		# available 없음: KOR이 없으면 선전포고만 건너뛴다 (completion_reward의 limit)
+		will_lead_to_war_with = KOR
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_8 days = 1024 }
+			add_timed_idea = { idea = KPR_liberation_war_spirit days = 365 }
+			if = {
+				limit = {
+					country_exists = KOR
+					NOT = { has_war_with = KOR }
+				}
+				declare_war_on = { target = KOR type = annex_everything }
+			}
+		}
+		ai_will_do = { factor = 200 }
+	}
+
+	focus = {
+		id = KPR_southern_partisans
+		icon = GFX_goal_generic_special_forces
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = KPR_liberation_war }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_9 days = 1024 }
+			if = {
+				limit = { country_exists = KOR }
+				KOR = {
+					add_stability = -0.05
+					add_war_support = -0.05
+				}
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_total_war
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 6
+		y = 6
+		cost = 10
+		prerequisite = { focus = KPR_liberation_war }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_timed_idea = { idea = KPR_population_boom_10 days = 1024 }
+			add_ideas = KPR_total_war_spirit
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KPR_juche
+		icon = GFX_goal_generic_propaganda
+		x = 4
+		y = 7
+		cost = 10
+		prerequisite = { focus = KPR_southern_partisans }
+		prerequisite = { focus = KPR_total_war }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = KPR_population_boom_11
+			add_ideas = KPR_juche_spirit
+			add_political_power = 100
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

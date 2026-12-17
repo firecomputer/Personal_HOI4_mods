@@ -1,0 +1,47 @@
+ideas = {
+	country = {
+
+		SOV_five_year_plan_momentum = {
+
+			picture = SOV_fourth_five_year_plan
+
+			removal_cost = -1
+
+			allowed = {
+				always = no # Added via history
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_infrastructure_factor = 0.2
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.1
+			}
+		}
+
+		SOV_mass_mobilization_readiness = {
+
+			picture = SOV_red_army
+
+			removal_cost = -1
+
+			allowed = {
+				always = no # Added via history
+			}
+
+			allowed_civil_war = {
+				original_tag = SOV
+			}
+
+			modifier = {
+				conscription_factor = 0.1
+				training_time_factor = -0.15
+				land_reinforce_rate = 0.02
+			}
+		}
+	}
+}

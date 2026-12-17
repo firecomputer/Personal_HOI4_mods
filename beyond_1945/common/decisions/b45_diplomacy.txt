@@ -1,0 +1,406 @@
+# Repeating postwar diplomacy cycle for the AI (16 steps, formerly a shared focus tree).
+# Stages are country flags; each step starts a 35-day pause; b45_cycle_end schedules b45.22,
+# which clears the stage flags after 2-3 years. Visibility: b45_diplomacy_decision_user.
+b45_diplomacy = {
+    b45_new_world_order = {
+        icon = generic_political_discourse
+        visible = {
+            b45_diplomacy_decision_user = yes
+            NOT = { has_country_flag = b45_dip_order_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+        }
+        cost = 0
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_order_done
+            add_political_power = 25
+        }
+        ai_will_do = {
+            factor = 1
+        }
+    }
+
+    b45_superpower_status = {
+        icon = generic_political_discourse
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_order_done
+            NOT = { has_country_flag = b45_dip_alignment_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            is_major = yes
+            is_subject = no
+            is_in_faction = no
+            has_war = no
+            NOT = { has_country_flag = b45_faction_change_cooldown }
+        }
+        cost = 50
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_alignment_done
+            b45_found_faction_effect = yes
+        }
+        ai_will_do = {
+            base = 20
+            modifier = { add = 20 threat > 0.3 }
+        }
+    }
+
+    b45_loss_of_hegemony = {
+        icon = generic_political_discourse
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_order_done
+            NOT = { has_country_flag = b45_dip_alignment_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            b45_has_lost_hegemony = yes
+            b45_faction_at_peace = yes
+        }
+        cost = 0
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_alignment_done
+            b45_dissolve_defeated_faction_effect = yes
+        }
+        ai_will_do = {
+            base = 1000
+        }
+    }
+
+    b45_independent_course = {
+        icon = generic_political_discourse
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_order_done
+            NOT = { has_country_flag = b45_dip_alignment_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            is_in_faction = yes
+            is_faction_leader = no
+            is_subject = no
+            has_war = no
+            NOT = { has_country_flag = b45_faction_change_cooldown }
+        }
+        cost = 25
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_alignment_done
+            b45_leave_faction_effect = yes
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { add = 30 is_major = yes }
+            modifier = { add = 20 faction_leader = { NOT = { has_government = ROOT } } }
+        }
+    }
+
+    b45_seek_protector = {
+        icon = generic_protection
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_order_done
+            NOT = { has_country_flag = b45_dip_alignment_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            is_major = no
+            is_subject = no
+            is_in_faction = no
+            has_war = no
+            NOT = { has_country_flag = b45_faction_change_cooldown }
+            NOT = { has_country_flag = b45_faction_request_cooldown }
+            b45_has_protector_candidate = yes
+        }
+        cost = 25
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_alignment_done
+            b45_request_protection_effect = yes
+        }
+        ai_will_do = {
+            base = 15
+            modifier = { add = 20 any_neighbor_country = { is_major = yes NOT = { has_government = ROOT } } }
+        }
+    }
+
+    b45_status_quo = {
+        icon = generic_decision
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_order_done
+            NOT = { has_country_flag = b45_dip_alignment_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+        }
+        cost = 0
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_alignment_done
+            add_stability = 0.03
+        }
+        ai_will_do = {
+            base = 2
+        }
+    }
+
+    b45_political_upheaval = {
+        icon = generic_political_rally
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_alignment_done
+            NOT = { has_country_flag = b45_dip_upheaval_done }
+            NOT = { has_country_flag = b45_dip_politics_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            has_war = no
+            is_subject = no
+            NOT = { has_country_flag = b45_ideology_shift_cooldown }
+        }
+        cost = 0
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_upheaval_done
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { add = 200 has_country_flag = b45_ideology_shift_selected }
+        }
+    }
+
+    b45_political_continuity = {
+        icon = generic_decision
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_alignment_done
+            NOT = { has_country_flag = b45_dip_upheaval_done }
+            NOT = { has_country_flag = b45_dip_politics_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+        }
+        cost = 0
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_politics_done
+            add_stability = 0.03
+        }
+        ai_will_do = {
+            base = 10
+            modifier = { factor = 0 has_country_flag = b45_ideology_shift_selected NOT = { has_country_flag = b45_ideology_shift_cooldown } }
+        }
+    }
+
+    b45_adopt_democracy_course = {
+        icon = generic_political_address
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_upheaval_done
+            NOT = { has_country_flag = b45_dip_politics_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            has_war = no
+            NOT = { has_government = democratic }
+        }
+        cost = 50
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_politics_done
+            b45_adopt_democracy_effect = yes
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { add = 100 has_country_flag = b45_ideology_shift_selected OR = { check_variable = { global.b45_global_communism > 0.5 } check_variable = { global.b45_global_fascism > 0.5 } check_variable = { global.b45_global_neutrality > 0.5 } } }
+        }
+    }
+
+    b45_adopt_communism_course = {
+        icon = generic_political_address
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_upheaval_done
+            NOT = { has_country_flag = b45_dip_politics_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            has_war = no
+            NOT = { has_government = communism }
+        }
+        cost = 50
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_politics_done
+            b45_adopt_communism_effect = yes
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { add = 100 has_country_flag = b45_ideology_shift_selected OR = { check_variable = { global.b45_global_democratic > 0.5 } check_variable = { global.b45_global_fascism > 0.5 } check_variable = { global.b45_global_neutrality > 0.5 } } }
+        }
+    }
+
+    b45_adopt_fascism_course = {
+        icon = generic_political_address
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_upheaval_done
+            NOT = { has_country_flag = b45_dip_politics_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            has_war = no
+            NOT = { has_government = fascism }
+        }
+        cost = 50
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_politics_done
+            b45_adopt_fascism_effect = yes
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { add = 100 has_country_flag = b45_ideology_shift_selected OR = { check_variable = { global.b45_global_democratic > 0.5 } check_variable = { global.b45_global_communism > 0.5 } check_variable = { global.b45_global_neutrality > 0.5 } } }
+        }
+    }
+
+    b45_adopt_neutrality_course = {
+        icon = generic_political_address
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_upheaval_done
+            NOT = { has_country_flag = b45_dip_politics_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            has_war = no
+            NOT = { has_government = neutrality }
+        }
+        cost = 50
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_politics_done
+            b45_adopt_neutrality_effect = yes
+        }
+        ai_will_do = {
+            base = 1
+        }
+    }
+
+    b45_preventive_war = {
+        icon = generic_prepare_civil_war
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_politics_done
+            NOT = { has_country_flag = b45_dip_posture_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            is_major = yes
+            b45_military_posture_allowed = yes
+            NOT = { has_country_flag = b45_preventive_war_cooldown }
+            b45_has_preventive_war_target = yes
+        }
+        cost = 100
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_posture_done
+            b45_prepare_preventive_war_effect = yes
+        }
+        ai_will_do = {
+            base = 2
+            modifier = { factor = 2 has_war_support > 0.5 }
+        }
+    }
+
+    b45_regime_subversion = {
+        icon = generic_ignite_civil_war
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_politics_done
+            NOT = { has_country_flag = b45_dip_posture_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+            is_major = yes
+            is_faction_leader = yes
+            b45_military_posture_allowed = yes
+            NOT = { has_country_flag = b45_coup_sponsor_cooldown }
+            b45_has_coup_target = yes
+        }
+        cost = 150
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_posture_done
+            b45_sponsor_coup_effect = yes
+        }
+        ai_will_do = {
+            base = 1
+            modifier = { factor = 3 any_neighbor_country = { b45_is_coup_target = yes } }
+        }
+    }
+
+    b45_peaceful_coexistence = {
+        icon = generic_decision
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_politics_done
+            NOT = { has_country_flag = b45_dip_posture_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+        }
+        cost = 0
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_posture_done
+            add_political_power = 50
+        }
+        ai_will_do = {
+            base = 4
+        }
+    }
+
+    b45_cycle_end = {
+        icon = generic_decision
+        visible = {
+            b45_diplomacy_decision_user = yes
+            has_country_flag = b45_dip_posture_done
+            NOT = { has_country_flag = b45_dip_cycle_done }
+        }
+        available = {
+            NOT = { has_country_flag = b45_dip_step_cooldown }
+        }
+        cost = 0
+        fire_only_once = no
+        complete_effect = {
+            set_country_flag = { flag = b45_dip_step_cooldown days = 35 }
+            set_country_flag = b45_dip_cycle_done
+            country_event = { id = b45.22 days = 730 random_days = 365 }
+        }
+        ai_will_do = {
+            base = 5
+        }
+    }
+}

@@ -1,0 +1,28 @@
+add_namespace = nsftw_news
+
+# 강대국 총력전 선언 (FROM = 선언국)
+news_event = {
+	id = nsftw_news.1
+	title = nsftw_news.1.t
+	desc = nsftw_news.1.d
+	picture = GFX_news_event_generic_army
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = nsftw_news.1.a
+		trigger = { tag = FROM }
+	}
+	option = {
+		name = nsftw_news.1.b
+		trigger = { has_war_with = FROM }
+	}
+	option = {
+		name = nsftw_news.1.c
+		trigger = {
+			NOT = { tag = FROM }
+			NOT = { has_war_with = FROM }
+		}
+	}
+}

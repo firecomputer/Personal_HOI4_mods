@@ -1,0 +1,21 @@
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				add_to_variable = { rb_months = 1 }
+				if = {
+					limit = { check_variable = { rb_months > 3 } }
+					set_variable = { rb_months = 0 }
+					if = {
+						limit = { check_variable = { rb_skip_boxes > 0 } }
+						subtract_from_variable = { rb_skip_boxes = 1 }
+					}
+					else = {
+						rb_open_box = yes
+					}
+				}
+			}
+		}
+	}
+}

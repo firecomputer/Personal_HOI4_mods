@@ -1,0 +1,128 @@
+###########################################################
+# Immersive Diplomacy - diplomacy triggers
+###########################################################
+
+# THIS: country. Independent major (not a subject).
+id_is_independent_major = {
+	is_major = yes
+	is_subject = no
+	exists = yes
+}
+
+# Threat applicability (PLAN §2.3).
+# THIS = evaluator, PREV = target.
+#   Minor -> Major : yes
+#   Major -> Major : yes
+#   Minor -> Minor : only when bordering
+#   Major -> Minor : no
+id_threat_applicable = {
+	NOT = { tag = PREV }
+	OR = {
+		PREV = { is_major = yes }
+		AND = {
+			is_major = no
+			PREV = { is_major = no }
+			is_neighbor_of = PREV
+		}
+	}
+}
+
+# THIS: country. Can safely run the "create own faction" adapter now.
+id_can_create_own_faction = {
+	exists = yes
+	is_subject = no
+	is_in_faction = no
+	has_capitulated = no
+	NOT = { has_country_flag = id_recent_faction_action }
+}
+
+# Debug only. THIS = candidate, ROOT = us. Safe to put at war with us:
+# not already at war (duplicate declaration crashes), no faction/subject ties.
+id_debug_safe_war_partner = {
+	exists = yes
+	NOT = { tag = ROOT }
+	is_subject = no
+	has_capitulated = no
+	NOT = { has_war_with = ROOT }
+	NOT = { is_in_faction_with = ROOT }
+	NOT = { is_subject_of = ROOT }
+	NOT = { ROOT = { is_subject_of = PREV } }
+}
+
+
+# M5 war-entry risk for a faction leader (PLAN §3.2 step 6).
+# THIS = leader L, PREV = candidate C, temp id_wr_l = L (set by the caller).
+# True when C is fighting anyone L is not already at war with:
+# taking C in would drag the faction into a war it did not choose.
+id_join_war_risk = {
+	PREV = {
+		has_war = yes
+		any_enemy_country = {
+			NOT = { has_war_with = var:id_wr_l }
+		}
+	}
+}
+
+# M5. THIS = faction leader. No member of the faction is at war.
+id_faction_at_peace = {
+	has_war = no
+	NOT = { any_allied_country = { has_war = yes } }
+}
+
+# M6. THIS: country that may receive war-justification wargoals.
+id_wargoal_seeker_ok = {
+	is_ai = yes
+	is_major = yes
+	is_subject = no
+	exists = yes
+	has_capitulated = no
+	has_defensive_war = no
+	has_war_with_major = no
+	NOT = { has_country_flag = id_wargoal_cooldown }
+	# 0.7.1: no new wargoals while demobilizing (peace pressure would void them)
+	NOT = { check_variable = { id_demob_active = 1 } }
+}
+
+# M6. THIS = A (seeker), PREV = B (candidate target). No war escalation (PLAN §7).
+id_wargoal_target_ok = {
+	NOT = { tag = PREV }
+	PREV = {
+		exists = yes
+		has_capitulated = no
+		is_subject = no
+		OR = {
+			is_major = yes
+			is_in_faction = no
+		}
+	}
+	OR = {
+		is_neighbor_of = PREV
+		PREV = { is_major = yes }
+	}
+	NOT = { has_war_with = PREV }
+	NOT = { has_wargoal_against = PREV }
+	NOT = { is_justifying_wargoal_against = PREV }
+	NOT = { is_in_faction_with = PREV }
+	NOT = { has_guaranteed = PREV }
+	NOT = { has_non_aggression_pact_with = PREV }
+}
+
+# 0.7.3 historical lock (DECISION-034). THIS = candidate country.
+# Mod-driven faction joins are blocked for countries whose vanilla history needs
+# them factionless. GER_anschluss is bypassed when Austria sits in another faction.
+#   AUS: until 1940.1.1
+id_faction_join_locked = {
+	tag = AUS
+	NOT = { date > 1940.1.1 }
+}
+
+# 0.7.4. THIS = country. AI country sitting in a faction it must not be in yet
+# (vanilla AI "create faction with X" / invitations bypass the mod join adapter).
+# A German faction is fine (no Anschluss bypass); a faction it leads is left alone.
+id_faction_lock_violated = {
+	is_ai = yes
+	id_faction_join_locked = yes
+	is_in_faction = yes
+	is_faction_leader = no
+	NOT = { is_in_faction_with = GER }
+}

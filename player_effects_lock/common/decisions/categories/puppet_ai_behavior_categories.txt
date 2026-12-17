@@ -1,0 +1,13 @@
+control_puppet_ai_category = {
+	icon = generic_industry
+	priority = 100
+	visible_when_empty = no
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		player_effects_is_human_or_locked = yes
+	}
+}

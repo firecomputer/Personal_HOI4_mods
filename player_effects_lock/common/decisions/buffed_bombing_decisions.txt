@@ -1,0 +1,62 @@
+buffed_bombing_industrial_expansion_category = {
+	buffed_bombing_expand_industrial_capacity = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		available = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		cost = 150
+		days_remove = 180
+		fire_only_once = no
+
+		complete_effect = {
+			# This also safely initializes a newly player-controlled country if the
+			# decision is selected before the next weekly synchronization tick.
+			buffed_bombing_initialize_cumulative_industry = yes
+
+			add_to_variable = {
+				buffed_bombing_global_building_slots_factor = 0.05
+				tooltip = global_building_slots_factor_tt
+			}
+			add_to_variable = {
+				buffed_bombing_industrial_capacity_factory = 0.03
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				buffed_bombing_production_factory_max_efficiency_factor = 0.04
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				buffed_bombing_production_factory_start_efficiency_factor = 0.01
+				tooltip = production_factory_start_efficiency_factor_tt
+			}
+			add_to_variable = {
+				buffed_bombing_research_speed_factor = 0.05
+				tooltip = research_speed_factor_tt
+			}
+			add_to_variable = {
+				buffed_bombing_special_project_speed_factor = 0.05
+				tooltip = special_project_speed_factor_tt
+			}
+
+			force_update_dynamic_modifier = yes
+		}
+
+		cancel_trigger = {
+			player_effects_is_human_or_locked = no
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				player_effects_is_locked_ai = yes
+			}
+		}
+	}
+}

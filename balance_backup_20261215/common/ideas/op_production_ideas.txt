@@ -1,0 +1,33 @@
+ideas = {
+	country = {
+		# All countries: slower industrial build-up
+		op_industrial_constraints = {
+			picture = generic_economic_crisis
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = -0.5
+				production_speed_arms_factory_factor = -0.3
+				consumer_goods_factor = 0.10
+			}
+		}
+
+		# Countries with capital in South America
+		op_south_american_underdevelopment = {
+			picture = generic_agrarian_society
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				global_building_slots_factor = -0.5
+				production_speed_buildings_factor = -0.5
+				industrial_capacity_factory = -0.3
+				industrial_capacity_dockyard = -0.5
+				production_factory_max_efficiency_factor = -0.2
+				research_speed_factor = -0.2
+				consumer_goods_factor = 0.15
+			}
+		}
+	}
+}

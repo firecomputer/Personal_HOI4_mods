@@ -1,0 +1,131 @@
+###########################################################
+# Immersive Diplomacy - imperial crisis events (M2, PLAN §5.2)
+# Fired by id_roll_crisis_events. ROOT = overlord / empire.
+# Target country stored in ROOT variable id_crisis_event_country.
+###########################################################
+
+add_namespace = id_crisis
+
+# Subject breakaway demand
+country_event = {
+	id = id_crisis.1
+	title = id_crisis.1.t
+	desc = id_crisis.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		has_variable = id_crisis_event_country
+		var:id_crisis_event_country = {
+			exists = yes
+			is_subject_of = ROOT
+		}
+	}
+
+	# Grant independence
+	option = {
+		name = id_crisis.1.a
+		var:id_crisis_event_country = {
+			ROOT = {
+				set_autonomy = {
+					target = PREV
+					autonomy_state = autonomy_free
+				}
+			}
+		}
+		set_temp_variable = { id_crisis_delta = -15 }
+		id_add_crisis = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	# Suppress
+	option = {
+		name = id_crisis.1.b
+		trigger = {
+			has_equipment = { infantry_equipment > 999 }
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -1000
+		}
+		add_political_power = -25
+		var:id_crisis_event_country = {
+			add_autonomy_ratio = { value = -0.05 localization = id_crisis_autonomy_relief_loc }
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+
+	# Ignore
+	option = {
+		name = id_crisis.1.c
+		var:id_crisis_event_country = {
+			add_autonomy_ratio = { value = 0.15 localization = id_crisis_autonomy_loc }
+		}
+		add_stability = -0.03
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# Uprising in annexed non-core land
+country_event = {
+	id = id_crisis.2
+	title = id_crisis.2.t
+	desc = id_crisis.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	trigger = {
+		has_variable = id_crisis_event_country
+		var:id_crisis_event_country = {
+			exists = no
+		}
+	}
+
+	# Let them go
+	option = {
+		name = id_crisis.2.a
+		var:id_crisis_event_country = {
+			ROOT = { release = PREV }
+		}
+		set_temp_variable = { id_crisis_delta = -20 }
+		id_add_crisis = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	# Crush the uprising
+	option = {
+		name = id_crisis.2.b
+		trigger = {
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -2000
+		}
+		add_political_power = -50
+		add_stability = -0.05
+		ai_chance = {
+			base = 85
+		}
+	}
+
+	# Not enough force: unrest spreads, empire survives at a cost
+	option = {
+		name = id_crisis.2.c
+		add_stability = -0.10
+		add_war_support = -0.05
+		set_temp_variable = { id_crisis_delta = 5 }
+		id_add_crisis = yes
+		ai_chance = {
+			base = 5
+		}
+	}
+}

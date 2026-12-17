@@ -1,0 +1,83 @@
+# Buffed PRC: replaces vanilla templates_PRC.txt.
+# AI PRC targets 14-battalion infantry and 14-battalion militia templates,
+# matching the starting Juntuan / Renmin Jundui templates in history/units/PRC_1936_TSR.txt.
+
+infantry_PRC = {
+
+	available_for = {
+		PRC
+	}
+
+	role = militias
+
+	upgrade_prio = {
+		factor = 4
+
+		modifier = {
+			factor = 5
+		}
+	}
+
+	militias_PRC = {
+
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+
+			support = {
+				engineer = 1
+				artillery = 1
+			}
+
+			regimental_support = {
+				field_guns = 1
+			}
+
+			regiments = {
+				militia = 14
+			}
+		}
+	}
+}
+
+bpc_infantry_PRC = {
+
+	available_for = {
+		PRC
+	}
+
+	role = infantry
+
+	upgrade_prio = {
+		factor = 4
+
+		modifier = {
+			factor = 5
+		}
+	}
+
+	bpc_infantry_14_PRC = {
+
+		upgrade_prio = {
+			factor = 2
+		}
+
+		target_template = {
+
+			support = {
+				engineer = 1
+				artillery = 1
+			}
+
+			regimental_support = {
+				field_guns = 1
+			}
+
+			regiments = {
+				infantry = 14
+			}
+		}
+	}
+}

@@ -1,0 +1,37 @@
+on_actions = {
+ on_startup = { effect = {
+  if = {
+   limit = { date < 1936.1.2 has_dlc = "No Compromise, No Surrender" }
+   set_global_flag = bpc_enabled
+   PRC = {
+    add_ideas = { bpc_enemy_logistics bpc_village_arsenals bpc_protracted_war }
+    bpc_startup_buildings = yes # scripted effects need a scope; on_startup has none
+    set_technology = { basic_train = 1 popup = no } # vanilla PRC starts without it, so it cannot build trains
+   }
+   JAP = {
+    add_ideas = { bpc_continental_operations bpc_imperial_logistics bpc_occupation_bridgeheads }
+    bpc_japan_startup_buildings = yes
+   }
+  }
+ } }
+ on_daily_PRC = { effect = {
+  if = { limit = { has_global_flag = bpc_enabled has_war_with = JAP } set_country_flag = bpc_fought_japan }
+  if = { limit = { has_global_flag = bpc_enabled } bpc_core_last_stand_update = yes bpc_war_of_resistance_update = yes bpc_war_industry_update = yes }
+ } }
+ on_monthly_PRC = { effect = {
+  if = { limit = { has_global_flag = bpc_enabled } bpc_monthly = yes }
+  bpc_tibet_cores = yes
+ } }
+ on_monthly_JAP = { effect = {
+  if = { limit = { has_global_flag = bpc_enabled } bpc_japan_taiwan_demand = yes }
+ } }
+ # Tibet cores fire even if PRC is gone; whichever Chinese/Tibetan monthly tick comes first.
+ on_monthly_CHI = { effect = { bpc_tibet_cores = yes } }
+ on_monthly_TIB = { effect = { bpc_tibet_cores = yes } }
+ on_capitulation = { effect = {
+  if = {
+   limit = { has_global_flag = bpc_enabled has_country_flag = bpc_current_target has_war_with = PRC PRC = { exists = yes } }
+   country_event = { id = bpc.3 hours = 1 }
+  }
+ } }
+}

@@ -1,0 +1,15 @@
+###########################################################
+# Immersive Diplomacy - war justification events (M6)
+###########################################################
+
+add_namespace = id_wargoal
+
+# A major gained a wargoal against us (human target only, information).
+country_event = {
+	id = id_wargoal.1
+	title = id_wargoal.1.t
+	desc = id_wargoal.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = { name = id_wargoal.1.a }
+}

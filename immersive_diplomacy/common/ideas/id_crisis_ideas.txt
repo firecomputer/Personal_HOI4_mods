@@ -1,0 +1,88 @@
+###########################################################
+# Immersive Diplomacy - Imperial crisis tiers (M1 placeholder values)
+# Tier is applied by id_refresh_crisis_tier (common/scripted_effects/id_crisis_effects.txt).
+# Only one tier idea is present at a time. Values are working drafts (PLAN §5.2, §12).
+###########################################################
+
+ideas = {
+	country = {
+
+		# Status only (no modifier): crisis > 0 but below tier 1. Shows values in description.
+		id_crisis_tier_0 = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+		}
+
+		id_crisis_tier_1 = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				resistance_target = 0.05
+				required_garrison_factor = 0.05
+				subjects_autonomy_gain = 0.05
+			}
+		}
+
+		id_crisis_tier_2 = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				resistance_target = 0.10
+				required_garrison_factor = 0.15
+				subjects_autonomy_gain = 0.15
+			}
+		}
+
+		id_crisis_tier_3 = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				resistance_target = 0.40
+				required_garrison_factor = 0.75
+				subjects_autonomy_gain = 0.35
+				industrial_capacity_factory = -0.05
+			}
+		}
+
+		id_crisis_tier_4 = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				resistance_target = 0.75
+				required_garrison_factor = 1.5
+				subjects_autonomy_gain = 0.75
+				industrial_capacity_factory = -0.10
+			}
+		}
+
+		# Timed idea from id_crisis_hard_suppression (PLAN §5.3).
+		# Short-term control, long-term cost: stability and consumer goods burden.
+		id_hard_suppression = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				resistance_target = -0.15
+				resistance_growth = -0.25
+				stability_factor = -0.03
+				consumer_goods_factor = 0.03
+			}
+		}
+	}
+}

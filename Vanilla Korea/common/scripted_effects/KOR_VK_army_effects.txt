@@ -1,0 +1,10 @@
+# Basic infantry template + 3 starting divisions when KOR is released as a puppet.
+# Called from on_release_as_puppet and KOR_VK_lib.1 (ROOT = KOR). Runs once per game (flag).
+# Template + units live in history/units/KOR_VK_basic_army.txt.
+KOR_VK_basic_army = {
+	if = {
+		limit = { NOT = { has_country_flag = KOR_VK_basic_army_given } }
+		set_country_flag = KOR_VK_basic_army_given
+		load_oob = "KOR_VK_basic_army"
+	}
+}

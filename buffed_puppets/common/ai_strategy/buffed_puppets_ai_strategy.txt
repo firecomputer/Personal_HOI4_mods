@@ -1,0 +1,56 @@
+# The mod never queues facilities for the annexation track, but base game AI
+# strategies still can, and a facility that finishes just before the annexation
+# is civilian factory time thrown away. These push the desire down instead of
+# forcing a build, so they cannot deadlock the construction queue the way a
+# positive strategy for an unplaceable building would.
+buffed_puppets_annexation_skip_facilities = {
+	enable = {
+		is_ai = yes
+		buffed_puppets_has_annexation_preparation = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = build_building
+		id = land_facility
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = build_building
+		id = air_facility
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = build_building
+		id = naval_facility
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = build_building
+		id = nuclear_facility
+		value = -1000
+	}
+}
+
+buffed_puppets_reinforce_overlord_wars = {
+	enable = {
+		is_ai = yes
+		is_subject = yes
+		has_war_together_with = OVERLORD
+		OVERLORD = { is_ai = no }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			has_war_with = FROM.OVERLORD
+		}
+		value = 40
+	}
+}

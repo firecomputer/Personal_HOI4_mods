@@ -1,0 +1,83 @@
+player_effects_lock_category = {
+	lock_player_effects = {
+		icon = generic_propaganda
+		cost = 0
+
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+		}
+
+		available = {
+			is_ai = no
+			NOT = { has_country_flag = player_effects_locked }
+		}
+
+		complete_effect = {
+			clr_country_flag = player_effects_lock_opted_out
+			set_country_flag = player_effects_locked
+			add_ideas = player_effects_lock_idea
+
+			# Do not wait for the next daily pulse: immediately grant or normalize
+			# every supported player-only spirit and hidden technology.
+			player_effects_sync_supported_country_effects = yes
+
+			clr_country_flag = pi_puppet_decisions_collapsed
+			clr_country_flag = ROOT_hide_puppet_ai_decisions_flag
+
+			# Existing subjects may have been marked as processed at startup before
+			# the player could lock the overlord. Give every undecided subject the
+			# normal support-track buff immediately, then mark the relationship done.
+			every_subject_country = {
+				if = {
+					limit = {
+						buffed_puppets_has_any_buff = no
+					}
+
+					buffed_puppets_add_appropriate_buff = yes
+				}
+
+				ROOT = {
+					set_country_flag = buffed_puppets_subject_relation_processed@PREV
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = { has_country_flag = research_slots }
+				}
+				add_research_slot = 2
+				set_country_flag = research_slots
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	unlock_player_effects = {
+		icon = generic_propaganda
+		cost = 0
+
+		visible = {
+			is_ai = no
+			has_country_flag = player_effects_locked
+		}
+
+		available = {
+			is_ai = no
+			has_country_flag = player_effects_locked
+		}
+
+		complete_effect = {
+			clr_country_flag = player_effects_locked
+			set_country_flag = player_effects_lock_opted_out
+			remove_ideas = player_effects_lock_idea
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

@@ -1,0 +1,20 @@
+### Listenbourg 스크립트 트리거
+
+# 탄누 투바 분할주 12개. 산업 중점 보상은 전부 이 12개 주에 뿌린다.
+# 정복지에는 적용되지 않는다.
+LSB_is_home_state = {
+	OR = {
+		state = 329
+		state = 1082
+		state = 1083
+		state = 1084
+		state = 1085
+		state = 1086
+		state = 1087
+		state = 1088
+		state = 1089
+		state = 1090
+		state = 1091
+		state = 1092
+	}
+}

@@ -1,0 +1,3 @@
+﻿l_english:
+ cheap_doctrines_user_bonus: "Player Doctrine Bonus"
+ cheap_doctrines_user_bonus_desc: "The default mastery requirement for doctrine rewards is §R+200%§!. All countries receive §R-50%§! mastery gain and §R+100%§! Land and Naval Doctrine costs. Player-controlled countries receive §G+100%§! mastery gain in every branch, bringing the effective default requirement down to 200, §G-100%§! Land and Naval Doctrine costs to offset the global penalty, and §G-80%§! doctrine costs in every branch, as well as reduced Army Command Spirit and Army Chief costs and increased Navy and Air Force Command Spirit costs."

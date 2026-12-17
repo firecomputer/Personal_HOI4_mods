@@ -1,0 +1,346 @@
+MM_szyx_categories = {#军演-决议
+	
+	#三军联合军演
+	MM_sjlh_szyx_decisions = {#三军联合军演
+		icon = generic_decision
+		cost = 0                    # 花费政治点数
+		custom_cost_trigger = {
+			has_army_experience > 99
+			has_air_experience > 99
+			has_navy_experience > 99
+		}
+		custom_cost_text = decision_cost_sjXP_100
+		#custom_cost_text = decision_cost_armyXP_100
+		#custom_cost_text = decision_cost_airXP_100
+		#custom_cost_text = decision_cost_navyXP_100
+		available = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+			hidden_trigger = {
+				has_army_experience > 99
+				has_air_experience > 99
+				has_navy_experience > 99
+			}
+		}
+		visible = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+		}
+		
+		#fire_only_once = yes              # 只允许1次
+		
+		days_remove = 360             # x天后自动移除
+		#days_re_enable = 0          # x天后可以再次启用（冷却时间）
+		modifier = {#生效期间的修正
+		
+		}
+		complete_effect = {
+			hidden_effect = {
+				army_experience = -100		
+				air_experience = -100
+				navy_experience = -100
+			}	
+			add_mastery_bonus = {
+				bonus = 0.1
+				days = 360
+				name = MM_sjlh_szyx_decisions
+			}
+			add_daily_mastery = {
+				amount = 0.3
+				days = 360
+				name = MM_sjlh_szyx_decisions
+				#folder = land
+				#grand_doctrine = mass_assault
+				#sub_doctrine = Local_conscription
+				#track = infantry
+			}
+			#add_mastery = {
+				#amount = 50
+				#track = combat_support
+			#}
+		}
+		remove_effect = {# 移除时的效果
+			
+		}
+		
+		ai_will_do = {#AI倾向
+			base = 0
+			modifier = {
+				add = 100
+				is_ai = yes
+				has_country_flag = player_effects_locked
+			}
+		}
+	}
+	#陆军军演
+	MM_land_szyx_decisions = {#陆军军演
+		icon = generic_decision
+		cost = 0                    # 花费政治点数
+		custom_cost_trigger = {
+			has_army_experience > 99
+		}
+		custom_cost_text = decision_cost_armyXP_100
+		available = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+			hidden_trigger = {
+				has_army_experience > 99
+			}
+		}
+		visible = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+		}
+		
+		#fire_only_once = yes              # 只允许1次
+		
+		days_remove = 360             # x天后自动移除
+		#days_re_enable = 0          # x天后可以再次启用（冷却时间）
+		modifier = {#生效期间的修正
+		
+		}
+		complete_effect = {
+			hidden_effect = {
+				army_experience = -100		
+			}	
+			add_mastery_bonus = {
+				bonus = 0.15
+				days = 360
+				name = MM_land_szyx_decisions
+				folder = land
+			}
+			add_daily_mastery = {
+				amount = 0.3
+				days = 360
+				name = MM_land_szyx_decisions
+				folder = land
+				#grand_doctrine = mass_assault
+				#sub_doctrine = Local_conscription
+				#track = infantry
+			}
+		}
+		remove_effect = {# 移除时的效果
+			
+		}
+		
+		ai_will_do = {#AI倾向
+			base = 0
+			modifier = {
+				add = 100
+				is_ai = yes
+				has_country_flag = player_effects_locked
+			}
+		}
+	}
+	
+	#空军军演
+	MM_air_szyx_decisions = {#空军军演
+		icon = generic_decision
+		cost = 0                    # 花费政治点数
+		custom_cost_trigger = {
+			has_air_experience > 99
+		}
+		custom_cost_text = decision_cost_airXP_100
+		available = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+			hidden_trigger = {
+				has_air_experience > 99
+			}
+		}
+		visible = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+		}
+		
+		#fire_only_once = yes              # 只允许1次
+		
+		days_remove = 360             # x天后自动移除
+		#days_re_enable = 0          # x天后可以再次启用（冷却时间）
+		modifier = {#生效期间的修正
+		
+		}
+		complete_effect = {
+			hidden_effect = {
+				air_experience = -100		
+			}	
+			add_mastery_bonus = {
+				bonus = 0.15
+				days = 360
+				name = MM_air_szyx_decisions
+				folder = air
+			}
+			add_daily_mastery = {
+				amount = 0.3
+				days = 360
+				name = MM_air_szyx_decisions
+				folder = air
+				#grand_doctrine = mass_assault
+				#sub_doctrine = Local_conscription
+				#track = infantry
+			}
+		}
+		remove_effect = {# 移除时的效果
+			
+		}
+		
+		ai_will_do = {#AI倾向
+			base = 0
+			modifier = {
+				add = 100
+				is_ai = yes
+				has_country_flag = player_effects_locked
+			}
+		}
+	}
+	
+	#海军军演
+	MM_navy_szyx_decisions = {#海军军演
+		icon = generic_decision
+		cost = 0                    # 花费政治点数
+		custom_cost_trigger = {
+			has_navy_experience > 99
+		}
+		custom_cost_text = decision_cost_navyXP_100
+		available = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+			hidden_trigger = {
+				has_navy_experience > 99
+			}
+		}
+		visible = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+		}
+		
+		#fire_only_once = yes              # 只允许1次
+		
+		days_remove = 360             # x天后自动移除
+		#days_re_enable = 0          # x天后可以再次启用（冷却时间）
+		modifier = {#生效期间的修正
+		
+		}
+		complete_effect = {
+			hidden_effect = {
+				navy_experience = -100		
+			}	
+			add_mastery_bonus = {
+				bonus = 0.15
+				days = 360
+				name = MM_navy_szyx_decisions
+				folder = naval
+			}
+			add_daily_mastery = {
+				amount = 0.3
+				days = 360
+				name = MM_navy_szyx_decisions
+				folder = naval
+				#grand_doctrine = mass_assault
+				#sub_doctrine = Local_conscription
+				#track = infantry
+			}
+		}
+		remove_effect = {# 移除时的效果
+			
+		}
+		
+		ai_will_do = {#AI倾向
+			base = 0
+			modifier = {
+				add = 100
+				is_ai = yes
+				has_country_flag = player_effects_locked
+			}
+		}
+	}
+	
+	#特种部队实战演习
+	MM_special_szyx_decisions = {#特种部队实战演习
+		icon = generic_decision
+		cost = 0                    # 花费政治点数
+		custom_cost_trigger = {
+			has_army_experience > 59
+			has_air_experience > 59
+			has_navy_experience > 59
+		}
+		custom_cost_text = decision_cost_sjXP_60
+		available = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+			hidden_trigger = {
+				has_army_experience > 59
+				has_air_experience > 59
+				has_navy_experience > 59
+			}
+		}
+		visible = {
+			OR = {
+				is_ai = no
+				has_country_flag = player_effects_locked
+			}
+		}
+		
+		#fire_only_once = yes              # 只允许1次
+		
+		days_remove = 360             # x天后自动移除
+		#days_re_enable = 0          # x天后可以再次启用（冷却时间）
+		modifier = {#生效期间的修正
+		
+		}
+		complete_effect = {
+			hidden_effect = {
+				army_experience = -60		
+				air_experience = -60
+				navy_experience = -60
+			}	
+			add_mastery_bonus = {
+				bonus = 0.10
+				days = 360
+				name = MM_special_szyx_decisions
+				folder = special_forces
+			}
+			add_daily_mastery = {
+				bonus = 0.1
+				amount = 0.3
+				days = 360
+				name = MM_special_szyx_decisions
+				folder = special_forces
+				#grand_doctrine = mass_assault
+				#sub_doctrine = Local_conscription
+				#track = infantry
+			}
+		}
+		remove_effect = {# 移除时的效果
+			
+		}
+		
+		ai_will_do = {#AI倾向
+			base = 0
+			modifier = {
+				add = 100
+				is_ai = yes
+				has_country_flag = player_effects_locked
+			}
+		}
+	}
+
+}

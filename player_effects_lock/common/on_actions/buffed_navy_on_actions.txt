@@ -1,0 +1,36 @@
+on_actions = {
+
+	# Grant the player navy spirit to both the current human country and any
+	# former player country explicitly locked before observer mode.
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+					NOT = { has_idea = BN_player_navy_spirit }
+				}
+				add_ideas = BN_player_navy_spirit
+			}
+		}
+	}
+
+	# Handle tag switching while retaining the spirit on locked AI countries.
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					player_effects_is_human_or_locked = yes
+					NOT = { has_idea = BN_player_navy_spirit }
+				}
+				add_ideas = BN_player_navy_spirit
+			}
+			if = {
+				limit = {
+					player_effects_is_human_or_locked = no
+					has_idea = BN_player_navy_spirit
+				}
+				remove_ideas = BN_player_navy_spirit
+			}
+		}
+	}
+}

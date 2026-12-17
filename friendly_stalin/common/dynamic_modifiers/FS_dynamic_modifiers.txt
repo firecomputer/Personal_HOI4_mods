@@ -1,0 +1,249 @@
+###########################################
+# Friendly Stalin - dynamic modifiers
+###########################################
+
+# 느슨한 당 (디버프) - 화해 중점 4개로 단계 완화 후 제거
+SOV_FS_loose_party_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_factionalism_modifier
+
+	industrial_capacity_factory = SOV_FS_d_ind
+	production_speed_buildings_factor = SOV_FS_d_bld
+	army_org_factor = SOV_FS_d_org
+	conscription_factor = SOV_FS_d_mp
+	research_speed_factor = SOV_FS_d_res
+	political_power_factor = SOV_FS_d_pp
+}
+
+# 인민의 신임: 산업
+SOV_FS_trust_industry_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_fourth_five_year_plan
+
+	production_factory_efficiency_gain_factor = SOV_FS_i_effgain
+	production_factory_start_efficiency_factor = SOV_FS_i_starteff
+	local_resources_factor = SOV_FS_i_res
+	production_lack_of_resource_penalty_factor = SOV_FS_i_lack
+	fuel_gain_factor = SOV_FS_i_fuel
+	industry_air_damage_factor = SOV_FS_i_airdmg
+	industry_repair_factor = SOV_FS_i_repair
+	production_speed_infrastructure_factor = SOV_FS_i_infra
+}
+
+# 인민의 신임: 당
+SOV_FS_trust_party_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_the_politburo
+
+	stability_factor = SOV_FS_p_stab
+	political_advisor_cost_factor = SOV_FS_p_advisor
+	command_power_gain_mult = SOV_FS_p_cp
+	drift_defence_factor = SOV_FS_p_drift
+	war_support_factor = SOV_FS_p_ws
+	required_garrison_factor = SOV_FS_p_garrison
+	compliance_growth = SOV_FS_p_compliance
+}
+
+# 인민의 신임: 군
+SOV_FS_trust_army_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_red_army
+
+	mobilization_speed = SOV_FS_a_mob
+	experience_gain_army_factor = SOV_FS_a_xp
+	max_planning_factor = SOV_FS_a_plan
+	attrition = SOV_FS_a_attr
+	winter_attrition_factor = SOV_FS_a_winter
+	army_fuel_consumption_factor = SOV_FS_a_fuel
+	training_time_factor = SOV_FS_a_train
+}
+
+# 인민의 신임: 인민
+SOV_FS_trust_people_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_stakhanovite_movement
+
+	monthly_population = SOV_FS_h_pop
+	conscription = SOV_FS_h_consc
+	production_speed_rail_way_factor = SOV_FS_h_rail
+	production_speed_supply_node_factor = SOV_FS_h_node
+	experience_gain_army_unit_factor = SOV_FS_h_unitxp
+	minimum_training_level = SOV_FS_h_mintrain
+	resistance_growth = SOV_FS_h_resist
+	civilian_intel_factor = SOV_FS_h_intel
+}
+
+# 3차 5개년: 민수+군수 둘 다 진행 시 군수 국가정신을 유지하고,
+# 민수 쪽에만 있는 효과(생산라인 전환 효율)를 이 보조 국가정신으로 더함.
+# 4차 5개년 국가정신에 같은 키가 들어 있으므로 4차 진행 시 제거.
+SOV_FS_third_fyp_civilian_extra_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_third_five_year_plan_civilian_ccp_2d_sov_compatibility
+
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor
+}
+
+# 전시 5개년 계획 (바닐라 3차 하위 포커스 수준의 효과)
+SOV_FS_wartime_plan_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_third_five_year_plan_military_ccp_2d_sov_compatibility
+
+	production_speed_arms_factory_factor = SOV_FS_wp_arms_speed
+	production_factory_max_efficiency_factor = SOV_FS_wp_max_eff
+	line_change_production_efficiency_factor = SOV_FS_wp_line_change
+	conscription_factor = SOV_FS_wp_conscription
+	production_speed_rail_way_factor = SOV_FS_wp_rail
+	production_speed_supply_node_factor = SOV_FS_wp_node
+	refit_speed = SOV_FS_wp_refit
+	equipment_upgrade_xp_cost = SOV_FS_wp_upgrade_xp
+	truck_attrition_factor = SOV_FS_wp_truck_attrition
+	consumer_goods_factor = SOV_FS_wp_consumer_goods
+	production_speed_buildings_factor = SOV_FS_wp_building_speed
+}
+
+# 복권된 장교단
+SOV_FS_officers_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_rehabilitated_military_ns_nsb_ccp_sov_compatibility
+
+	planning_speed = SOV_FS_off_planning
+	initiative_factor = SOV_FS_off_initiative
+	army_leader_start_defense_level = SOV_FS_off_def_lvl
+	army_leader_cost_factor = SOV_FS_off_cost
+	army_leader_start_planning_level = SOV_FS_off_plan_lvl
+	promote_cost_factor = SOV_FS_off_promote
+	field_officer_promotion_penalty = SOV_FS_off_field_promo
+	wounded_chance_factor = SOV_FS_off_wounded
+}
+
+# 열린 당
+SOV_FS_open_party_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_research_bonus
+
+	scientist_research_bonus_factor = SOV_FS_op_sci_res
+	scientist_xp_gain_factor = SOV_FS_op_sci_xp
+	research_speed_factor = SOV_FS_op_res
+	foreign_subversive_activites = SOV_FS_op_subversion
+}
+
+# 망명자 네트워크
+SOV_FS_emigres_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_spy_intel
+
+	operative_slot = SOV_FS_em_operative_slot
+	intel_network_gain_factor = 0.20
+	encryption_factor = 0.15
+	decryption_factor = 0.15
+	enemy_operative_capture_chance_factor = 0.20
+	research_speed_factor = 0.05
+	special_project_speed_factor = 0.10
+}
+
+# 우랄 산업기지 (주 스코프)
+SOV_FS_ural_base_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_improved_industries
+
+	state_production_speed_buildings_factor = 0.10
+	local_building_slots = 1
+	local_factory_sabotage = -0.25
+	state_resources_factor = 0.08
+	recruitable_population_factor = 0.05
+	local_supplies = 0.1
+}
+SOV_FS_ural_full_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_improved_industries
+
+	state_production_speed_buildings_factor = 0.20
+	local_building_slots = 2
+	local_factory_sabotage = -0.50
+	state_resources_factor = 0.15
+	recruitable_population_factor = 0.10
+	local_supplies = 0.2
+}
+
+# 대조국전쟁 (방어 전쟁 중에만 활성)
+SOV_FS_great_patriotic_war_dynamic_modifier = {
+	enable = { has_defensive_war = yes }
+
+	icon = GFX_idea_SOV_generic_land_1
+
+	army_core_attack_factor = SOV_FS_gpw_core_attack
+	supply_combat_penalties_on_core_factor = SOV_FS_gpw_core_supply
+	casualty_trickleback = SOV_FS_gpw_trickleback
+	war_support_reduction_on_damage = SOV_FS_gpw_ws_damage
+	org_loss_at_low_org_factor = SOV_FS_gpw_low_org
+	army_retreat_speed_factor = SOV_FS_gpw_retreat
+	equipment_capture_factor = SOV_FS_gpw_capture
+	land_bunker_effectiveness_factor = SOV_FS_gpw_bunker
+	land_reinforce_rate = SOV_FS_gpw_reinforce
+}
+
+# 빨치산 운동
+SOV_FS_partisans_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_resistance
+
+	resistance_growth_on_our_occupied_states = 0.25
+	resistance_target_on_our_occupied_states = 0.10
+	compliance_growth_on_our_occupied_states = -0.15
+}
+
+# 초토화 (주 스코프): 소련이 통제하는 동안 그 주에서 싸우는 적에게 페널티
+SOV_FS_scorched_earth_dynamic_modifier = {
+	enable = { ROOT = { is_controlled_by = SOV } } # ROOT = 모디파이어가 붙은 주
+
+	icon = GFX_idea_industrial_destruction_spirit
+
+	enemy_army_speed_factor = -0.10
+	enemy_truck_attrition_factor = 0.25
+	enemy_local_supplies = -0.15
+}
+
+# 대숙청기 공장 점유 - 1936 시작 시 민간공장 24개 점유, 대숙청(화해) 중점 4개로 6개씩 해제 후 제거
+SOV_FS_purge_reserved_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_fourth_five_year_plan
+
+	civilian_factory_use = SOV_FS_reserved_civ
+}
+
+# 스탈린 후반 루트 성과 - 스탈린 후반 중점(개인숭배 이후) 보너스 합산
+SOV_FS_stalin_late_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_fourth_five_year_plan
+
+	army_attack_factor = SOV_FS_sl_attack
+	army_defence_factor = SOV_FS_sl_defence
+	max_planning_factor = SOV_FS_sl_planning
+	command_power_gain_mult = SOV_FS_sl_command
+	army_org_factor = SOV_FS_sl_org
+	conscription = SOV_FS_sl_conscription
+	industrial_capacity_factory = SOV_FS_sl_ind
+	production_speed_buildings_factor = SOV_FS_sl_bld
+	production_factory_max_efficiency_factor = SOV_FS_sl_maxeff
+	production_factory_efficiency_gain_factor = SOV_FS_sl_effgain
+	consumer_goods_factor = SOV_FS_sl_consumer
+	research_speed_factor = SOV_FS_sl_research
+	special_project_speed_factor = SOV_FS_sl_special
+	stability_factor = SOV_FS_sl_stability
+	war_support_factor = SOV_FS_sl_war_support
+}

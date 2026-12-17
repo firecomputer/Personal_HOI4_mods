@@ -1,0 +1,17 @@
+# Player-only veteran buff.
+# max_training is a buff when positive; minimum_training_level is a buff when negative.
+buffed_veterans_player_modifier = {
+	enable = { buffed_veterans_is_player_country = yes }
+
+	icon = GFX_idea_professional_officer_corps_spirit
+
+	max_training = 5.0
+	minimum_training_level = -0.95
+	experience_gain_army_unit_factor = 5.0
+	experience_loss_factor = -0.35
+
+	army_strength_factor = 1.4
+	attrition = -0.15
+	out_of_supply_factor = -0.5
+	casualty_trickleback = 0.25
+}

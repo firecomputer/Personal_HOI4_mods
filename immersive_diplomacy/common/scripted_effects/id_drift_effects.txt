@@ -1,0 +1,237 @@
+###########################################################
+# Immersive Diplomacy - ideology drift (M6, PLAN §4.2)
+#
+# Quarterly, only for countries C with liking records (id_like_list, sparse).
+# For each record C -> B where B is a major with influence over C
+# (neighbour, same capital continent, same faction, or C's overlord):
+#   liking >= 30  : B's ideology +1% (>= 60: +2%)
+#   liking <= -30 : B's ideology -1% (<= -60: -2%); the lost share goes to a
+#                   beneficiary that is NOT fixed by ideology pairs:
+#                   1. the ideology C's liked majors push hardest, else
+#                   2. C's largest local party among ideologies not pushed down.
+# Per quarter each ideology moves at most 3% (sum per ideology, clamped).
+# Gains stop at 80% popularity for the ruling ideology and at 30% for any other
+# (0.7.1), losses stop at 2%. Only party popularity moves:
+# no forced government change (elections/civil wars stay vanilla), and liking
+# records are never reset by ideology changes.
+#
+# Ideology codes: 1 democratic, 2 communism, 3 fascism, 4 neutrality.
+# Temp accumulators (in C's effect chain): id_dr_d1..id_dr_d4 (fraction), id_dr_pool.
+###########################################################
+
+@ID_DRIFT_FOREIGN_CAP = 0.3  # 0.7.1 max popularity drift can give a non-ruling ideology
+# global.id_stat_drift_dem/com/fas/neu: cumulative popularity gained by drift (0.7.1)
+
+# THIS: country. Result: temp id_gov (1..4, 0 = other).
+id_gov_code = {
+	set_temp_variable = { id_gov = 0 }
+	if = { limit = { has_government = democratic } set_temp_variable = { id_gov = 1 } }
+	else_if = { limit = { has_government = communism } set_temp_variable = { id_gov = 2 } }
+	else_if = { limit = { has_government = fascism } set_temp_variable = { id_gov = 3 } }
+	else_if = { limit = { has_government = neutrality } set_temp_variable = { id_gov = 4 } }
+}
+
+# THIS = C. Clears the accumulators.
+id_drift_begin = {
+	set_temp_variable = { id_dr_d1 = 0 }
+	set_temp_variable = { id_dr_d2 = 0 }
+	set_temp_variable = { id_dr_d3 = 0 }
+	set_temp_variable = { id_dr_d4 = 0 }
+	set_temp_variable = { id_dr_pool = 0 }
+	set_temp_variable = { id_dr_ben = 0 }
+}
+
+# THIS = C, PREV = B. Adds B's pull on C to the accumulators.
+id_drift_pair = {
+	set_temp_variable = { id_dr_ok = 0 }
+	if = {
+		limit = {
+			has_variable = id_like@PREV
+			NOT = { tag = PREV }
+			PREV = { is_major = yes exists = yes }
+		}
+		PREV = { set_temp_variable = { id_dr_bc = id_cont } }
+		if = {
+			limit = {
+				OR = {
+					is_neighbor_of = PREV
+					is_in_faction_with = PREV
+					is_subject_of = PREV
+					AND = {
+						check_variable = { id_cont > 0 }
+						check_variable = { id_cont = id_dr_bc }
+					}
+				}
+			}
+			set_temp_variable = { id_dr_ok = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { id_dr_ok = 1 } }
+		set_temp_variable = { id_dr_l = id_like@PREV }
+		set_temp_variable = { id_dr_amt = 0 }
+		if = {
+			limit = { check_variable = { id_dr_l > 59.99 } }
+			set_temp_variable = { id_dr_amt = 0.02 }
+		}
+		else_if = {
+			limit = { check_variable = { id_dr_l > 29.99 } }
+			set_temp_variable = { id_dr_amt = 0.01 }
+		}
+		else_if = {
+			limit = { check_variable = { id_dr_l < -59.99 } }
+			set_temp_variable = { id_dr_amt = -0.02 }
+		}
+		else_if = {
+			limit = { check_variable = { id_dr_l < -29.99 } }
+			set_temp_variable = { id_dr_amt = -0.01 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { id_dr_amt = 0 } } }
+			PREV = { id_gov_code = yes }
+			if = { limit = { check_variable = { id_gov = 1 } } add_to_temp_variable = { id_dr_d1 = id_dr_amt } }
+			else_if = { limit = { check_variable = { id_gov = 2 } } add_to_temp_variable = { id_dr_d2 = id_dr_amt } }
+			else_if = { limit = { check_variable = { id_gov = 3 } } add_to_temp_variable = { id_dr_d3 = id_dr_amt } }
+			else_if = { limit = { check_variable = { id_gov = 4 } } add_to_temp_variable = { id_dr_d4 = id_dr_amt } }
+		}
+	}
+}
+
+# THIS = C. Picks the beneficiary of pushed-down ideologies and clamps.
+# Result: temp id_dr_ben (code), accumulators final.
+id_drift_resolve = {
+	clamp_temp_variable = { var = id_dr_d1 min = -0.03 max = 0.03 }
+	clamp_temp_variable = { var = id_dr_d2 min = -0.03 max = 0.03 }
+	clamp_temp_variable = { var = id_dr_d3 min = -0.03 max = 0.03 }
+	clamp_temp_variable = { var = id_dr_d4 min = -0.03 max = 0.03 }
+	set_temp_variable = { id_dr_pool = 0 }
+	if = { limit = { check_variable = { id_dr_d1 < 0 } } subtract_from_temp_variable = { id_dr_pool = id_dr_d1 } }
+	if = { limit = { check_variable = { id_dr_d2 < 0 } } subtract_from_temp_variable = { id_dr_pool = id_dr_d2 } }
+	if = { limit = { check_variable = { id_dr_d3 < 0 } } subtract_from_temp_variable = { id_dr_pool = id_dr_d3 } }
+	if = { limit = { check_variable = { id_dr_d4 < 0 } } subtract_from_temp_variable = { id_dr_pool = id_dr_d4 } }
+	set_temp_variable = { id_dr_ben = 0 }
+	if = {
+		limit = { check_variable = { id_dr_pool > 0 } }
+		# 1. ideology pulled hardest by liked majors
+		set_temp_variable = { id_dr_bv = 0 }
+		if = { limit = { check_variable = { id_dr_d1 > id_dr_bv } } set_temp_variable = { id_dr_bv = id_dr_d1 } set_temp_variable = { id_dr_ben = 1 } }
+		if = { limit = { check_variable = { id_dr_d2 > id_dr_bv } } set_temp_variable = { id_dr_bv = id_dr_d2 } set_temp_variable = { id_dr_ben = 2 } }
+		if = { limit = { check_variable = { id_dr_d3 > id_dr_bv } } set_temp_variable = { id_dr_bv = id_dr_d3 } set_temp_variable = { id_dr_ben = 3 } }
+		if = { limit = { check_variable = { id_dr_d4 > id_dr_bv } } set_temp_variable = { id_dr_bv = id_dr_d4 } set_temp_variable = { id_dr_ben = 4 } }
+		# 2. largest local party that is not being pushed down
+		if = {
+			limit = { check_variable = { id_dr_ben = 0 } }
+			set_temp_variable = { id_dr_bv = -1 }
+			if = {
+				limit = { check_variable = { id_dr_d1 > -0.001 } check_variable = { party_popularity@democratic > id_dr_bv } }
+				set_temp_variable = { id_dr_bv = party_popularity@democratic } set_temp_variable = { id_dr_ben = 1 }
+			}
+			if = {
+				limit = { check_variable = { id_dr_d2 > -0.001 } check_variable = { party_popularity@communism > id_dr_bv } }
+				set_temp_variable = { id_dr_bv = party_popularity@communism } set_temp_variable = { id_dr_ben = 2 }
+			}
+			if = {
+				limit = { check_variable = { id_dr_d3 > -0.001 } check_variable = { party_popularity@fascism > id_dr_bv } }
+				set_temp_variable = { id_dr_bv = party_popularity@fascism } set_temp_variable = { id_dr_ben = 3 }
+			}
+			if = {
+				limit = { check_variable = { id_dr_d4 > -0.001 } check_variable = { party_popularity@neutrality > id_dr_bv } }
+				set_temp_variable = { id_dr_bv = party_popularity@neutrality } set_temp_variable = { id_dr_ben = 4 }
+			}
+		}
+		if = { limit = { check_variable = { id_dr_ben = 1 } } add_to_temp_variable = { id_dr_d1 = id_dr_pool } }
+		else_if = { limit = { check_variable = { id_dr_ben = 2 } } add_to_temp_variable = { id_dr_d2 = id_dr_pool } }
+		else_if = { limit = { check_variable = { id_dr_ben = 3 } } add_to_temp_variable = { id_dr_d3 = id_dr_pool } }
+		else_if = { limit = { check_variable = { id_dr_ben = 4 } } add_to_temp_variable = { id_dr_d4 = id_dr_pool } }
+		clamp_temp_variable = { var = id_dr_d1 max = 0.03 }
+		clamp_temp_variable = { var = id_dr_d2 max = 0.03 }
+		clamp_temp_variable = { var = id_dr_d3 max = 0.03 }
+		clamp_temp_variable = { var = id_dr_d4 max = 0.03 }
+	}
+}
+
+# THIS = C. Applies the accumulators to party popularity (bounded 2%..80%).
+# Result: temp id_dr_applied = 1 if anything moved.
+id_drift_apply = {
+	set_temp_variable = { id_dr_applied = 0 }
+	# 0.7.1: a foreign ideology (not the ruling one) gains only up to 30%.
+	# Drift colours public opinion; it must not snowball into regime change.
+	set_temp_variable = { id_dr_cap1 = @ID_DRIFT_FOREIGN_CAP }
+	set_temp_variable = { id_dr_cap2 = @ID_DRIFT_FOREIGN_CAP }
+	set_temp_variable = { id_dr_cap3 = @ID_DRIFT_FOREIGN_CAP }
+	set_temp_variable = { id_dr_cap4 = @ID_DRIFT_FOREIGN_CAP }
+	if = { limit = { has_government = democratic } set_temp_variable = { id_dr_cap1 = 0.8 } }
+	else_if = { limit = { has_government = communism } set_temp_variable = { id_dr_cap2 = 0.8 } }
+	else_if = { limit = { has_government = fascism } set_temp_variable = { id_dr_cap3 = 0.8 } }
+	else_if = { limit = { has_government = neutrality } set_temp_variable = { id_dr_cap4 = 0.8 } }
+	if = {
+		limit = {
+			OR = {
+				AND = { check_variable = { id_dr_d1 > 0 } check_variable = { party_popularity@democratic < id_dr_cap1 } }
+				AND = { check_variable = { id_dr_d1 < 0 } check_variable = { party_popularity@democratic > 0.02 } }
+			}
+		}
+		add_popularity = { ideology = democratic popularity = var:id_dr_d1 }
+		set_temp_variable = { id_dr_applied = 1 }
+		if = { limit = { check_variable = { id_dr_d1 > 0 } } add_to_variable = { global.id_stat_drift_dem = id_dr_d1 } }
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { check_variable = { id_dr_d2 > 0 } check_variable = { party_popularity@communism < id_dr_cap2 } }
+				AND = { check_variable = { id_dr_d2 < 0 } check_variable = { party_popularity@communism > 0.02 } }
+			}
+		}
+		add_popularity = { ideology = communism popularity = var:id_dr_d2 }
+		set_temp_variable = { id_dr_applied = 1 }
+		if = { limit = { check_variable = { id_dr_d2 > 0 } } add_to_variable = { global.id_stat_drift_com = id_dr_d2 } }
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { check_variable = { id_dr_d3 > 0 } check_variable = { party_popularity@fascism < id_dr_cap3 } }
+				AND = { check_variable = { id_dr_d3 < 0 } check_variable = { party_popularity@fascism > 0.02 } }
+			}
+		}
+		add_popularity = { ideology = fascism popularity = var:id_dr_d3 }
+		set_temp_variable = { id_dr_applied = 1 }
+		if = { limit = { check_variable = { id_dr_d3 > 0 } } add_to_variable = { global.id_stat_drift_fas = id_dr_d3 } }
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { check_variable = { id_dr_d4 > 0 } check_variable = { party_popularity@neutrality < id_dr_cap4 } }
+				AND = { check_variable = { id_dr_d4 < 0 } check_variable = { party_popularity@neutrality > 0.02 } }
+			}
+		}
+		add_popularity = { ideology = neutrality popularity = var:id_dr_d4 }
+		set_temp_variable = { id_dr_applied = 1 }
+		if = { limit = { check_variable = { id_dr_d4 > 0 } } add_to_variable = { global.id_stat_drift_neu = id_dr_d4 } }
+	}
+}
+
+# THIS = C. Quarterly entry point (called before liking decay).
+id_drift_quarterly = {
+	if = {
+		limit = { check_variable = { id_like_list^num > 0 } }
+		id_drift_begin = yes
+		for_each_scope_loop = {
+			array = id_like_list
+			# THIS = B, PREV = C
+			if = {
+				limit = { exists = yes }
+				PREV = { id_drift_pair = yes }
+			}
+		}
+		id_drift_resolve = yes
+		id_drift_apply = yes
+		if = {
+			limit = { check_variable = { id_dr_applied = 1 } }
+			add_to_variable = { global.id_stat_drift = 1 }
+			if = {
+				limit = { has_global_flag = id_autotest }
+				log = "ID_TEST drift [?THIS.GetTag] dem [?id_dr_d1] com [?id_dr_d2] fas [?id_dr_d3] neu [?id_dr_d4] ben [?id_dr_ben]"
+			}
+		}
+	}
+}

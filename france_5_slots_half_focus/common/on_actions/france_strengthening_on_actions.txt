@@ -1,0 +1,73 @@
+on_actions = {
+	on_daily_FRA = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = FRA_f5hf_1936_strengthened
+					has_idea = FRA_f5hf_state_in_suspension
+					date > 1938.12.31
+				}
+				swap_ideas = {
+					remove_idea = FRA_f5hf_state_in_suspension
+					add_idea = FRA_f5hf_awakening_republic
+				}
+				country_event = { id = f5hf_timeline.1 }
+			}
+			else_if = {
+				limit = {
+					has_idea = FRA_f5hf_awakening_republic
+					date > 1939.12.31
+					has_completed_focus = FRA_army_reform
+					OR = {
+						has_completed_focus = FRA_military_factories
+						has_completed_focus = FRA_global_integration
+					}
+				}
+				swap_ideas = {
+					remove_idea = FRA_f5hf_awakening_republic
+					add_idea = FRA_f5hf_republic_restarted
+				}
+				country_event = { id = f5hf_timeline.2 }
+			}
+			else_if = {
+				limit = {
+					has_idea = FRA_f5hf_republic_restarted
+					date > 1940.12.31
+				}
+				swap_ideas = {
+					remove_idea = FRA_f5hf_republic_restarted
+					add_idea = FRA_f5hf_lost_years_reclaimed
+				}
+				add_offsite_building = { type = industrial_complex level = 10 }
+				add_offsite_building = { type = arms_factory level = 15 }
+				add_manpower = 500000
+				army_experience = 100
+				navy_experience = 100
+				air_experience = 100
+				country_event = { id = f5hf_timeline.3 }
+			}
+			else_if = {
+				limit = {
+					has_idea = FRA_f5hf_lost_years_reclaimed
+					date > 1942.12.31
+				}
+				swap_ideas = {
+					remove_idea = FRA_f5hf_lost_years_reclaimed
+					add_idea = FRA_f5hf_sun_of_europe
+				}
+				country_event = { id = f5hf_timeline.4 }
+			}
+			else_if = {
+				limit = {
+					has_idea = FRA_f5hf_sun_of_europe
+					date > 1944.12.31
+				}
+				swap_ideas = {
+					remove_idea = FRA_f5hf_sun_of_europe
+					add_idea = FRA_f5hf_france_as_a_concept
+				}
+				country_event = { id = f5hf_timeline.5 }
+			}
+		}
+	}
+}

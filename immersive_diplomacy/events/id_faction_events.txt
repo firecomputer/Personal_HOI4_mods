@@ -1,0 +1,64 @@
+###########################################################
+# Immersive Diplomacy - faction events (M5)
+###########################################################
+
+add_namespace = id_faction
+
+# A country asks the player's faction for membership.
+# ROOT = player faction leader, var id_join_req = candidate.
+country_event = {
+	id = id_faction.1
+	title = id_faction.1.t
+	desc = id_faction.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		has_variable = id_join_req
+		is_faction_leader = yes
+		var:id_join_req = {
+			exists = yes
+			# 0.7.5: members of another faction may ask to switch
+			NOT = { is_in_faction_with = ROOT }
+		}
+	}
+
+	option = {
+		name = id_faction.1.a
+		var:id_join_req = {
+			ROOT = {
+				# THIS = us, PREV = applicant
+				if = {
+					limit = { PREV = { is_in_faction = yes } }
+					id_faction_switch = yes
+				}
+				else = {
+					id_faction_add_member = yes
+				}
+			}
+		}
+		clear_variable = id_join_req
+	}
+
+	option = {
+		name = id_faction.1.b
+		# refused applicant resents it a little (applicant -> us -5)
+		var:id_join_req = {
+			set_country_flag = { flag = id_faction_eval_cd days = 180 value = 1 }
+			set_temp_variable = { id_like_delta = -5 }
+			ROOT = { PREV = { id_like_change = yes } }
+		}
+		clear_variable = id_join_req
+	}
+}
+
+# 0.7.4 historical lock: a locked country joined a faction through a vanilla path.
+country_event = {
+	id = id_faction.9
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { id_faction_lock_violated = yes }
+
+	immediate = { id_faction_lock_enforce = yes }
+}

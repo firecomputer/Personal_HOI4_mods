@@ -1,0 +1,148 @@
+# National spirits of the Soviet republics (slightly stronger than vanilla generic spirits).
+# Added by BSR_apply_republic (common/scripted_effects/BSR_effects.txt) on release / startup.
+ideas = {
+	country = {
+		# shared by every republic
+		BSR_union_republic = {
+			picture = generic_political_support
+			allowed = { BSR_is_soviet_republic = yes }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+
+		BSR_UKR_breadbasket = {
+			picture = generic_agrarian_society
+			allowed = { original_tag = UKR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				monthly_population = 0.15
+				consumer_goods_factor = -0.03
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+
+		BSR_BLR_forest_partisans = {
+			picture = generic_guerilla_warfare
+			allowed = { original_tag = BLR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.08
+				supply_consumption_factor = -0.08
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		BSR_GEO_caucasus_highlanders = {
+			picture = generic_mountain_warfare
+			allowed = { original_tag = GEO }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				army_attack_factor = 0.05
+				research_speed_factor = 0.03
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		BSR_AZR_baku_oil = {
+			picture = generic_fuel_reserves
+			allowed = { original_tag = AZR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.10
+				industrial_capacity_factory = 0.05
+				production_speed_fuel_silo_factor = 0.20
+				fuel_gain_factor = 0.15
+			}
+		}
+
+		BSR_ARM_master_craftsmen = {
+			picture = generic_research_bonus
+			allowed = { original_tag = ARM }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+				industrial_capacity_factory = 0.08
+				army_defence_factor = 0.05
+			}
+		}
+
+		BSR_KAZ_great_steppe = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = KAZ }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.10
+				local_resources_factor = 0.08
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		BSR_UZB_white_gold = {
+			picture = generic_production_bonus
+			allowed = { original_tag = UZB }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.05
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		BSR_TMS_karakum_nomads = {
+			picture = generic_supply_line
+			allowed = { original_tag = TMS }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.10
+				army_org_factor = 0.05
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		BSR_KYR_tian_shan = {
+			picture = generic_mountain_defensive_training
+			allowed = { original_tag = KYR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.08
+				conscription_factor = 0.10
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		BSR_TAJ_pamir = {
+			picture = generic_mountain_warfare
+			allowed = { original_tag = TAJ }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.08
+				local_resources_factor = 0.10
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+	}
+}

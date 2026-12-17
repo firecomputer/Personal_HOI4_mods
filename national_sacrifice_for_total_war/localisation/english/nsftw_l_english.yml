@@ -1,0 +1,59 @@
+﻿l_english:
+ nsftw_war_policy_category:0 "War Policy"
+ nsftw_war_policy_category_desc:0 "Decide how this war will be fought. The choice is locked until the war ends, and is lifted once peace returns."
+
+ nsftw_total_war:0 "Total War"
+ nsftw_total_war_desc:0 "Pour every resource of the nation into the war at hand. Factories never stop and soldiers hold to the last, but research stalls and occupied lands seethe."
+ nsftw_long_term:0 "Long-Term Plan"
+ nsftw_long_term_desc:0 "This war will be long. Spare lives and protect progress, and make time our ally. Any enemy occupying our land will face endless resistance."
+
+ nsftw_total_war_idea:0 "Total War"
+ nsftw_total_war_idea_desc:0 "Everything for the front."
+ nsftw_long_term_idea:0 "Long-Term Plan"
+ nsftw_long_term_idea_desc:0 "Time will bring victory."
+
+ nsftw_last_stand:0 "Last Stand"
+ nsftw_last_stand_desc:0 "Total War escalates as more owned core states fall outside national control. These effects recede as the country recovers ground."
+ nsftw_counterattack:0 "Planned Offensive"
+ nsftw_counterattack_desc:0 "Long preparation has revealed the enemy's weaknesses. It is time to launch a planned offensive. Requires the Long-Term Plan for at least 180 days. Can be taken again every 180 days, at a rising cost."
+
+ nsftw_counterattack_idea:0 "Planned Offensive"
+ nsftw_counterattack_idea_desc:0 "The waiting is over."
+
+ nsftw_news.1.t:0 "[From.GetNameDefCap] Declares Total War"
+ nsftw_news.1.d:0 "The government of [From.GetNameDef] today proclaimed a state of total war. Every factory has been turned over to war production, and research institutions have all but closed their doors. A government spokesman declared that \"no sacrifice is too great until this war is won.\"\n\nObservers fear the decision will make the war longer and far bloodier."
+ nsftw_news.1.a:0 "Everything for the front."
+ nsftw_news.1.b:0 "They will not last long."
+ nsftw_news.1.c:0 "A war without end."
+
+ nsftw_counterattack_cost:0 "£pol_power  §Y[?nsftw_counterattack_cost|0]§!"
+ nsftw_counterattack_cost_blocked:0 "£pol_power  §R[?nsftw_counterattack_cost|0]§!"
+ nsftw_counterattack_cost_tooltip:0 "Requires §Y[?nsftw_counterattack_cost|0]§! political power. (75 the first time, 100 the second, 125 after that)"
+
+ nsftw_deliberate_ops:0 "Deliberate Operations"
+ nsftw_deliberate_ops_desc:0 "We will not rush. Only well-prepared operations spare our soldiers. Planning bonuses reach higher and last longer, but the advance slows."
+ nsftw_deliberate_ops_idea:0 "Deliberate Operations"
+ nsftw_deliberate_ops_idea_desc:0 "Preparation is victory."
+
+ nsftw_time_on_our_side:0 "Time Is On Our Side"
+ nsftw_time_on_our_side_desc:0 "The longer the Long-Term Plan holds, the tougher our army becomes, the faster it gains experience, and the faster our research advances. Only months at war with a major power count; growth starts slow and accelerates sharply later. Accumulates for up to 3 years (36 months)."
+
+ nsftw_long_war_pain:0 "Pains of a Long War"
+ nsftw_long_war_pain_desc:0 "While we trade ground for time, industry and public morale waver. Strongest right after adopting the Long-Term Plan; fades out after 12 months at war with a major power."
+
+ nsftw_general_offensive:0 "General Offensive"
+ nsftw_general_offensive_desc:0 "We have endured for three years. The enemy is exhausted and we are hardened. Launch a general offensive on every front. Usable once per war."
+ nsftw_general_offensive_idea:0 "General Offensive"
+ nsftw_general_offensive_idea_desc:0 "Time was on our side."
+
+ nsftw_lw.1.t:0 "The Nation Reorganized"
+ nsftw_lw.1.d:0 "A painful year of retreat and reorganization is over. Evacuated factories are running again and the people have adapted to a long war. From now on, time is on our side."
+ nsftw_lw.1.a:0 "The darkest hour has passed."
+ nsftw_lw.2.t:0 "A Hardened Army"
+ nsftw_lw.2.d:0 "Two years of war have turned our officers and soldiers into seasoned veterans. Hard-won lessons make preparing major operations far easier."
+ nsftw_lw.2.a:0 "Experience bought with blood."
+ nsftw_lw.2.tt:0 "The cost of §YPlanned Offensive§! returns to its initial level (75)."
+ nsftw_lw.3.t:0 "Time for the General Offensive"
+ nsftw_lw.3.d:0 "We have held for three years. The enemy's reserves are spent, and our army and industry are stronger than ever. The General Staff reports that preparations for a general offensive are complete."
+ nsftw_lw.3.a:0 "The time has come."
+ nsftw_lw.3.tt:0 "The decision §YGeneral Offensive§! becomes available."

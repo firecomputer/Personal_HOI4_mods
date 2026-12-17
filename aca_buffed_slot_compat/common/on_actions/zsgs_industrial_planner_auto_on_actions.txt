@@ -1,0 +1,13 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					has_country_flag = zsgs_ip_auto_enabled
+				}
+				country_event = { id = zsgs_industrial_planner.11 }
+			}
+		}
+	}
+}

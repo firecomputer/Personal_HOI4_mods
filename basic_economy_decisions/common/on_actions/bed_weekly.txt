@@ -1,0 +1,68 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			bed_initialize_pressure = yes
+			bed_update_pressure_idea = yes
+			if = {
+				limit = { check_variable = { bed_pressure > 79 } }
+				add_to_variable = { bed_crisis_weeks = 1 }
+				if = {
+					limit = { check_variable = { bed_crisis_weeks > 3 } }
+					set_variable = { bed_crisis_weeks = 0 }
+					country_event = { id = bed.1 }
+				}
+			}
+			else = { set_variable = { bed_crisis_weeks = 0 } }
+		}
+	}
+	on_monthly = {
+		effect = {
+			bed_initialize_pressure = yes
+			bed_update_pressure_target = yes
+			if = {
+				limit = { check_variable = { bed_pressure < bed_pressure_target } }
+				set_variable = { bed_pressure_rise = 0.25 }
+				if = { limit = { check_variable = { bed_momentum > 2 } } add_to_variable = { bed_pressure_rise = 0.25 } }
+				if = { limit = { check_variable = { bed_momentum > 3 } } add_to_variable = { bed_pressure_rise = 0.15 } }
+				if = { limit = { check_variable = { bed_momentum > 4 } } add_to_variable = { bed_pressure_rise = 0.15 } }
+				if = { limit = { check_variable = { bed_momentum > 5 } } add_to_variable = { bed_pressure_rise = 0.05 } }
+				if = { limit = { check_variable = { bed_momentum > 6 } } add_to_variable = { bed_pressure_rise = 0.05 } }
+				set_variable = { bed_pressure_change = bed_pressure_target }
+				subtract_from_variable = { bed_pressure_change = bed_pressure }
+				multiply_variable = { bed_pressure_change = bed_pressure_rise }
+				add_to_variable = { bed_pressure = bed_pressure_change }
+				clamp_variable = { var = bed_pressure max = bed_pressure_target }
+			}
+			else_if = {
+				limit = { check_variable = { bed_pressure > bed_pressure_target } }
+				# Recovery remains at 25% of the gap.
+				set_variable = { bed_pressure_change = bed_pressure_target }
+				subtract_from_variable = { bed_pressure_change = bed_pressure }
+				multiply_variable = { bed_pressure_change = 0.25 }
+				add_to_variable = { bed_pressure = bed_pressure_change }
+				clamp_variable = { var = bed_pressure min = bed_pressure_target }
+			}
+			bed_update_pressure_idea = yes
+			add_to_variable = { bed_economy_months = 1 }
+			if = {
+				limit = { check_variable = { bed_economy_months > 2 } }
+				set_variable = { bed_economy_months = 0 }
+				random_list = {
+					10 = { country_event = { id = bed.2 } }
+					50 = { country_event = { id = bed.3 } }
+					20 = { country_event = { id = bed.4 } }
+					20 = { }
+				}
+			}
+			add_to_variable = { bed_economy_year_months = 1 }
+			if = {
+				limit = { check_variable = { bed_economy_year_months > 11 } }
+				set_variable = { bed_economy_year_months = 0 }
+				if = {
+					limit = { check_variable = { bed_momentum > 2 } }
+					country_event = { id = bed.5 }
+				}
+			}
+		}
+	}
+}

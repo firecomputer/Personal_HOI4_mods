@@ -1,0 +1,455 @@
+# 생성기 출력 - 직접 수정 금지
+# 중점 보상 전용 숨김 기술 (연구 화면에 표시되지 않음, set_technology로만 획득)
+
+technologies = {
+	KOR_tech_inf_supply = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_all_infantry = {
+			supply_consumption = -0.1
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_infantry_complete_effect_1 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		conscription = 0.01
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_signal_initiative = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		signal_company = {
+			initiative = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_armored_signal_initiative = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		armored_signal = {
+			initiative = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_logistics_supply = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		logistics_company = {
+			supply_consumption_factor = -0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_helicopter_supply = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		helicopter_transport = {
+			supply_consumption_factor = -0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_engineer_entrenchment = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		engineer = {
+			entrenchment = 0.25
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_maintenance_reliability = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		maintenance_company = {
+			reliability_factor = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_armored_maintenance_reliability = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		armored_maintenance = {
+			reliability_factor = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_regimental_support_attack = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_regimental_support_battalions = {
+			soft_attack = 0.1
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_line_mobile_artillery_attack = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		artillery_brigade = {
+			soft_attack = 0.1
+		}
+		mot_artillery_brigade = {
+			soft_attack = 0.1
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_artillery_width = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		artillery_brigade = {
+			combat_width = -0.1
+		}
+		mot_artillery_brigade = {
+			combat_width = -0.1
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_rocket_width = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		rocket_artillery_brigade = {
+			combat_width = -0.1
+		}
+		mot_rocket_artillery_brigade = {
+			combat_width = -0.1
+		}
+		motorized_rocket_brigade = {
+			combat_width = -0.1
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_mot_rocket_attack = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		mot_rocket_artillery_brigade = {
+			soft_attack = 0.25
+		}
+		motorized_rocket_brigade = {
+			soft_attack = 0.25
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_flame_company_link = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_tanks = {
+			soft_attack = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_recon_company_link = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_tanks = {
+			soft_attack = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_signal_company_link = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_tanks = {
+			soft_attack = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_armor_complete_effect_1 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_tanks = {
+			armor_value = 0.5
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_armor_complete_effect_2 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		mechanized = {
+			armor_value = 0.25
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_operations_width = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		combat_width_factor = -0.15
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_operations_resilience = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		army_strength_factor = 0.15
+		max_planning_factor = 0.15
+		army_org_factor = 0.15
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_operations_planning = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		planning_speed = 0.3
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_operations_retention = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		planning_decay_rate_factor = -0.3
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_operations_security = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		army_intel_to_others = -45
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_operations_complete_effect_1 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		operative_slot = 2
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_operations_complete_effect_2 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		decryption_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_operations_complete_effect_3 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		combat_width_factor = -0.15
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_innovation_effect_1 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		army_strength_factor = 0.15
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_army_innovation_effect_2 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		army_attack_factor = 0.1
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_convoy_raiding = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		convoy_raiding_efficiency_factor = 0.25
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_wolfpack = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		navy_submarine_attack_factor = 0.1
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_naval_base_speed = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		production_speed_naval_base_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_ship_repair = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		repair_speed_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_mine_laying = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		mines_planting_by_fleets_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_mine_sweeping = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		mines_sweeping_by_fleets_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_invasion_speed = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		invasion_preparation = -0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_marine_attack = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_marines = {
+			soft_attack = 0.25
+			hard_attack = 0.25
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_carrier_air = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		navy_carrier_air_attack_factor = 0.1
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_navy_innovation_effect_1 = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		navy_org_factor = 0.25
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_intercept = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		air_intercept_efficiency = 0.25
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_ace_chance = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		air_ace_generation_chance_factor = 0.25
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_superiority_efficiency = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		air_superiority_efficiency = 0.25
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_strategic_bombing = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		air_strategic_bomber_bombing_factor = 0.25
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_air_base_speed = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		production_speed_air_base_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_radar_speed = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		production_speed_radar_station_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_air_experience = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		experience_gain_air_factor = 0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_air_weather = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		air_weather_penalty = -0.25
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_air_accidents = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		air_accidents_factor = -0.5
+		ai_will_do = { factor = 0 }
+	}
+
+	KOR_tech_paratroopers = {
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		category_paratroopers = {
+			soft_attack = 0.1
+			defense = 0.1
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

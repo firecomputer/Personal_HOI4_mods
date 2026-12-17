@@ -1,0 +1,9 @@
+SOV_return_one_reserved_civilian_factory = {
+	custom_effect_tooltip = SOV_return_reserved_factories_1_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { SOV_reserved_civilian_factories > 0 } }
+			add_to_variable = { SOV_reserved_civilian_factories = -1 }
+		}
+	}
+}

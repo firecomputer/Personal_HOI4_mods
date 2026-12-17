@@ -1,0 +1,7 @@
+﻿l_english:
+ CG_player_commander_growth: "Commander Growth"
+ CG_player_commander_growth_desc: "Commanders of the player country grow faster.\n§YLeader experience gain§! §G+100%§!\n§YTerrain trait XP gain§! §G+150%§!\n§YNew army leaders§! start level §G+2§!, attack/defense/planning/logistics §G+1§!\n§YNew navy leaders§! start level §G+1§!, attack/defense/maneuvering/coordination §G+1§!\nStart level bonuses apply only to §Rnewly generated commanders§!."
+ CG_fighting_with_enough_units: "Controlling at least §H10§! divisions"
+ CG_fighting_with_enough_units_field_marshal: "Controlling at least §H40§! divisions"
+ CG_leading_army_group_units: "Leading an army group of at least §H20§! divisions"
+ CG_leading_army_group_units_field_marshal: "Leading an army group of at least §H20§! divisions"

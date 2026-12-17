@@ -1,0 +1,743 @@
+# 정치 트리 조각 (수작업 관리). 생성기가 KOR_focus.txt로 병합한다.
+
+	focus = {
+		id = KOR_dissolve_banmin
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 0
+		cost = 20
+		mutually_exclusive = { focus = KOR_keep_banmin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = KOR_banmin
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_keep_banmin
+		icon = GFX_goal_support_democracy
+		x = 5
+		y = 0
+		cost = 5
+		mutually_exclusive = { focus = KOR_dissolve_banmin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = KOR_keep_banmin_tt
+			country_event = { id = kor_pol.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = KOR_recruit_police
+		icon = GFX_focus_JAP_the_national_police_reserve
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = KOR_dissolve_banmin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = KOR_police_recruited
+			custom_effect_tooltip = KOR_police_cancels_civil_war_tt
+			swap_ideas = { remove_idea = KOR_police_1 add_idea = KOR_police_2 }
+			swap_ideas = { remove_idea = KOR_skwp_1 add_idea = KOR_skwp_2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_constitution
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = KOR_recruit_police }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			swap_ideas = { remove_idea = KOR_police_2 add_idea = KOR_police_3 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_general_election
+		icon = GFX_goal_support_democracy
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = KOR_constitution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.01
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			swap_ideas = { remove_idea = KOR_neglect_1 add_idea = KOR_neglect_2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_womens_suffrage
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 4
+		cost = 5
+		prerequisite = { focus = KOR_general_election }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.01
+			add_war_support = 0.01
+			swap_ideas = { remove_idea = KOR_neglect_2 add_idea = KOR_neglect_3 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_suppress_skwp
+		icon = GFX_goal_generic_army_doctrines
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = KOR_constitution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_war_support = 0.01
+			swap_ideas = { remove_idea = KOR_skwp_2 add_idea = KOR_skwp_3 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_rhee_propaganda
+		icon = GFX_goal_generic_propaganda
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = KOR_suppress_skwp }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.01
+			swap_ideas = { remove_idea = KOR_police_3 add_idea = KOR_police_4 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_land_reform
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 5
+		cost = 5
+		prerequisite = { focus = KOR_womens_suffrage }
+		prerequisite = { focus = KOR_rhee_propaganda }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.02
+			swap_ideas = { remove_idea = KOR_skwp_3 add_idea = KOR_skwp_4 }
+			swap_ideas = { remove_idea = KOR_ruined_industry_1 add_idea = KOR_ruined_industry_2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	# 한국전쟁: 효과를 일곱 중점에 압축한다.
+	# 시작 디버프는 여기서 해제하지 않는다(통일 후 지도자 추대에서 해제). 버프는 전부 1024일 한시이며 통일정부 선포 시 제거된다.
+	focus = {
+		id = KOR_wartime_cabinet
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 6
+		cost = 5
+		prerequisite = { focus = KOR_land_reform }
+		available = { OR = { has_war_with = KPR NOT = { country_exists = KPR } } }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 300
+			add_war_support = 0.03
+			add_timed_idea = { idea = KOR_wartime_cabinet_spirit days = 1024 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_state_of_emergency
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 7
+		cost = 5
+		prerequisite = { focus = KOR_wartime_cabinet }
+		available = { OR = { has_war_with = KPR NOT = { country_exists = KPR } } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_stability = 0.02
+			add_war_support = 0.04
+			add_manpower = 75000
+			add_timed_idea = { idea = KOR_state_of_emergency_spirit days = 1024 }
+			add_timed_idea = { idea = KOR_martial_law_spirit days = 1024 }
+			add_timed_idea = { idea = KOR_wartime_press_control_spirit days = 1024 }
+			add_timed_idea = { idea = KOR_secure_the_rear_spirit days = 1024 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_appeal_to_the_free_world
+		icon = GFX_goal_generic_trade
+		x = 2
+		y = 7
+		cost = 5
+		prerequisite = { focus = KOR_wartime_cabinet }
+		available = { OR = { has_war_with = KPR NOT = { country_exists = KPR } } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 400
+			add_timed_idea = { idea = KOR_international_recognition_spirit days = 1024 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_total_mobilization
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 0
+		y = 8
+		cost = 5
+		prerequisite = { focus = KOR_state_of_emergency }
+		available = { OR = { has_war_with = KPR NOT = { country_exists = KPR } } }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_manpower = 125000
+			add_timed_idea = { idea = KOR_bodo_league_spirit days = 1024 }
+			add_timed_idea = { idea = KOR_total_mobilization_spirit days = 1024 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_request_arms_aid
+		icon = GFX_goal_generic_small_arms
+		x = 2
+		y = 8
+		cost = 5
+		prerequisite = { focus = KOR_appeal_to_the_free_world }
+		available = { OR = { has_war_with = KPR NOT = { country_exists = KPR } } }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 40000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 4000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 2000 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 1000 }
+			army_experience = 150
+			add_command_power = 100
+			add_timed_idea = { idea = KOR_joint_command_spirit days = 1024 }
+			add_timed_idea = { idea = KOR_war_loans_spirit days = 1024 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_march_north
+		icon = GFX_goal_generic_military_sphere
+		x = 1
+		y = 9
+		cost = 5
+		prerequisite = { focus = KOR_total_mobilization }
+		prerequisite = { focus = KOR_request_arms_aid }
+		available = { OR = { has_war_with = KPR NOT = { country_exists = KPR } } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_timed_idea = { idea = KOR_march_north_spirit days = 1024 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_proclaim_unified_government
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 10
+		cost = 10
+		prerequisite = { focus = KOR_march_north }
+		# KOR는 민주주의라 AI가 강화 회의에서 KPR을 합병하지 않는다. 항복 시점에 스크립트로 합병한다.
+		available = {
+			OR = {
+				KPR = { has_capitulated = yes }
+				NOT = { country_exists = KPR }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { country_exists = KPR }
+				annex_country = { target = KPR transfer_troops = no }
+			}
+			custom_effect_tooltip = KOR_wartime_spirits_end_tt
+			custom_effect_tooltip = KOR_meme_advisors_tt
+			hidden_effect = {
+				remove_ideas = KOR_wartime_cabinet_spirit
+				remove_ideas = KOR_state_of_emergency_spirit
+				remove_ideas = KOR_martial_law_spirit
+				remove_ideas = KOR_wartime_press_control_spirit
+				remove_ideas = KOR_secure_the_rear_spirit
+				remove_ideas = KOR_international_recognition_spirit
+				remove_ideas = KOR_bodo_league_spirit
+				remove_ideas = KOR_total_mobilization_spirit
+				remove_ideas = KOR_joint_command_spirit
+				remove_ideas = KOR_war_loans_spirit
+				remove_ideas = KOR_march_north_spirit
+			}
+			add_political_power = 500
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	# 통일 직후 지도자 선택.
+	focus = {
+		id = KOR_acclaim_rhee
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 11
+		cost = 10
+		prerequisite = { focus = KOR_proclaim_unified_government }
+		mutually_exclusive = { focus = KOR_acclaim_kim_gu }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			custom_effect_tooltip = KOR_starting_debuffs_end_tt
+			remove_ideas = KOR_police_4
+			remove_ideas = KOR_skwp_4
+			remove_ideas = KOR_neglect_3
+			remove_ideas = KOR_ruined_industry_2
+			kor_korea_mod_syngman_rhee = { add_country_leader_trait = KOR_rhee_first_president_trait }
+			add_political_power = 300
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = KOR_acclaim_kim_gu
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 11
+		cost = 10
+		prerequisite = { focus = KOR_proclaim_unified_government }
+		mutually_exclusive = { focus = KOR_acclaim_rhee }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			custom_effect_tooltip = KOR_starting_debuffs_end_tt
+			remove_ideas = KOR_police_4
+			remove_ideas = KOR_skwp_4
+			remove_ideas = KOR_neglect_3
+			remove_ideas = KOR_ruined_industry_2
+			retire_character = kor_korea_mod_syngman_rhee
+			KOR_Gu_Kim = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = { ideology = conservatism expire = "1965.1.1.1" traits = { KOR_kim_gu_baekbeom_trait } }
+				}
+			}
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 외교: 외교 규칙 해금 → 일본 정복 → 고구려·백제의 옛 영토 계승.
+	focus = {
+		id = KOR_foreign_policy
+		icon = GFX_goal_generic_military_sphere
+		x = 0
+		y = 13
+		cost = 5
+		prerequisite = { focus = KOR_acclaim_rhee focus = KOR_acclaim_kim_gu }
+		available = {
+			has_political_power > 99
+			NOT = { has_country_flag = KOR_political_cooldown }
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		# 선택 시점(available 충족)에 차감: 완료 시 차감하면 그 사이 정치력을 쓴 AI가 음수로 떨어진다.
+		select_effect = { add_political_power = -100 }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			set_rule = {
+				can_create_collaboration_government = yes
+				can_create_factions = yes
+				can_declare_war_on_same_ideology = yes
+				can_join_opposite_factions = yes
+				can_only_justify_war_on_threat_country = no
+				can_puppet = yes
+				can_send_volunteers = yes
+			}
+			add_ideas = KOR_diplomatic_freedom_spirit
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = KOR_conquer_japan
+		icon = GFX_goal_generic_major_war
+		x = 0
+		y = 14
+		cost = 5
+		prerequisite = { focus = KOR_foreign_policy }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			create_wargoal = { type = annex_everything target = JAP }
+			add_ideas = KOR_anti_japanese_strategy_spirit
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = KOR_heir_of_gwanggaeto
+		icon = GFX_goal_generic_demand_territory
+		x = 0
+		y = 15
+		cost = 5
+		prerequisite = { focus = KOR_conquer_japan }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			745 = { add_core_of = ROOT }
+			717 = { add_core_of = ROOT }
+			716 = { add_core_of = ROOT }
+			328 = { add_core_of = ROOT }
+			add_ideas = KOR_overextended_rule
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = KOR_heir_of_muryeong
+		icon = GFX_goal_generic_demand_territory
+		x = 0
+		y = 16
+		cost = 5
+		prerequisite = { focus = KOR_heir_of_gwanggaeto }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			528 = { add_core_of = ROOT }
+			1018 = { add_core_of = ROOT }
+			if = {
+				limit = { NOT = { has_idea = KOR_overextended_rule } }
+				add_ideas = KOR_overextended_rule
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# 정치.
+	focus = {
+		id = KOR_sasaoip_amendment
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 13
+		cost = 5
+		prerequisite = { focus = KOR_acclaim_rhee focus = KOR_acclaim_kim_gu }
+		available = {
+			has_political_power > 99
+			NOT = { has_country_flag = KOR_political_cooldown }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		# 선택 시점(available 충족)에 차감: 완료 시 차감하면 그 사이 정치력을 쓴 AI가 음수로 떨어진다.
+		select_effect = { add_political_power = -100 }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_ideas = KOR_sasaoip_spirit
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_religious_freedom
+		icon = GFX_goal_support_democracy
+		x = 2
+		y = 14
+		cost = 5
+		prerequisite = { focus = KOR_sasaoip_amendment }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_ideas = KOR_religious_freedom_spirit
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_cultural_power
+		icon = GFX_goal_generic_trade
+		x = 2
+		y = 15
+		cost = 5
+		prerequisite = { focus = KOR_religious_freedom }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_ideas = KOR_cultural_power_spirit
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_heirs_of_sejong
+		icon = GFX_goal_generic_scientific_exchange
+		x = 2
+		y = 16
+		cost = 5
+		prerequisite = { focus = KOR_cultural_power }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_ideas = KOR_heirs_of_sejong_spirit
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	# 군사.
+	focus = {
+		id = KOR_army_supremacy
+		icon = GFX_goal_generic_army_doctrines
+		x = 4
+		y = 13
+		cost = 5
+		prerequisite = { focus = KOR_acclaim_rhee focus = KOR_acclaim_kim_gu }
+		available = {
+			has_political_power > 99
+			NOT = { has_country_flag = KOR_political_cooldown }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		# 선택 시점(available 충족)에 차감: 완료 시 차감하면 그 사이 정치력을 쓴 AI가 음수로 떨어진다.
+		select_effect = { add_political_power = -100 }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_ideas = KOR_political_army_spirit
+			add_tech_bonus = {
+				name = KOR_army_research_bonus
+				bonus = 2.0
+				uses = 50
+				category = armor
+				category = support_tech
+				category = artillery
+				category = train_tech
+				category = infantry_weapons
+				category = motorized_equipment
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_navy_supremacy
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 4
+		y = 14
+		cost = 5
+		prerequisite = { focus = KOR_army_supremacy }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_ideas = KOR_political_navy_spirit
+			add_tech_bonus = {
+				name = KOR_navy_research_bonus
+				bonus = 2.0
+				uses = 50
+				category = naval_equipment
+				category = ship_modules_tech
+				category = naval_doctrine
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_air_supremacy
+		icon = GFX_goal_generic_air_doctrine
+		x = 4
+		y = 15
+		cost = 5
+		prerequisite = { focus = KOR_navy_supremacy }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_tech_bonus = {
+				name = KOR_air_research_bonus
+				bonus = 2.0
+				uses = 50
+				category = air_equipment
+				category = plane_modules_tech
+				category = air_doctrine
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	# 산업: 각 중점이 오프맵 공장·조선소 15개를 제공한다.
+	focus = {
+		id = KOR_industrial_program
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 13
+		cost = 5
+		prerequisite = { focus = KOR_acclaim_rhee focus = KOR_acclaim_kim_gu }
+		available = {
+			has_political_power > 99
+			NOT = { has_country_flag = KOR_political_cooldown }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		# 선택 시점(available 충족)에 차감: 완료 시 차감하면 그 사이 정치력을 쓴 AI가 음수로 떨어진다.
+		select_effect = { add_political_power = -100 }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_offsite_building = { type = industrial_complex level = 7 }
+			add_offsite_building = { type = arms_factory level = 7 }
+			add_offsite_building = { type = dockyard level = 1 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_resource_mobilization
+		icon = GFX_goal_generic_oil_refinery
+		x = 6
+		y = 14
+		cost = 5
+		prerequisite = { focus = KOR_industrial_program }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_offsite_building = { type = industrial_complex level = 7 }
+			add_offsite_building = { type = arms_factory level = 7 }
+			add_offsite_building = { type = dockyard level = 1 }
+			add_ideas = KOR_industrial_resources_spirit
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_production_miracle
+		icon = GFX_goal_generic_production
+		x = 6
+		y = 15
+		cost = 5
+		prerequisite = { focus = KOR_resource_mobilization }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_offsite_building = { type = industrial_complex level = 7 }
+			add_offsite_building = { type = arms_factory level = 7 }
+			add_offsite_building = { type = dockyard level = 1 }
+			add_ideas = KOR_industrial_output_spirit
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_construction_revolution
+		icon = GFX_goal_generic_construction2
+		x = 6
+		y = 16
+		cost = 5
+		prerequisite = { focus = KOR_production_miracle }
+		available = { NOT = { has_country_flag = KOR_political_cooldown } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			add_offsite_building = { type = industrial_complex level = 7 }
+			add_offsite_building = { type = arms_factory level = 7 }
+			add_offsite_building = { type = dockyard level = 1 }
+			add_ideas = KOR_industrial_construction_spirit
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	# 최종 선택 (1942년 이후, 네 갈래 중 하나의 마지막 중점 완료). 이승만 = 느린 성장·제약 완화 / 김구 = 빠른 성장·제약 유지.
+	focus = {
+		id = KOR_father_of_the_nation
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 17
+		cost = 10
+		prerequisite = { focus = KOR_heir_of_muryeong focus = KOR_heirs_of_sejong focus = KOR_air_supremacy focus = KOR_construction_revolution }
+		mutually_exclusive = { focus = KOR_heir_of_provisional_government }
+		available = {
+			date > 1942.1.1
+			has_country_leader = { character = kor_korea_mod_syngman_rhee }
+			NOT = { has_country_flag = KOR_political_cooldown }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			kor_korea_mod_syngman_rhee = { add_country_leader_trait = KOR_father_of_the_nation_trait }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = KOR_heir_of_provisional_government
+		icon = GFX_goal_generic_national_unity
+		x = 4
+		y = 17
+		cost = 10
+		prerequisite = { focus = KOR_heir_of_muryeong focus = KOR_heirs_of_sejong focus = KOR_air_supremacy focus = KOR_construction_revolution }
+		mutually_exclusive = { focus = KOR_father_of_the_nation }
+		available = {
+			date > 1942.1.1
+			has_country_leader = { character = KOR_Gu_Kim }
+			NOT = { has_country_flag = KOR_political_cooldown }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = KOR_political_cooldown_tt
+			set_country_flag = { flag = KOR_political_cooldown days = 90 value = 1 }
+			KOR_Gu_Kim = { add_country_leader_trait = KOR_heir_of_provisional_government_trait }
+		}
+		ai_will_do = { factor = 20 }
+	}

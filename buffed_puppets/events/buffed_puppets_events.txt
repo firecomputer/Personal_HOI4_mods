@@ -1,0 +1,82 @@
+add_namespace = buffed_puppets
+
+country_event = {
+	id = buffed_puppets.1
+	title = buffed_puppets.1.t
+	desc = buffed_puppets.1.desc
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		FROM = {
+			is_subject_of = ROOT
+			buffed_puppets_has_any_buff = no
+		}
+	}
+
+	# Reaching this block means the relationship is still eligible. Mark it
+	# before the player answers so choosing "No" does not cause daily repeats.
+	immediate = {
+		set_country_flag = buffed_puppets_subject_relation_processed@FROM
+	}
+
+	option = {
+		name = buffed_puppets.1.a
+		ai_chance = { factor = 0 }
+
+		FROM = {
+			buffed_puppets_add_appropriate_buff = yes
+		}
+	}
+
+	# Annexation preparation. Mutually exclusive with the support tiers: this
+	# subject is not meant to survive, so it gets construction throughput plus
+	# the common puppet offensive penalty, but no support-tier bonuses.
+	option = {
+		name = buffed_puppets.1.c
+		ai_chance = { factor = 0 }
+
+		FROM = {
+			buffed_puppets_add_annexation_preparation = yes
+		}
+	}
+
+	option = {
+		name = buffed_puppets.1.b
+		ai_chance = { factor = 100 }
+	}
+}
+
+# Relay used by the decision. buffed_puppets.1 reads the subject from FROM, and
+# FROM is the country the event was fired from, so it has to be fired from the
+# subject's scope. A decision's effects run rooted on the overlord, which would
+# make the overlord its own FROM and silently fail the trigger, so the decision
+# fires this at the subject instead and the subject fires the real event back.
+country_event = {
+	id = buffed_puppets.2
+	title = buffed_puppets.2.t
+	desc = buffed_puppets.2.desc
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = yes
+			}
+
+			OVERLORD = {
+				country_event = {
+					id = buffed_puppets.1
+				}
+			}
+		}
+	}
+
+	option = {
+		name = buffed_puppets.2.a
+	}
+}

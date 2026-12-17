@@ -1,0 +1,58 @@
+ideas = {
+	country = {
+		pab_ai_favor_defense = {
+			picture = GFX_idea_generic_spy_political
+			removal_cost = -1
+			modifier = {
+				ai_focus_defense_factor = 1
+				ai_focus_aggressive_factor = -0.5
+			}
+		}
+		pab_ai_favor_armor = {
+			picture = GFX_idea_generic_spy_political
+			removal_cost = -1
+			modifier = {
+				ai_focus_military_advancements_factor = 1
+			}
+		}
+		pab_ai_favor_aviation = {
+			picture = GFX_idea_generic_spy_political
+			removal_cost = -1
+			modifier = {
+				ai_focus_aviation_factor = 1
+			}
+		}
+		pab_ai_favor_naval = {
+			picture = GFX_idea_generic_spy_political
+			removal_cost = -1
+			modifier = {
+				ai_focus_naval_factor = 1
+				ai_focus_naval_air_factor = 0.5
+			}
+		}
+		pab_ai_favor_production = {
+			picture = GFX_idea_generic_spy_political
+			removal_cost = -1
+			modifier = {
+				ai_focus_war_production_factor = 1
+				ai_focus_peaceful_factor = 0.5
+			}
+		}
+
+		# Legacy ideas are intentionally retained for old-save compatibility.
+		pab_ai_favor_infantry = {
+			picture = GFX_idea_generic_spy_political
+			removal_cost = -1
+			modifier = {
+				ai_focus_military_equipment_factor = 0.5
+			}
+		}
+		pab_ai_favor_offense = {
+			picture = GFX_idea_generic_spy_political
+			removal_cost = -1
+			modifier = {
+				ai_focus_aggressive_factor = 0.5
+			}
+		}
+	}
+}

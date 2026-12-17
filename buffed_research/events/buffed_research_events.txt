@@ -1,0 +1,19 @@
+add_namespace = buffed_research
+
+# Keep the old event ID to restore the removed slot in existing saves.
+country_event = {
+	id = buffed_research.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = buffed_research_slot_penalty_applied
+			}
+
+			add_research_slot = -1
+			clr_country_flag = buffed_research_slot_penalty_applied
+		}
+	}
+}

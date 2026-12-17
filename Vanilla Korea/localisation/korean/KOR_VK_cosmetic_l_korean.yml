@@ -1,0 +1,10 @@
+﻿l_korean:
+ KOR_VK_COM:0 "$KOR_communism$"
+ KOR_VK_COM_DEF:0 "$KOR_communism_DEF$"
+ KOR_VK_COM_ADJ:0 "$KOR_communism_ADJ$"
+ KOR_VK_FAS:0 "$KOR_fascism$"
+ KOR_VK_FAS_DEF:0 "$KOR_fascism_DEF$"
+ KOR_VK_FAS_ADJ:0 "$KOR_fascism_ADJ$"
+ KOR_VK_NEU:0 "$KOR_neutrality$"
+ KOR_VK_NEU_DEF:0 "$KOR_neutrality_DEF$"
+ KOR_VK_NEU_ADJ:0 "$KOR_neutrality_ADJ$"

@@ -1,0 +1,141 @@
+###########################################################
+# KOR 정치 이벤트 (kor_pol)
+###########################################################
+
+add_namespace = kor_pol
+
+### 1. 반민특위 유지 → 내전 (플레이어는 KPR로 이동)
+country_event = {
+	id = kor_pol.1
+	title = kor_pol.1.t
+	desc = kor_pol.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = kor_pol.1.a
+		set_country_flag = KOR_banmin_kept
+		# 플레이어라면 북한으로 조종권 이전 (※ 인게임 테스트 필요)
+		if = {
+			limit = { is_ai = no }
+			KPR = { change_tag_from = ROOT }
+		}
+		start_civil_war = {
+			ideology = communism
+			size = 0.6
+		}
+	}
+}
+
+### 2. 임박한 내전 - 친일경찰 등용을 못 찍으면 발동
+country_event = {
+	id = kor_pol.2
+	title = kor_pol.2.t
+	desc = kor_pol.2.d
+	fire_only_once = yes
+
+	trigger = {
+		tag = KOR
+		date > 1937.1.1
+		NOT = { has_country_flag = KOR_police_recruited }
+		NOT = { has_country_flag = KOR_banmin_kept }
+		has_civil_war = no
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = kor_pol.2.a
+		start_civil_war = {
+			ideology = communism
+			size = 0.35
+		}
+	}
+}
+
+### 10. KPR 남침 (KPR의 두 번째 중점 완료 30일 후)
+country_event = {
+	id = kor_pol.10
+	title = kor_pol.10.t
+	desc = kor_pol.10.d
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = KPR_invaded_south }
+		country_exists = KOR
+	}
+
+	option = {
+		name = kor_pol.10.a
+		set_global_flag = KPR_invaded_south
+		declare_war_on = {
+			target = KOR
+			type = annex_everything
+		}
+		KOR = { country_event = { id = kor_pol.11 } }
+	}
+}
+
+### 11. KOR측 알림 - 전쟁 중점 해금 안내
+country_event = {
+	id = kor_pol.11
+	title = kor_pol.11.t
+	desc = kor_pol.11.d
+	is_triggered_only = yes
+
+	option = {
+		name = kor_pol.11.a
+		add_war_support = 0.15
+	}
+}
+
+### 12. 백업 남침 - 토지개혁을 늦게 찍어도 1939.6.25엔 발동
+country_event = {
+	id = kor_pol.12
+	title = kor_pol.10.t
+	desc = kor_pol.10.d
+	fire_only_once = yes
+
+	trigger = {
+		tag = KPR
+		date > 1939.6.25
+		country_exists = KOR
+		NOT = { has_global_flag = KPR_invaded_south }
+		NOT = { has_war_with = KOR }
+	}
+
+	mean_time_to_happen = { days = 1 }
+
+	option = {
+		name = kor_pol.10.a
+		set_global_flag = KPR_invaded_south
+		declare_war_on = {
+			target = KOR
+			type = annex_everything
+		}
+		KOR = { country_event = { id = kor_pol.11 } }
+	}
+}
+
+### 20. 빨치산 토벌 - 친일경찰 등용 또는 반민특위 유지 전까지 35일마다 (on_startup에서 첫 예약)
+country_event = {
+	id = kor_pol.20
+	title = kor_pol.20.t
+	desc = kor_pol.20.d
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = KOR_police_recruited }
+		NOT = { has_country_flag = KOR_banmin_kept }
+	}
+
+	option = {
+		name = kor_pol.20.a
+		add_political_power = -30
+		add_stability = -0.01
+		add_war_support = -0.01
+		custom_effect_tooltip = kor_pol.20.tt
+		hidden_effect = {
+			country_event = { id = kor_pol.20 days = 35 }
+		}
+	}
+}

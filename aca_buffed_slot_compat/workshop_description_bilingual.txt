@@ -1,0 +1,113 @@
+[h1]ACA：自动建筑助手[/h1]
+[b]当前版本：v1.26-auto[/b]
+
+[h2]开启一次，之后全国建设完全自动[/h2]
+[b]启用 ACA 并选择民工或军工方向后，无需手动选地、计算基建、添加建筑或补充施工队列。[/b]
+
+ACA 会自动比较全国核心地块、安排施工，并在完工后继续补位。首次启用时选择长期民工、短期民工或军工模式，之后可随时切换。
+
+[b]本 MOD 基于“OGAS：工业建设规划助手”修改制作，并在其规划功能上实现了完全自动化建设与施工队列管理。[/b]
+
+[h2]自动化怎样运行？[/h2]
+[list]
+[*]每天检查施工队列，有空位就立即补充。
+[*]每 30 天重新读取国家与地区建造 BUFF、真实槽位和基建，完整更新方案。
+[*]ACA 全国总队列硬上限为“施工线数量 + 1 座预备建筑”。预备位也服从同一最优算法。
+[*]切换模式会清除上一模式追踪并立即重算；旧队列建筑不会被删除。
+[*]误删建筑后用“误删建筑后恢复队列”清除旧追踪并补位，不改模式与剩余队列。
+[/list]
+
+[h2]短期与长期民工规划[/h2]
+[list]
+[*][b]短期：180 天。[/b]重视尽快投产，只有半年内累计收益已经超过直接造厂时才铺基建。
+[*][b]长期：1000 天。[/b]按当前工业科技再提升两档估算未来槽位，比较1000天累计收益；默认使用此模式。
+[/list]
+
+ACA 会比较直接造民工，以及从当前基建到 5 级的所有完整路线。
+
+[b]评分目标是期限内所有已完工民工提供的累计可用天数，而不是最后一座工厂的理论速度。[/b]
+
+基建推迟第一座民工的机会成本会被完整扣除。长期路线即使使用两档科技的预计槽位，也必须在1000天内超过直接造厂；未来槽位尚未实际解锁时不会强行加入民工。
+
+[h2]全国选址与路线执行[/h2]
+[list]
+[*]计算国家、科技、建筑专属、地区、水坝及现有基建等全部建造修正。
+[*]下一座民工按实际投产速度排序，不再让剩余槽位总数压过基建和建造 BUFF。
+[*]短期模式只使用当前真实槽位；长期模式最多预计后续两档工业科技槽位。
+[*]同时施工的基建约占全国施工线的三分之一，并始终至少保留一条造厂线；只有一条施工线时不修基建。
+[*]路线开始时保存目标基建、最低回本民工数和固定期限。
+[*]每次只排入 1 级基建，连续完成目标后再逐座建设回本民工。
+[*]每月更新未开始方案，但不重置已开工路线。
+[/list]
+
+[h2]军工与地块控制[/h2]
+[b]军工模式会计算全部当前 BUFF，但绝不新建或升级基建，只直接建设军工。[/b]
+
+所有地块默认允许自动基建。绿色图标表示允许，红色表示禁止。禁止后会清除尚未入队的路线步骤，之后只直接造厂；脚本无法撤销已进入游戏队列的建筑。
+
+[h2]安全与兼容性[/h2]
+[list]
+[*]只处理玩家拥有、控制且为核心的地区。
+[*]所有建筑正常施工，不会瞬间完成或修改造价、产量。
+[*]暂停自动模式不会删除现有队列。
+[*]默认关闭施工入队提示音；其他声音不受影响，安装后需重启游戏。
+[*]支持 HOI4 1.19.*，不需要 DLC；请勿与原版 OGAS 同时启用。
+[/list]
+
+--------------------------------------------------
+
+[h1]ACA: Automatic Construction Assistant[/h1]
+[b]Current version: v1.26-auto[/b]
+
+[h2]Enable It Once—National Construction Is Fully Automatic[/h2]
+[b]After choosing Civilian or Military Priority, ACA selects states, evaluates infrastructure, queues buildings, and refills construction without manual management.[/b]
+
+The first Start Automatic Construction click opens a full guide with Long-Term Civilian, Short-Term Civilian, and Military startup choices. After enabling, Decisions can reopen the guide or switch modes at any time.
+
+[b]This mod is based on “OGAS: Industrial Construction Planner” and adds fully automatic construction and queue management.[/b]
+
+[h2]How It Works[/h2]
+[list]
+[*]Runs a full national plan when enabled, audits vacancies daily, and fully recalculates modifiers, real slots, and infrastructure every 30 days.
+[*]The total ACA queue is capped at one building per construction line plus one reserve building. The reserve uses the same optimizer.
+[*]Every switch among Long Civilian, Short Civilian, and Military clears the previous mode's tracking and immediately refills. No recovery click is needed; old queue entries are not removed.
+[*]Recalculate Everything Now provides an immediate refresh.
+[*]Deleted a queued building? Recover After Deleted Construction clears stale tracking and refills.
+[/list]
+
+[h2]Short-Term and Long-Term Civilian Planning[/h2]
+[list]
+[*][b]Short term: 180 days.[/b] Infrastructure must improve cumulative value within six months.
+[*][b]Long term: 1000 days.[/b] Projects slots from the next two industry-tech tiers and compares cumulative value over 1000 days. This is the default.
+[/list]
+
+ACA compares direct factories with every infrastructure route through level 5.
+
+[b]The objective is cumulative usable civilian-factory days inside the horizon—not the theoretical speed of the final factory.[/b]
+
+Delayed early output is fully charged. Even with two projected technology tiers, infrastructure must beat direct construction within 1000 days. Factories for future slots are queued only after those slots actually unlock.
+
+[h2]National Selection and Route Execution[/h2]
+[list]
+[*]Includes national, technology, building-specific, state, dam, and existing-infrastructure modifiers.
+[*]Ranks the next civilian factory by completion value instead of raw slot totals.
+[*]Short-term mode uses current real slots; long-term mode projects at most two further industry-tech tiers.
+[*]Concurrent infrastructure is limited to roughly one third of construction lines while preserving at least one factory line. One-line countries never start infrastructure.
+[*]A route stores its infrastructure target, minimum repayment factories, and fixed horizon.
+[*]ACA queues one infrastructure level at a time, finishes the target, then builds repayment factories.
+[*]Monthly replanning updates unstarted choices without resetting active routes.
+[/list]
+
+[h2]Military and State Controls[/h2]
+[b]Military mode scores all current modifiers but never builds infrastructure; it directly builds arms factories.[/b]
+
+Infrastructure is allowed by default. Green means allowed; red means forbidden. Scripts cannot cancel existing queue entries.
+
+[h2]Safety and Compatibility[/h2]
+[list]
+[*]Only owned, controlled core states are eligible.
+[*]Normal construction only; no instant completion or cost/output changes.
+[*]Pausing does not remove existing queue entries.
+[*]The queue sound is muted; other audio is unchanged. Restart after installing.
+[*]Supports HOI4 1.19.*, requires no DLC, and must not be enabled with original OGAS.
+[/list]

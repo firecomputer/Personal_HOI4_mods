@@ -1,0 +1,590 @@
+###########################################################
+# 해군 트리 (생성기 출력 - 직접 수정 금지)
+###########################################################
+
+focus = {
+	id = KOR_navy_rebuild
+	icon = GFX_goal_generic_build_navy
+	x = 66
+	y = 7
+	cost = 10
+	available = {
+		has_completed_focus = KOR_navy_supremacy
+	}
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 25
+	}
+	ai_will_do = { factor = 20 }
+}
+
+focus = {
+	id = KOR_dd_sub_attack
+	icon = GFX_goal_generic_navy_anti_submarine
+	x = -12
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_dd_sub_attack
+			bonus = {
+				destroyer = { sub_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_dd_cost
+	icon = GFX_goal_generic_navy_anti_submarine
+	x = -12
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_dd_sub_attack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_dd_cost
+			bonus = {
+				destroyer = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_cl_light_attack
+	icon = GFX_goal_generic_navy_cruiser
+	x = -10
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_cl_light_attack
+			bonus = {
+				ship_hull_cruiser = { lg_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_ca_armor
+	icon = GFX_goal_generic_navy_cruiser
+	x = -10
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_cl_light_attack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_ca_armor
+			bonus = {
+				ship_hull_cruiser = { armor_value = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_bb_heavy_attack
+	icon = GFX_goal_generic_navy_battleship
+	x = -8
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_bb_heavy_attack
+			bonus = {
+				capital_ship = { hg_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_capital_cost
+	icon = GFX_goal_generic_navy_battleship
+	x = -8
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_bb_heavy_attack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_capital_cost
+			bonus = {
+				capital_ship = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_surface_torpedo
+	icon = GFX_goal_generic_navy_cruiser
+	x = -6
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_surface_torpedo
+			bonus = {
+				screen_ship = { torpedo_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_surface_research
+	icon = GFX_goal_generic_navy_cruiser
+	x = -6
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_surface_torpedo }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_surface_research
+			bonus = 0.5
+			uses = 2
+			category = dd_tech
+			category = ca_tech
+			category = bb_tech
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_navy_surface_complete
+	icon = GFX_goal_generic_navy_cruiser
+	x = -9
+	y = 4
+	relative_position_id = KOR_navy_rebuild
+	cost = 10
+	prerequisite = { focus = KOR_dd_cost }
+	prerequisite = { focus = KOR_ca_armor }
+	prerequisite = { focus = KOR_capital_cost }
+	prerequisite = { focus = KOR_surface_research }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 25
+		add_equipment_bonus = {
+			name = KOR_navy_surface_complete
+			bonus = {
+				ship_hull_light = { build_cost_ic = -0.15 instant = yes }
+				ship_hull_cruiser = { build_cost_ic = -0.15 instant = yes }
+				ship_hull_heavy = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_sub_visibility
+	icon = GFX_goal_generic_navy_submarine
+	x = -3
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_visibility
+			bonus = {
+				submarine = { sub_visibility = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_sub_torpedo
+	icon = GFX_goal_generic_navy_submarine
+	x = -3
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_sub_visibility }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_torpedo
+			bonus = {
+				submarine = { torpedo_attack = 0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_sub_range
+	icon = GFX_goal_generic_navy_submarine
+	x = -1
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_range
+			bonus = {
+				submarine = { naval_range = 0.1 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_sub_cost
+	icon = GFX_goal_generic_navy_submarine
+	x = -1
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_sub_range }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_sub_cost
+			bonus = {
+				submarine = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_convoy_raiding
+	icon = GFX_goal_generic_navy_submarine
+	x = 1
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_convoy_raiding
+		hidden_effect = {
+			set_technology = { KOR_tech_convoy_raiding = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_wolfpack
+	icon = GFX_goal_generic_wolf_pack
+	x = 1
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_convoy_raiding }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_wolfpack
+		hidden_effect = {
+			set_technology = { KOR_tech_wolfpack = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_sub_research
+	icon = GFX_goal_generic_navy_submarine
+	x = 1
+	y = 3
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_wolfpack }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_tech_bonus = {
+			name = KOR_rb_sub_research
+			bonus = 0.5
+			uses = 2
+			category = ss_tech
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_navy_submarine_complete
+	icon = GFX_goal_generic_navy_submarine
+	x = -1
+	y = 4
+	relative_position_id = KOR_navy_rebuild
+	cost = 10
+	prerequisite = { focus = KOR_sub_torpedo }
+	prerequisite = { focus = KOR_sub_cost }
+	prerequisite = { focus = KOR_sub_research }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 25
+		add_equipment_bonus = {
+			name = KOR_navy_submarine_complete
+			bonus = {
+				submarine = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_naval_base_speed
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 4
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_naval_base_speed
+		hidden_effect = {
+			set_technology = { KOR_tech_naval_base_speed = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_ship_repair
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 4
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_naval_base_speed }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_ship_repair
+		hidden_effect = {
+			set_technology = { KOR_tech_ship_repair = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_convoy_cost
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 6
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_convoy_cost
+			bonus = {
+				convoy = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_mine_laying
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 8
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_mine_laying
+		hidden_effect = {
+			set_technology = { KOR_tech_mine_laying = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_mine_sweeping
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 8
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_mine_laying }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_mine_sweeping
+		hidden_effect = {
+			set_technology = { KOR_tech_mine_sweeping = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_invasion_speed
+	icon = GFX_goal_generic_amphibious_assault
+	x = 10
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_invasion_speed
+		hidden_effect = {
+			set_technology = { KOR_tech_invasion_speed = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_marine_attack
+	icon = GFX_goal_generic_amphibious_assault
+	x = 10
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_invasion_speed }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_marine_attack
+		hidden_effect = {
+			set_technology = { KOR_tech_marine_attack = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_carrier_air
+	icon = GFX_goal_generic_navy_carrier
+	x = 12
+	y = 1
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_navy_rebuild }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		custom_effect_tooltip = tech_effect|KOR_tech_carrier_air
+		hidden_effect = {
+			set_technology = { KOR_tech_carrier_air = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_carrier_cost
+	icon = GFX_goal_generic_navy_carrier
+	x = 12
+	y = 2
+	relative_position_id = KOR_navy_rebuild
+	cost = 5
+	prerequisite = { focus = KOR_carrier_air }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		add_equipment_bonus = {
+			name = KOR_eqb_carrier_cost
+			bonus = {
+				carrier = { build_cost_ic = -0.25 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_navy_support_complete
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 8
+	y = 4
+	relative_position_id = KOR_navy_rebuild
+	cost = 10
+	prerequisite = { focus = KOR_ship_repair }
+	prerequisite = { focus = KOR_convoy_cost }
+	prerequisite = { focus = KOR_mine_sweeping }
+	prerequisite = { focus = KOR_marine_attack }
+	prerequisite = { focus = KOR_carrier_cost }
+	search_filters = { FOCUS_FILTER_NAVY_XP }
+	completion_reward = {
+		navy_experience = 25
+		add_equipment_bonus = {
+			name = KOR_navy_support_complete
+			bonus = {
+				convoy = { build_cost_ic = -0.15 instant = yes }
+				carrier = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+	}
+	ai_will_do = { factor = 8 }
+}
+
+focus = {
+	id = KOR_navy_innovation
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	x = 0
+	y = 5
+	relative_position_id = KOR_navy_rebuild
+	cost = 10
+	prerequisite = { focus = KOR_navy_surface_complete }
+	prerequisite = { focus = KOR_navy_submarine_complete }
+	prerequisite = { focus = KOR_navy_support_complete }
+	search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+	completion_reward = {
+		add_research_slot = 1
+		navy_experience = 50
+		add_equipment_bonus = {
+			name = KOR_navy_innovation
+			bonus = {
+				ship_hull_light = { max_strength = 0.25 instant = yes }
+				ship_hull_cruiser = { max_strength = 0.25 instant = yes }
+				ship_hull_heavy = { max_strength = 0.25 instant = yes }
+				ship_hull_carrier = { max_strength = 0.25 instant = yes }
+				ship_hull_submarine = { max_strength = 0.25 instant = yes }
+			}
+		}
+		custom_effect_tooltip = tech_effect|KOR_tech_navy_innovation_effect_1
+		hidden_effect = {
+			set_technology = { KOR_tech_navy_innovation_effect_1 = 1 popup = no }
+		}
+	}
+	ai_will_do = { factor = 30 }
+}

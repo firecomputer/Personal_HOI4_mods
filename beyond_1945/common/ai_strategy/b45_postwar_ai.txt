@@ -1,0 +1,33 @@
+# AI steering for the burden and postwar systems. Values are provisional.
+# Vanilla AI strategies cannot order division disbanding; these only bias
+# construction, production and the international market. No unit is deleted.
+
+# Any country (from game start) whose army is far above capacity: prefer civilian construction.
+b45_overextended_army = {
+    allowed = { always = yes }
+    enable = { check_variable = { b45_army_excess > 0.5 } has_war = no }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = added_military_to_civilian_factory_ratio value = -1 }
+}
+
+# Postwar peace: put more surplus up for sale on the international market
+# (Arms Against Tyranny). The market itself handles contracts, payment and delivery,
+# and the AI only sells equipment above what its armies need.
+b45_postwar_surplus_sale = {
+    allowed = { always = yes }
+    enable = {
+        has_dlc = "Arms Against Tyranny"
+        has_country_flag = b45_postwar_done
+        has_war = no
+        threat < 0.5
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = equipment_market_for_sale_factor id = infantry value = 100 }
+    ai_strategy = { type = equipment_market_for_sale_factor id = support value = 100 }
+    ai_strategy = { type = equipment_market_for_sale_factor id = artillery value = 100 }
+    ai_strategy = { type = equipment_market_for_sale_factor id = anti_tank value = 100 }
+    ai_strategy = { type = equipment_market_for_sale_factor id = anti_air value = 100 }
+    ai_strategy = { type = equipment_market_for_sale_factor id = motorized value = 100 }
+    ai_strategy = { type = equipment_market_for_sale_factor id = armor value = 100 }
+    ai_strategy = { type = equipment_market_for_sale_factor id = fighter value = 50 }
+}

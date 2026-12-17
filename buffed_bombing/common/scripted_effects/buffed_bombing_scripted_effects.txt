@@ -1,0 +1,89 @@
+buffed_bombing_update_country_modifiers = {
+	# AI countries repair bombed buildings much more slowly. Keep this
+	# independent of the player difficulty bonuses below.
+	if = {
+		limit = {
+			is_ai = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_idea = buffed_bombing_enhanced_strategic_destruction }
+			}
+			add_ideas = buffed_bombing_enhanced_strategic_destruction
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_idea = buffed_bombing_enhanced_strategic_destruction
+			}
+			remove_ideas = buffed_bombing_enhanced_strategic_destruction
+		}
+	}
+
+	if = {
+		limit = {
+			is_ai = no
+			difficulty < 3
+		}
+
+		if = {
+			limit = {
+				NOT = { has_idea = buffed_bombing_player_bonus }
+			}
+			add_ideas = buffed_bombing_player_bonus
+		}
+
+		if = {
+			limit = {
+				has_dlc = "By Blood Alone"
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = buffed_bombing_large_airframe_bonus }
+				}
+				add_ideas = buffed_bombing_large_airframe_bonus
+			}
+			if = {
+				limit = {
+					has_idea = buffed_bombing_legacy_strategic_bomber_bonus
+				}
+				remove_ideas = buffed_bombing_legacy_strategic_bomber_bonus
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					NOT = { has_idea = buffed_bombing_legacy_strategic_bomber_bonus }
+				}
+				add_ideas = buffed_bombing_legacy_strategic_bomber_bonus
+			}
+			if = {
+				limit = {
+					has_idea = buffed_bombing_large_airframe_bonus
+				}
+				remove_ideas = buffed_bombing_large_airframe_bonus
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_idea = buffed_bombing_player_bonus
+			}
+			remove_ideas = buffed_bombing_player_bonus
+		}
+		if = {
+			limit = {
+				has_idea = buffed_bombing_large_airframe_bonus
+			}
+			remove_ideas = buffed_bombing_large_airframe_bonus
+		}
+		if = {
+			limit = {
+				has_idea = buffed_bombing_legacy_strategic_bomber_bonus
+			}
+			remove_ideas = buffed_bombing_legacy_strategic_bomber_bonus
+		}
+	}
+}

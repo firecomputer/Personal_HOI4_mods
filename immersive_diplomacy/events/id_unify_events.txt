@@ -1,0 +1,81 @@
+###########################################################
+# Immersive Diplomacy - unification demand events (0.7.7)
+# var id_unify_from = the other side.
+###########################################################
+
+add_namespace = id_unify
+
+# Player B receives a demand from A.
+country_event = {
+	id = id_unify.1
+	title = id_unify.1.t
+	desc = id_unify.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = id_unify.1.a
+		set_temp_variable = { id_un_a = id_unify_from }
+		id_unify_accept = yes
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = id_unify.1.b
+		set_temp_variable = { id_un_a = id_unify_from }
+		id_unify_refuse = yes
+		ai_chance = { base = 1 }
+	}
+}
+
+# Player A: accepted.
+country_event = {
+	id = id_unify.2
+	title = id_unify.2.t
+	desc = id_unify.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = id_unify.2.a }
+}
+
+# Player A: refused (first time). Casus belli (needs both at peace) or accept.
+country_event = {
+	id = id_unify.3
+	title = id_unify.3.t
+	desc = id_unify.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = id_unify.3.a
+		# 0.7.9: only when both sides are at peace and our bloc is strong enough
+		trigger = { has_country_flag = id_unify_wg_ok }
+		clr_country_flag = id_unify_wg_ok
+		set_temp_variable = { id_un_b = id_unify_from }
+		id_unify_take_wargoal = yes
+	}
+	option = {
+		name = id_unify.3.b
+		set_temp_variable = { id_un_b = id_unify_from }
+		id_unify_accept_refusal = yes
+	}
+}
+
+# Player A: refused again. Renounce or keep the claim.
+country_event = {
+	id = id_unify.4
+	title = id_unify.4.t
+	desc = id_unify.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = id_unify.4.a
+		set_temp_variable = { id_un_b = id_unify_from }
+		id_unify_renounce = yes
+	}
+	option = {
+		name = id_unify.4.b
+		set_temp_variable = { id_un_b = id_unify_from }
+		id_unify_accept_refusal = yes
+	}
+}

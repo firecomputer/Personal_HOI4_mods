@@ -1,0 +1,559 @@
+# Called in the subject country's scope.
+buffed_puppets_try_offer_buff = {
+	if = {
+		limit = {
+			is_subject = yes
+
+			OVERLORD = {
+				player_effects_is_human_or_locked = yes
+				NOT = {
+					has_country_flag = buffed_puppets_subject_relation_processed@PREV
+				}
+			}
+		}
+
+		# An already-buffed country needs no new prompt, but mark the current
+		# relationship so the daily fallback does not keep checking it.
+		if = {
+			limit = {
+				buffed_puppets_has_any_buff = yes
+			}
+
+			OVERLORD = {
+				set_country_flag = buffed_puppets_subject_relation_processed@PREV
+			}
+		}
+		else_if = {
+			limit = {
+				OVERLORD = {
+					player_effects_is_locked_ai = yes
+				}
+			}
+
+			# No player is present to answer an event after observe. Apply the
+			# support-track choice automatically and mark this relationship handled.
+			buffed_puppets_add_appropriate_buff = yes
+
+			OVERLORD = {
+				set_country_flag = buffed_puppets_subject_relation_processed@PREV
+			}
+		}
+		else_if = {
+			limit = {
+				OVERLORD = {
+					NOT = {
+						has_country_flag = buffed_puppets_recent_buff_prompt@PREV
+					}
+				}
+			}
+
+			# Suppress duplicate offers while the delayed event is pending. The
+			# permanent processed flag is set only after the event trigger passes.
+			OVERLORD = {
+				set_country_flag = {
+					flag = buffed_puppets_recent_buff_prompt@PREV
+					days = 2
+				}
+
+				country_event = {
+					id = buffed_puppets.1
+					hours = 1
+				}
+			}
+		}
+	}
+}
+
+# Called in the subject country's scope.
+buffed_puppets_add_appropriate_buff = {
+	# Puppet support replaces the global resource-rebalancing spirit.
+	buffed_puppets_remove_resource_rebalancing = yes
+
+	if = {
+		limit = {
+			buffed_puppets_requires_restrained_buff = yes
+		}
+
+		add_ideas = buffed_puppets_restrained_major_puppet
+	}
+	else_if = {
+		limit = {
+			buffed_puppets_requires_intermediate_buff = yes
+		}
+
+		add_ideas = buffed_puppets_intermediate_puppet
+	}
+	else = {
+		add_ideas = buffed_puppets_buffed_puppet
+	}
+
+	buffed_puppets_grant_one_time_bonuses = yes
+}
+
+# Called in the subject country's scope.
+#
+# The annexation track takes the building slots, because slots are the ceiling
+# the construction bonus runs into, and the buildings survive the annexation. It
+# still skips the research slot and the special project facilities from
+# buffed_puppets_grant_one_time_bonuses.
+#
+# Offmap buildings cannot be expressed inside an idea, so the three civilian
+# factories are granted as an effect next to it. add_offsite_building stacks, so
+# a flag guards against a second grant if the relationship is re-established.
+buffed_puppets_add_annexation_preparation = {
+	# Annexation preparation also opts this country out of the global resource
+	# rebalance, even though it is separate from the three support tiers.
+	buffed_puppets_remove_resource_rebalancing = yes
+
+	add_ideas = buffed_puppets_annexation_preparation
+
+	# The zero-cost integration decision becomes available after 180 days.
+	# A permanent initialization flag prevents the timed delay from being
+	# restarted after it expires.
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = buffed_puppets_annexation_preparation_initialized
+			}
+		}
+
+		set_country_flag = buffed_puppets_annexation_preparation_initialized
+		set_country_flag = {
+			flag = buffed_puppets_annexation_preparation_delay
+			days = 180
+		}
+	}
+
+	# Same dynamic modifier the support tiers use, and the same limitation:
+	# only states owned right now, territory taken later is not covered.
+	every_owned_state = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = {
+					modifier = buffed_puppets_state_slots
+				}
+			}
+		}
+
+		add_dynamic_modifier = {
+			modifier = buffed_puppets_state_slots
+		}
+	}
+
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = buffed_puppets_annexation_offmap_granted
+			}
+		}
+
+		set_country_flag = buffed_puppets_annexation_offmap_granted
+
+		add_offsite_building = {
+			type = industrial_complex
+			level = 3
+		}
+	}
+}
+
+# Remove either resource-rebalancing variant. Called immediately when a puppet
+# support choice is made and by the daily normalisation safety net.
+buffed_puppets_remove_resource_rebalancing = {
+	remove_ideas = buffed_puppets_resource_rebalancing
+	remove_ideas = buffed_puppets_player_resource_rebalancing
+	remove_dynamic_modifier = {
+		modifier = buffed_puppets_resource_rebalancing_growth
+	}
+}
+
+# Apply the accumulated player administration bonuses whenever at least one
+# backing variable is positive. Called after changing any variable and by daily
+# save migration/normalisation.
+buffed_puppets_apply_resource_rebalancing_growth = {
+	if = {
+		limit = {
+			player_effects_is_human_or_locked = yes
+			buffed_puppets_has_any_buff = no
+			OR = {
+				check_variable = {
+					var = buffed_puppets_resource_gain_efficiency_bonus
+					value = 0
+					compare = greater_than
+				}
+				check_variable = {
+					var = buffed_puppets_local_resources_bonus
+					value = 0
+					compare = greater_than
+				}
+				check_variable = {
+					var = buffed_puppets_non_core_manpower_bonus
+					value = 0
+					compare = greater_than
+				}
+				check_variable = {
+					var = buffed_puppets_local_manpower_bonus
+					value = 0
+					compare = greater_than
+				}
+				check_variable = {
+					var = buffed_puppets_local_factories_bonus
+					value = 0
+					compare = greater_than
+				}
+			}
+			NOT = {
+				has_dynamic_modifier = {
+					modifier = buffed_puppets_resource_rebalancing_growth
+				}
+			}
+		}
+
+		add_dynamic_modifier = {
+			modifier = buffed_puppets_resource_rebalancing_growth
+		}
+	}
+}
+
+# ROOT is the overlord completing a prepared annexation. Every completion grows
+# resources, occupation manpower access, and occupied-factory access.
+buffed_puppets_add_annexation_growth_bonus = {
+	add_to_variable = {
+		var = buffed_puppets_resource_gain_efficiency_bonus
+		value = 0.01
+	}
+	add_to_variable = {
+		var = buffed_puppets_local_resources_bonus
+		value = 0.02
+	}
+	add_to_variable = {
+		var = buffed_puppets_non_core_manpower_bonus
+		value = 0.10
+	}
+	add_to_variable = {
+		var = buffed_puppets_local_manpower_bonus
+		value = 0.01
+	}
+	add_to_variable = {
+		var = buffed_puppets_local_factories_bonus
+		value = 0.01
+	}
+
+	buffed_puppets_apply_resource_rebalancing_growth = yes
+}
+
+# ROOT is a human overlord that completed the 180-day PP investment.
+buffed_puppets_add_resource_efficiency_investment = {
+	add_to_variable = {
+		var = buffed_puppets_resource_gain_efficiency_bonus
+		value = 0.05
+	}
+
+	buffed_puppets_apply_resource_rebalancing_growth = yes
+}
+
+# ROOT is a human overlord that completed a 90-day manpower-administration
+# investment.
+buffed_puppets_add_manpower_administration_investment = {
+	add_to_variable = {
+		var = buffed_puppets_non_core_manpower_bonus
+		value = 0.15
+	}
+	add_to_variable = {
+		var = buffed_puppets_local_manpower_bonus
+		value = 0.02
+	}
+
+	buffed_puppets_apply_resource_rebalancing_growth = yes
+}
+
+# ROOT is a human overlord that completed a 90-day factory-administration
+# investment.
+buffed_puppets_add_factory_administration_investment = {
+	add_to_variable = {
+		var = buffed_puppets_local_factories_bonus
+		value = 0.02
+	}
+
+	buffed_puppets_apply_resource_rebalancing_growth = yes
+}
+
+# Called in country scope. Every active, unbuffed country receives exactly one
+# resource-rebalancing spirit: the player replacement for human countries and
+# the -70% baseline for AI countries. Countries on either puppet-support track
+# receive neither.
+buffed_puppets_normalize_resource_rebalancing = {
+	if = {
+		limit = {
+			buffed_puppets_has_any_buff = yes
+		}
+
+		buffed_puppets_remove_resource_rebalancing = yes
+	}
+	else_if = {
+		limit = {
+			player_effects_is_human_or_locked = yes
+		}
+
+		remove_ideas = buffed_puppets_resource_rebalancing
+
+		if = {
+			limit = {
+				NOT = {
+					has_idea = buffed_puppets_player_resource_rebalancing
+				}
+			}
+
+			add_ideas = buffed_puppets_player_resource_rebalancing
+		}
+
+		buffed_puppets_apply_resource_rebalancing_growth = yes
+	}
+	else = {
+		remove_ideas = buffed_puppets_player_resource_rebalancing
+		remove_dynamic_modifier = {
+			modifier = buffed_puppets_resource_rebalancing_growth
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_idea = buffed_puppets_resource_rebalancing
+				}
+			}
+
+			add_ideas = buffed_puppets_resource_rebalancing
+		}
+	}
+}
+
+# Tier-independent bonuses handed out once, at the moment the buff is granted.
+# Deliberately kept out of buffed_puppets_normalize_buff, which runs daily: the
+# research slot and the state modifiers would otherwise accumulate forever.
+buffed_puppets_grant_one_time_bonuses = {
+	# Building slots are the ceiling the existing construction and factory
+	# bonuses run into. Only states owned right now are covered; territory taken
+	# later is not.
+	every_owned_state = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = {
+					modifier = buffed_puppets_state_slots
+				}
+			}
+		}
+
+		add_dynamic_modifier = {
+			modifier = buffed_puppets_state_slots
+		}
+	}
+
+	# Research speed cannot substitute for parallelism. Flagged because
+	# add_research_slot stacks and on_subject_free clears the relationship flags,
+	# which would otherwise allow a second grant after re-puppeting.
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = buffed_puppets_research_slot_granted
+			}
+		}
+
+		set_country_flag = buffed_puppets_research_slot_granted
+		add_research_slot = 1
+	}
+
+	buffed_puppets_start_facility_construction = yes
+}
+
+# Queue every missing special project facility immediately instead of waiting
+# for the AI to decide to build one. Construction is not instant: it consumes
+# civilian factories and building slots normally, but
+# production_speed_facility_factor makes it finish quickly.
+#
+# The four types share one level cap per state, so each needs a state of its
+# own. Queued construction does not raise the building count, so states are
+# reserved with a flag as they are handed out. Countries with fewer eligible
+# states than facility types simply get fewer facilities.
+#
+# The naval facility is placed first because it is the most constrained: vanilla
+# marks it only_costal = yes, so a landlocked country can never build one and a
+# coastal one must not spend its only coastal state on another type.
+buffed_puppets_start_facility_construction = {
+	if = {
+		limit = {
+			NOT = {
+				any_controlled_state = {
+					naval_facility > 0
+				}
+			}
+		}
+
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				buffed_puppets_state_can_host_facility = yes
+			}
+
+			set_state_flag = buffed_puppets_facility_reserved
+
+			add_building_construction = {
+				type = naval_facility
+				level = 1
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			NOT = {
+				any_controlled_state = {
+					land_facility > 0
+				}
+			}
+		}
+
+		random_owned_controlled_state = {
+			limit = {
+				buffed_puppets_state_can_host_facility = yes
+			}
+
+			set_state_flag = buffed_puppets_facility_reserved
+
+			add_building_construction = {
+				type = land_facility
+				level = 1
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			NOT = {
+				any_controlled_state = {
+					air_facility > 0
+				}
+			}
+		}
+
+		random_owned_controlled_state = {
+			limit = {
+				buffed_puppets_state_can_host_facility = yes
+			}
+
+			set_state_flag = buffed_puppets_facility_reserved
+
+			add_building_construction = {
+				type = air_facility
+				level = 1
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			NOT = {
+				any_controlled_state = {
+					nuclear_facility > 0
+				}
+			}
+		}
+
+		random_owned_controlled_state = {
+			limit = {
+				buffed_puppets_state_can_host_facility = yes
+			}
+
+			set_state_flag = buffed_puppets_facility_reserved
+
+			add_building_construction = {
+				type = nuclear_facility
+				level = 1
+			}
+		}
+	}
+
+	# The reservations only had to survive this one pass.
+	every_owned_state = {
+		limit = {
+			has_state_flag = buffed_puppets_facility_reserved
+		}
+
+		clr_state_flag = buffed_puppets_facility_reserved
+	}
+}
+
+# Keep old saves and factory-count changes on the correct buff variant.
+buffed_puppets_normalize_buff = {
+	# Save migration for countries that received Annexation Preparation before
+	# the integration countdown was introduced.
+	if = {
+		limit = {
+			buffed_puppets_has_annexation_preparation = yes
+			NOT = {
+				has_country_flag = buffed_puppets_annexation_preparation_initialized
+			}
+		}
+
+		set_country_flag = buffed_puppets_annexation_preparation_initialized
+		set_country_flag = {
+			flag = buffed_puppets_annexation_preparation_delay
+			days = 180
+		}
+	}
+
+	if = {
+		limit = {
+			buffed_puppets_has_tier_buff = yes
+		}
+
+		if = {
+			limit = {
+				buffed_puppets_requires_restrained_buff = yes
+			}
+
+			remove_ideas = buffed_puppets_buffed_puppet
+			remove_ideas = buffed_puppets_intermediate_puppet
+
+			if = {
+				limit = {
+					NOT = {
+						has_idea = buffed_puppets_restrained_major_puppet
+					}
+				}
+
+				add_ideas = buffed_puppets_restrained_major_puppet
+			}
+		}
+		else_if = {
+			limit = {
+				buffed_puppets_requires_intermediate_buff = yes
+			}
+
+			remove_ideas = buffed_puppets_buffed_puppet
+			remove_ideas = buffed_puppets_restrained_major_puppet
+
+			if = {
+				limit = {
+					NOT = {
+						has_idea = buffed_puppets_intermediate_puppet
+					}
+				}
+
+				add_ideas = buffed_puppets_intermediate_puppet
+			}
+		}
+		else = {
+			remove_ideas = buffed_puppets_intermediate_puppet
+			remove_ideas = buffed_puppets_restrained_major_puppet
+
+			if = {
+				limit = {
+					NOT = {
+						has_idea = buffed_puppets_buffed_puppet
+					}
+				}
+
+				add_ideas = buffed_puppets_buffed_puppet
+			}
+		}
+	}
+}

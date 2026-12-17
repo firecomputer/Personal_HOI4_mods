@@ -1,0 +1,177 @@
+ideas = {
+	hidden_ideas = {
+		# Global baseline: every country, including AI, gains 50% less mastery.
+		cheap_doctrines_global_mastery_reduction = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				land_mastery_gain_factor = -0.50
+				naval_mastery_gain_factor = -0.50
+				air_mastery_gain_factor = -0.50
+				special_forces_mastery_gain_factor = -0.50
+			}
+		}
+
+		# Global baseline: Land and Naval Doctrines cost 100% more for every
+		# country. Player-controlled countries offset this in their user bonus.
+		cheap_doctrines_global_doctrine_cost_increase = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				land_doctrine_cost_factor = 1.00
+				naval_doctrine_cost_factor = 1.00
+				air_doctrine_cost_factor = 1.00
+			}
+		}
+	}
+
+	country = {
+		cheap_doctrines_user_bonus = {
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				land_doctrine_cost_factor = -1.80
+				naval_doctrine_cost_factor = -1.80
+				air_doctrine_cost_factor = -1.80
+				special_forces_doctrine_cost_factor = -0.80
+
+				army_spirit_category_type_cost_factor = 0.20
+				navy_spirit_category_type_cost_factor = 0.50
+				air_spirit_category_type_cost_factor = 0.50
+				army_chief_cost_factor = -0.50
+
+				land_mastery_gain_factor = 1.00
+				naval_mastery_gain_factor = 1.00
+				air_mastery_gain_factor = 1.00
+				special_forces_mastery_gain_factor = 1.00
+			}
+		}
+
+		# The Soviet starting spirit adds +20% to Land, Naval, and Air Doctrine
+		# costs. These values make the combined reduction -80% in every branch.
+		cheap_doctrines_user_bonus_sov_20 = {
+			name = cheap_doctrines_user_bonus
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				land_doctrine_cost_factor = -1.80
+				naval_doctrine_cost_factor = -1.80
+				air_doctrine_cost_factor = -1.80
+				special_forces_doctrine_cost_factor = -0.80
+
+				army_spirit_category_type_cost_factor = 0.20
+				navy_spirit_category_type_cost_factor = 0.50
+				air_spirit_category_type_cost_factor = 0.50
+				army_chief_cost_factor = -0.50
+
+				land_mastery_gain_factor = 1.00
+				naval_mastery_gain_factor = 1.00
+				air_mastery_gain_factor = 1.00
+				special_forces_mastery_gain_factor = 1.00
+			}
+		}
+
+		# One Soviet reform lowers the spirit's doctrine penalty to +10%.
+		cheap_doctrines_user_bonus_sov_10 = {
+			name = cheap_doctrines_user_bonus
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				land_doctrine_cost_factor = -1.80
+				naval_doctrine_cost_factor = -1.80
+				air_doctrine_cost_factor = -1.80
+				special_forces_doctrine_cost_factor = -0.80
+
+				army_spirit_category_type_cost_factor = 0.20
+				navy_spirit_category_type_cost_factor = 0.50
+				air_spirit_category_type_cost_factor = 0.50
+				army_chief_cost_factor = -0.50
+
+				land_mastery_gain_factor = 1.00
+				naval_mastery_gain_factor = 1.00
+				air_mastery_gain_factor = 1.00
+				special_forces_mastery_gain_factor = 1.00
+			}
+		}
+
+		# Victors of the Great War adds +50% to Land Doctrine cost. The other
+		# branches receive -80% directly so France has the same final reduction.
+		cheap_doctrines_user_bonus_fra = {
+			name = cheap_doctrines_user_bonus
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				land_doctrine_cost_factor = -2.30
+				naval_doctrine_cost_factor = -1.80
+				air_doctrine_cost_factor = -1.80
+				special_forces_doctrine_cost_factor = -0.80
+
+				army_spirit_category_type_cost_factor = 0.20
+				navy_spirit_category_type_cost_factor = 0.50
+				air_spirit_category_type_cost_factor = 0.50
+				army_chief_cost_factor = -0.50
+
+				land_mastery_gain_factor = 1.00
+				naval_mastery_gain_factor = 1.00
+				air_mastery_gain_factor = 1.00
+				special_forces_mastery_gain_factor = 1.00
+			}
+		}
+	}
+}

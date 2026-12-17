@@ -1,0 +1,151 @@
+guiTypes = {
+	containerWindowType = {
+		name = "op_gdp_topbar_container"
+		position = { x = 8 y = 112 }
+		size = { width = 110 height = 34 }
+		Orientation = "UPPER_LEFT"
+
+		buttonType = {
+			name = "op_gdp_toggle_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonText = "OP_GDP_BUTTON"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "OP_GDP_BUTTON_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+	}
+
+	containerWindowType = {
+		name = "op_gdp_panel_window"
+		position = { x = 8 y = 150 }
+		size = { width = 420 height = 324 }
+		Orientation = "UPPER_LEFT"
+		moveable = yes
+
+		background = {
+			name = "op_gdp_panel_bg"
+			quadTextureSprite = "GFX_tiled_window"
+		}
+
+		buttonType = {
+			name = "op_gdp_close_button"
+			position = { x = -38 y = 8 }
+			quadTextureSprite = "GFX_closebutton"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+		}
+
+		instantTextBoxType = {
+			name = "op_gdp_title"
+			position = { x = 16 y = 14 }
+			font = "hoi_20bs"
+			text = "OP_GDP_PANEL_TITLE"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_world"
+			position = { x = 16 y = 48 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_WORLD"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_world_pc"
+			position = { x = 16 y = 74 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_WORLD_PC"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_own"
+			position = { x = 16 y = 100 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_OWN"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_growth"
+			position = { x = 16 y = 126 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_GROWTH"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_pc_core"
+			position = { x = 16 y = 152 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_PC_CORE"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_pc_total"
+			position = { x = 16 y = 178 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_PC_TOTAL"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_score"
+			position = { x = 16 y = 204 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_SCORE"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_bonus1"
+			position = { x = 16 y = 230 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_BONUS1"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_bonus2"
+			position = { x = 16 y = 256 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_BONUS2"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_bonus3"
+			position = { x = 16 y = 282 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_BONUS3"
+			maxWidth = 388
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+	}
+}

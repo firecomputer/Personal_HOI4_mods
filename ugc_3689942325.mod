@@ -1,0 +1,20 @@
+version="1.0"
+tags={
+	"Balance"
+	"Fixes"
+	"Graphics"
+	"Gameplay"
+	"Events"
+	"Translation"
+}
+dependencies={
+	"更多学说拓展"
+	"学说再平衡：没有弱势学说"
+	"Doctrines Plus"
+	"四倍特种学说无互斥"
+}
+name="4倍更多陆军学说(更平衡的)"
+thumbnail="thumbnail.png"
+supported_version="1.19.*"
+path="/home/firecomputer/.local/share/Steam/steamapps/workshop/content/394360/3689942325"
+remote_file_id="3689942325"

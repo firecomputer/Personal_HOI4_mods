@@ -1,0 +1,8 @@
+opinion_modifiers = {
+
+	# 대서양 조약 창설 시 연합 전체가 리슨부르를 적대하게 만든다.
+	# 바닐라 기준: refused_anti_comintern_pact_opinion = -50, at_war_with_faction = -25.
+	LSB_threatening_ambitions = {
+		value = -100
+	}
+}

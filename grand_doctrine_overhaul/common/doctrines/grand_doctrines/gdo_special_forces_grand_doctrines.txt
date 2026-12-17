@@ -1,0 +1,124 @@
+### Grand Doctrine Overhaul - Special Forces
+### Adds a player-only marine grand doctrine without replacing the two vanilla
+### grand doctrines. It keeps the four-track layout supplied by "4倍学说".
+
+gdo_marine_expeditionary_warfare = {
+    folder = special_forces
+
+    name = GRAND_DOCTRINE_GDO_MARINE_EXPEDITIONARY_WARFARE
+    description = GRAND_DOCTRINE_GDO_MARINE_EXPEDITIONARY_WARFARE_DESC
+    icon = GFX_special_forces_marines_medium
+
+    available = {
+        has_tech = marines
+        is_ai = no
+    }
+
+    visible = {
+        has_dlc = "Arms Against Tyranny"
+    }
+
+    xp_cost = 60
+    xp_type = army
+
+    # This doctrine is intentionally reserved for the player.
+    ai_will_do = {
+        base = 0
+    }
+
+    tracks = {
+        special_forces_first
+        special_forces_first
+        special_forces_first
+        special_forces_second
+    }
+
+    # Immediate identity: a large amphibious-combat package and a marine-only
+    # capacity bonus. Together with either completed marine subdoctrine, the
+    # contribution reduction eventually permits roughly four times as many
+    # marines without making every special-forces type cheaper against the cap.
+    marines_special_forces_contribution_factor = -0.25
+    category_marines_and_amphibious = {
+        soft_attack = 0.10
+        hard_attack = 0.05
+        defense = 0.10
+        breakthrough = 0.10
+        max_organisation = 5
+    }
+
+    milestones = {
+        {
+            # Assault firepower
+            category_marines_and_amphibious = {
+                soft_attack = 0.05
+                breakthrough = 0.05
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = special_forces_milestone_var }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            # Beachhead endurance
+            category_marines_and_amphibious = {
+                defense = 0.05
+                max_organisation = 5
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = special_forces_milestone_var }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            # Anti-armour and recovery
+            category_marines_and_amphibious = {
+                hard_attack = 0.05
+                default_morale = 0.10
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = special_forces_milestone_var }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            # Break out from the landing zone
+            category_marines_and_amphibious = {
+                soft_attack = 0.05
+                breakthrough = 0.05
+            }
+            extra_marine_supply_grace = 24
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = special_forces_milestone_var }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}

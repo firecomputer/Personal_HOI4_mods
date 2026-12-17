@@ -1,0 +1,57 @@
+on_actions = {
+	# 모든 전쟁이 끝나면 방침 해제, 다음 전쟁에서 재선택 가능
+	on_peace = {
+		effect = {
+			nsftw_cleanup = yes
+		}
+	}
+
+	# Check each country in its daily on-action scope.
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					is_major = yes
+					has_war = yes
+					has_capitulated = no
+					has_idea = nsftw_total_war_idea
+				}
+				nsftw_update_last_stand = yes
+			}
+			else_if = {
+				limit = { has_dynamic_modifier = { modifier = nsftw_last_stand } }
+				nsftw_clear_last_stand = yes
+			}
+		}
+	}
+
+	# 시간은 우리 편: 장기 계획 유지 중 매월 누적
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					has_war = yes
+					has_idea = nsftw_long_term_idea
+				}
+				nsftw_update_time_on_our_side = yes
+			}
+			else_if = {
+				limit = { has_dynamic_modifier = { modifier = nsftw_time_on_our_side } }
+				nsftw_clear_time_on_our_side = yes
+			}
+		}
+	}
+
+	# 안전망: on_peace가 누락된 경우 정리
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_war = no
+					has_country_flag = nsftw_choice_made
+				}
+				nsftw_cleanup = yes
+			}
+		}
+	}
+}

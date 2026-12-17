@@ -1,0 +1,80 @@
+jwga_instant_wargoal_category = {
+	jwga_instant_wargoal_annex = {
+		icon = generic_prepare_civil_war
+
+		allowed = {
+			always = yes
+		}
+
+		target_root_trigger = {
+			is_ai = no
+		}
+
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				NOT = { has_war_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+				NOT = { ROOT = { has_wargoal_against = PREV } }
+				OR = {
+					ROOT = { has_country_flag = jwga_show_all_targets }
+					is_major = yes
+					is_neighbor_of = ROOT
+					any_neighbor_country = {
+						OR = {
+							is_subject_of = ROOT
+							is_in_faction_with = ROOT
+							ROOT = { is_subject_of = PREV }
+						}
+					}
+				}
+			}
+		}
+
+		visible = {
+			is_ai = no
+		}
+
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+
+		complete_effect = {
+			create_wargoal = {
+				type = annex_everything
+				target = FROM
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	jwga_toggle_show_all_targets = {
+		icon = generic_prepare_civil_war
+
+		visible = {
+			is_ai = no
+		}
+
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = jwga_show_all_targets }
+				clr_country_flag = jwga_show_all_targets
+			}
+			else = {
+				set_country_flag = jwga_show_all_targets
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

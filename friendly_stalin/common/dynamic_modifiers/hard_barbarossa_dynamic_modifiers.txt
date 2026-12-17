@@ -1,0 +1,5 @@
+hb_city_loss_mobilization = {
+	icon = GFX_idea_unknown
+	army_strength_factor = hb_city_loss_army_bonus
+	army_org_factor = hb_city_loss_army_bonus
+}

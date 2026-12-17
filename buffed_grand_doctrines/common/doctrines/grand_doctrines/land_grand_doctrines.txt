@@ -1,0 +1,784 @@
+### Buffed Grand Doctrines - land grand doctrines.
+### Each grand doctrine: 12 modifiers on adoption + 10 per track milestone.
+### Tactic unlocks and tech bonuses are not counted in those totals.
+### Milestones also set the vanilla *_milestone_var variables (used by achievements).
+
+new_mobile_warfare = {
+    folder = land
+    name = GRAND_DOCTRINE_MOBILE_WARFARE
+    description = GRAND_DOCTRINE_MOBILE_WARFARE_DESC
+    icon = GFX_doctrine_mobile_warfare_medium
+    available = { always = yes }
+    xp_cost = 200
+    xp_type = army
+    ai_will_do = { base = 1 }
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # Activation (12 modifiers)
+    enable_tactic = tactic_unexpected_thrust
+    army_speed_factor = 0.15
+    org_loss_when_moving = -0.25
+    army_org_factor = 0.05
+    land_reinforce_rate = 0.02
+    planning_speed = 0.15
+    army_fuel_consumption_factor = -0.1
+    category_all_infantry = {
+        soft_attack = 0.1
+        breakthrough = 0.1
+    }
+    category_all_armor = {
+        breakthrough = 0.1
+        maximum_speed = 0.05
+    }
+    category_mobile_and_mobile_combat_sup = {
+        max_organisation = 5
+    }
+    category_recon = {
+        recon = 0.1
+    }
+    effect = {
+        add_tech_bonus = {
+            bonus = 0.5
+            uses = 1
+            category = motorized_equipment
+            name = GRAND_DOCTRINE_MOBILE_WARFARE
+        }
+    }
+
+    milestones = {
+        # Infantry milestone (10 modifiers)
+        {
+            enable_tactic = tactic_delay
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_mw_mobile_counterstroke
+            category_all_infantry = {
+                maximum_speed = 0.2
+                max_organisation = 5
+            }
+            category_vehicle_infantry = {
+                max_organisation = 15
+                soft_attack = 0.1
+                hard_attack = 0.1
+                hardness = 0.25
+                default_morale = 0.1
+                reliability = 0.1
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.15
+                maximum_speed = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = infantry_milestone_var }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        # Combat support milestone (10 modifiers)
+        {
+            enable_tactic = tactic_overwhelming_fire
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_ac_recon_screen
+            enable_tactic = tactic_bgd_rs_flank_probe
+            enable_tactic = tactic_bgd_rs_gap_found
+            enable_tactic = tactic_bgd_rs_disengage
+            enable_tactic = tactic_bgd_ac_mobile_screen
+            enable_tactic = tactic_bgd_tw_ac_pursuit
+            enable_tactic = tactic_bgd_rs_armored_exploitation
+            category_recon = {
+                recon = 0.2
+                maximum_speed = 0.15
+                suppression = 2
+            }
+            military_police = {
+                suppression_factor = 0.5
+            }
+            category_mobile_and_mobile_combat_sup = {
+                breakthrough = 0.1
+                maximum_speed = 0.1
+                default_morale = 0.1
+            }
+            category_regimental_support_battalions = {
+                max_organisation = 10
+            }
+            category_support_battalions = {
+                reliability = 0.1
+            }
+            category_self_propelled_anti_air = {
+                air_attack = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = support_milestone_var }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        # Armor milestone (10 modifiers)
+        {
+            enable_tactic = tactic_blitz
+            enable_tactic = tactic_breakthrough
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_mw_deep_thrust
+            additional_brigade_column_size = 1
+            category_all_armor = {
+                hardness = 0.1
+                breakthrough = 0.25
+                max_organisation = 15
+                reliability = 0.1
+                maximum_speed = 0.1
+                soft_attack = 0.1
+            }
+            category_tanks = {
+                default_morale = 0.1
+            }
+            armored_car = {
+                suppression = 2
+                breakthrough = 0.15
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = armor_milestone_var }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        # Operations milestone (10 modifiers)
+        {
+            enable_tactic = tactic_backhand_blow
+            enable_tactic = tactic_tactical_withdrawal
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_mw_cauldron
+            planning_speed = 0.4
+            org_loss_at_low_org_factor = -0.15
+            org_loss_when_moving = -0.1
+            land_reinforce_rate = 0.02
+            army_bonus_air_superiority_factor = 0.1
+            supply_consumption_factor = -0.05
+            category_army = {
+                soft_attack = 0.1
+                default_morale = 0.05
+            }
+            category_all_infantry = {
+                hard_attack = 0.1
+            }
+            category_support_battalions = {
+                max_organisation = 10
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = operations_milestone_var }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}
+
+superior_firepower = {
+    folder = land
+    name = GRAND_DOCTRINE_SUPERIOR_FIREPOWER
+    description = GRAND_DOCTRINE_SUPERIOR_FIREPOWER_DESC
+    icon = GFX_doctrine_superior_firepower_medium
+    available = { always = yes }
+    xp_cost = 200
+    xp_type = army
+    ai_will_do = { base = 1 }
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # Activation (12 modifiers)
+    enable_tactic = tactic_overwhelming_fire
+    command_power_gain = 0.2
+    planning_decay_rate_factor = -0.15
+    land_reinforce_rate = 0.02
+    category_all_infantry = {
+        max_organisation = 10
+        soft_attack = 0.1
+    }
+    category_artillery = {
+        soft_attack = 0.2
+        breakthrough = 0.1
+        max_organisation = 5
+    }
+    category_all_armor = {
+        hard_attack = 0.1
+        ap_attack = 0.1
+    }
+    category_regimental_support_battalions = {
+        soft_attack = 0.1
+    }
+    category_support_battalions = {
+        hard_attack = 0.1
+    }
+    # 1.19.5 vanilla baseline (not counted in the 12 modifiers)
+    category_line_artillery = {
+        soft_attack = 0.1
+    }
+    category_support_artillery = {
+        soft_attack = 0.05
+    }
+
+    milestones = {
+        # Infantry milestone (10 modifiers)
+        {
+            enable_tactic = tactic_elastic_defense
+            enable_tactic = tactic_infantry_charge
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_sf_fire_wall
+            category_all_infantry = {
+                soft_attack = 0.15
+                breakthrough = 0.15
+                hard_attack = 0.1
+                max_organisation = 5
+                default_morale = 0.1
+            }
+            category_support_battalions = {
+                max_organisation = 15
+                soft_attack = 0.1
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.1
+                hard_attack = 0.1
+                air_attack = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = infantry_milestone_var }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        # Combat support milestone (10 modifiers)
+        {
+            enable_tactic = tactic_barrage
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_heli_overwatch
+            enable_tactic = tactic_bgd_heli_deep_recon
+            enable_tactic = tactic_bgd_heli_river_scout
+            enable_tactic = tactic_bgd_heli_fire_direction
+            enable_tactic = tactic_bgd_heli_counterbattery
+            category_artillery = {
+                soft_attack = 0.2
+                breakthrough = 0.1
+                defense = 0.1
+                combat_width = -0.8
+                max_organisation = 5
+            }
+            category_line_artillery = {
+                hard_attack = 0.1
+                ap_attack = 0.1
+            }
+            category_rocket_artillery = {
+                soft_attack = 0.15
+            }
+            category_regimental_support_battalions = {
+                breakthrough = 0.1
+                defense = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = support_milestone_var }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        # Armor milestone (10 modifiers)
+        {
+            enable_tactic = tactic_delay
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_sf_rolling_barrage
+            category_self_propelled_artillery = {
+                soft_attack = 0.2
+                breakthrough = 0.1
+                max_organisation = 10
+                reliability = 0.1
+                default_morale = 0.1
+                maximum_speed = 0.1
+            }
+            category_self_propelled_anti_air = {
+                air_attack = 0.15
+            }
+            category_tanks = {
+                soft_attack = 0.1
+                hard_attack = 0.1
+            }
+            category_all_armor = {
+                defense = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = armor_milestone_var }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        # Operations milestone (10 modifiers)
+        {
+            enable_tactic = tactic_tactical_withdrawal
+            enable_tactic = tactic_relentless_assault
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_sf_time_on_target
+            planning_speed = 0.25
+            planning_decay_rate_factor = -0.25
+            org_loss_when_moving = -0.15
+            land_reinforce_rate = 0.02
+            max_command_power = 20
+            category_all_infantry = {
+                default_morale = 0.2
+                max_organisation = 10
+            }
+            category_all_armor = {
+                default_morale = 0.1
+                maximum_speed = 0.1
+            }
+            category_regimental_support_battalions = {
+                max_organisation = 5
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = operations_milestone_var }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}
+
+grand_battleplan = {
+    folder = land
+    name = GRAND_DOCTRINE_GRAND_BATTLEPLAN
+    description = GRAND_DOCTRINE_GRAND_BATTLEPLAN_DESC
+    icon = GFX_doctrine_grand_battleplan_medium
+    available = { always = yes }
+    xp_cost = 200
+    xp_type = army
+    ai_will_do = { base = 1 }
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # Activation (12 modifiers)
+    enable_tactic = tactic_planned_attack
+    max_planning = 0.2
+    planning_speed = -0.05
+    coordination_bonus = 0.1
+    dig_in_speed_factor = 0.25
+    category_all_infantry = {
+        entrenchment = 0.2
+        defense = 0.1
+        max_organisation = 5
+    }
+    category_army = {
+        breakthrough = 0.1
+        soft_attack = 0.05
+    }
+    category_artillery = {
+        defense = 0.1
+    }
+    category_tanks = {
+        defense = 0.1
+    }
+    category_tank_destroyers = {
+        hard_attack = 0.1
+    }
+    effect = {
+        add_tech_bonus = {
+            bonus = 1
+            uses = 1
+            category = cat_heavy_armor
+            name = GRAND_DOCTRINE_GRAND_BATTLEPLAN
+        }
+    }
+
+    milestones = {
+        # Infantry milestone (10 modifiers)
+        {
+            enable_tactic = tactic_elastic_defense
+            enable_tactic = tactic_infantry_charge
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_gb_defense_in_depth
+            dig_in_speed_factor = 0.5
+            max_dig_in_factor = 0.25
+            category_all_infantry = {
+                defense = 0.15
+                max_organisation = 10
+                entrenchment = 0.2
+                soft_attack = 0.1
+                default_morale = 0.1
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.2
+                entrenchment = 0.2
+                defense = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = infantry_milestone_var }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        # Combat support milestone (10 modifiers)
+        {
+            enable_tactic = tactic_overwhelming_fire
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_heli_overwatch
+            enable_tactic = tactic_bgd_heli_deep_recon
+            enable_tactic = tactic_bgd_heli_river_scout
+            enable_tactic = tactic_bgd_heli_planned_strike
+            enable_tactic = tactic_bgd_heli_reserve_interdiction
+            air_cas_efficiency = 0.1
+            army_bonus_air_superiority_factor = 0.05
+            category_support_battalions = {
+                max_strength = 0.25
+                max_organisation = 10
+                defense = 0.1
+                entrenchment = 0.2
+            }
+            category_artillery = {
+                soft_attack = 0.15
+                defense = 0.1
+                max_organisation = 5
+            }
+            category_regimental_support_battalions = {
+                breakthrough = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = support_milestone_var }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        # Armor milestone (10 modifiers)
+        {
+            enable_tactic = tactic_breakthrough
+            enable_tactic = tactic_blitz
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_gb_tank_killer_screen
+            category_tank_destroyers = {
+                hard_attack = 0.2
+                ap_attack = 0.1
+                max_organisation = 10
+                default_morale = 0.1
+            }
+            category_anti_tank = {
+                hard_attack = 0.1
+                ap_attack = 0.1
+            }
+            category_tanks = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+            }
+            heavy_armor = {
+                supply_consumption = -0.1
+                reliability = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = armor_milestone_var }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        # Operations milestone (10 modifiers)
+        {
+            enable_tactic = tactic_delay
+            enable_tactic = tactic_tactical_withdrawal
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_gb_methodical_battle
+            max_planning = 0.2
+            planning_speed = -0.05
+            operative_slot = 1
+            max_command_power = 30
+            coordination_bonus = 0.1
+            army_bonus_air_superiority_factor = 0.05
+            category_army = {
+                breakthrough = 0.15
+            }
+            category_all_infantry = {
+                max_organisation = 5
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.15
+                air_attack = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = operations_milestone_var }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}
+
+mass_assault = {
+    folder = land
+    name = GRAND_DOCTRINE_MASS_ASSAULT
+    description = GRAND_DOCTRINE_MASS_ASSAULT_DESC
+    icon = GFX_doctrine_mass_assault_medium
+    available = { always = yes }
+    xp_cost = 200
+    xp_type = army
+    ai_will_do = { base = 1 }
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # Activation (12 modifiers)
+    enable_tactic = tactic_relentless_assault
+    combat_width_factor = -0.15
+    conscription = 0.01
+    land_reinforce_rate = 0.03
+    attrition = -0.05
+    category_all_infantry = {
+        supply_consumption = -0.05
+        max_organisation = 5
+    }
+    category_army = {
+        soft_attack = 0.05
+        defense = 0.05
+    }
+    category_artillery = {
+        soft_attack = 0.05
+    }
+    category_mobile_and_mobile_combat_sup = {
+        max_organisation = 5
+        defense = 0.05
+    }
+    category_tanks = {
+        max_organisation = 5
+    }
+
+    milestones = {
+        # Infantry milestone (10 modifiers)
+        {
+            enable_tactic = tactic_human_wave_tactics
+            enable_tactic = tactic_guerrilla_tactics
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_ma_no_step_back
+            conscription = 0.01
+            army_morale = 0.1
+            dig_in_speed_factor = 0.1
+            category_all_infantry = {
+                combat_width = -0.3
+                soft_attack = 0.2
+                max_organisation = 10
+                breakthrough = 0.1
+                defense = 0.1
+            }
+            equipment_bonus = {
+                infantry_equipment = {
+                    build_cost_ic = -0.15
+                    instant = yes
+                }
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = infantry_milestone_var }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        # Combat support milestone (10 modifiers)
+        {
+            enable_tactic = tactic_barrage
+            enable_tactic = tactic_elastic_defense
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_ac_recon_screen
+            enable_tactic = tactic_bgd_rs_flank_probe
+            enable_tactic = tactic_bgd_rs_gap_found
+            enable_tactic = tactic_bgd_rs_disengage
+            enable_tactic = tactic_bgd_ac_mobile_screen
+            enable_tactic = tactic_bgd_tw_ac_pursuit
+            enable_tactic = tactic_bgd_ac_recon_by_battle
+            enable_tactic = tactic_bgd_rs_mass_follow_up
+            category_artillery = {
+                max_organisation = 10
+                default_morale = 0.1
+                defense = 0.1
+                soft_attack = 0.1
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.15
+                breakthrough = 0.1
+            }
+            logistics_company = {
+                supply_consumption_factor = -0.15
+            }
+            helicopter_transport = {
+                supply_consumption_factor = -0.15
+            }
+            maintenance_company = {
+                reliability_factor = 0.1
+            }
+            armored_maintenance = {
+                reliability_factor = 0.1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = support_milestone_var }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        # Armor milestone (10 modifiers)
+        {
+            enable_tactic = tactic_overwhelming_fire
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_ma_narrow_breakthrough
+            category_tanks = {
+                combat_width = -0.3
+                default_morale = 0.05
+            }
+            light_armor = {
+                maximum_speed = 0.15
+                default_morale = 0.15
+                max_organisation = 10
+                breakthrough = 0.1
+            }
+            category_mobile_and_mobile_combat_sup = {
+                breakthrough = 0.1
+                default_morale = 0.1
+                soft_attack = 0.1
+                maximum_speed = 0.05
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = armor_milestone_var }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        # Operations milestone (10 modifiers)
+        {
+            enable_tactic = tactic_backhand_blow
+            # Buffed Grand Doctrines tactics
+            enable_tactic = tactic_bgd_ma_echelon_assault
+            land_reinforce_rate = 0.1
+            org_loss_when_moving = -0.3
+            supply_consumption_factor = -0.08
+            attrition = -0.1
+            army_intel_to_others = -10
+            category_vehicle_infantry = {
+                max_organisation = 12
+                default_morale = 0.1
+            }
+            category_all_armor = {
+                max_organisation = 10
+            }
+            category_anti_tank = {
+                ap_attack = 0.1
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.2
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = { has_variable = operations_milestone_var }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
+}

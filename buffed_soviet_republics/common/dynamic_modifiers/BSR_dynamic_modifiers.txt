@@ -1,0 +1,7 @@
+# BSR_population_1-7 decline: from 1940.7 the monthly population bonus loses 10 percentage
+# points a month (700% -> 690% -> ...), never below 0. Value set monthly by BSR_update_pop_decline.
+BSR_pop_decline = {
+	icon = GFX_modifiers_generic_manpower
+	enable = { always = yes }
+	monthly_population = BSR_pop_decline_value
+}

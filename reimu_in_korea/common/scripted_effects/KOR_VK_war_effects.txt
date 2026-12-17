@@ -1,0 +1,100 @@
+# Timed declarations of war on KOR (events/KOR_VK_war_events.txt).
+# Scope: attacking country. Cuts every tie with KOR first, then declares.
+KOR_VK_sever_and_declare = {
+	if = {
+		limit = {
+			exists = yes
+			NOT = { tag = KOR }
+			KOR = { exists = yes }
+			NOT = { has_war_with = KOR }
+			# communist route privilege (KOR_com_export_revolution): fellow communists stay out
+			NOT = {
+				AND = {
+					has_government = communism
+					KOR = { has_government = communism has_country_flag = KOR_revolution_exported }
+				}
+			}
+		}
+		# subject ties block declare_war_on
+		if = {
+			limit = { KOR = { is_subject_of = PREV } }
+			end_puppet = KOR
+		}
+		if = {
+			limit = { is_subject_of = KOR }
+			KOR = { end_puppet = PREV }
+		}
+		# same faction: KOR as leader expels the attacker, otherwise KOR leaves
+		if = {
+			limit = { is_in_faction_with = KOR }
+			if = {
+				limit = { KOR = { is_faction_leader = yes } }
+				KOR = { remove_from_faction = PREV }
+			}
+			else = {
+				KOR = { leave_faction = yes }
+			}
+		}
+		declare_war_on = { target = KOR type = annex_everything }
+	}
+}
+
+
+# Scope: any. Run once, the first week KOR exists (on_weekly_KOR).
+# Japan/Manchukuo factories and China ideas follow ../korea_mod's divided-Korea scenario.
+KOR_VK_buff_powers = {
+	if = {
+		limit = { country_exists = JAP }
+		JAP = {
+			add_ideas = KOR_VK_JAP_rapid_training
+			every_owned_state = {
+				limit = { OR = { state = 282 state = 531 state = 528 state = 1018 } }
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+	every_country = {
+		limit = { OR = { tag = MAN tag = JAP } }
+		every_owned_state = {
+			limit = { OR = { state = 745 state = 716 state = 328 state = 717 } }
+			add_extra_state_shared_building_slots = 4
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+	}
+	if = {
+		limit = { country_exists = CHI }
+		CHI = { add_ideas = KOR_VK_CHI_resistance }
+	}
+	if = {
+		limit = { country_exists = PRC }
+		PRC = { add_ideas = KOR_VK_PRC_support }
+	}
+}
+
+# Separate flag also grants the extra ten civilian factories to existing saves.
+KOR_VK_expand_japanese_industry = {
+	if = {
+		limit = {
+			country_exists = JAP
+			NOT = { has_global_flag = KOR_VK_japanese_industry_expanded }
+		}
+		JAP = {
+			every_owned_state = {
+				limit = { OR = { state = 282 state = 531 state = 528 state = 1018 } }
+				if = {
+					limit = { OR = { state = 282 state = 531 } }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
+				else = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+		set_global_flag = KOR_VK_japanese_industry_expanded
+	}
+}

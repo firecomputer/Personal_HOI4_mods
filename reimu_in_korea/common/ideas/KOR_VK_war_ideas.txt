@@ -1,0 +1,49 @@
+# Buffs for KOR's enemies, applied once by KOR_VK_buff_powers (common/scripted_effects/KOR_VK_war_effects.txt).
+# Chinese bonuses sustain organisation and manpower without direct attack/defence bonuses.
+ideas = {
+	country = {
+		KOR_VK_JAP_rapid_training = {
+			picture = generic_army
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				training_time_factor = -0.50
+			}
+		}
+
+		# defensive: China survives Japan instead of collapsing before 1940
+		KOR_VK_CHI_resistance = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.50
+				army_org_factor = 0.10
+				army_morale_factor = 0.10
+				org_loss_at_low_org_factor = -0.10
+				army_strength_factor = 0.10
+				attrition = -0.15
+				supply_consumption_factor = -0.15
+				surrender_limit = 0.30
+			}
+		}
+
+		KOR_VK_PRC_support = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.05
+				army_org_factor = 0.40
+				army_morale_factor = 0.30
+				org_loss_at_low_org_factor = -0.25
+				army_strength_factor = 0.25
+				attrition = -0.30
+				supply_consumption_factor = -0.30
+				surrender_limit = 0.45
+			}
+		}
+	}
+}

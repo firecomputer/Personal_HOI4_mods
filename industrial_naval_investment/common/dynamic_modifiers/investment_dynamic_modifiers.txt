@@ -1,0 +1,23 @@
+investment_decisions_cumulative_industry = {
+	enable = { is_ai = no }
+	icon = GFX_idea_generic_production_bonus
+	industrial_capacity_factory = investment_decisions_factory_output
+	global_building_slots_factor = investment_decisions_building_slots
+	production_factory_max_efficiency_factor = investment_decisions_max_efficiency
+	production_factory_start_efficiency_factor = investment_decisions_start_efficiency
+	research_speed_factor = investment_decisions_research_speed
+	special_project_speed_factor = investment_decisions_special_project_speed
+	country_resource_rubber = investment_decisions_offmap_rubber
+	country_resource_oil = investment_decisions_offmap_oil
+}
+
+investment_decisions_cumulative_navy = {
+	enable = { is_ai = no }
+	icon = GFX_idea_fleet_in_being_navy_spirit
+	research_speed_factor = investment_decisions_naval_research_speed
+	industrial_capacity_dockyard = investment_decisions_dockyard_output
+	special_project_speed_factor = investment_decisions_naval_special_project_speed
+	global_building_slots_factor = investment_decisions_naval_building_slots
+	country_resource_oil = investment_decisions_naval_offmap_oil
+	country_resource_steel = investment_decisions_naval_offmap_steel
+}

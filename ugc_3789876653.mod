@@ -1,0 +1,13 @@
+version="1.31.3-single-state-marker"
+tags={
+	"Utilities"
+	"Gameplay"
+	"Graphics"
+	"Map"
+	"Military"
+}
+name="ACA测试版"
+picture="thumbnail.png"
+supported_version="1.19.*"
+path="/home/firecomputer/.local/share/Steam/steamapps/workshop/content/394360/3789876653"
+remote_file_id="3789876653"

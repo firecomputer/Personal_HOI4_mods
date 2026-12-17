@@ -1,0 +1,354 @@
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_b45_industry_1950_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1955_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1960_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1965_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1970_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1975_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1980_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1985_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1990_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_1995_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_industry_2000_medium"
+		texturefile = "gfx/interface/technologies/flexible_line.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1950_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1955_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1960_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1965_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1970_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1975_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1980_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1985_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1990_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_1995_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_electronics_2000_medium"
+		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1950_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1955_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1960_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1965_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1970_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1975_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1980_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1985_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1990_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_1995_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_infantry_2000_medium"
+		texturefile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1950_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1955_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1960_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1965_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1970_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1975_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1980_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1985_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1990_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_1995_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_support_2000_medium"
+		texturefile = "gfx/interface/technologies/engineers4.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1950_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1955_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1960_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1965_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1970_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1975_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1980_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1985_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1990_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_1995_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_armor_2000_medium"
+		texturefile = "gfx/interface/technologies/main_battle_tank.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1950_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1955_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1960_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1965_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1970_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1975_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1980_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1985_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1990_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_1995_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_artillery_2000_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1950_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1955_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1960_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1965_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1970_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1975_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1980_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1985_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1990_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_1995_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_air_2000_medium"
+		texturefile = "gfx/interface/technologies/jet_fighter1.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1950_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1955_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1960_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1965_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1970_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1975_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1980_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1985_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1990_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_1995_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+	SpriteType = {
+		name = "GFX_b45_naval_2000_medium"
+		texturefile = "gfx/interface/technologies/advanced_destroyer.dds"
+	}
+}

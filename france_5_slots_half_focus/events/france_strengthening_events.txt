@@ -1,0 +1,51 @@
+add_namespace = f5hf_timeline
+
+country_event = {
+	id = f5hf_timeline.1
+	title = f5hf_timeline.1.t
+	desc = f5hf_timeline.1.d
+	picture = GFX_report_event_worried_french
+	is_triggered_only = yes
+
+	option = { name = f5hf_timeline.1.a }
+}
+
+country_event = {
+	id = f5hf_timeline.2
+	title = f5hf_timeline.2.t
+	desc = f5hf_timeline.2.d
+	picture = GFX_report_event_soldiers_in_france
+	is_triggered_only = yes
+
+	option = { name = f5hf_timeline.2.a }
+}
+
+country_event = {
+	id = f5hf_timeline.3
+	title = f5hf_timeline.3.t
+	desc = f5hf_timeline.3.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+
+	option = { name = f5hf_timeline.3.a }
+}
+
+country_event = {
+	id = f5hf_timeline.4
+	title = f5hf_timeline.4.t
+	desc = f5hf_timeline.4.d
+	picture = GFX_report_event_chamberlain_announce
+	is_triggered_only = yes
+
+	option = { name = f5hf_timeline.4.a }
+}
+
+country_event = {
+	id = f5hf_timeline.5
+	title = f5hf_timeline.5.t
+	desc = f5hf_timeline.5.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+
+	option = { name = f5hf_timeline.5.a }
+}

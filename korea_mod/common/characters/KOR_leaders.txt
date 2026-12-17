@@ -1,0 +1,21 @@
+characters = {
+	kor_korea_mod_syngman_rhee = {
+		name = KOR_rhee_syngman
+		portraits = {
+			civilian = { large = GFX_Portrait_KOR_Syngman_Rhee }
+		}
+		country_leader = {
+			ideology = conservatism
+			expire = "1965.1.1.1"
+			traits = { }
+			id = -1
+		}
+	}
+
+	KOR_Gu_Kim = {
+		name = KOR_gu_kim
+		portraits = {
+			civilian = { large = GFX_Portrait_KOR_Gu_Kim }
+		}
+	}
+}

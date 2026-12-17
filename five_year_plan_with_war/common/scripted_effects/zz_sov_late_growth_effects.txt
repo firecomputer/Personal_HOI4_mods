@@ -1,0 +1,70 @@
+###########################################
+# 후반 성장 국가정신 단계 상승 (사용자 지정 최종값의 1/6, 6단계)
+# 1단계: 중점 완료 시 즉시 / 2~6단계: 디시전 (180일)
+###########################################
+
+SOV_FYW_fourth_plan_step_effect = {
+	add_to_variable = { SOV_FYW_fourth_plan_step = 1 }
+	add_to_variable = { SOV_FYW_fp_efficiency_gain = 0.083 tooltip = production_factory_efficiency_gain_factor_tt }
+	add_to_variable = { SOV_FYW_fp_max_efficiency = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+	add_to_variable = { SOV_FYW_fp_start_efficiency = 0.033 tooltip = production_factory_start_efficiency_factor_tt }
+	add_to_variable = { SOV_FYW_fp_lack_of_resource = -0.05 tooltip = production_lack_of_resource_penalty_factor_tt }
+	add_to_variable = { SOV_FYW_fp_local_resources = 0.05 tooltip = local_resources_factor_tt }
+	add_to_variable = { SOV_FYW_fp_repair = 0.05 tooltip = industry_repair_factor_tt }
+	add_to_variable = { SOV_FYW_fp_civilian_speed = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+	add_to_variable = { SOV_FYW_fp_research = 0.017 tooltip = research_speed_factor_tt }
+	add_to_variable = { SOV_FYW_fp_special_project = 0.008 tooltip = special_project_speed_factor_tt }
+	# 6단계 도달 시 반올림 오차 제거, 최종값 정확히 고정
+	if = {
+		limit = { check_variable = { SOV_FYW_fourth_plan_step > 5 } }
+		hidden_effect = {
+			set_variable = { SOV_FYW_fp_efficiency_gain = 0.5 }
+			set_variable = { SOV_FYW_fp_max_efficiency = 0.3 }
+			set_variable = { SOV_FYW_fp_start_efficiency = 0.2 }
+			set_variable = { SOV_FYW_fp_lack_of_resource = -0.3 }
+			set_variable = { SOV_FYW_fp_local_resources = 0.3 }
+			set_variable = { SOV_FYW_fp_repair = 0.3 }
+			set_variable = { SOV_FYW_fp_civilian_speed = 0.6 }
+			set_variable = { SOV_FYW_fp_research = 0.1 }
+			set_variable = { SOV_FYW_fp_special_project = 0.05 }
+		}
+	}
+	force_update_dynamic_modifier = yes
+}
+
+SOV_FYW_war_lessons_step_effect = {
+	add_to_variable = { SOV_FYW_war_lessons_step = 1 }
+	add_to_variable = { SOV_FYW_wl_planning_speed = -0.008 tooltip = planning_speed_tt }
+	add_to_variable = { SOV_FYW_wl_max_planning = 0.008 tooltip = max_planning_factor_tt }
+	add_to_variable = { SOV_FYW_wl_coordination = 0.008 tooltip = coordination_bonus_tt }
+	add_to_variable = { SOV_FYW_wl_max_dig_in = 0.042 tooltip = max_dig_in_factor_tt }
+	add_to_variable = { SOV_FYW_wl_dig_in_speed = 0.058 tooltip = dig_in_speed_factor_tt }
+	add_to_variable = { SOV_FYW_wl_morale = 0.067 tooltip = army_morale_factor_tt }
+	add_to_variable = { SOV_FYW_wl_reinforce = 0.012 tooltip = land_reinforce_rate_tt }
+	add_to_variable = { SOV_FYW_wl_supply = -0.033 tooltip = supply_consumption_factor_tt }
+	add_to_variable = { SOV_FYW_wl_experience_loss = -0.067 tooltip = experience_loss_factor_tt }
+	add_to_variable = { SOV_FYW_wl_training_time = -0.05 tooltip = training_time_factor_tt }
+	add_to_variable = { SOV_FYW_wl_command_power = 0.05 tooltip = command_power_gain_mult_tt }
+	add_to_variable = { SOV_FYW_wl_conscription = 0.008 tooltip = conscription_tt }
+	add_to_variable = { SOV_FYW_wl_conscription_factor = 0.008 tooltip = conscription_factor_tt }
+	# 6단계 도달 시 반올림 오차 제거, 최종값 정확히 고정
+	if = {
+		limit = { check_variable = { SOV_FYW_war_lessons_step > 5 } }
+		hidden_effect = {
+			set_variable = { SOV_FYW_wl_planning_speed = -0.05 }
+			set_variable = { SOV_FYW_wl_max_planning = 0.05 }
+			set_variable = { SOV_FYW_wl_coordination = 0.05 }
+			set_variable = { SOV_FYW_wl_max_dig_in = 0.25 }
+			set_variable = { SOV_FYW_wl_dig_in_speed = 0.35 }
+			set_variable = { SOV_FYW_wl_morale = 0.4 }
+			set_variable = { SOV_FYW_wl_reinforce = 0.07 }
+			set_variable = { SOV_FYW_wl_supply = -0.2 }
+			set_variable = { SOV_FYW_wl_experience_loss = -0.4 }
+			set_variable = { SOV_FYW_wl_training_time = -0.3 }
+			set_variable = { SOV_FYW_wl_command_power = 0.3 }
+			set_variable = { SOV_FYW_wl_conscription = 0.05 }
+			set_variable = { SOV_FYW_wl_conscription_factor = 0.05 }
+		}
+	}
+	force_update_dynamic_modifier = yes
+}

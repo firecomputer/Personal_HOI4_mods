@@ -1,0 +1,24 @@
+buffed_slot_sync_ally_relief = {
+	if = {
+		limit = {
+			is_ai = yes
+			any_country = {
+				limit = {
+					is_ai = no
+					OR = {
+						has_subject = PREV
+						is_in_faction_with = PREV
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_idea = buffed_slot_ally_relief } }
+			add_ideas = buffed_slot_ally_relief
+		}
+	}
+	else_if = {
+		limit = { has_idea = buffed_slot_ally_relief }
+		remove_ideas = buffed_slot_ally_relief
+	}
+}

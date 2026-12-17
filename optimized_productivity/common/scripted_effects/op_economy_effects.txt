@@ -1,0 +1,248 @@
+# Optimized Productivity - GDP economy
+# Units: GDP = billion $, population = million, per capita = $ per person
+# Tunables
+@OP_GDP_PER_FACTORY = 5          # initial GDP per factory (billion $)
+@OP_GDP_PER_MPOP = 0.5           # initial GDP per million population (billion $)
+@OP_BASE_GROWTH_ANNUAL_PCT = 3   # base annual growth (%)
+@OP_DEV_SCORE_MAX = 3            # score cap (= per capita 4x world average)
+@OP_MOD_RESEARCH = 0.05          # per score point
+@OP_MOD_FACTORY = 0.05
+@OP_MOD_EFFICIENCY = 0.05
+@OP_MOD_CONSTRUCTION = 0.05
+@OP_MOD_CONSUMER = 0.03
+
+# Country scope. Sets op_core_pop_m, op_total_pop_m
+op_calc_population = {
+	set_variable = { op_core_pop_m = 0 }
+	set_variable = { op_total_pop_m = 0 }
+	every_owned_state = {
+		set_temp_variable = { op_t_pop = state_population_k }
+		divide_temp_variable = { op_t_pop = 1000 }
+		PREV = { add_to_variable = { op_total_pop_m = op_t_pop } }
+		if = {
+			limit = { is_core_of = PREV }
+			PREV = { add_to_variable = { op_core_pop_m = op_t_pop } }
+		}
+	}
+}
+
+# Country scope. Sets op_factories
+op_calc_factories = {
+	set_variable = { op_factories = num_of_civilian_factories }
+	add_to_variable = { op_factories = num_of_military_factories }
+	add_to_variable = { op_factories = num_of_naval_factories }
+}
+
+# Country scope. Per capita values + development score + modifier values
+op_calc_per_capita = {
+	set_variable = { op_gdp_pc_core = 0 }
+	set_variable = { op_gdp_pc_total = 0 }
+	if = {
+		limit = { check_variable = { op_core_pop_m > 0 } }
+		set_variable = { op_gdp_pc_core = op_gdp }
+		divide_variable = { op_gdp_pc_core = op_core_pop_m }
+		multiply_variable = { op_gdp_pc_core = 1000 }
+	}
+	if = {
+		limit = { check_variable = { op_total_pop_m > 0 } }
+		set_variable = { op_gdp_pc_total = op_gdp }
+		divide_variable = { op_gdp_pc_total = op_total_pop_m }
+		multiply_variable = { op_gdp_pc_total = 1000 }
+	}
+	set_variable = { op_gdp_share_pct = 0 }
+	if = {
+		limit = { check_variable = { global.op_world_gdp > 0 } }
+		set_variable = { op_gdp_share_pct = op_gdp }
+		multiply_variable = { op_gdp_share_pct = 100 }
+		divide_variable = { op_gdp_share_pct = global.op_world_gdp }
+	}
+	op_update_economy_modifier = yes
+}
+
+# Global. World per capita
+op_recalc_world_pc = {
+	set_variable = { global.op_world_gdp_pc = 0 }
+	if = {
+		limit = { check_variable = { global.op_world_pop_m > 0 } }
+		set_variable = { global.op_world_gdp_pc = global.op_world_gdp }
+		divide_variable = { global.op_world_gdp_pc = global.op_world_pop_m }
+		multiply_variable = { global.op_world_gdp_pc = 1000 }
+	}
+}
+
+# Country scope. Development score from core per capita vs world average
+op_update_economy_modifier = {
+	set_variable = { op_dev_score = 0 }
+	if = {
+		limit = { check_variable = { global.op_world_gdp_pc > 0 } }
+		set_variable = { op_dev_score = op_gdp_pc_core }
+		divide_variable = { op_dev_score = global.op_world_gdp_pc }
+		subtract_from_variable = { op_dev_score = 1 }
+	}
+	clamp_variable = { var = op_dev_score min = 0 max = @OP_DEV_SCORE_MAX }
+	set_variable = { op_mod_research = op_dev_score }
+	multiply_variable = { op_mod_research = @OP_MOD_RESEARCH }
+	set_variable = { op_mod_factory = op_dev_score }
+	multiply_variable = { op_mod_factory = @OP_MOD_FACTORY }
+	set_variable = { op_mod_efficiency = op_dev_score }
+	multiply_variable = { op_mod_efficiency = @OP_MOD_EFFICIENCY }
+	set_variable = { op_mod_construction = op_dev_score }
+	multiply_variable = { op_mod_construction = @OP_MOD_CONSTRUCTION }
+	set_variable = { op_mod_consumer = op_dev_score }
+	multiply_variable = { op_mod_consumer = @OP_MOD_CONSUMER }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = op_economic_development } } }
+		add_dynamic_modifier = { modifier = op_economic_development }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+# Country scope. First-time GDP (factories + population mix)
+op_init_country_gdp = {
+	op_calc_population = yes
+	op_calc_factories = yes
+	set_variable = { op_gdp = op_factories }
+	multiply_variable = { op_gdp = @OP_GDP_PER_FACTORY }
+	set_temp_variable = { op_t_popgdp = op_total_pop_m }
+	multiply_temp_variable = { op_t_popgdp = @OP_GDP_PER_MPOP }
+	add_to_variable = { op_gdp = op_t_popgdp }
+	clamp_variable = { var = op_gdp min = 1 max = 1000000 }
+	set_variable = { op_gdp_growth_pct = 0 }
+	add_to_variable = { global.op_world_gdp = op_gdp }
+	add_to_variable = { global.op_world_pop_m = op_total_pop_m }
+	set_country_flag = op_gdp_initialized
+}
+
+# Country scope. Monthly growth: base 3%/year + factory change rate
+op_update_country_gdp = {
+	set_temp_variable = { op_t_old_gdp = op_gdp }
+	set_temp_variable = { op_t_old_pop = op_total_pop_m }
+	set_temp_variable = { op_t_old_f = op_factories }
+	op_calc_population = yes
+	op_calc_factories = yes
+
+	# base: gdp * 3 / 1200 (monthly share of annual %)
+	set_temp_variable = { op_t_delta = op_gdp }
+	multiply_temp_variable = { op_t_delta = @OP_BASE_GROWTH_ANNUAL_PCT }
+	divide_temp_variable = { op_t_delta = 1200 }
+
+	# factory change: gdp * (F_now - F_old) / F_old
+	if = {
+		limit = { check_variable = { op_t_old_f > 0 } }
+		set_temp_variable = { op_t_df = op_factories }
+		subtract_from_temp_variable = { op_t_df = op_t_old_f }
+		set_temp_variable = { op_t_fdelta = op_gdp }
+		divide_temp_variable = { op_t_fdelta = op_t_old_f }
+		multiply_temp_variable = { op_t_fdelta = op_t_df }
+		add_to_temp_variable = { op_t_delta = op_t_fdelta }
+	}
+
+	add_to_variable = { op_gdp = op_t_delta }
+	clamp_variable = { var = op_gdp min = 1 max = 1000000 }
+
+	# annualized growth % for display = delta * 1200 / old_gdp
+	set_variable = { op_gdp_growth_pct = 0 }
+	if = {
+		limit = { check_variable = { op_t_old_gdp > 0 } }
+		set_variable = { op_gdp_growth_pct = op_t_delta }
+		divide_variable = { op_gdp_growth_pct = op_t_old_gdp }
+		multiply_variable = { op_gdp_growth_pct = 1200 }
+	}
+
+	# world totals (incremental)
+	set_temp_variable = { op_t_wd = op_gdp }
+	subtract_from_temp_variable = { op_t_wd = op_t_old_gdp }
+	add_to_variable = { global.op_world_gdp = op_t_wd }
+	set_temp_variable = { op_t_wp = op_total_pop_m }
+	subtract_from_temp_variable = { op_t_wp = op_t_old_pop }
+	add_to_variable = { global.op_world_pop_m = op_t_wp }
+	op_recalc_world_pc = yes
+	op_calc_per_capita = yes
+}
+
+# Country scope. Remove a dead/annexed country's share from world totals
+op_remove_country_gdp = {
+	if = {
+		limit = { has_country_flag = op_gdp_initialized }
+		subtract_from_variable = { global.op_world_gdp = op_gdp }
+		subtract_from_variable = { global.op_world_pop_m = op_total_pop_m }
+		set_variable = { op_gdp = 0 }
+		set_variable = { op_total_pop_m = 0 }
+		set_variable = { op_core_pop_m = 0 }
+		clr_country_flag = op_gdp_initialized
+		op_recalc_world_pc = yes
+	}
+}
+
+# Country scope. Minor peacetime disarmament (conscription -90%)
+op_update_disarmament = {
+	if = {
+		limit = {
+			is_major = no
+			has_war = no
+			NOT = { has_country_flag = op_disarm_waived }
+			NOT = { has_idea = op_minor_disarmament }
+		}
+		add_ideas = op_minor_disarmament
+	}
+	else_if = {
+		limit = {
+			has_idea = op_minor_disarmament
+			OR = {
+				is_major = yes
+				has_war = yes
+				has_country_flag = op_disarm_waived
+			}
+		}
+		remove_ideas = op_minor_disarmament
+	}
+}
+
+# Country scope. Global industrial constraints + South American underdevelopment
+op_update_production_nerfs = {
+	if = {
+		limit = { NOT = { has_idea = op_industrial_constraints } }
+		add_ideas = op_industrial_constraints
+	}
+	if = {
+		limit = {
+			capital_scope = { is_on_continent = south_america }
+			NOT = { has_idea = op_south_american_underdevelopment }
+		}
+		add_ideas = op_south_american_underdevelopment
+	}
+	else_if = {
+		limit = {
+			has_idea = op_south_american_underdevelopment
+			NOT = { capital_scope = { is_on_continent = south_america } }
+		}
+		remove_ideas = op_south_american_underdevelopment
+	}
+	# Human players only: restore v1.3 production level
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { has_idea = op_player_industrial_support }
+		}
+		add_ideas = op_player_industrial_support
+	}
+	else_if = {
+		limit = {
+			is_ai = yes
+			has_idea = op_player_industrial_support
+		}
+		remove_ideas = op_player_industrial_support
+	}
+}
+
+# Global. Slot penalty on South American states (continent never changes: run once)
+op_init_south_american_states = {
+	if = {
+		limit = { NOT = { has_global_flag = op_sa_states_initialized } }
+		set_global_flag = op_sa_states_initialized
+		every_state = {
+			limit = { is_on_continent = south_america }
+			add_dynamic_modifier = { modifier = op_south_american_land }
+		}
+	}
+}

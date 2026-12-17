@@ -1,0 +1,100 @@
+# 대한민국 - 하쿠레이 레이무 정부 (남쪽 10개 도, 수도 경기)
+# 인물·참모: Vanilla Korea / 부대: korea_mod KOR_1936 / 시작 정신: korea_mod 산업·군사 트리 연동
+capital = 525
+
+oob = "KOR_1936"
+
+set_research_slots = 2
+
+# Starting tech
+set_technology = {
+	infantry_weapons = 1
+	tech_trucks = 1
+	tech_support = 1
+	tech_engineers = 1
+}
+
+set_grand_doctrine = mass_assault
+
+set_convoys = 5
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 55
+	fascism = 10
+	communism = 25
+	neutrality = 10
+}
+
+set_stability = 0.50
+set_war_support = 0.30
+
+# 산업 트리(KOR_plan_3_complete / KOR_plan_4)와 육군 트리(KOR_army_rebuild)가 해제한다
+add_ideas = {
+	KOR_incompetent_army
+	KOR_immature_economy
+}
+
+# 국가 지도자: 하쿠레이 레이무 (먼저 등록 + 승격)
+recruit_character = KOR_reimu_hakurei
+promote_character = KOR_reimu_hakurei
+
+# Vanilla Korea 인물
+recruit_character = KOR_jiro_minami
+recruit_character = KOR_syngman_rhee
+recruit_character = KOR_lyuh_woon_hyung
+recruit_character = KOR_yi_kang
+recruit_character = KOR_kim_il_sung
+recruit_character = KOR_yi_un
+recruit_character = KOR_choe_hyon
+recruit_character = KOR_pak_hon_yong
+
+# Vanilla Korea: 참모/육해군 참모/장교단 (common/characters/KOR_advisors.txt)
+recruit_character = KOR_meme_kim_byeokdol
+recruit_character = KOR_meme_lee_gigwan
+recruit_character = KOR_meme_park_seongsil
+recruit_character = KOR_meme_hwang_geunchul
+recruit_character = KOR_meme_kim_gongsu
+recruit_character = KOR_meme_choi_muhan
+recruit_character = KOR_meme_lee_jonbeo
+recruit_character = KOR_meme_park_wijang
+recruit_character = KOR_meme_na_jiwon
+recruit_character = KOR_meme_cha_dolgyeok
+recruit_character = KOR_meme_shin_podae
+recruit_character = KOR_meme_han_kaltoe
+recruit_character = KOR_meme_kang_yugyeok
+recruit_character = KOR_meme_oh_haenggun
+recruit_character = KOR_meme_park_gappan
+recruit_character = KOR_meme_lee_gyeoljeon
+
+# 추가 6레벨 장군
+recruit_character = KOR_general_01
+recruit_character = KOR_general_02
+recruit_character = KOR_general_03
+recruit_character = KOR_general_04
+recruit_character = KOR_general_05
+recruit_character = KOR_general_06
+recruit_character = KOR_general_07
+recruit_character = KOR_general_08
+recruit_character = KOR_general_09
+recruit_character = KOR_general_10
+recruit_character = KOR_general_11
+recruit_character = KOR_general_12
+recruit_character = KOR_general_13
+recruit_character = KOR_general_14
+recruit_character = KOR_general_15
+recruit_character = KOR_general_16
+recruit_character = KOR_general_17
+recruit_character = KOR_general_18
+recruit_character = KOR_general_19
+recruit_character = KOR_general_20
+recruit_character = KOR_general_21
+recruit_character = KOR_general_22
+recruit_character = KOR_general_23
+recruit_character = KOR_general_24
+recruit_character = KOR_general_25

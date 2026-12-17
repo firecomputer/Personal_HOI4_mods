@@ -1,0 +1,124 @@
+b45_update_pressure_effect = {
+    clamp_variable = { var = b45_independence_desire min = 0 max = 100 }
+    set_variable = { b45_garrison_requirement = b45_independence_desire }
+    multiply_variable = { b45_garrison_requirement = 0.025 }
+    set_variable = { b45_garrison_damage = b45_independence_desire }
+    multiply_variable = { b45_garrison_damage = 0.01 }
+    set_variable = { b45_compliance_gain = b45_independence_desire }
+    multiply_variable = { b45_compliance_gain = -0.0005 }
+}
+
+# Called inside a non-core state; ROOT is the state owner taking the decision.
+b45_release_from_state_effect = {
+    every_possible_country = {
+        random_select_amount = 1
+        limit = {
+            exists = no
+            PREV = { is_core_of = PREV }
+            NOT = { any_core_state = { is_owned_by = ROOT is_core_of = ROOT } }
+        }
+        save_event_target_as = b45_release_target
+        ROOT = {
+            set_temp_variable = { b45_states_before = num_owned_states }
+            release_puppet = event_target:b45_release_target
+            if = {
+                limit = {
+                    event_target:b45_release_target = { exists = yes is_subject_of = ROOT }
+                }
+                # Released countries join the postwar system directly (no separate entry pass).
+                event_target:b45_release_target = {
+                    b45_initialize_country_effect = yes
+                    set_country_flag = b45_faction_reset
+                }
+                subtract_from_temp_variable = { b45_states_before = num_owned_states }
+                multiply_temp_variable = { b45_states_before = 5 }
+                clamp_temp_variable = { var = b45_states_before min = 20 max = 40 }
+                subtract_from_variable = { b45_independence_desire = b45_states_before }
+                b45_update_pressure_effect = yes
+            }
+        }
+    }
+}
+
+b45_independence_uprising_effect = {
+    set_country_flag = { flag = b45_uprising_cooldown days = 730 }
+    clear_array = b45_uprising_tags
+    # Gather tags before releasing, because release changes the owned-state iterator.
+    every_owned_state = {
+        limit = { NOT = { is_core_of = ROOT } is_controlled_by = ROOT }
+        every_possible_country = {
+            random_select_amount = 1
+            limit = {
+                exists = no
+                PREV = { is_core_of = PREV }
+                NOT = { is_in_array = { array = ROOT.b45_uprising_tags value = THIS } }
+                NOT = { any_core_state = { is_owned_by = ROOT is_core_of = ROOT } }
+            }
+            add_to_array = { array = ROOT.b45_uprising_tags value = THIS }
+        }
+    }
+    for_each_scope_loop = {
+        array = b45_uprising_tags
+        if = {
+            limit = { exists = no }
+            ROOT = { release = PREV }
+            if = {
+                limit = { exists = yes }
+                b45_initialize_country_effect = yes
+                set_country_flag = b45_faction_reset
+                if = { limit = { is_subject_of = ROOT } ROOT = { set_autonomy = { target = PREV autonomy_state = autonomy_free } } }
+                declare_war_on = { target = ROOT type = annex_everything }
+            }
+        }
+    }
+    clear_array = b45_uprising_tags
+    add_stability = -0.15
+    clr_country_flag = b45_repression_used
+    set_variable = { b45_independence_desire = 50 }
+    b45_update_pressure_effect = yes
+}
+
+b45_monthly_independence_effect = {
+    set_temp_variable = { b45_non_core_states = 0 }
+    every_owned_state = {
+        limit = { NOT = { is_core_of = ROOT } }
+        add_to_temp_variable = { ROOT.b45_non_core_states = 1 }
+    }
+    multiply_temp_variable = { b45_non_core_states = 0.15 }
+    subtract_from_temp_variable = { b45_non_core_states = 1 }
+    add_to_variable = { b45_independence_desire = b45_non_core_states }
+    b45_update_pressure_effect = yes
+    if = {
+        limit = {
+            has_war = no
+            check_variable = { b45_independence_desire > 99.99 }
+            has_country_flag = b45_repression_used
+            NOT = { has_country_flag = b45_uprising_cooldown }
+            b45_has_release_candidate = yes
+        }
+        country_event = { id = b45.10 days = 1 }
+    }
+}
+
+b45_count_world_ideologies_effect = {
+    set_variable = { global.b45_global_democratic = 0 }
+    set_variable = { global.b45_global_communism = 0 }
+    set_variable = { global.b45_global_fascism = 0 }
+    set_variable = { global.b45_global_neutrality = 0 }
+    set_variable = { global.b45_country_count = 0 }
+    every_country = {
+        limit = { exists = yes }
+        add_to_variable = { global.b45_country_count = 1 }
+        if = { limit = { has_government = democratic } add_to_variable = { global.b45_global_democratic = 1 } }
+        if = { limit = { has_government = communism } add_to_variable = { global.b45_global_communism = 1 } }
+        if = { limit = { has_government = fascism } add_to_variable = { global.b45_global_fascism = 1 } }
+        if = { limit = { has_government = neutrality } add_to_variable = { global.b45_global_neutrality = 1 } }
+    }
+    if = {
+        limit = { check_variable = { global.b45_country_count > 0 } }
+        divide_variable = { global.b45_global_democratic = global.b45_country_count }
+        divide_variable = { global.b45_global_communism = global.b45_country_count }
+        divide_variable = { global.b45_global_fascism = global.b45_country_count }
+        divide_variable = { global.b45_global_neutrality = global.b45_country_count }
+    }
+}

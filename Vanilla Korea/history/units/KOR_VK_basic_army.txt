@@ -1,0 +1,37 @@
+# Loaded by KOR_VK_basic_army (common/scripted_effects/KOR_VK_army_effects.txt).
+# create_unit's division string can't parse non-ASCII template names, so the
+# Korean-named template and its divisions come from this OOB instead.
+division_template = {
+	name = "보병 사단"
+	division_names_group = KOR_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+	}
+}
+
+units = {
+	# 7125 = Seoul (KOR capital, always KOR-owned at release)
+	division = {
+		location = 7125
+		division_template = "보병 사단"
+		start_experience_factor = 0
+		start_equipment_factor = 1
+	}
+	division = {
+		location = 7125
+		division_template = "보병 사단"
+		start_experience_factor = 0
+		start_equipment_factor = 1
+	}
+	division = {
+		location = 7125
+		division_template = "보병 사단"
+		start_experience_factor = 0
+		start_equipment_factor = 1
+	}
+}

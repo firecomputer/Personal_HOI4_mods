@@ -1,0 +1,18 @@
+leader_traits = {
+	SOV_patriarch_sergy_empowered = {
+		random = no
+		sprite = 13
+		stability_factor = 0.15
+		army_morale_factor = 0.15
+		conscription_factor = 0.10
+		compliance_growth_on_our_occupied_states = -0.25
+	}
+
+	SOV_giga_chad_trait = {
+		random = no
+		sprite = 13
+		research_speed_factor = 0.25
+		army_strength_factor = 0.30
+		war_support_factor = 0.20
+	}
+}

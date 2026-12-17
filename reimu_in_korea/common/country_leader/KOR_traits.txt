@@ -1,0 +1,61 @@
+###########################################################
+# KOR 국가 지도자 특성
+#   레이무 전용 특성 2종 (정치 트리, tools/focus_gen/parts/political.txt)
+#   밈 정치 고문 3종 (Vanilla Korea에서 이식, common/characters/KOR_advisors.txt)
+###########################################################
+
+leader_traits = {
+
+	# 하쿠레이 레이무 시작 특성
+	KOR_reimu_shrine_maiden_trait = {
+		random = no
+		stability_factor = 0.10
+		political_power_factor = 0.10
+		war_support_factor = 0.05
+	}
+
+	# 낙원의 수호자 - KOR_guardian_of_paradise 최종 중점
+	KOR_reimu_guardian_trait = {
+		random = no
+		stability_factor = 0.10
+		army_attack_factor = 0.05
+		army_defence_factor = 0.05
+		max_command_power = 25
+		command_power_gain_mult = 0.10
+	}
+
+	#######################################################
+	# 밈 정치 고문 3인 (기가차드급, common/characters/KOR_advisors.txt)
+	#######################################################
+
+	# 김벽돌 (국가 생산 총감독) — 건설 참모와 겹치지 않게 생산 위주
+	KOR_meme_nogada_trait = {
+		random = no
+		sprite = 10
+		industrial_capacity_factory = 0.05
+		industrial_capacity_dockyard = 0.05
+		consumer_goods_factor = -0.10
+		production_factory_efficiency_gain_factor = 0.03
+	}
+
+	# 이기관 (철도 행정가) — 카가노비치(iron_lazar)의 강화판
+	KOR_meme_railfan_trait = {
+		random = no
+		sprite = 13
+		production_speed_rail_way_factor = 0.50
+		production_speed_supply_node_factor = 0.50
+		fuel_gain_factor = 0.25
+		supply_consumption_factor = -0.10
+		democratic_drift = 0.05
+	}
+
+	# 박성실 (국민적 명망가) — 칼리닌(popular_figurehead)의 강화판
+	KOR_meme_godsaeng_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.25
+		war_support_factor = 0.20
+		political_power_factor = 0.15
+	}
+
+}

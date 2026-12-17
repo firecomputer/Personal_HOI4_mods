@@ -1,0 +1,297 @@
+###########################################################
+# Immersive Diplomacy - unification demands (0.7.7, DECISION-039)
+#
+# A = claimant (has cores owned by B), B = holder.
+#   AI A: monthly 20% roll, one demand per year (flag id_unify_cd 365 days),
+#         only at peace (0.7.9) and only toward holders with no more factories
+#         than A (0.7.9: those refuse anyway).
+#   player A: targeted decision id_unify_demand.
+# B answers (AI):
+#   different ideology                     -> refuse
+#   same ideology, B has more factories    -> refuse (also inside one faction)
+#   otherwise                              -> accept: every state of B that is
+#                                             A's core goes to A
+#   player B: event id_unify.1.
+# Refusal: refusal count id_unify_ref@B on A goes up. AI A then:
+#   30%: accepts the refusal (keeps cores, no casus belli; count still rises)
+#   else 1st refusal: take_core_state wargoal if neither side is at war and
+#        A's bloc power >= 0.5 x B's bloc power, otherwise back down (0.7.9)
+#   a refusal while either side is at war: AI backs down, not counted (0.7.9)
+#   else 2nd+ refusal: renounces those cores (core -> claim)
+#   player A chooses in id_unify.3 (wargoal / accept) or id_unify.4 (renounce / keep).
+# Temp vars: id_un_a = A, id_un_b = B.
+###########################################################
+
+@ID_UNIFY_CHANCE = 0.2
+@ID_UNIFY_RENOUNCE_AT = 2
+@ID_UNIFY_ACCEPT_REFUSAL = 0.3  # AI demander backs down after a refusal
+@ID_UNIFY_WARGOAL_POW_RATIO = 0.5  # casus belli only if own bloc >= this x holder bloc
+
+# Monthly, THIS = A (independent country).
+id_monthly_unify_update = {
+	if = {
+		limit = {
+			has_civil_war = no
+			has_capitulated = no
+			# 0.7.9 (1-a): no demands while at war
+			has_war = no
+			NOT = { has_country_flag = id_unify_cd }
+			NOT = { check_variable = { id_demob_active = 1 } }
+			any_core_state = { NOT = { is_owned_by = ROOT } }
+		}
+		set_temp_variable = { id_un_a = THIS }
+		set_temp_variable = { id_un_af = num_of_factories }
+		if = {
+			limit = { is_ai = yes }
+			set_temp_variable_to_random = id_un_roll
+			if = {
+				limit = { check_variable = { id_un_roll < @ID_UNIFY_CHANCE } }
+				clear_variable = id_un_pick
+				random_core_state = {
+					limit = {
+						NOT = { is_owned_by = ROOT }
+						owner = {
+							id_unify_target_ok = yes
+							# 0.7.9 (2-a): a holder with more factories always refuses
+							NOT = { check_variable = { num_of_factories > id_un_af } }
+						}
+					}
+					owner = { ROOT = { set_variable = { id_un_pick = PREV } } }
+				}
+				if = {
+					limit = { has_variable = id_un_pick }
+					var:id_un_pick = { id_unify_demand = yes }
+					clear_variable = id_un_pick
+				}
+			}
+		}
+	}
+}
+
+# THIS = B, temp id_un_a = A. Sends the demand.
+id_unify_demand = {
+	set_temp_variable = { id_un_b = THIS }
+	var:id_un_a = { set_country_flag = { flag = id_unify_cd days = 365 value = 1 } }
+	add_to_variable = { global.id_stat_unify_demands = 1 }
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST unify_demand [?var:id_un_a.GetTag] -> [?THIS.GetTag]"
+	}
+	if = {
+		limit = { is_ai = no }
+		set_variable = { id_unify_from = var:id_un_a }
+		country_event = { id = id_unify.1 }
+	}
+	else = {
+		set_temp_variable = { id_un_ok = 0 }
+		if = {
+			limit = { has_government = var:id_un_a }
+			set_temp_variable = { id_un_bf = num_of_factories }
+			var:id_un_a = { set_temp_variable = { id_un_af = num_of_factories } }
+			if = {
+				limit = { check_variable = { id_un_bf < id_un_af } }
+				set_temp_variable = { id_un_ok = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { id_un_bf = id_un_af } }
+				set_temp_variable = { id_un_ok = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { id_un_ok = 1 } }
+			id_unify_accept = yes
+		}
+		else = {
+			id_unify_refuse = yes
+		}
+	}
+}
+
+# THIS = B, temp id_un_a = A. Hands over every state that is A's core.
+id_unify_accept = {
+	set_temp_variable = { id_un_b = THIS }
+	clear_temp_array = id_un_states
+	every_owned_state = {
+		limit = { is_core_of = var:id_un_a }
+		PREV = { add_to_temp_array = { id_un_states = PREV } }
+	}
+	for_each_scope_loop = {
+		array = id_un_states
+		var:id_un_a = { transfer_state = PREV }
+	}
+	var:id_un_a = { clear_variable = id_unify_ref@PREV }
+	add_to_variable = { global.id_stat_unify_accepts = 1 }
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST unify_accept [?THIS.GetTag] -> [?var:id_un_a.GetTag] states [?id_un_states^num]"
+	}
+	var:id_un_a = {
+		if = {
+			limit = { is_ai = no }
+			set_variable = { id_unify_from = PREV }
+			country_event = { id = id_unify.2 }
+		}
+	}
+}
+
+# THIS = B, temp id_un_a = A.
+id_unify_refuse = {
+	set_temp_variable = { id_un_b = THIS }
+	add_to_variable = { global.id_stat_unify_refusals = 1 }
+	# 0.7.9 (1-c): a refusal while either side is at war gave no real option
+	# (no casus belli possible) and does not count toward renouncing.
+	set_temp_variable = { id_un_warblock = 0 }
+	if = {
+		limit = {
+			OR = {
+				has_war = yes
+				var:id_un_a = { has_war = yes }
+			}
+		}
+		set_temp_variable = { id_un_warblock = 1 }
+	}
+	set_temp_variable = { id_un_cnt = 0 }
+	if = {
+		limit = { check_variable = { id_un_warblock = 0 } }
+		var:id_un_a = {
+			add_to_variable = { id_unify_ref@PREV = 1 }
+			set_temp_variable = { id_un_cnt = id_unify_ref@PREV }
+		}
+	}
+	# 0.7.9 (2-b): casus belli only for a demander bloc of at least half the holder bloc
+	id_unify_calc_strong = yes
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST unify_refuse [?THIS.GetTag] -> [?var:id_un_a.GetTag] count [?id_un_cnt] warblock [?id_un_warblock] strong [?id_un_strong]"
+	}
+	var:id_un_a = {
+		# player A decides in an event
+		if = {
+			limit = { is_ai = no }
+			set_variable = { id_unify_from = PREV }
+			clr_country_flag = id_unify_wg_ok
+			if = {
+				limit = {
+					check_variable = { id_un_warblock = 0 }
+					check_variable = { id_un_strong = 1 }
+				}
+				set_country_flag = { flag = id_unify_wg_ok days = 30 value = 1 }
+			}
+			if = {
+				limit = { check_variable = { id_un_cnt < @ID_UNIFY_RENOUNCE_AT } }
+				country_event = { id = id_unify.3 }
+			}
+			else = {
+				country_event = { id = id_unify.4 }
+			}
+		}
+		# AI A
+		else = {
+			set_temp_variable_to_random = id_un_roll
+			if = {
+				limit = {
+					OR = {
+						check_variable = { id_un_warblock = 1 }
+						check_variable = { id_un_roll < @ID_UNIFY_ACCEPT_REFUSAL }
+					}
+				}
+				id_unify_accept_refusal = yes
+			}
+			else_if = {
+				limit = { check_variable = { id_un_cnt < @ID_UNIFY_RENOUNCE_AT } }
+				# first counted refusal: casus belli if strong enough, else back down
+				if = {
+					limit = { check_variable = { id_un_strong = 1 } }
+					id_unify_take_wargoal = yes
+				}
+				else = {
+					id_unify_accept_refusal = yes
+				}
+			}
+			else = {
+				id_unify_renounce = yes
+			}
+		}
+	}
+}
+
+# Temp id_un_a = A, id_un_b = B. Sets temp id_un_strong = 1 when A's bloc power
+# >= @ID_UNIFY_WARGOAL_POW_RATIO x B's bloc power (bloc = whole faction, else self).
+id_unify_calc_strong = {
+	var:id_un_a = { id_unify_bloc_pow = yes }
+	set_temp_variable = { id_un_apow = id_un_bp }
+	var:id_un_b = { id_unify_bloc_pow = yes }
+	multiply_temp_variable = { id_un_bp = @ID_UNIFY_WARGOAL_POW_RATIO }
+	set_temp_variable = { id_un_strong = 0 }
+	if = {
+		limit = { NOT = { check_variable = { id_un_apow < id_un_bp } } }
+		set_temp_variable = { id_un_strong = 1 }
+	}
+}
+
+# THIS = country. Temp id_un_bp = power of its bloc (id_pow / faction id_fpow).
+id_unify_bloc_pow = {
+	set_temp_variable = { id_un_bp = id_pow }
+	if = {
+		limit = { is_faction_leader = yes }
+		set_temp_variable = { id_un_bp = id_fpow }
+	}
+	else_if = {
+		limit = { is_in_faction = yes }
+		every_country = {
+			limit = {
+				is_faction_leader = yes
+				is_in_faction_with = PREV
+			}
+			set_temp_variable = { id_un_bp = id_fpow }
+		}
+	}
+}
+
+# THIS = A, temp id_un_b = B. Casus belli when both sides are at peace.
+id_unify_take_wargoal = {
+	if = {
+		limit = {
+			has_war = no
+			var:id_un_b = { has_war = no }
+		}
+		var:id_un_b = {
+			PREV = {
+				create_wargoal = {
+					type = take_core_state
+					target = PREV
+				}
+			}
+		}
+		add_to_variable = { global.id_stat_unify_wargoals = 1 }
+		if = {
+			limit = { has_global_flag = id_autotest }
+			log = "ID_TEST unify_wargoal [?THIS.GetTag] -> [?var:id_un_b.GetTag]"
+		}
+	}
+}
+
+# THIS = A, temp id_un_b = B. Backs down: keeps the cores, no casus belli.
+# The refusal still counts toward renouncing.
+id_unify_accept_refusal = {
+	add_to_variable = { global.id_stat_unify_backdowns = 1 }
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST unify_backdown [?THIS.GetTag] -> [?var:id_un_b.GetTag]"
+	}
+}
+
+# THIS = A, temp id_un_b = B. A's cores held by B become claims.
+id_unify_renounce = {
+	every_core_state = {
+		limit = { is_owned_by = var:id_un_b }
+		add_claim_by = PREV
+		remove_core_of = PREV
+	}
+	var:id_un_b = { PREV = { clear_variable = id_unify_ref@PREV } }
+	add_to_variable = { global.id_stat_unify_renounces = 1 }
+	if = {
+		limit = { has_global_flag = id_autotest }
+		log = "ID_TEST unify_renounce [?THIS.GetTag] cores in [?var:id_un_b.GetTag]"
+	}
+}

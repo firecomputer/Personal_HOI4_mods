@@ -1,0 +1,77 @@
+###########################################################
+# 열강의 대한 선전포고 (kor_ww)
+# KOR_ww_on_actions.txt의 on_weekly_KOR에서 발동 (FROM = KOR)
+###########################################################
+
+add_namespace = kor_ww
+
+### 1. 선전포고국 측: 한국에 선전포고
+country_event = {
+	id = kor_ww.1
+	title = kor_ww.1.t
+	desc = kor_ww.1.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	# 발동 시점에 다시 확인 (그 사이 동맹·속국이 됐으면 무시)
+	trigger = {
+		KOR_ww_can_declare = yes
+	}
+
+	option = {
+		name = kor_ww.1.a
+		declare_war_on = {
+			target = KOR
+			type = annex_everything
+		}
+		# 티베트는 국공합작에 가입
+		if = {
+			limit = {
+				tag = TIB
+				is_in_faction = no
+				country_exists = CHI
+				CHI = { NOT = { is_in_faction_with = KOR } }
+			}
+			if = {
+				limit = { CHI = { is_in_faction = no } }
+				if = {
+					limit = { has_dlc = "No Compromise, No Surrender" }
+					CHI = {
+						set_rule = { can_create_factions = yes }
+						create_faction_from_template = faction_template_chinese_united_front
+					}
+				}
+				else = {
+					CHI = {
+						set_rule = { can_create_factions = yes }
+						create_faction = chinese_united_front
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					is_faction_leader = yes
+					OR = {
+						tag = CHI
+						is_in_faction_with = CHI
+					}
+				}
+				add_to_faction = TIB
+			}
+		}
+		KOR = { country_event = kor_ww.2 }
+	}
+}
+
+### 2. KOR 측 알림 (FROM = 선전포고국)
+country_event = {
+	id = kor_ww.2
+	title = kor_ww.2.t
+	desc = kor_ww.2.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = kor_ww.2.a
+	}
+}

@@ -1,0 +1,14 @@
+BSR_is_soviet_republic = {
+	OR = {
+		original_tag = BLR
+		original_tag = UKR
+		original_tag = GEO
+		original_tag = AZR
+		original_tag = ARM
+		original_tag = KAZ
+		original_tag = UZB
+		original_tag = TMS
+		original_tag = KYR
+		original_tag = TAJ
+	}
+}

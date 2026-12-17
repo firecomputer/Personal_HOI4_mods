@@ -1,0 +1,467 @@
+###########################################################
+# Immersive Diplomacy - Imperial crisis effects
+#
+# Storage (country scope):
+#   id_crisis            0..100   crisis value
+#   id_crisis_tier       0..4     currently applied tier
+#   id_crisis_target     0..100   last computed target (debug/report)
+#   Population values below are in thousands (state_population_k).
+#   id_crisis_base_noncore_pop   owned non-core population at first evaluation
+#                                (1936 colonial empires do not start in crisis)
+#   id_crisis_base_subject_pop   population of subjects at first evaluation
+#   id_crisis_base_subject_count number of subjects at first evaluation
+#                                (1936 dominions do not start in crisis)
+#   id_crisis_in_core_pop / id_crisis_in_occupied_pop / id_crisis_in_annexed_pop /
+#   id_crisis_in_subject_pop / id_crisis_in_new_subjects
+#                                last computed inputs (debug/report/save analysis)
+#   id_crisis_grievance  0..50   suppression grievance (DECISION-012/013). +10 per hard
+#                                suppression, +1/month while suppressing, else
+#                                -1/month. Added to target as is. Appeasement
+#                                reduces it, but not while suppression is active.
+#
+# Flags:
+#   id_crisis_rise_blocked  (timed) crisis cannot rise
+#   id_crisis_event_cd      (timed) crisis events cooldown
+#
+# Usage:
+#   set_temp_variable = { id_crisis_delta = 20 }
+#   id_add_crisis = yes
+###########################################################
+
+# Adds temp var id_crisis_delta to id_crisis, clamps 0..100, refreshes tier.
+id_add_crisis = {
+	if = {
+		limit = { NOT = { has_variable = id_crisis } }
+		set_variable = { id_crisis = 0 }
+	}
+	add_to_variable = { id_crisis = id_crisis_delta }
+	clamp_variable = {
+		var = id_crisis
+		min = 0
+		max = 100
+	}
+	id_refresh_crisis_tier = yes
+}
+
+# Sets id_crisis to 0 and removes every tier idea.
+id_reset_crisis = {
+	set_variable = { id_crisis = 0 }
+	id_refresh_crisis_tier = yes
+}
+
+###########################################################
+# Monthly update (called from on_monthly, ROOT = THIS = country)
+###########################################################
+id_monthly_crisis_update = {
+	if = {
+		limit = { NOT = { has_variable = id_crisis_base_noncore_pop } }
+		id_measure_crisis_population = yes
+		set_variable = { id_crisis_base_noncore_pop = id_noncore_pop }
+		set_variable = { id_crisis_base_subject_pop = id_subject_pop }
+		set_variable = { id_crisis_base_subject_count = num_subjects }
+	}
+
+	# Suppression grievance: grows +1/month while suppression is active,
+	# otherwise fades -1/month.
+	if = {
+		limit = { has_idea = id_hard_suppression }
+		set_temp_variable = { id_grievance_delta = 1 }
+		id_add_crisis_grievance = yes
+	}
+	else_if = {
+		limit = { has_variable = id_crisis_grievance }
+		subtract_from_variable = { id_crisis_grievance = 1 }
+		clamp_variable = { var = id_crisis_grievance min = 0 max = 50 }
+	}
+
+	id_compute_crisis_target = yes
+
+	# Only countries that have, or had, an empire get a crisis variable.
+	if = {
+		limit = {
+			OR = {
+				has_variable = id_crisis
+				check_variable = { id_crisis_target > 0 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = id_crisis } }
+			set_variable = { id_crisis = 0 }
+		}
+
+		# Move toward target: rise max 3/month, fall max 1/month.
+		set_temp_variable = { id_crisis_delta = id_crisis_target }
+		subtract_from_temp_variable = { id_crisis_delta = id_crisis }
+		if = {
+			limit = { check_variable = { id_crisis_delta > 0 } }
+			if = {
+				limit = { has_country_flag = id_crisis_rise_blocked }
+				set_temp_variable = { id_crisis_delta = 0 }
+			}
+			else = {
+				clamp_temp_variable = { var = id_crisis_delta max = 3 }
+			}
+		}
+		else = {
+			clamp_temp_variable = { var = id_crisis_delta min = -1 }
+		}
+		id_add_crisis = yes
+
+		id_apply_subject_autonomy_pressure = yes
+		id_roll_crisis_events = yes
+		# 0.7.7: regional resistance (war or peace)
+		id_roll_resistance_flare = yes
+	}
+}
+
+# Target formula (PLAN §5.1, DECISION-010). Population-based, values in thousands.
+#   foreign = occupied pop                                       (enemy-owned states we control)
+#           + 0.75 * max(0, owned non-core pop - baseline)       annexed land
+#           + 0.75 * max(0, subject pop - baseline)              land held via subjects
+#   target  = foreign / max(core pop, 5000) * 40
+#           + 2 per subject above starting count, halved at war with a major
+#             (common strong enemy holds subjects together, PLAN §5.1)
+#   occupation counts fully in war (DECISION-008)
+#   war burden: + 20 * casualties war support malus (0..1)
+#   low stability (<40%): +10, at war with war support < 30%: +5
+#   + suppression grievance (0..50)
+#   clamp 0..100
+id_compute_crisis_target = {
+	id_measure_crisis_population = yes
+
+	set_temp_variable = { id_annexed_pop = id_noncore_pop }
+	subtract_from_temp_variable = { id_annexed_pop = id_crisis_base_noncore_pop }
+	clamp_temp_variable = { var = id_annexed_pop min = 0 }
+
+	subtract_from_temp_variable = { id_subject_pop = id_crisis_base_subject_pop }
+	clamp_temp_variable = { var = id_subject_pop min = 0 }
+
+	set_temp_variable = { id_new_subjects = num_subjects }
+	subtract_from_temp_variable = { id_new_subjects = id_crisis_base_subject_count }
+	clamp_temp_variable = { var = id_new_subjects min = 0 }
+
+	set_variable = { id_crisis_in_core_pop = id_core_pop }
+	set_variable = { id_crisis_in_occupied_pop = id_occupied_pop }
+	set_variable = { id_crisis_in_annexed_pop = id_annexed_pop }
+	set_variable = { id_crisis_in_subject_pop = id_subject_pop }
+	set_variable = { id_crisis_in_new_subjects = id_new_subjects }
+
+	set_temp_variable = { id_raw = id_occupied_pop }
+	set_temp_variable = { id_tmp = id_annexed_pop }
+	multiply_temp_variable = { id_tmp = 0.75 }
+	add_to_temp_variable = { id_raw = id_tmp }
+	set_temp_variable = { id_tmp = id_subject_pop }
+	multiply_temp_variable = { id_tmp = 0.75 }
+	add_to_temp_variable = { id_raw = id_tmp }
+
+	set_temp_variable = { id_denom = id_core_pop }
+	clamp_temp_variable = { var = id_denom min = 5000 }
+
+	# Saturating curve: 100 x foreign / (foreign + core).
+	# foreign = core gives 50. Large conquests keep rising but never explode
+	# (Japan in China), small ones still register (Germany in Poland).
+	add_to_temp_variable = { id_denom = id_raw }
+	set_variable = { id_crisis_target = id_raw }
+	divide_variable = { id_crisis_target = id_denom }
+	multiply_variable = { id_crisis_target = 100 }
+
+	set_temp_variable = { id_tmp = id_new_subjects }
+	multiply_temp_variable = { id_tmp = 2 }
+	if = {
+		limit = { has_war_with_major = yes }
+		multiply_temp_variable = { id_tmp = 0.5 }
+	}
+	add_to_variable = { id_crisis_target = id_tmp }
+	add_to_temp_variable = { id_raw = id_new_subjects }
+
+	if = {
+		limit = { check_variable = { id_raw > 0 } }
+		if = {
+			limit = { has_war = yes }
+			set_temp_variable = { id_tmp = has_casualties_war_support }
+			multiply_temp_variable = { id_tmp = 20 }
+			add_to_variable = { id_crisis_target = id_tmp }
+		}
+		if = {
+			limit = { has_stability < 0.4 }
+			add_to_variable = { id_crisis_target = 10 }
+		}
+		if = {
+			limit = {
+				has_war = yes
+				has_war_support < 0.3
+			}
+			add_to_variable = { id_crisis_target = 5 }
+		}
+	}
+	# Long-term cost of hard suppression (DECISION-012)
+	if = {
+		limit = { has_variable = id_crisis_grievance }
+		add_to_variable = { id_crisis_target = id_crisis_grievance }
+	}
+	clamp_variable = { var = id_crisis_target min = 0 max = 100 }
+}
+
+# Temp vars (thousands): id_core_pop, id_noncore_pop, id_occupied_pop, id_subject_pop.
+# One pass over owned states, controlled states and subjects' states. Monthly only.
+id_measure_crisis_population = {
+	set_temp_variable = { id_core_pop = 0 }
+	set_temp_variable = { id_noncore_pop = 0 }
+	set_temp_variable = { id_occupied_pop = 0 }
+	set_temp_variable = { id_subject_pop = 0 }
+
+	every_owned_state = {
+		if = {
+			limit = { is_core_of = ROOT }
+			add_to_temp_variable = { id_core_pop = state_population_k }
+		}
+		else = {
+			add_to_temp_variable = { id_noncore_pop = state_population_k }
+		}
+	}
+	every_controlled_state = {
+		limit = {
+			NOT = { is_owned_by = ROOT }
+			owner = { has_war_with = ROOT }
+		}
+		add_to_temp_variable = { id_occupied_pop = state_population_k }
+	}
+	every_subject_country = {
+		every_owned_state = {
+			add_to_temp_variable = { id_subject_pop = state_population_k }
+		}
+		# Enemy land handed to a puppet (e.g. Japan -> Reorganized China) is still
+		# our wartime occupation: count it as occupied at full weight.
+		every_controlled_state = {
+			limit = {
+				NOT = { is_owned_by = PREV }
+				owner = { has_war_with = ROOT }
+			}
+			add_to_temp_variable = { id_occupied_pop = state_population_k }
+		}
+	}
+}
+
+# Monthly autonomy pressure on every subject (PLAN §5.2).
+# A strong common enemy (war with a major) holds subjects together: no pressure.
+id_apply_subject_autonomy_pressure = {
+	if = {
+		limit = {
+			check_variable = { id_crisis_tier > 0 }
+			num_subjects > 0
+			has_war_with_major = no
+		}
+		if = {
+			limit = { check_variable = { id_crisis_tier = 1 } }
+			every_subject_country = { add_autonomy_ratio = { value = 0.005 localization = id_crisis_autonomy_loc } }
+		}
+		else_if = {
+			limit = { check_variable = { id_crisis_tier = 2 } }
+			every_subject_country = { add_autonomy_ratio = { value = 0.01 localization = id_crisis_autonomy_loc } }
+		}
+		else_if = {
+			limit = { check_variable = { id_crisis_tier = 3 } }
+			every_subject_country = { add_autonomy_ratio = { value = 0.02 localization = id_crisis_autonomy_loc } }
+		}
+		else = {
+			every_subject_country = { add_autonomy_ratio = { value = 0.03 localization = id_crisis_autonomy_loc } }
+		}
+	}
+}
+
+# Crisis events (PLAN §5.2 tier 3-4). Peace only, one per year at most.
+# Target country is passed in country variable id_crisis_event_country.
+#   id_crisis.1  subject breakaway  (tier >= 3, 5%/month; tier 4: 10%)
+#   id_crisis.2  uprising in annexed non-core land (tier 4, 5%/month)
+id_roll_crisis_events = {
+	if = {
+		limit = {
+			check_variable = { id_crisis_tier > 2 }
+			has_war = no
+			NOT = { has_country_flag = id_crisis_event_cd }
+		}
+		set_temp_variable_to_random = id_roll
+
+		# Subject breakaway
+		set_temp_variable = { id_chance = 0.05 }
+		if = {
+			limit = { check_variable = { id_crisis_tier = 4 } }
+			set_temp_variable = { id_chance = 0.10 }
+		}
+		if = {
+			limit = {
+				check_variable = { id_roll < id_chance }
+				num_subjects > 0
+			}
+			set_country_flag = { flag = id_crisis_event_cd days = 365 value = 1 }
+			random_subject_country = {
+				ROOT = { set_variable = { id_crisis_event_country = PREV } }
+			}
+			country_event = { id = id_crisis.1 }
+		}
+		# Uprising in annexed land
+		else_if = {
+			limit = {
+				check_variable = { id_crisis_tier = 4 }
+				check_variable = { id_roll > 0.94 }
+			}
+			clear_variable = id_crisis_event_country
+			every_possible_country = {
+				random_select_amount = 1
+				limit = {
+					exists = no
+					NOT = { tag = ROOT }
+					any_core_state = {
+						is_owned_by = ROOT
+						NOT = { is_core_of = ROOT }
+					}
+				}
+				ROOT = { set_variable = { id_crisis_event_country = PREV } }
+			}
+			if = {
+				limit = { has_variable = id_crisis_event_country }
+				set_country_flag = { flag = id_crisis_event_cd days = 365 value = 1 }
+				country_event = { id = id_crisis.2 }
+			}
+		}
+	}
+}
+
+###########################################################
+# Tier refresh with hysteresis.
+# Up thresholds: 20 / 40 / 60 / 80. Going down needs 5 points below the threshold.
+###########################################################
+id_refresh_crisis_tier = {
+	if = {
+		limit = { NOT = { has_variable = id_crisis } }
+		set_variable = { id_crisis = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = id_crisis_tier } }
+		set_variable = { id_crisis_tier = 0 }
+	}
+
+	set_temp_variable = { id_new_tier = 0 }
+	if = {
+		limit = { check_variable = { id_crisis > 79.99 } }
+		set_temp_variable = { id_new_tier = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { id_crisis > 59.99 } }
+		set_temp_variable = { id_new_tier = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { id_crisis > 39.99 } }
+		set_temp_variable = { id_new_tier = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { id_crisis > 19.99 } }
+		set_temp_variable = { id_new_tier = 1 }
+	}
+
+	# Hysteresis: stay at current tier while crisis >= current threshold - 5
+	if = {
+		limit = { check_variable = { id_new_tier < id_crisis_tier } }
+		set_temp_variable = { id_keep_line = id_crisis_tier }
+		multiply_temp_variable = { id_keep_line = 20 }
+		subtract_from_temp_variable = { id_keep_line = 5 }
+		if = {
+			limit = { check_variable = { id_crisis > id_keep_line } }
+			set_temp_variable = { id_new_tier = id_crisis_tier }
+		}
+	}
+
+	if = {
+		limit = {
+			OR = {
+				NOT = { check_variable = { id_crisis_tier = id_new_tier } }
+				# self-heal: tier says 0 but an idea is still attached
+				AND = {
+					check_variable = { id_new_tier = 0 }
+					OR = {
+						has_idea = id_crisis_tier_1
+						has_idea = id_crisis_tier_2
+						has_idea = id_crisis_tier_3
+						has_idea = id_crisis_tier_4
+					}
+				}
+			}
+		}
+		id_remove_crisis_tier_ideas = yes
+		set_variable = { id_crisis_tier = id_new_tier }
+		if = {
+			limit = { check_variable = { id_crisis_tier = 1 } }
+			add_ideas = id_crisis_tier_1
+		}
+		else_if = {
+			limit = { check_variable = { id_crisis_tier = 2 } }
+			add_ideas = id_crisis_tier_2
+		}
+		else_if = {
+			limit = { check_variable = { id_crisis_tier = 3 } }
+			add_ideas = id_crisis_tier_3
+		}
+		else_if = {
+			limit = { check_variable = { id_crisis_tier = 4 } }
+			add_ideas = id_crisis_tier_4
+		}
+	}
+	id_sync_crisis_status_idea = yes
+}
+
+# Status idea id_crisis_tier_0: present when tier 0 and crisis >= 1,
+# so every country with a crisis shows exactly one crisis spirit with values.
+id_sync_crisis_status_idea = {
+	if = {
+		limit = {
+			check_variable = { id_crisis_tier = 0 }
+			check_variable = { id_crisis > 0.99 }
+		}
+		if = {
+			limit = { NOT = { has_idea = id_crisis_tier_0 } }
+			add_ideas = id_crisis_tier_0
+		}
+	}
+	else_if = {
+		limit = { has_idea = id_crisis_tier_0 }
+		remove_ideas = id_crisis_tier_0
+	}
+}
+
+id_remove_crisis_tier_ideas = {
+	if = {
+		limit = { has_idea = id_crisis_tier_1 }
+		remove_ideas = id_crisis_tier_1
+	}
+	if = {
+		limit = { has_idea = id_crisis_tier_2 }
+		remove_ideas = id_crisis_tier_2
+	}
+	if = {
+		limit = { has_idea = id_crisis_tier_3 }
+		remove_ideas = id_crisis_tier_3
+	}
+	if = {
+		limit = { has_idea = id_crisis_tier_4 }
+		remove_ideas = id_crisis_tier_4
+	}
+}
+
+# Adds temp var id_grievance_delta to id_crisis_grievance, clamps 0..50.
+# Reductions are ignored while hard suppression is active (DECISION-013):
+# appeasement cannot wash away grievance under ongoing repression.
+id_add_crisis_grievance = {
+	if = {
+		limit = { NOT = { has_variable = id_crisis_grievance } }
+		set_variable = { id_crisis_grievance = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { id_grievance_delta < 0 }
+			has_idea = id_hard_suppression
+		}
+		set_temp_variable = { id_grievance_delta = 0 }
+	}
+	add_to_variable = { id_crisis_grievance = id_grievance_delta }
+	clamp_variable = { var = id_crisis_grievance min = 0 max = 50 }
+}

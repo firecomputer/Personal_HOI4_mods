@@ -1,0 +1,13 @@
+zsgs_industrial_planner_category = {
+	icon = generic_construction
+	priority = 35
+	visible = { is_ai = no }
+}
+
+zsgs_ip_plan_category = {
+	icon = generic_construction
+	priority = 34
+	# Legacy manual map overlay is permanently disabled. Its scripts remain in
+	# the package only for old-save variable compatibility.
+	visible = { always = no }
+}

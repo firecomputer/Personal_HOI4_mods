@@ -1,0 +1,326 @@
+###########################################
+# Friendly Stalin - events
+# fs_stalin.1~7  : 사면 이벤트 (당 노선 우선 / 실용 우선)
+# fs_stalin.20~22: 5개년 계획 결산
+###########################################
+
+add_namespace = fs_stalin
+
+### 1. 지노비예프·카메네프 복당 (SOV_the_zinovyevite_terrorist_center)
+country_event = {
+	id = fs_stalin.1
+	title = fs_stalin.1.t
+	desc = fs_stalin.1.d
+	picture = GFX_report_event_soviet_purge_speech
+
+	is_triggered_only = yes
+
+	option = { # 당 노선 우선: 지노비예프, 카메네프만
+		name = fs_stalin.1.a
+		ai_chance = { factor = 40 }
+		add_stability = 0.05
+		custom_effect_tooltip = fs_stalin.1.a_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_grigory_zinovyev } SOV_grigory_zinovyev = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_lev_kamenev } SOV_lev_kamenev = { SOV_FS_amnesty_character_effect = yes } }
+		}
+	}
+	option = { # 실용 우선: 전원
+		name = fs_stalin.1.b
+		ai_chance = { factor = 60 }
+		add_stability = -0.03
+		add_political_power = -25
+		custom_effect_tooltip = fs_stalin.1.b_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_grigory_zinovyev } SOV_grigory_zinovyev = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_lev_kamenev } SOV_lev_kamenev = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_ivan_smirnov } SOV_ivan_smirnov = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_aleksandr_shlyapnikov } SOV_aleksandr_shlyapnikov = { SOV_FS_amnesty_character_effect = yes } }
+		}
+		SOV_FS_trust_left_bonus_effect = yes
+	}
+}
+
+### 2. 좌익 반대파 사면 (SOV_the_anti_soviet_trotskyist_center)
+country_event = {
+	id = fs_stalin.2
+	title = fs_stalin.2.t
+	desc = fs_stalin.2.d
+	picture = GFX_report_event_soviet_purge_politicians
+
+	is_triggered_only = yes
+
+	option = { # 당 노선 우선: 라데크만
+		name = fs_stalin.2.a
+		ai_chance = { factor = 40 }
+		add_stability = 0.05
+		custom_effect_tooltip = fs_stalin.2.a_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_karl_radek } SOV_karl_radek = { SOV_FS_amnesty_character_effect = yes } }
+		}
+	}
+	option = { # 실용 우선: 전원
+		name = fs_stalin.2.b
+		ai_chance = { factor = 60 }
+		add_stability = -0.03
+		add_political_power = -25
+		custom_effect_tooltip = fs_stalin.2.b_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_karl_radek } SOV_karl_radek = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_yevgeny_preobrazhensky } SOV_yevgeny_preobrazhensky = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_ivar_smilga } SOV_ivar_smilga = { SOV_FS_amnesty_character_effect = yes } }
+		}
+		SOV_FS_trust_left_bonus_effect = yes
+	}
+}
+
+### 3. 장교단 복권 (SOV_the_military_conspiracy)
+country_event = {
+	id = fs_stalin.3
+	title = fs_stalin.3.t
+	desc = fs_stalin.3.d
+	picture = GFX_report_event_soviet_purge_officers_02
+
+	is_triggered_only = yes
+
+	option = { # 당 노선 우선: 정치위원 감독 유지
+		name = fs_stalin.3.a
+		ai_chance = { factor = 40 }
+		add_stability = 0.05
+	}
+	option = { # 실용 우선: 장교단 자율
+		name = fs_stalin.3.b
+		ai_chance = { factor = 60 }
+		add_stability = -0.03
+		add_political_power = -25
+		army_experience = 25
+		SOV_FS_trust_army_bonus_effect = yes
+		SOV_FS_officers_wounded_effect = yes
+	}
+}
+
+### 4. 부하린 노선 수용 (SOV_the_bloc_of_rights_and_trotskyites)
+country_event = {
+	id = fs_stalin.4
+	title = fs_stalin.4.t
+	desc = fs_stalin.4.d
+	picture = GFX_report_event_stalin_meeting
+
+	is_triggered_only = yes
+
+	option = { # 당 노선 우선: 부하린, 리코프만
+		name = fs_stalin.4.a
+		ai_chance = { factor = 40 }
+		add_stability = 0.05
+		custom_effect_tooltip = fs_stalin.4.a_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_nikolay_bukharin } SOV_nikolay_bukharin = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_aleksey_rykov } SOV_aleksey_rykov = { SOV_FS_amnesty_character_effect = yes } }
+		}
+	}
+	option = { # 실용 우선: 전원
+		name = fs_stalin.4.b
+		ai_chance = { factor = 60 }
+		add_stability = -0.03
+		add_political_power = -25
+		custom_effect_tooltip = fs_stalin.4.b_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_nikolay_bukharin } SOV_nikolay_bukharin = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_aleksey_rykov } SOV_aleksey_rykov = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_mikhail_tomsky } SOV_mikhail_tomsky = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_grigory_sokolnikov } SOV_grigory_sokolnikov = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_martemyan_ryutin } SOV_martemyan_ryutin = { SOV_FS_amnesty_character_effect = yes } }
+		}
+		SOV_FS_trust_right_bonus_effect = yes
+	}
+}
+
+### 5. 트로츠키 귀환 (SOV_behead_the_snake)
+country_event = {
+	id = fs_stalin.5
+	title = fs_stalin.5.t
+	desc = fs_stalin.5.d
+	picture = GFX_report_event_stalin_02
+
+	is_triggered_only = yes
+
+	option = { # 당 노선 우선: 귀국 불허
+		name = fs_stalin.5.a
+		ai_chance = { factor = 50 }
+		add_stability = 0.05
+		add_political_power = 50
+	}
+	option = { # 실용 우선: 귀국 허용
+		name = fs_stalin.5.b
+		ai_chance = { factor = 50 }
+		add_stability = -0.05
+		add_political_power = -50
+		custom_effect_tooltip = fs_stalin.5.b_tt
+		if = {
+			limit = { has_idea = trotskyite_plot_nsb }
+			remove_ideas = trotskyite_plot_nsb
+		}
+		hidden_effect = {
+			if = { limit = { has_character = SOV_lev_trotsky } SOV_lev_trotsky = { SOV_FS_amnesty_character_effect = yes } }
+		}
+		SOV_FS_trust_left_bonus_effect = yes
+	}
+}
+
+### 6. 백군 장교 사면 (SOV_FS_white_amnesty)
+country_event = {
+	id = fs_stalin.6
+	title = fs_stalin.6.t
+	desc = fs_stalin.6.d
+	picture = GFX_report_event_soldiers_marching
+
+	is_triggered_only = yes
+
+	option = { # 당 노선 우선: 데니킨, 네차예프, 코스민, 로잔코
+		name = fs_stalin.6.a
+		ai_chance = { factor = 40 }
+		add_stability = 0.03
+		custom_effect_tooltip = fs_stalin.6.a_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_anton_denikin } SOV_anton_denikin = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_konstantin_nechayev } SOV_konstantin_nechayev = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_vladimir_kosmin } SOV_vladimir_kosmin = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_aleksandr_rodzyanko } SOV_aleksandr_rodzyanko = { SOV_FS_amnesty_character_effect = yes } }
+		}
+	}
+	option = { # 실용 우선: 크라스노프, 시쿠로 포함 전원
+		name = fs_stalin.6.b
+		ai_chance = { factor = 60 }
+		add_stability = -0.05
+		add_political_power = -25
+		custom_effect_tooltip = fs_stalin.6.b_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_anton_denikin } SOV_anton_denikin = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_konstantin_nechayev } SOV_konstantin_nechayev = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_vladimir_kosmin } SOV_vladimir_kosmin = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_aleksandr_rodzyanko } SOV_aleksandr_rodzyanko = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_pyotr_krasnov } SOV_pyotr_krasnov = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_andrey_shkuro } SOV_andrey_shkuro = { SOV_FS_amnesty_character_effect = yes } }
+		}
+		SOV_FS_trust_army_bonus_effect = yes
+	}
+}
+
+### 7. 망명 인사 귀국 (SOV_FS_return_of_the_emigres)
+country_event = {
+	id = fs_stalin.7
+	title = fs_stalin.7.t
+	desc = fs_stalin.7.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = { # 당 노선 우선: 케렌스키만
+		name = fs_stalin.7.a
+		ai_chance = { factor = 40 }
+		add_stability = 0.03
+		custom_effect_tooltip = fs_stalin.7.a_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_aleksandr_kerensky } SOV_aleksandr_kerensky = { SOV_FS_amnesty_character_effect = yes } }
+		}
+	}
+	option = { # 실용 우선: 케렌스키, 로자옙스키, 세묘노프
+		name = fs_stalin.7.b
+		ai_chance = { factor = 60 }
+		add_stability = -0.05
+		add_political_power = -25
+		custom_effect_tooltip = fs_stalin.7.b_tt
+		hidden_effect = {
+			if = { limit = { has_character = SOV_aleksandr_kerensky } SOV_aleksandr_kerensky = { SOV_FS_amnesty_character_effect = yes } }
+			if = { limit = { has_character = SOV_konstantin_rodzayevsky } SOV_konstantin_rodzayevsky = { SOV_FS_amnesty_character_effect = yes } }
+			if = {
+				limit = { NOT = { has_character = SOV_grigory_semyonov } }
+				recruit_character = SOV_grigory_semyonov
+			}
+			if = { limit = { has_character = SOV_grigory_semyonov } SOV_grigory_semyonov = { SOV_FS_amnesty_character_effect = yes } }
+		}
+		SOV_FS_trust_army_bonus_effect = yes
+		SOV_FS_emigres_extra_slot_effect = yes
+	}
+}
+
+### 20~22. 5개년 계획 결산
+country_event = {
+	id = fs_stalin.20
+	title = fs_stalin.20.t
+	desc = fs_stalin.20.d
+	picture = GFX_report_event_stalin_propaganda
+
+	is_triggered_only = yes
+
+	option = {
+		name = fs_stalin.20.a
+		trigger = {
+			NOT = { num_of_controlled_factories < 110 }
+		}
+		custom_effect_tooltip = fs_stalin.20.a_tt
+		SOV_FS_add_civ_factory_effect = yes
+		SOV_FS_add_civ_factory_effect = yes
+	}
+	option = {
+		name = fs_stalin.20.b
+		trigger = {
+			num_of_controlled_factories < 110
+		}
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = fs_stalin.21
+	title = fs_stalin.21.t
+	desc = fs_stalin.21.d
+	picture = GFX_report_event_stalin_propaganda
+
+	is_triggered_only = yes
+
+	option = {
+		name = fs_stalin.21.a
+		trigger = {
+			NOT = { num_of_controlled_factories < 165 }
+		}
+		custom_effect_tooltip = fs_stalin.21.a_tt
+		SOV_FS_add_mil_factory_effect = yes
+		SOV_FS_add_mil_factory_effect = yes
+	}
+	option = {
+		name = fs_stalin.21.b
+		trigger = {
+			num_of_controlled_factories < 165
+		}
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = fs_stalin.22
+	title = fs_stalin.22.t
+	desc = fs_stalin.22.d
+	picture = GFX_report_event_stalin_propaganda
+
+	is_triggered_only = yes
+
+	option = {
+		name = fs_stalin.22.a
+		trigger = {
+			NOT = { num_of_controlled_factories < 220 }
+		}
+		custom_effect_tooltip = fs_stalin.22.a_tt
+		SOV_FS_add_civ_factory_effect = yes
+		SOV_FS_add_civ_factory_effect = yes
+		SOV_FS_add_mil_factory_effect = yes
+		SOV_FS_add_mil_factory_effect = yes
+	}
+	option = {
+		name = fs_stalin.22.b
+		trigger = {
+			num_of_controlled_factories < 220
+		}
+		add_political_power = 25
+	}
+}
