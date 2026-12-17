@@ -170,6 +170,13 @@
       "position": 22,
       "source": "local",
       "gameRegistryId": "mod/industrial_naval_investment.mod"
+    },
+    {
+      "displayName": "Cheap Doctrines for User",
+      "enabled": true,
+      "position": 23,
+      "source": "local",
+      "gameRegistryId": "mod/cheap_doctrines.mod"
     }
   ]
 }
