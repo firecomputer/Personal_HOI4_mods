@@ -80,8 +80,6 @@ diff_strong_ai_generic_gm_2 = {
 	research_speed_factor = 0.10
 	# construction
 	production_speed_buildings_factor = 0.15
-	production_speed_industrial_complex_factor = 0.15
-	production_speed_infrastructure_factor = 0.15
 
 	# xp gain
 	experience_gain_air_factor = 0.25
@@ -126,9 +124,7 @@ diff_strong_ai_generic_gm_10 = {
 	political_power_factor = 0.50
 	research_speed_factor = 0.20
 	# construction
-	production_speed_buildings_factor = 0.15
-	production_speed_industrial_complex_factor = 0.15
-	production_speed_infrastructure_factor = 0.15
+	production_speed_buildings_factor = 0.30
 
 	# xp gain
 	experience_gain_air_factor = 0.50
@@ -174,9 +170,7 @@ diff_strong_ai_generic_gm_20 = {
 	political_power_factor = 0.50
 	research_speed_factor = 0.20
 	# construction
-	production_speed_buildings_factor = 0.30
-	production_speed_industrial_complex_factor = 0.30
-	production_speed_infrastructure_factor = 0.30
+	production_speed_buildings_factor = 0.60
 
 	# xp gain
 	experience_gain_air_factor = 0.50
