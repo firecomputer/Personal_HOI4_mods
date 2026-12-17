@@ -135,23 +135,16 @@
       "gameRegistryId": "mod/ugc_3828926440.mod"
     },
     {
-      "displayName": "random box",
-      "enabled": true,
-      "position": 18,
-      "source": "local",
-      "gameRegistryId": "mod/random_box.mod"
-    },
-    {
       "displayName": "buffed veterans",
       "enabled": true,
-      "position": 19,
+      "position": 18,
       "source": "local",
       "gameRegistryId": "mod/buffed_veterans.mod"
     },
     {
       "displayName": "Player-Led Peace Conferences",
       "enabled": true,
-      "position": 20,
+      "position": 19,
       "source": "steam",
       "steamId": "846066944",
       "gameRegistryId": "mod/ugc_846066944.mod"
@@ -159,7 +152,7 @@
     {
       "displayName": "+2 Research Slots",
       "enabled": true,
-      "position": 21,
+      "position": 20,
       "source": "steam",
       "steamId": "1094200653",
       "gameRegistryId": "mod/ugc_1094200653.mod"
@@ -167,9 +160,16 @@
     {
       "displayName": "faster fps and buffed armor",
       "enabled": true,
-      "position": 22,
+      "position": 21,
       "source": "local",
       "gameRegistryId": "mod/faster_fps_and_buffed_armor.mod"
+    },
+    {
+      "displayName": "Industrial and Naval Investment Decisions",
+      "enabled": true,
+      "position": 22,
+      "source": "local",
+      "gameRegistryId": "mod/industrial_naval_investment.mod"
     }
   ]
 }
