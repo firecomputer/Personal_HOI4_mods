@@ -3,13 +3,20 @@
 # Tunables
 @OP_GDP_PER_FACTORY = 5          # initial GDP per factory (billion $)
 @OP_GDP_PER_MPOP = 0.5           # initial GDP per million population (billion $)
+@OP_GDP_PER_INFRA = 0.5          # initial GDP per infrastructure point (billion $)
+@OP_INFRA_ELASTICITY = 0.25      # GDP change per relative infrastructure change
+@OP_NONCORE_WEIGHT = 0.3         # non-core population / infrastructure weight
 @OP_BASE_GROWTH_ANNUAL_PCT = 3   # base annual growth (%)
 @OP_DEV_SCORE_MAX = 3            # score cap (= per capita 4x world average)
-@OP_MOD_RESEARCH = 0.05          # per score point
-@OP_MOD_FACTORY = 0.05
-@OP_MOD_EFFICIENCY = 0.05
-@OP_MOD_CONSTRUCTION = 0.05
-@OP_MOD_CONSUMER = 0.03
+@OP_MOD_RESEARCH = 0.16667       # per score point (max +50%)
+@OP_MOD_FACTORY = 0.11667        # factory + dockyard (max +35%)
+@OP_MOD_EFFICIENCY = 0.11667     # max +35%
+@OP_MOD_CONSUMER = 0.1           # max +30%
+# Industrial scale (op_industrial_scale): civilian construction floor
+# fixed op_industrial_constraints (-50%) + dynamic buildings + dynamic civ >= -85%
+@OP_SCALE_CIV_BUILD_FLOOR = -0.35
+# fixed arms factory (-30%) + dynamic buildings >= -85%
+@OP_SCALE_BUILD_FLOOR = -0.55
 # Manpower restriction (conscription_factor)
 @OP_MP_MINOR_PEACE = -0.9
 @OP_MP_MINOR_WAR = -0.5
@@ -17,19 +24,30 @@
 @OP_MP_MAJOR_STEP = 0.02
 @OP_MP_MAJOR_MAX_STEPS = 5
 
-# Country scope. Sets op_core_pop_m, op_total_pop_m
+# Country scope. Sets op_core_pop_m, op_total_pop_m, op_dev_pop_m (core + 30% non-core),
+# op_infra_pts (infrastructure levels, non-core states at 30%)
 op_calc_population = {
 	set_variable = { op_core_pop_m = 0 }
 	set_variable = { op_total_pop_m = 0 }
+	set_variable = { op_infra_pts = 0 }
 	every_owned_state = {
 		set_temp_variable = { op_t_pop = state_population_k }
 		divide_temp_variable = { op_t_pop = 1000 }
+		set_temp_variable = { op_t_infra = building_level@infrastructure }
 		PREV = { add_to_variable = { op_total_pop_m = op_t_pop } }
 		if = {
 			limit = { is_core_of = PREV }
 			PREV = { add_to_variable = { op_core_pop_m = op_t_pop } }
 		}
+		else = {
+			multiply_temp_variable = { op_t_infra = @OP_NONCORE_WEIGHT }
+		}
+		PREV = { add_to_variable = { op_infra_pts = op_t_infra } }
 	}
+	set_variable = { op_dev_pop_m = op_total_pop_m }
+	subtract_from_variable = { op_dev_pop_m = op_core_pop_m }
+	multiply_variable = { op_dev_pop_m = @OP_NONCORE_WEIGHT }
+	add_to_variable = { op_dev_pop_m = op_core_pop_m }
 }
 
 # Country scope. Sets op_factories
@@ -41,13 +59,13 @@ op_calc_factories = {
 
 # Country scope. Per capita values + development score + modifier values
 op_calc_per_capita = {
-	set_variable = { op_gdp_pc_core = 0 }
+	set_variable = { op_gdp_pc_dev = 0 }
 	set_variable = { op_gdp_pc_total = 0 }
 	if = {
-		limit = { check_variable = { op_core_pop_m > 0 } }
-		set_variable = { op_gdp_pc_core = op_gdp }
-		divide_variable = { op_gdp_pc_core = op_core_pop_m }
-		multiply_variable = { op_gdp_pc_core = 1000 }
+		limit = { check_variable = { op_dev_pop_m > 0 } }
+		set_variable = { op_gdp_pc_dev = op_gdp }
+		divide_variable = { op_gdp_pc_dev = op_dev_pop_m }
+		multiply_variable = { op_gdp_pc_dev = 1000 }
 	}
 	if = {
 		limit = { check_variable = { op_total_pop_m > 0 } }
@@ -76,12 +94,12 @@ op_recalc_world_pc = {
 	}
 }
 
-# Country scope. Development score from core per capita vs world average
+# Country scope. Development score from per capita (core + 30% non-core pop) vs world average
 op_update_economy_modifier = {
 	set_variable = { op_dev_score = 0 }
 	if = {
 		limit = { check_variable = { global.op_world_gdp_pc > 0 } }
-		set_variable = { op_dev_score = op_gdp_pc_core }
+		set_variable = { op_dev_score = op_gdp_pc_dev }
 		divide_variable = { op_dev_score = global.op_world_gdp_pc }
 		subtract_from_variable = { op_dev_score = 1 }
 	}
@@ -92,8 +110,6 @@ op_update_economy_modifier = {
 	multiply_variable = { op_mod_factory = @OP_MOD_FACTORY }
 	set_variable = { op_mod_efficiency = op_dev_score }
 	multiply_variable = { op_mod_efficiency = @OP_MOD_EFFICIENCY }
-	set_variable = { op_mod_construction = op_dev_score }
-	multiply_variable = { op_mod_construction = @OP_MOD_CONSTRUCTION }
 	set_variable = { op_mod_consumer = op_dev_score }
 	multiply_variable = { op_mod_consumer = @OP_MOD_CONSUMER }
 	if = {
@@ -103,7 +119,7 @@ op_update_economy_modifier = {
 	force_update_dynamic_modifier = yes
 }
 
-# Country scope. First-time GDP (factories + population mix)
+# Country scope. First-time GDP (factories + population + infrastructure mix)
 op_init_country_gdp = {
 	op_calc_population = yes
 	op_calc_factories = yes
@@ -112,6 +128,9 @@ op_init_country_gdp = {
 	set_temp_variable = { op_t_popgdp = op_total_pop_m }
 	multiply_temp_variable = { op_t_popgdp = @OP_GDP_PER_MPOP }
 	add_to_variable = { op_gdp = op_t_popgdp }
+	set_temp_variable = { op_t_infragdp = op_infra_pts }
+	multiply_temp_variable = { op_t_infragdp = @OP_GDP_PER_INFRA }
+	add_to_variable = { op_gdp = op_t_infragdp }
 	clamp_variable = { var = op_gdp min = 1 max = 1000000 }
 	set_variable = { op_gdp_growth_pct = 0 }
 	add_to_variable = { global.op_world_gdp = op_gdp }
@@ -119,11 +138,12 @@ op_init_country_gdp = {
 	set_country_flag = op_gdp_initialized
 }
 
-# Country scope. Monthly growth: base 3%/year + factory change rate
+# Country scope. Monthly growth: base 3%/year + factory change rate + 0.25 x infrastructure change rate
 op_update_country_gdp = {
 	set_temp_variable = { op_t_old_gdp = op_gdp }
 	set_temp_variable = { op_t_old_pop = op_total_pop_m }
 	set_temp_variable = { op_t_old_f = op_factories }
+	set_temp_variable = { op_t_old_i = op_infra_pts }
 	op_calc_population = yes
 	op_calc_factories = yes
 
@@ -141,6 +161,18 @@ op_update_country_gdp = {
 		divide_temp_variable = { op_t_fdelta = op_t_old_f }
 		multiply_temp_variable = { op_t_fdelta = op_t_df }
 		add_to_temp_variable = { op_t_delta = op_t_fdelta }
+	}
+
+	# infrastructure change: gdp * 0.25 * (I_now - I_old) / I_old
+	if = {
+		limit = { check_variable = { op_t_old_i > 0 } }
+		set_temp_variable = { op_t_di = op_infra_pts }
+		subtract_from_temp_variable = { op_t_di = op_t_old_i }
+		set_temp_variable = { op_t_idelta = op_gdp }
+		divide_temp_variable = { op_t_idelta = op_t_old_i }
+		multiply_temp_variable = { op_t_idelta = op_t_di }
+		multiply_temp_variable = { op_t_idelta = @OP_INFRA_ELASTICITY }
+		add_to_temp_variable = { op_t_delta = op_t_idelta }
 	}
 
 	add_to_variable = { op_gdp = op_t_delta }
@@ -250,12 +282,13 @@ op_update_manpower_restriction = {
 	force_update_dynamic_modifier = yes
 }
 
-# Country scope. Global industrial constraints + South American underdevelopment
+# Country scope. Global industrial constraints + industrial scale + South American underdevelopment
 op_update_production_nerfs = {
 	if = {
 		limit = { NOT = { has_idea = op_industrial_constraints } }
 		add_ideas = op_industrial_constraints
 	}
+	op_update_industrial_scale = yes
 	if = {
 		limit = {
 			capital_scope = { is_on_continent = south_america }
@@ -282,4 +315,202 @@ op_init_south_american_states = {
 			add_dynamic_modifier = { modifier = op_south_american_land }
 		}
 	}
+}
+
+# Industrial scale suppression (dynamic modifier op_industrial_scale)
+# 60 steps over factory count (civ + mil + naval). Each band ramps linearly from the
+# previous band's value to its own value, reached at the band's upper bound.
+#   band       steps x width   value at band end (eff cap / eff gain / output / build / civ build / consumer)
+#   0-50       5 x 10          -5  / -5  / -2  / 0   / 0   / 0
+#   50-100     5 x 10          -5  / -15 / -10 / -5  / -5  / 0
+#   100-200    10 x 10         -8  / -20 / -12 / -15 / -15 / +10
+#   200-350    10 x 15         -10 / -25 / -15 / -20 / -20 / +20
+#   350-600    10 x 25         -15 / -35 / -25 / -25 / -25 / +30
+#   600-1000   10 x 40         -20 / -35 / -30 / -35 / -35 / +45
+#   1000-1500  10 x 50         -25 / -50 / -35 / -45 / -45 / +70
+# Civilian construction: op_industrial_constraints (-50%) + build + civ build floored at -85%.
+
+# Country scope. Recalculate industrial scale step and modifier values
+op_update_industrial_scale = {
+	op_calc_factories = yes
+	set_temp_variable = { op_t_f = op_factories }
+	clamp_temp_variable = { var = op_t_f min = 0 max = 1500 }
+
+	if = {
+		limit = { check_variable = { op_t_f < 50 } }
+		set_temp_variable = { op_t_start = 0 }
+		set_temp_variable = { op_t_width = 10 }
+		set_temp_variable = { op_t_offset = 0 }
+		set_variable = { op_sc_eff_cap = 0 }
+		set_variable = { op_sc_eff_gain = 0 }
+		set_variable = { op_sc_factory = 0 }
+		set_variable = { op_sc_build = 0 }
+		set_variable = { op_sc_civ_build = 0 }
+		set_variable = { op_sc_consumer = 0 }
+		set_temp_variable = { op_t_i_cap = -0.01 }
+		set_temp_variable = { op_t_i_gain = -0.01 }
+		set_temp_variable = { op_t_i_out = -0.004 }
+		set_temp_variable = { op_t_i_build = 0 }
+		set_temp_variable = { op_t_i_civ = 0 }
+		set_temp_variable = { op_t_i_cg = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { op_t_f < 100 } }
+		set_temp_variable = { op_t_start = 50 }
+		set_temp_variable = { op_t_width = 10 }
+		set_temp_variable = { op_t_offset = 5 }
+		set_variable = { op_sc_eff_cap = -0.05 }
+		set_variable = { op_sc_eff_gain = -0.05 }
+		set_variable = { op_sc_factory = -0.02 }
+		set_variable = { op_sc_build = 0 }
+		set_variable = { op_sc_civ_build = 0 }
+		set_variable = { op_sc_consumer = 0 }
+		set_temp_variable = { op_t_i_cap = 0 }
+		set_temp_variable = { op_t_i_gain = -0.02 }
+		set_temp_variable = { op_t_i_out = -0.016 }
+		set_temp_variable = { op_t_i_build = -0.01 }
+		set_temp_variable = { op_t_i_civ = -0.01 }
+		set_temp_variable = { op_t_i_cg = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { op_t_f < 200 } }
+		set_temp_variable = { op_t_start = 100 }
+		set_temp_variable = { op_t_width = 10 }
+		set_temp_variable = { op_t_offset = 10 }
+		set_variable = { op_sc_eff_cap = -0.05 }
+		set_variable = { op_sc_eff_gain = -0.15 }
+		set_variable = { op_sc_factory = -0.10 }
+		set_variable = { op_sc_build = -0.05 }
+		set_variable = { op_sc_civ_build = -0.05 }
+		set_variable = { op_sc_consumer = 0 }
+		set_temp_variable = { op_t_i_cap = -0.003 }
+		set_temp_variable = { op_t_i_gain = -0.005 }
+		set_temp_variable = { op_t_i_out = -0.002 }
+		set_temp_variable = { op_t_i_build = -0.01 }
+		set_temp_variable = { op_t_i_civ = -0.01 }
+		set_temp_variable = { op_t_i_cg = 0.01 }
+	}
+	else_if = {
+		limit = { check_variable = { op_t_f < 350 } }
+		set_temp_variable = { op_t_start = 200 }
+		set_temp_variable = { op_t_width = 15 }
+		set_temp_variable = { op_t_offset = 20 }
+		set_variable = { op_sc_eff_cap = -0.08 }
+		set_variable = { op_sc_eff_gain = -0.20 }
+		set_variable = { op_sc_factory = -0.12 }
+		set_variable = { op_sc_build = -0.15 }
+		set_variable = { op_sc_civ_build = -0.15 }
+		set_variable = { op_sc_consumer = 0.10 }
+		set_temp_variable = { op_t_i_cap = -0.002 }
+		set_temp_variable = { op_t_i_gain = -0.005 }
+		set_temp_variable = { op_t_i_out = -0.003 }
+		set_temp_variable = { op_t_i_build = -0.005 }
+		set_temp_variable = { op_t_i_civ = -0.005 }
+		set_temp_variable = { op_t_i_cg = 0.01 }
+	}
+	else_if = {
+		limit = { check_variable = { op_t_f < 600 } }
+		set_temp_variable = { op_t_start = 350 }
+		set_temp_variable = { op_t_width = 25 }
+		set_temp_variable = { op_t_offset = 30 }
+		set_variable = { op_sc_eff_cap = -0.10 }
+		set_variable = { op_sc_eff_gain = -0.25 }
+		set_variable = { op_sc_factory = -0.15 }
+		set_variable = { op_sc_build = -0.20 }
+		set_variable = { op_sc_civ_build = -0.20 }
+		set_variable = { op_sc_consumer = 0.20 }
+		set_temp_variable = { op_t_i_cap = -0.005 }
+		set_temp_variable = { op_t_i_gain = -0.01 }
+		set_temp_variable = { op_t_i_out = -0.01 }
+		set_temp_variable = { op_t_i_build = -0.005 }
+		set_temp_variable = { op_t_i_civ = -0.005 }
+		set_temp_variable = { op_t_i_cg = 0.01 }
+	}
+	else_if = {
+		limit = { check_variable = { op_t_f < 1000 } }
+		set_temp_variable = { op_t_start = 600 }
+		set_temp_variable = { op_t_width = 40 }
+		set_temp_variable = { op_t_offset = 40 }
+		set_variable = { op_sc_eff_cap = -0.15 }
+		set_variable = { op_sc_eff_gain = -0.35 }
+		set_variable = { op_sc_factory = -0.25 }
+		set_variable = { op_sc_build = -0.25 }
+		set_variable = { op_sc_civ_build = -0.25 }
+		set_variable = { op_sc_consumer = 0.30 }
+		set_temp_variable = { op_t_i_cap = -0.005 }
+		set_temp_variable = { op_t_i_gain = 0 }
+		set_temp_variable = { op_t_i_out = -0.005 }
+		set_temp_variable = { op_t_i_build = -0.01 }
+		set_temp_variable = { op_t_i_civ = -0.01 }
+		set_temp_variable = { op_t_i_cg = 0.015 }
+	}
+	else = {
+		set_temp_variable = { op_t_start = 1000 }
+		set_temp_variable = { op_t_width = 50 }
+		set_temp_variable = { op_t_offset = 50 }
+		set_variable = { op_sc_eff_cap = -0.20 }
+		set_variable = { op_sc_eff_gain = -0.35 }
+		set_variable = { op_sc_factory = -0.30 }
+		set_variable = { op_sc_build = -0.35 }
+		set_variable = { op_sc_civ_build = -0.35 }
+		set_variable = { op_sc_consumer = 0.45 }
+		set_temp_variable = { op_t_i_cap = -0.005 }
+		set_temp_variable = { op_t_i_gain = -0.015 }
+		set_temp_variable = { op_t_i_out = -0.005 }
+		set_temp_variable = { op_t_i_build = -0.01 }
+		set_temp_variable = { op_t_i_civ = -0.01 }
+		set_temp_variable = { op_t_i_cg = 0.025 }
+	}
+
+	# steps in band = floor((F - start) / width)
+	set_temp_variable = { op_t_n = op_t_f }
+	subtract_from_temp_variable = { op_t_n = op_t_start }
+	set_temp_variable = { op_t_rem = op_t_n }
+	modulo_temp_variable = { op_t_rem = op_t_width }
+	subtract_from_temp_variable = { op_t_n = op_t_rem }
+	divide_temp_variable = { op_t_n = op_t_width }
+	clamp_temp_variable = { var = op_t_n min = 0 max = 10 }
+
+	set_variable = { op_scale_step = op_t_offset }
+	add_to_variable = { op_scale_step = op_t_n }
+
+	# value = band base + steps_in_band * increment
+	set_temp_variable = { op_t_steps = op_t_i_cap }
+	multiply_temp_variable = { op_t_steps = op_t_n }
+	add_to_variable = { op_sc_eff_cap = op_t_steps }
+	set_temp_variable = { op_t_steps = op_t_i_gain }
+	multiply_temp_variable = { op_t_steps = op_t_n }
+	add_to_variable = { op_sc_eff_gain = op_t_steps }
+	set_temp_variable = { op_t_steps = op_t_i_out }
+	multiply_temp_variable = { op_t_steps = op_t_n }
+	add_to_variable = { op_sc_factory = op_t_steps }
+	set_temp_variable = { op_t_steps = op_t_i_build }
+	multiply_temp_variable = { op_t_steps = op_t_n }
+	add_to_variable = { op_sc_build = op_t_steps }
+	set_temp_variable = { op_t_steps = op_t_i_civ }
+	multiply_temp_variable = { op_t_steps = op_t_n }
+	add_to_variable = { op_sc_civ_build = op_t_steps }
+	set_temp_variable = { op_t_steps = op_t_i_cg }
+	multiply_temp_variable = { op_t_steps = op_t_n }
+	add_to_variable = { op_sc_consumer = op_t_steps }
+
+	# construction floors (fixed idea + dynamic >= -85%)
+	clamp_variable = { var = op_sc_build min = @OP_SCALE_BUILD_FLOOR max = 0 }
+	set_temp_variable = { op_t_civ_sum = op_sc_build }
+	add_to_temp_variable = { op_t_civ_sum = op_sc_civ_build }
+	if = {
+		limit = { check_variable = { op_t_civ_sum < @OP_SCALE_CIV_BUILD_FLOOR } }
+		set_variable = { op_sc_civ_build = @OP_SCALE_CIV_BUILD_FLOOR }
+		subtract_from_variable = { op_sc_civ_build = op_sc_build }
+	}
+	# combined civilian construction shown in panel (fixed -50% included)
+	set_variable = { op_sc_civ_total = op_sc_build }
+	add_to_variable = { op_sc_civ_total = op_sc_civ_build }
+	add_to_variable = { op_sc_civ_total = -0.5 }
+
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = op_industrial_scale } } }
+		add_dynamic_modifier = { modifier = op_industrial_scale }
+	}
+	force_update_dynamic_modifier = yes
 }

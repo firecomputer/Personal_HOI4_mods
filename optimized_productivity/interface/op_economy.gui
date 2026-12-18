@@ -20,7 +20,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "op_gdp_panel_window"
 		position = { x = 8 y = 150 }
-		size = { width = 420 height = 324 }
+		size = { width = 460 height = 428 }
 		Orientation = "UPPER_LEFT"
 		moveable = yes
 
@@ -42,7 +42,7 @@ guiTypes = {
 			position = { x = 16 y = 14 }
 			font = "hoi_20bs"
 			text = "OP_GDP_PANEL_TITLE"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -52,7 +52,7 @@ guiTypes = {
 			position = { x = 16 y = 48 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_WORLD"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -62,7 +62,7 @@ guiTypes = {
 			position = { x = 16 y = 74 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_WORLD_PC"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -72,7 +72,7 @@ guiTypes = {
 			position = { x = 16 y = 100 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_OWN"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -82,7 +82,7 @@ guiTypes = {
 			position = { x = 16 y = 126 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_GROWTH"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -92,7 +92,7 @@ guiTypes = {
 			position = { x = 16 y = 152 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_PC_CORE"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -102,7 +102,7 @@ guiTypes = {
 			position = { x = 16 y = 178 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_PC_TOTAL"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -112,7 +112,7 @@ guiTypes = {
 			position = { x = 16 y = 204 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_SCORE"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -122,7 +122,7 @@ guiTypes = {
 			position = { x = 16 y = 230 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_BONUS1"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -132,7 +132,7 @@ guiTypes = {
 			position = { x = 16 y = 256 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_BONUS2"
-			maxWidth = 388
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes
@@ -142,7 +142,47 @@ guiTypes = {
 			position = { x = 16 y = 282 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_BONUS3"
-			maxWidth = 388
+			maxWidth = 428
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_scale"
+			position = { x = 16 y = 308 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_SCALE"
+			maxWidth = 428
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_scale1"
+			position = { x = 16 y = 334 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_SCALE1"
+			maxWidth = 428
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_scale2"
+			position = { x = 16 y = 360 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_SCALE2"
+			maxWidth = 428
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_scale3"
+			position = { x = 16 y = 386 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_SCALE3"
+			maxWidth = 428
 			maxHeight = 22
 			format = left
 			alwaystransparent = yes

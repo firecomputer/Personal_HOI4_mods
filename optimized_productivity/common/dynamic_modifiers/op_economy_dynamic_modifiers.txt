@@ -5,8 +5,19 @@ op_economic_development = {
 	industrial_capacity_factory = op_mod_factory
 	industrial_capacity_dockyard = op_mod_factory
 	production_factory_max_efficiency_factor = op_mod_efficiency
-	production_speed_buildings_factor = op_mod_construction
 	consumer_goods_factor = op_mod_consumer
+}
+
+# Country scope. Industrial scale suppression, values set by op_update_industrial_scale
+op_industrial_scale = {
+	icon = GFX_idea_generic_economic_crisis
+
+	production_factory_max_efficiency_factor = op_sc_eff_cap
+	production_factory_efficiency_gain_factor = op_sc_eff_gain
+	industrial_capacity_factory = op_sc_factory
+	production_speed_buildings_factor = op_sc_build
+	production_speed_industrial_complex_factor = op_sc_civ_build
+	consumer_goods_factor = op_sc_consumer
 }
 
 # State scope. Every state on the South American continent
