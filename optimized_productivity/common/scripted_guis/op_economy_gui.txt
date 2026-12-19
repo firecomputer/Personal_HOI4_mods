@@ -16,6 +16,10 @@ scripted_gui = {
 				}
 				else = {
 					set_country_flag = op_gdp_panel_open
+					if = {
+						limit = { has_country_flag = op_gdp_initialized }
+						op_calc_gdp_rank = yes
+					}
 				}
 			}
 		}

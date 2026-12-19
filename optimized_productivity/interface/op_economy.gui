@@ -20,7 +20,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "op_gdp_panel_window"
 		position = { x = 8 y = 150 }
-		size = { width = 460 height = 428 }
+		size = { width = 460 height = 454 }
 		Orientation = "UPPER_LEFT"
 		moveable = yes
 
@@ -108,8 +108,18 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 		instantTextBoxType = {
-			name = "op_gdp_score"
+			name = "op_gdp_rank"
 			position = { x = 16 y = 204 }
+			font = "hoi_16mbs"
+			text = "OP_GDP_PANEL_RANK"
+			maxWidth = 428
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "op_gdp_score"
+			position = { x = 16 y = 230 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_SCORE"
 			maxWidth = 428
@@ -119,7 +129,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "op_gdp_bonus1"
-			position = { x = 16 y = 230 }
+			position = { x = 16 y = 256 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_BONUS1"
 			maxWidth = 428
@@ -129,7 +139,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "op_gdp_bonus2"
-			position = { x = 16 y = 256 }
+			position = { x = 16 y = 282 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_BONUS2"
 			maxWidth = 428
@@ -139,7 +149,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "op_gdp_bonus3"
-			position = { x = 16 y = 282 }
+			position = { x = 16 y = 308 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_BONUS3"
 			maxWidth = 428
@@ -149,7 +159,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "op_gdp_scale"
-			position = { x = 16 y = 308 }
+			position = { x = 16 y = 334 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_SCALE"
 			maxWidth = 428
@@ -159,7 +169,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "op_gdp_scale1"
-			position = { x = 16 y = 334 }
+			position = { x = 16 y = 360 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_SCALE1"
 			maxWidth = 428
@@ -169,7 +179,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "op_gdp_scale2"
-			position = { x = 16 y = 360 }
+			position = { x = 16 y = 386 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_SCALE2"
 			maxWidth = 428
@@ -179,7 +189,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "op_gdp_scale3"
-			position = { x = 16 y = 386 }
+			position = { x = 16 y = 412 }
 			font = "hoi_16mbs"
 			text = "OP_GDP_PANEL_SCALE3"
 			maxWidth = 428

@@ -8,6 +8,7 @@
  OP_GDP_PANEL_GROWTH:0 "성장률 (연환산): [?op_gdp_growth_pct|+1]%"
  OP_GDP_PANEL_PC_CORE:0 "1인당 GDP (핵심 [?op_core_pop_m|1]M + 비핵심 30% = [?op_dev_pop_m|1]M): §Y[?op_gdp_pc_dev|0] 달러§!"
  OP_GDP_PANEL_PC_TOTAL:0 "1인당 GDP (전체인구 [?op_total_pop_m|1]M): §Y[?op_gdp_pc_total|0] 달러§!"
+ OP_GDP_PANEL_RANK:0 "세계 순위 ([?op_rank_total|0]개국): GDP §Y[?op_gdp_rank|0]위§!  1인당 §Y[?op_gdp_pc_rank|0]위§! (발전 기준 §Y[?op_gdp_pc_dev_rank|0]위§!)"
  OP_GDP_PANEL_SCORE:0 "경제 발전 점수: §Y[?op_dev_score|2]§! / 3.00"
  OP_GDP_PANEL_BONUS1:0 "연구 속도 [?op_mod_research|%1+]  공장 생산량 [?op_mod_factory|%1+]"
  OP_GDP_PANEL_BONUS2:0 "최대 생산 효율 [?op_mod_efficiency|%1+]  조선소 생산량 [?op_mod_factory|%1+]"

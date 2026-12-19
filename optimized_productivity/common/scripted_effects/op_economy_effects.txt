@@ -198,6 +198,41 @@ op_update_country_gdp = {
 	op_calc_per_capita = yes
 }
 
+# Country scope. World rank by GDP, per capita (total pop) and per capita (core + 30% non-core).
+# Sets op_gdp_rank, op_gdp_pc_rank, op_gdp_pc_dev_rank, op_rank_total. Rank = 1 + countries strictly ahead.
+op_calc_gdp_rank = {
+	set_temp_variable = { op_t_my_gdp = op_gdp }
+	set_temp_variable = { op_t_my_pc = op_gdp_pc_total }
+	set_temp_variable = { op_t_my_pcd = op_gdp_pc_dev }
+	set_temp_variable = { op_t_r_gdp = 1 }
+	set_temp_variable = { op_t_r_pc = 1 }
+	set_temp_variable = { op_t_r_pcd = 1 }
+	set_temp_variable = { op_t_r_total = 1 }
+	every_other_country = {
+		limit = {
+			exists = yes
+			has_country_flag = op_gdp_initialized
+		}
+		add_to_temp_variable = { op_t_r_total = 1 }
+		if = {
+			limit = { check_variable = { op_gdp > op_t_my_gdp } }
+			add_to_temp_variable = { op_t_r_gdp = 1 }
+		}
+		if = {
+			limit = { check_variable = { op_gdp_pc_total > op_t_my_pc } }
+			add_to_temp_variable = { op_t_r_pc = 1 }
+		}
+		if = {
+			limit = { check_variable = { op_gdp_pc_dev > op_t_my_pcd } }
+			add_to_temp_variable = { op_t_r_pcd = 1 }
+		}
+	}
+	set_variable = { op_gdp_rank = op_t_r_gdp }
+	set_variable = { op_gdp_pc_rank = op_t_r_pc }
+	set_variable = { op_gdp_pc_dev_rank = op_t_r_pcd }
+	set_variable = { op_rank_total = op_t_r_total }
+}
+
 # Country scope. Remove a dead/annexed country's share from world totals
 op_remove_country_gdp = {
 	if = {

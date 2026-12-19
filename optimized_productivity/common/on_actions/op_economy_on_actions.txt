@@ -18,6 +18,10 @@ on_actions = {
 				every_country = {
 					op_calc_per_capita = yes
 				}
+				every_country = {
+					limit = { is_ai = no }
+					op_calc_gdp_rank = yes
+				}
 			}
 		}
 	}
@@ -34,6 +38,10 @@ on_actions = {
 				}
 				else = {
 					op_update_country_gdp = yes
+				}
+				if = {
+					limit = { is_ai = no }
+					op_calc_gdp_rank = yes
 				}
 			}
 			op_update_production_nerfs = yes
