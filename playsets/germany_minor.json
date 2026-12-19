@@ -2,7 +2,7 @@
   "game": "hoi4",
   "id": "e1c1e6c4-9f27-46da-925e-78d306675669",
   "name": " germany minor",
-  "isActive": true,
+  "isActive": false,
   "mods": [
     {
       "displayName": "Optimized Productivity",
@@ -177,6 +177,20 @@
       "position": 23,
       "source": "local",
       "gameRegistryId": "mod/cheap_doctrines.mod"
+    },
+    {
+      "displayName": "Buffed Navy",
+      "enabled": true,
+      "position": 24,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_navy.mod"
+    },
+    {
+      "displayName": "buffed bombing",
+      "enabled": true,
+      "position": 25,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_bombing.mod"
     }
   ]
 }
