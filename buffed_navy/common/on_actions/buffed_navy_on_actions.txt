@@ -1,14 +1,28 @@
 on_actions = {
 
-	# 게임 시작 시 플레이어(비 AI) 국가에만 부여
+	# 플레이어(비 AI) 국가에만 날짜 단계에 맞는 대함대 교리 부여
+	# (1940.6.25 1단계 / 1943.6.25 2단계 / 1945.6.25 최종)
 	on_startup = {
 		effect = {
 			every_country = {
 				limit = {
 					is_ai = no
-					NOT = { has_idea = BN_player_navy_spirit }
 				}
-				add_ideas = BN_player_navy_spirit
+				BN_advance_stage = yes
+				BN_sync_navy_spirit = yes
+			}
+		}
+	}
+
+	# 강화일 당일 이벤트 발동
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				BN_advance_stage = yes
+				BN_sync_navy_spirit = yes
 			}
 		}
 	}
@@ -19,16 +33,11 @@ on_actions = {
 			if = {
 				limit = {
 					is_ai = no
-					NOT = { has_idea = BN_player_navy_spirit }
 				}
-				add_ideas = BN_player_navy_spirit
+				BN_sync_navy_spirit = yes
 			}
-			if = {
-				limit = {
-					is_ai = yes
-					has_idea = BN_player_navy_spirit
-				}
-				remove_ideas = BN_player_navy_spirit
+			else = {
+				BN_remove_navy_spirits = yes
 			}
 		}
 	}

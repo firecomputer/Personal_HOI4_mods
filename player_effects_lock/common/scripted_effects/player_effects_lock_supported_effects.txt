@@ -110,16 +110,22 @@ player_effects_sync_supported_country_effects = {
 	buffed_puppets_normalize_resource_rebalancing = yes
 	buffed_bombing_update_country_modifiers = yes
 
+	# Buffed Navy spirits are date-staged by the source mod
+	# (00_buffed_navy_stage_effects.txt). Apply them to locked countries too.
 	if = {
 		limit = {
 			player_effects_is_human_or_locked = yes
 		}
+		BN_advance_stage = yes
+		BN_sync_navy_spirit = yes
+	}
+	else = {
+		BN_remove_navy_spirits = yes
+	}
 
-		if = {
-			limit = {
-				NOT = { has_idea = BN_player_navy_spirit }
-			}
-			add_ideas = BN_player_navy_spirit
+	if = {
+		limit = {
+			player_effects_is_human_or_locked = yes
 		}
 
 		if = {
@@ -142,7 +148,6 @@ player_effects_sync_supported_country_effects = {
 		player_effects_sync_cheap_doctrines_bonus = yes
 	}
 	else = {
-		remove_ideas = BN_player_navy_spirit
 		remove_ideas = jwga_player_diplomatic_freedom
 		player_effects_remove_cheap_doctrines_bonus = yes
 

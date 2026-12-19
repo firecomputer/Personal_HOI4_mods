@@ -1,0 +1,47 @@
+add_namespace = buffed_navy
+
+# Fired by BN_advance_stage on 1940/1943/1945.6.25.
+# The stage flag and the new ideas are applied when the event fires; the
+# event only announces the upgrade.
+
+country_event = {
+	id = buffed_navy.1
+	title = buffed_navy.1.t
+	desc = buffed_navy.1.desc
+	picture = GFX_report_event_generic_naval_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_navy.1.a
+		custom_effect_tooltip = buffed_navy.1.tt
+	}
+}
+
+country_event = {
+	id = buffed_navy.2
+	title = buffed_navy.2.t
+	desc = buffed_navy.2.desc
+	picture = GFX_report_event_merchant_ship_01
+
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_navy.2.a
+		custom_effect_tooltip = buffed_navy.2.tt
+	}
+}
+
+country_event = {
+	id = buffed_navy.3
+	title = buffed_navy.3.t
+	desc = buffed_navy.3.desc
+	picture = GFX_report_event_usa_pearl_harbor_airphoto
+
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_navy.3.a
+		custom_effect_tooltip = buffed_navy.3.tt
+	}
+}

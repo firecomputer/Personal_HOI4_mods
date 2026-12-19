@@ -120,11 +120,11 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = fascism
-			    popularity = 0.1
+			    popularity = 0.2
 			}
 			add_popularity = {
 			    ideology = neutrality
-			    popularity = 0.05
+			    popularity = 0.1
 			}
 			hidden_effect = {
 				every_owned_state = {
@@ -139,7 +139,7 @@ focus_tree = {
 					SPA_garrison_control_cost_calculation = yes
 				}
 			}
-			add_political_power = 15
+			add_political_power = 30
 		}
 	}
 
@@ -173,7 +173,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_political_power = 200
+			add_political_power = 400
 		}
 	}
 
@@ -198,9 +198,9 @@ focus_tree = {
 			set_country_flag = SPA_negotiate_carlist_support_flag
 			add_popularity = {
 			    ideology = neutrality
-			    popularity = 0.15
+			    popularity = 0.3
 			}
-			add_to_variable = { var = spa_civil_war_divisions_counter_var value = 5 }
+			add_to_variable = { var = spa_civil_war_divisions_counter_var value = 10 }
 			custom_effect_tooltip = SPA_negotiate_carlist_support_tt
 			custom_effect_tooltip = SPA_negotiate_carlist_support_tt_2
 		}
@@ -224,8 +224,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			army_experience = 10
-			add_to_variable = { var = spa_civil_war_divisions_counter_var value = 5 }
+			army_experience = 20
+			add_to_variable = { var = spa_civil_war_divisions_counter_var value = 10 }
 			custom_effect_tooltip = SPA_the_army_of_africa_tt
 		}
 	}
@@ -329,7 +329,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_political_power = 60
+			add_political_power = 120
 			set_global_flag = SPR_sin_paquito
 		}
 	}
@@ -424,11 +424,11 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = communism
-			    popularity = 0.1
+			    popularity = 0.2
 			}
 			add_popularity = {
 			    ideology = neutrality
-			    popularity = 0.05
+			    popularity = 0.1
 			}
 			hidden_effect = {
 				every_owned_state = {
@@ -477,7 +477,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			army_experience = 5
+			army_experience = 10
 			if = {
 				limit = {
 					difficulty > 1
@@ -485,12 +485,12 @@ focus_tree = {
 				}
 				custom_effect_tooltip = SPR_secure_the_guardia_de_asalto_tt_2
 				add_to_variable = { var = spa_civil_war_divisions_counter_var value = -10 }
-				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 5 }
+				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 10 }
 			}
 			else = {
 				custom_effect_tooltip = SPR_secure_the_guardia_de_asalto_tt
 				add_to_variable = { var = spa_civil_war_divisions_counter_var value = -6 }
-				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 3 }
+				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 6 }
 			}
 			set_country_flag = SPR_secure_the_guardia_de_asalto_flag
 			custom_effect_tooltip = SPR_secure_the_guardia_get_both_types_tt
@@ -528,7 +528,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			add_stability = 0.05
+			add_stability = 0.1
 			if = {
 				limit = {
 					difficulty > 1
@@ -536,12 +536,12 @@ focus_tree = {
 				}
 				custom_effect_tooltip = SPR_secure_the_guardia_civil_tt_2
 				add_to_variable = { var = spa_civil_war_divisions_counter_var value = -5 }
-				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 10 }
+				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 20 }
 			}
 			else = {
 				custom_effect_tooltip = SPR_secure_the_guardia_civil_tt
 				add_to_variable = { var = spa_civil_war_divisions_counter_var value = -3 }
-				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 6 }
+				add_to_variable = { var = spr_civil_war_divisions_counter_var value = 12 }
 			}
 			set_country_flag = SPR_secure_the_guardia_civil_flag
 			custom_effect_tooltip = SPR_secure_the_guardia_get_both_types_tt
@@ -569,9 +569,9 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = communism
-			    popularity = 0.05
+			    popularity = 0.1
 			}
-			add_to_variable = { var = spr_civil_war_divisions_counter_var value = 5 }
+			add_to_variable = { var = spr_civil_war_divisions_counter_var value = 10 }
 			custom_effect_tooltip = SPR_train_the_union_youth_tt
 			custom_effect_tooltip = SPR_remove_after_civil_war_tt
 		}
@@ -595,9 +595,9 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			army_experience = 5
+			army_experience = 10
 			custom_effect_tooltip = SPR_enlarge_the_weapon_caches_tt
-			add_political_power = 50
+			add_political_power = 100
 		}
 	}
 
@@ -621,10 +621,10 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = neutrality
-			    popularity = 0.05
+			    popularity = 0.1
 			}
-			add_political_power = 75
-			add_to_variable = { var = spr_civil_war_divisions_counter_var value = 10 }
+			add_political_power = 150
+			add_to_variable = { var = spr_civil_war_divisions_counter_var value = 20 }
 			custom_effect_tooltip = SPR_distribute_arms_to_the_people_tt
 			custom_effect_tooltip = SPR_remove_after_civil_war_tt
 		}
@@ -648,7 +648,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CIVIL_WAR}
 		completion_reward = {
-			add_political_power = 200
+			add_political_power = 400
 			set_country_flag = SPR_disband_the_army_flag
 			custom_effect_tooltip = SPR_disband_the_army_tt
 			hidden_effect = { country_event = lar_spain.2 }
@@ -683,7 +683,7 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = fascism
-			    popularity = 0.1
+			    popularity = 0.2
 			}
 			activate_mission = SPA_carlist_uprising_mission
 		}
@@ -711,7 +711,7 @@ focus_tree = {
 				limit	= {	has_state_flag = SPA_bolster_offensive_infrastructure_1inf }
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -744,7 +744,7 @@ focus_tree = {
 					set_state_flag = SPA_bolster_offensive_infrastructure_1inf
 					add_building_construction = {
 						type = infrastructure
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -763,7 +763,7 @@ focus_tree = {
 					set_state_flag = SPA_bolster_offensive_infrastructure_1inf
 					add_building_construction = {
 						type = infrastructure
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -782,7 +782,7 @@ focus_tree = {
 					set_state_flag = SPA_bolster_offensive_infrastructure_1inf
 					add_building_construction = {
 						type = infrastructure
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -845,10 +845,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_emergency_munitions_corporations_1mil }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -864,10 +864,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_emergency_munitions_corporations_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -881,10 +881,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_emergency_munitions_corporations_1mil }
 				}
 				set_state_flag = SPA_emergency_munitions_corporations_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -898,10 +898,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_emergency_munitions_corporations_1mil }
 				}
 				set_state_flag = SPA_emergency_munitions_corporations_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -937,13 +937,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_the_corpo_truppe_volontarie
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = infantry_weapons
 			}
 			add_tech_bonus = {
 				name = SPA_the_corpo_truppe_volontarie
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = artillery
 			}
 		}
@@ -978,13 +978,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_the_condor_legion
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = light_fighter
 			}
 			add_tech_bonus = {
 				name = SPA_the_condor_legion
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = cas_bomber
 			}
 			custom_effect_tooltip = available_military_high_command
@@ -1061,7 +1061,7 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			army_experience = 50
+			army_experience = 100
 			add_timed_idea = { idea = SPA_foreign_training_staff days = 730 }
 		}
 	}
@@ -1097,13 +1097,13 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = land_doctrine
 			}
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = air_doctrine
 			}
 		}
@@ -1127,7 +1127,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.2
+			add_stability = 0.4
 		}
 	}
 
@@ -1149,7 +1149,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_political_power = 120
+			add_political_power = 240
 			add_popularity = {
 			    ideology = democratic
 			    popularity = -1
@@ -1187,7 +1187,7 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_war_support = 0.05
+			add_war_support = 0.1
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = SPR_SPA_jose_antonio_primo_de_rivera
 		}
@@ -1246,10 +1246,10 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = neutrality
-			    popularity = 0.1
+			    popularity = 0.2
 			}
-			add_manpower = 25000
-			add_political_power = 60
+			add_manpower = 50000
+			add_political_power = 120
 		}
 	}
 
@@ -1272,7 +1272,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.05
+			add_stability = 0.1
 			custom_effect_tooltip = SPA_establish_the_directory_tt
 			hidden_effect = {
 				drop_cosmetic_tag = yes
@@ -1372,7 +1372,7 @@ focus_tree = {
 			set_party_name = { ideology = fascism long_name = SPR_fascism_falange_party_long name = SPR_fascism_falange_party }
 			add_popularity = {
 			    ideology = fascism
-			    popularity = 1
+			    popularity = 2
 			}
 			hidden_effect = {
 				set_temp_variable = {
@@ -1437,10 +1437,10 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = neutrality
-			    popularity = 0.05
+			    popularity = 0.1
 			}
-			add_stability = 0.1
-			add_political_power = 60
+			add_stability = 0.2
+			add_political_power = 120
 		}
 	}
 
@@ -1474,7 +1474,7 @@ focus_tree = {
 						province = {
 							id = 6756
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -1485,7 +1485,7 @@ focus_tree = {
 							id = 3737
 							id = 3931
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -1495,7 +1495,7 @@ focus_tree = {
 						province = {
 							id = 11838
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -1506,7 +1506,7 @@ focus_tree = {
 							id = 915
 							id = 899
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -1519,7 +1519,7 @@ focus_tree = {
 							id = 11779
 							id = 9824
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -1544,7 +1544,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -1566,10 +1566,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_regional_agrarian_commissions_1civ }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -1587,10 +1587,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_regional_agrarian_commissions_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -1604,10 +1604,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_regional_agrarian_commissions_1civ }
 				}
 				set_state_flag = SPA_regional_agrarian_commissions_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -1632,7 +1632,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_political_power = 100
+			add_political_power = 200
 			custom_effect_tooltip = SPA_the_national_syndicalist_state_tt
 			hidden_effect = {
 				drop_cosmetic_tag = yes
@@ -1668,19 +1668,19 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_syndicalize_production_1civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
 			every_state = {
 				limit	= {	has_state_flag = SPA_syndicalize_production_1mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -1690,7 +1690,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_syndicalize_production
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			random_owned_controlled_state = {
@@ -1702,10 +1702,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_syndicalize_production_1civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -1719,10 +1719,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_syndicalize_production_1civ }
 				}
 				set_state_flag = SPA_syndicalize_production_1mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -1747,7 +1747,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
 			custom_effect_tooltip = SPR_recovering_from_civil_war_focus_tt
-			add_stability = 0.1
+			add_stability = 0.2
 			every_owned_state = {
 				limit = {
 					OR = {
@@ -1778,23 +1778,23 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ss_tech
 			}
 		}
@@ -1819,17 +1819,17 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPA_improve_domestic_naval_facilities_3DY }
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 			}
 		}
 
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
@@ -1839,10 +1839,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 				set_state_flag = SPA_improve_domestic_naval_facilities_3DY
@@ -1869,27 +1869,27 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPA_a_great_maritime_power_4DY }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
 		}
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 50
+			navy_experience = 100
 			add_tech_bonus = {
 				name = SPA_a_great_maritime_power
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = bb_tech
 			}
 			add_tech_bonus = {
 				name = SPA_a_great_maritime_power
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = cv_tech
 			}
 			random_owned_controlled_state = {
@@ -1901,10 +1901,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				set_state_flag = SPA_a_great_maritime_power_4DY
@@ -1932,13 +1932,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_commerce_protection
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ca_tech
 			}
 
 			add_mastery_bonus = {
 				name = SPA_commerce_protection
-				bonus = 0.1
+				bonus = 0.2
 				days = 240
 				track = screens
 
@@ -1964,7 +1964,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -1990,7 +1990,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_political_power = 200
+			add_political_power = 400
 			290 = {
 				if = {
 					limit = {
@@ -2002,10 +2002,10 @@ focus_tree = {
 							}
 						}
 					}
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -2643,17 +2643,17 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_the_national_and_popular_army_of_spain_2mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
 		}
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		completion_reward = {
-			army_experience = 10
+			army_experience = 20
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
@@ -2663,10 +2663,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_the_national_and_popular_army_of_spain_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -2712,7 +2712,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 			swap_ideas = {
 				remove_idea = SPA_mandatory_pre_military_training_1
 				add_idea = SPA_mandatory_pre_military_training_2
@@ -2737,11 +2737,11 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			army_experience = 25
+			army_experience = 50
 			add_doctrine_cost_reduction = {
 				name = SPA_the_army_of_africa_model
 				cost_reduction = 0.5
-				uses = 2
+				uses = 4
 				category = land_doctrine
 			}
 		}
@@ -2767,7 +2767,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_equipment_modernization
 				bonus = 1.0
-				uses = 2
+				uses = 4
 				category = infantry_weapons
 			}
 		}
@@ -2793,7 +2793,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_artillery_modernization
 				bonus = 1.0
-				uses = 2
+				uses = 4
 				category = artillery
 			}
 		}
@@ -2816,17 +2816,17 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			air_experience = 50
+			air_experience = 100
 			add_doctrine_cost_reduction = {
 				name = SPA_expand_the_air_branch
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = air_doctrine
 			}
 			add_tech_bonus = {
 				name = SPA_expand_the_air_branch
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = light_fighter
 				category = cas_bomber
 			}
@@ -2853,13 +2853,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_expand_the_special_forces
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = marine_tech
 			}
 			add_tech_bonus = {
 				name = SPA_expand_the_special_forces
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = mountaineers_tech
 			}
 		}
@@ -2885,7 +2885,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_equipment_modernization
 				bonus = 2.0
-				uses = 1
+				uses = 2
 				category = motorized_equipment
 			}
 		}
@@ -2912,7 +2912,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_an_armored_corps
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = armor
 			}
 		}
@@ -2993,10 +2993,10 @@ focus_tree = {
 	focus = {
 		id = SPA_fascist_economic_aid
 		available = {
-			any_country = {
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = ROOT
 				has_government = fascism
-				is_major = yes
 			}
 		}
 		bypass = {
@@ -3022,7 +3022,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_fascist_economic_aid
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = industry
 			}
 		}
@@ -3060,42 +3060,42 @@ focus_tree = {
 				793 = {
 					add_building_construction = {
 						type = infrastructure
-						level = 5
+						level = 10
 						instant_build = yes
 					}
 				}
 				794 = {
 					add_building_construction = {
 						type = infrastructure
-						level = 5
+						level = 10
 						instant_build = yes
 					}
 				}
 				165 = {
 					add_building_construction = {
 						type = infrastructure
-						level = 5
+						level = 10
 						instant_build = yes
 					}
 				}
 				176 = {
 					add_building_construction = {
 						type = infrastructure
-						level = 5
+						level = 10
 						instant_build = yes
 					}
 				}
 				792 = {
 					add_building_construction = {
 						type = infrastructure
-						level = 5
+						level = 10
 						instant_build = yes
 					}
 				}
 				41 = {
 					add_building_construction = {
 						type = infrastructure
-						level = 5
+						level = 10
 						instant_build = yes
 					}
 				}
@@ -3121,8 +3121,10 @@ focus_tree = {
 	focus = {
 		id = SPA_improve_cross_country_railways
 		available = {
-			any_allied_country = {
-				is_major = yes
+			any_collection_element = {
+				collection = game:all_majors
+				NOT = { tag = ROOT }
+				is_in_faction_with = ROOT
 				has_government = fascism
 			}
 			has_full_control_of_state = 169
@@ -3166,10 +3168,10 @@ focus_tree = {
 	focus = {
 		id = SPA_support_the_war_industry
 		available = {
-			any_country = {
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = ROOT
 				has_government = fascism
-				is_major = yes
 			}
 		}
 		bypass = {
@@ -3188,10 +3190,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_support_the_war_industry_1civ }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -3211,10 +3213,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_support_the_war_industry_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -3228,10 +3230,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_support_the_war_industry_1civ }
 				}
 				set_state_flag = SPA_support_the_war_industry_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -3245,10 +3247,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_support_the_war_industry_1civ }
 				}
 				set_state_flag = SPA_support_the_war_industry_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -3278,7 +3280,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_italian_shipbuilding_expertise
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = bb_tech
 			}
 		}
@@ -3287,10 +3289,10 @@ focus_tree = {
 	focus = {
 		id = SPA_the_duty_to_work
 		available = {
-			any_country = {
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = ROOT
 				has_government = fascism
-				is_major = yes
 			}
 		}
 		bypass = {
@@ -3313,10 +3315,10 @@ focus_tree = {
 	focus = {
 		id = SPA_expand_the_war_industry
 		available = {
-			any_country = {
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = ROOT
 				has_government = fascism
-				is_major = yes
 			}
 		}
 		bypass = {
@@ -3334,10 +3336,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_expand_the_war_industry_2mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3353,10 +3355,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_expand_the_war_industry_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3370,10 +3372,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_expand_the_war_industry_2mil }
 				}
 				set_state_flag = SPA_expand_the_war_industry_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3400,10 +3402,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_national_recovery_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3419,10 +3421,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_national_recovery_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3460,13 +3462,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = HOL_make_use_of_our_riches
 				bonus = 1.0
-				uses = 2
+				uses = 4
 				category = excavation_tech
 			}
 			add_tech_bonus = {
 				name = HOL_expand_curacao_oil_refineries
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = synth_resources
 			}
 		}
@@ -3556,7 +3558,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_reduce_reliance_on_foreign_resources
 				bonus = 1.5
-				uses = 2
+				uses = 4
 				category = excavation_tech
 			}
 			custom_effect_tooltip = SPA_reduce_reliance_on_foreign_resources_tt
@@ -3605,10 +3607,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_ensure_agricultural_self_sufficiency_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3625,10 +3627,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_ensure_agricultural_self_sufficiency_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3642,10 +3644,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_ensure_agricultural_self_sufficiency_2civ }
 				}
 				set_state_flag = SPA_ensure_agricultural_self_sufficiency_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3660,10 +3662,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_ensure_agricultural_self_sufficiency_2civ }
 				}
 				set_state_flag = SPA_ensure_agricultural_self_sufficiency_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -3696,7 +3698,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.1
+			add_stability = 0.2
 			activate_mission = SPA_carlist_uprising_mission
 		}
 	}
@@ -3744,10 +3746,10 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 			add_popularity = {
 			    ideology = fascism
-			    popularity = 0.05
+			    popularity = 0.1
 			}
 		}
 	}
@@ -3769,7 +3771,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.05
+			add_stability = 0.1
 			add_country_leader_role = {
 				character = "SPA_francisco_franco"
 				country_leader = {
@@ -3809,7 +3811,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_SPA_CARLIST_UPRISING}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 		}
 	}
 
@@ -3847,10 +3849,10 @@ focus_tree = {
 							}
 						}
 					}
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -3866,10 +3868,10 @@ focus_tree = {
 							}
 						}
 					}
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -3885,10 +3887,10 @@ focus_tree = {
 							}
 						}
 					}
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -3904,10 +3906,10 @@ focus_tree = {
 							}
 						}
 					}
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -3923,17 +3925,17 @@ focus_tree = {
 							}
 						}
 					}
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
 			}
 			add_days_mission_timeout = {
 				mission = SPA_carlist_uprising_mission
-				days = 70
+				days = 140
 			}
 		}
 	}
@@ -3962,7 +3964,7 @@ focus_tree = {
 			}
 			add_days_mission_timeout = {
 				mission = SPA_carlist_uprising_mission
-				days = 140
+				days = 280
 			}
 		}
 	}
@@ -4033,7 +4035,7 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = neutrality
-			    popularity = 0.1
+			    popularity = 0.2
 			}
 			if = {
 				limit = {
@@ -4098,7 +4100,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_MANPOWER}
 		completion_reward = {
 			effect_tooltip = {
-				add_manpower = 20000
+				add_manpower = 40000
 				POR = {
 					add_timed_idea = { idea = SPA_spanish_civil_war_commitments days = 730 }
 					add_opinion_modifier = { target = ROOT modifier = SPA_spanish_civil_war_commitments }
@@ -4213,7 +4215,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -4236,14 +4238,14 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SPA_CARLIST_UPRISING}
 		completion_reward = {
-			add_political_power = 200
+			add_political_power = 400
 			custom_effect_tooltip = remove_political_advisor
 			show_ideas_tooltip = SPA_manuel_hedilla
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = SPA_raimundo_fernandez_cuesta
 			add_days_mission_timeout = {
 				mission = SPA_carlist_uprising_mission
-				days = 140
+				days = 280
 			}
 		}
 	}
@@ -4470,12 +4472,12 @@ focus_tree = {
 			171 = { #Galicia
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 758
 					instant_build = yes
 				}							
@@ -4483,7 +4485,7 @@ focus_tree = {
 			790 = { #Asturias
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 11707
 					instant_build = yes
 				}							
@@ -4491,12 +4493,12 @@ focus_tree = {
 			792 = { #Basque
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 740
 					instant_build = yes
 				}							
@@ -4504,12 +4506,12 @@ focus_tree = {
 			165 = { #Catalonia
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 9764
 					instant_build = yes
 				}							
@@ -4517,18 +4519,18 @@ focus_tree = {
 			167 = { #Valencia
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 6906
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 4098
 					instant_build = yes
 				}						
@@ -4536,12 +4538,12 @@ focus_tree = {
 			168 = { #Murcia
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 10024
 					instant_build = yes
 				}							
@@ -4549,18 +4551,18 @@ focus_tree = {
 			173 = { #Granada
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 747
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 9979
 					instant_build = yes
 				}						
@@ -4568,12 +4570,12 @@ focus_tree = {
 			169 = { #Sevilla
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 1048
 					instant_build = yes
 				}							
@@ -4581,20 +4583,20 @@ focus_tree = {
 			41 = { #Madrid
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}							
 			}
 			177 = { #Baleares
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 9793
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 7114
 					instant_build = yes
 				}							
@@ -4602,7 +4604,7 @@ focus_tree = {
 			178 = { #Canary Islands
 				add_building_construction = {
 					type = naval_base
-					level = 1
+					level = 2
 					province = 13071
 					instant_build = yes
 				}							
@@ -4634,10 +4636,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_capitalist_economic_aid_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4647,7 +4649,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_capitalist_economic_aid
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			random_owned_controlled_state = {
@@ -4659,10 +4661,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_capitalist_economic_aid_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4695,8 +4697,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_stability = 0.15
-			add_political_power = 120
+			add_stability = 0.3
+			add_political_power = 240
 			if = {
 				limit = {
 					NOT = {
@@ -4812,19 +4814,19 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_the_spanish_miracle_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
 			every_state = {
 				limit	= {	has_state_flag = SPA_the_spanish_miracle_2mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4840,10 +4842,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_the_spanish_miracle_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4857,10 +4859,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_the_spanish_miracle_2civ }
 				}
 				set_state_flag = SPA_the_spanish_miracle_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4874,10 +4876,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_the_spanish_miracle_2civ }
 				}
 				set_state_flag = SPA_the_spanish_miracle_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4890,10 +4892,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_the_spanish_miracle_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4907,10 +4909,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_the_spanish_miracle_2mil }
 				}
 				set_state_flag = SPA_the_spanish_miracle_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -4937,7 +4939,7 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = fascism
-			    popularity = 0.1
+			    popularity = 0.2
 			}
 			if = {
 				limit = {
@@ -4991,7 +4993,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -5020,7 +5022,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.05
+			add_stability = 0.1
 			swap_ruler_traits = { remove = caudillo_1 add = caudillo_2 }
 			hidden_effect = {
 				if = {
@@ -5077,17 +5079,17 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPA_invest_in_naval_infrastructure_3DY }
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 			}
 		}
 
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
@@ -5097,10 +5099,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 				set_state_flag = SPA_invest_in_naval_infrastructure_3DY
@@ -5127,10 +5129,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPA_expand_the_slipways_3DY }
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 			}
@@ -5146,10 +5148,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 				set_state_flag = SPA_expand_the_slipways_3DY
@@ -5164,10 +5166,10 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPA_expand_the_slipways_3DY }
 				}
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 				set_state_flag = SPA_expand_the_slipways_3DY
@@ -5192,18 +5194,18 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 50
+			navy_experience = 100
 			add_ideas = SPA_the_plan_imperial
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = bb_tech
 			}
 			add_tech_bonus = {
 				name = SPA_glory_and_wealth_on_the_sea_lanes
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = cv_tech
 			}
 		}
@@ -5226,23 +5228,23 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			add_tech_bonus = {
 				name = SPA_restart_small_scale_shipbuilding
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPA_restart_small_scale_shipbuilding
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPA_restart_small_scale_shipbuilding
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ss_tech
 			}
 		}
@@ -5303,10 +5305,10 @@ focus_tree = {
 				}
 				effect_tooltip = {
 					290 = {
-						add_extra_state_shared_building_slots = 3
+						add_extra_state_shared_building_slots = 6
 						add_building_construction = {
 							type = industrial_complex
-							level = 2
+							level = 4
 							instant_build = yes
 						}
 					}
@@ -5316,10 +5318,10 @@ focus_tree = {
 			}
 			else = {
 				290 = {
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 6
 					add_building_construction = {
 						type = industrial_complex
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -5330,8 +5332,10 @@ focus_tree = {
 	focus = {
 		id = SPA_demand_french_north_africa
 		available = {
-			any_country = {
-				original_tag = FRA
+			any_country_with_original_tag = {
+				exists = yes
+				original_tag_to_check = FRA
+			
 				has_focus_tree = vichy_french_focus
 				owns_state = 461
 				owns_state = 462
@@ -5477,28 +5481,28 @@ focus_tree = {
 				}
 				add_building_construction = {
 					type = anti_air_building
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
 			171 = { #Galicia
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}						
 			}
 			792 = { #Basque
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}						
 			}
 			41 = { #Madrid
 				add_building_construction = {
 					type = air_base
-					level = 1
+					level = 2
 					instant_build = yes
 				}						
 			}
@@ -5535,7 +5539,7 @@ focus_tree = {
 						all_provinces = yes
 						limit_to_naval_base = yes
 					}
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				add_building_construction = {
@@ -5544,7 +5548,7 @@ focus_tree = {
 						all_provinces = yes
 						limit_to_naval_base = yes
 					}
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -5616,8 +5620,9 @@ focus_tree = {
 			add_state_claim = 772
 			IF = {
 				limit = {
-					any_country = {
-						original_tag = FRA
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = FRA
 						OR = {
 							owns_state = 557
 							owns_state = 272
@@ -5712,7 +5717,7 @@ focus_tree = {
 			    planning_skill = 2
 			    logistics_skill = 3
 			}
-			add_war_support = 0.05
+			add_war_support = 0.1
 			swap_ideas = {
 				remove_idea = SPA_carlism_1
 				add_idea = SPA_disjointed_carlist_juntas
@@ -5787,7 +5792,7 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				name = SPA_contact_the_union_militar_espanola
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = land_doctrine
 			}
 			country_event = { id = lar_spain.33 hours = 6 random_hours = 6 }
@@ -5812,7 +5817,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_stability = 0.05
+			add_stability = 0.1
 			create_country_leader = {
 				name = "Manuel Fal Conde"
 				desc = "POLITICS_MANUEL_FAL_CONDE_DESC"
@@ -5869,7 +5874,7 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				name = SPA_the_war_in_the_north
 				cost_reduction = 0.5
-				uses = 2
+				uses = 4
 				category = land_doctrine
 			}
 			if = {
@@ -5933,7 +5938,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 		}
 	}
 
@@ -5957,13 +5962,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_arms_modernization
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = infantry_weapons
 			}
 			add_tech_bonus = {
 				name = SPA_arms_modernization
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = artillery
 			}
 		}
@@ -6028,7 +6033,7 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				name = SPA_the_crusade_against_democracy
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = land_doctrine
 			}
 		}
@@ -6357,11 +6362,11 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			air_experience = 25
+			air_experience = 50
 			add_doctrine_cost_reduction = {
 				name = SPA_the_third_dimension_of_warfare
 				cost_reduction = 0.5
-				uses = 2
+				uses = 4
 				category = air_doctrine
 			}
 		}
@@ -6384,11 +6389,11 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			air_experience = 50
+			air_experience = 100
 			add_tech_bonus = {
 				name = SPA_a_modern_fighter_fleet
 				bonus = 1.0
-				uses = 2
+				uses = 4
 				category = light_fighter
 				category = cat_heavy_fighter
 			}
@@ -6412,7 +6417,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.1
+			add_stability = 0.2
 			every_owned_state = {
 				limit = {
 					OR = {
@@ -6445,10 +6450,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_encourage_local_industrialization_1civ }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6458,7 +6463,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_encourage_local_industrialization
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			random_owned_controlled_state = {
@@ -6470,10 +6475,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_encourage_local_industrialization_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6487,10 +6492,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_encourage_local_industrialization_1civ }
 				}
 				set_state_flag = SPA_encourage_local_industrialization_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6504,10 +6509,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_encourage_local_industrialization_1civ }
 				}
 				set_state_flag = SPA_encourage_local_industrialization_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6535,7 +6540,7 @@ focus_tree = {
 				limit	= {	has_state_flag = SPA_encourage_local_mining_1inf }
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6563,7 +6568,7 @@ focus_tree = {
 				set_state_flag = SPA_encourage_local_mining_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6589,7 +6594,7 @@ focus_tree = {
 				set_state_flag = SPA_encourage_local_mining_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6615,7 +6620,7 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			add_stability = 0.1
+			add_stability = 0.2
 			country_event = { id = lar_spain.34 }
 		}
 	}
@@ -6637,8 +6642,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY}
 		completion_reward = {
-			add_stability = 0.05
-			add_war_support = 0.05
+			add_stability = 0.1
+			add_war_support = 0.1
 			swap_ideas = {
 				remove_idea = SPA_recovering_from_civil_war
 				add_idea = SPA_recovering_from_civil_war_2
@@ -6665,10 +6670,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_restore_the_empire_1mil }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6684,10 +6689,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_restore_the_empire_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6701,10 +6706,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_restore_the_empire_1mil }
 				}
 				set_state_flag = SPA_restore_the_empire_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6718,10 +6723,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_restore_the_empire_1mil }
 				}
 				set_state_flag = SPA_restore_the_empire_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6747,10 +6752,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPA_restore_the_empire_2mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -6766,10 +6771,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPA_restore_the_empire_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -6783,10 +6788,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPA_restore_the_empire_2civ }
 				}
 				set_state_flag = SPA_restore_the_empire_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -6815,7 +6820,7 @@ focus_tree = {
 				limit	= {	has_state_flag = SPA_prosperity_of_the_empire_1inf }
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6868,7 +6873,7 @@ focus_tree = {
 				set_state_flag = SPA_prosperity_of_the_empire_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6884,7 +6889,7 @@ focus_tree = {
 				set_state_flag = SPA_prosperity_of_the_empire_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -6900,7 +6905,7 @@ focus_tree = {
 				set_state_flag = SPA_prosperity_of_the_empire_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -7078,7 +7083,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -7101,21 +7106,21 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPA_a_fleet_worthy_of_a_king_3DY }
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 			}
 		}
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			add_tech_bonus = {
 				name = SPA_a_fleet_worthy_of_a_king
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = dd_tech
 			}
 			random_owned_controlled_state = {
@@ -7127,10 +7132,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 				set_state_flag = SPA_a_fleet_worthy_of_a_king_3DY
@@ -7145,10 +7150,10 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPA_a_fleet_worthy_of_a_king_3DY }
 				}
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 				set_state_flag = SPA_a_fleet_worthy_of_a_king_3DY
@@ -7177,7 +7182,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPA_rebuild_the_battlefleet
 				bonus = 1
-				uses = 2
+				uses = 4
 				category = bb_tech
 			}
 		}
@@ -7200,17 +7205,17 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 50
+			navy_experience = 100
 			add_tech_bonus = {
 				name = SPA_imperial_security
 				bonus = 1
-				uses = 2
+				uses = 4
 				category = ca_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = SPA_imperial_security
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = naval_doctrine
 			}
 		}
@@ -7284,10 +7289,10 @@ focus_tree = {
 			    logistics_skill = 2
 			}
 			add_stability = -0.1
-			add_war_support = 0.1
+			add_war_support = 0.2
 			add_popularity = {
 				ideology = neutrality
-				popularity = 0.05
+				popularity = 0.1
 			}
 			add_ideas = SPR_anarchist_society_1
 			activate_mission = SPR_government_crackdown_mission
@@ -7484,7 +7489,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 			swap_ideas = {
 				remove_idea = SPR_disbanded_army_1
 				add_idea = SPR_disbanded_army_2
@@ -7517,7 +7522,7 @@ focus_tree = {
 			add_ideas = SPR_the_maximum_concession
 			add_days_mission_timeout = {
 				mission = SPR_government_crackdown_mission
-				days = 70
+				days = 140
 			}
 		}
 	}
@@ -7728,7 +7733,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -7980,15 +7985,9 @@ focus_tree = {
 							militant_socialist
 						}
 					}
-					create_country_leader = {
-						name = "Anarchist Commune"
-						desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
-						picture = "GFX_portrait_SPR_anarchist_commune"
-						expire = "1965.1.1"
+					promote_character = {
+						character = SPR_anarchist_commune
 						ideology = anarchism
-						traits = {
-							our_right_to_survive
-						}
 					}
 					add_popularity = {
 					    ideology = fascism
@@ -8320,13 +8319,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_a_new_way_of_warfare
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = light_fighter
 			}
 			add_tech_bonus = {
 				name = SPR_a_new_way_of_warfare
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = armor
 			}
 		}
@@ -8353,7 +8352,7 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				name = SPR_communal_military_strategies
 				cost_reduction = 0.5
-				uses = 2
+				uses = 4
 				category = land_doctrine
 			}
 			custom_effect_tooltip = available_political_advisor
@@ -8366,6 +8365,7 @@ focus_tree = {
 		available = {
 		}
 		bypass = {
+			has_war_support > 0.99
 		}
 		prerequisite = { focus = SPR_all_must_bear_the_torch }
 		
@@ -8378,7 +8378,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.15
+			add_war_support = 0.3
 		}
 	}
 
@@ -8400,7 +8400,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -8431,10 +8431,46 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SPR_factory_and_plant_committees
+		available = {
+		}
+		bypass = {
+		}
+		prerequisite = { focus = SPR_regional_defense_council_of_iberia }
+		prerequisite = { focus = SPR_torchbearers_of_tomorrow }
+		
+		icon = GFX_focus_SOV_merge_plants
+		x = 0
+		y = 1
+		relative_position_id = SPR_regional_defense_council_of_iberia
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = SPR_torchbearers_of_tomorrow
+				add_idea = SPR_torchbearers_of_tomorrow_2
+			}
+		}
+	}
+
+	focus = {
 		id = SPR_the_inevitable_counterblow
 		available = {
 			has_country_leader = {
-				name = "Anarchist Commune"
+				character = SPR_anarchist_commune
 				ruling_only = yes
 			}
 		}
@@ -8454,7 +8490,14 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = SPR_recovering_from_civil_war_focus_tt
 			add_ideas = SPR_the_inevitable_counterblow
-			add_country_leader_trait = anarchist_zeal
+			if = { # Target the Commune directly so the trait cannot land on another ruling leader
+				limit = {
+					has_character = SPR_anarchist_commune
+				}
+				SPR_anarchist_commune = {
+					add_country_leader_trait = anarchist_zeal
+				}
+			}
 			hidden_effect = {
 				news_event = { id = lar_news.22 hours = 6 }
 			}
@@ -8490,7 +8533,7 @@ focus_tree = {
 				set_state_flag = SPR_improve_military_infrastructure_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8506,7 +8549,7 @@ focus_tree = {
 				set_state_flag = SPR_improve_military_infrastructure_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8522,7 +8565,7 @@ focus_tree = {
 				set_state_flag = SPR_improve_military_infrastructure_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8538,7 +8581,7 @@ focus_tree = {
 				set_state_flag = SPR_improve_military_infrastructure_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8575,7 +8618,7 @@ focus_tree = {
 						province = {
 							id = 6756
 						}
-						level = 3
+						level = 6
 						instant_build = yes
 					}
 				}
@@ -8586,7 +8629,7 @@ focus_tree = {
 							id = 3737
 							id = 3931
 						}
-						level = 3
+						level = 6
 						instant_build = yes
 					}
 				}
@@ -8596,7 +8639,7 @@ focus_tree = {
 						province = {
 							id = 11838
 						}
-						level = 3
+						level = 6
 						instant_build = yes
 					}
 				}
@@ -8607,7 +8650,7 @@ focus_tree = {
 							id = 915
 							id = 899
 						}
-						level = 3
+						level = 6
 						instant_build = yes
 					}
 				}
@@ -8620,7 +8663,7 @@ focus_tree = {
 							id = 11779
 							id = 9824
 						}
-						level = 3
+						level = 6
 						instant_build = yes
 					}
 				}
@@ -8656,7 +8699,7 @@ focus_tree = {
 							id = 13228
 							id = 10094
 						}
-						level = 3
+						level = 6
 						instant_build = yes
 					}
 				}
@@ -8666,7 +8709,7 @@ focus_tree = {
 						province = {
 							id = 7153
 						}
-						level = 3
+						level = 6
 						instant_build = yes
 					}
 				}
@@ -8709,7 +8752,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_coastal = yes
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -8720,7 +8763,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_coastal = yes
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -8731,7 +8774,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_coastal = yes
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -8747,7 +8790,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_naval_base = yes
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 					add_building_construction = {
@@ -8756,7 +8799,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_naval_base = yes
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -8783,10 +8826,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPR_militarize_the_industry_1mil }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8802,10 +8845,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_militarize_the_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8819,10 +8862,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_militarize_the_industry_1mil }
 				}
 				set_state_flag = SPR_militarize_the_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8836,10 +8879,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_militarize_the_industry_1mil }
 				}
 				set_state_flag = SPR_militarize_the_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8853,10 +8896,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_militarize_the_industry_1mil }
 				}
 				set_state_flag = SPR_militarize_the_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -8910,7 +8953,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_communal_autarky
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = excavation_tech
 			}
 			custom_effect_tooltip = SPA_reduce_reliance_on_foreign_resources_tt
@@ -8920,6 +8963,10 @@ focus_tree = {
 	focus = {
 		id = SPR_faith_in_the_cause
 		available = {
+			has_country_leader = {
+				character = SPR_anarchist_commune
+				ruling_only = yes
+			}
 		}
 		bypass = {
 		}
@@ -8934,7 +8981,15 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
+			if = { # Target the Commune directly so the trait cannot land on another ruling leader
+				limit = {
+					has_character = SPR_anarchist_commune
+				}
+				SPR_anarchist_commune = {
+					add_country_leader_trait = protector_of_the_people
+				}
+			}
 		}
 	}
 
@@ -8954,17 +9009,41 @@ focus_tree = {
 		cost = 10
 
 		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH}
+		search_filters = {FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER}
 		completion_reward = {
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = land_doctrine
 			}
 			swap_ideas = {
 				remove_idea = SPR_the_threats_abound_2
 				add_idea = SPR_the_threats_abound_3
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_to_do_that_which_is_right
+		available = {
+		}
+		bypass = {
+		}
+		prerequisite = { focus = SPR_militarize_the_people }
+		
+		icon = GFX_focus_ITA_corpo_volontari_della_liberta
+		x = 2
+		y = 1
+		relative_position_id = SPR_militarize_the_people
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = SPR_the_threats_abound_3
+				add_idea = SPR_the_threats_abound_4
 			}
 		}
 	}
@@ -9076,7 +9155,7 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 				ideology = communism
-				popularity = 0.1
+				popularity = 0.2
 			}
 			activate_mission = SPR_anarchist_uprising_mission
 		}
@@ -9139,6 +9218,30 @@ focus_tree = {
 						division = "division_template = \"Euzko Gudarosteko Eskuadroia\" start_experience_factor = 0.1" 
 						owner = ROOT
 					}
+					create_unit = {
+						division = "division_template = \"Euzko Gudarosteko Eskuadroia\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Euzko Gudarosteko Eskuadroia\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Euzko Gudarosteko Eskuadroia\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Euzko Gudarosteko Eskuadroia\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Euzko Gudarosteko Eskuadroia\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Euzko Gudarosteko Eskuadroia\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
 				}
 			}
 		}
@@ -9170,7 +9273,7 @@ focus_tree = {
 					province = {
 						id = 740
 					}
-					level = 3
+					level = 6
 					instant_build = yes
 				}
 			}
@@ -9198,7 +9301,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 			swap_ideas = {
 				remove_idea = SPR_disbanded_army_1
 				add_idea = SPR_disbanded_army_2
@@ -9230,7 +9333,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
 			set_party_name = { ideology = communism long_name = SPR_communism_independent_party_long name = SPR_communism_independent_party }
-			add_stability = 0.05
+			add_stability = 0.1
 			SOV = {
 				add_opinion_modifier = { target = ROOT modifier = SPR_hinder_nkvd_interference }
 				add_ai_strategy = {
@@ -9310,7 +9413,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
 			add_stability = -0.1
-			add_political_power = 120
+			add_political_power = 240
 			SOV = { add_opinion_modifier = { target = ROOT modifier = SPR_the_stalinist_doctrine } }
 			custom_effect_tooltip = available_military_high_command
 			show_ideas_tooltip = SPR_wilhelm_zaisser
@@ -9334,8 +9437,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_stability = 0.05
-			add_political_power = 120
+			add_stability = 0.1
+			add_political_power = 240
 		}
 	}
 
@@ -9378,10 +9481,10 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
 			add_stability = -0.1
-			add_political_power = 200
+			add_political_power = 400
 			add_popularity = {
 				ideology = communism
-				popularity = 0.05
+				popularity = 0.1
 			}
 		}
 	}
@@ -9478,7 +9581,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_war_support = 0.05
+			add_war_support = 0.1
 			add_timed_idea = { idea = SPR_popular_front_1 days = 730 }
 		}
 	}
@@ -9504,7 +9607,7 @@ focus_tree = {
 			custom_effect_tooltip = SPR_anti_fascist_unity_tt
 			add_days_mission_timeout = {
 				mission = SPR_anarchist_uprising_mission
-				days = 140
+				days = 280
 			}
 		}
 	}
@@ -9566,7 +9669,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 			every_owned_state = {
 				limit = {
 					OR = {
@@ -9629,7 +9732,7 @@ focus_tree = {
 				}
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -9655,17 +9758,17 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_repair_and_expand_the_dockyards_2DY }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
 		}
 
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
@@ -9675,10 +9778,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				set_state_flag = SPR_repair_and_expand_the_dockyards_2DY
@@ -9693,10 +9796,10 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPR_repair_and_expand_the_dockyards_2DY }
 				}
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				set_state_flag = SPR_repair_and_expand_the_dockyards_2DY
@@ -9721,28 +9824,28 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			navy_experience = 75
+			navy_experience = 150
 			add_tech_bonus = {
 				name = SPR_the_peoples_fleet
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPR_the_peoples_fleet
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPR_the_peoples_fleet
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ss_tech
 			}
 			add_mastery_bonus = {
 				name = SPR_the_peoples_fleet
-				bonus = 0.2
+				bonus = 0.4
 				days = 180
 				track = submarines
 			}
@@ -9768,7 +9871,7 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_land_redistribution_1slot }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 			}
 		}
 
@@ -9782,7 +9885,7 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				set_state_flag = SPR_land_redistribution_1slot
 			}
 			random_owned_controlled_state = {
@@ -9795,7 +9898,7 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPR_land_redistribution_1slot }
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				set_state_flag = SPR_land_redistribution_1slot
 			}
 			random_owned_controlled_state = {
@@ -9808,7 +9911,7 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPR_land_redistribution_1slot }
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				set_state_flag = SPR_land_redistribution_1slot
 			}
 			random_owned_controlled_state = {
@@ -9821,7 +9924,7 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPR_land_redistribution_1slot }
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				set_state_flag = SPR_land_redistribution_1slot
 			}
 			random_owned_controlled_state = {
@@ -9834,7 +9937,7 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPR_land_redistribution_1slot }
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				set_state_flag = SPR_land_redistribution_1slot
 			}
 		}
@@ -9859,19 +9962,19 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPR_expand_the_means_of_production_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
 			every_state = {
 				limit	= {	has_state_flag = SPR_expand_the_means_of_production_2mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -9881,7 +9984,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_expand_the_means_of_production
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			random_owned_controlled_state = {
@@ -9893,10 +9996,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_expand_the_means_of_production_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -9910,10 +10013,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_expand_the_means_of_production_2civ }
 				}
 				set_state_flag = SPR_expand_the_means_of_production_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -9938,7 +10041,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -9962,7 +10065,7 @@ focus_tree = {
 			set_politics = {
 				ruling_party = communism
 			}
-			add_stability = 0.1
+			add_stability = 0.2
 			every_owned_state = {
 				limit = {
 					OR = {
@@ -9997,10 +10100,10 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 				ideology = communism
-				popularity = 0.05
+				popularity = 0.1
 			}
-			add_stability = 0.05
-			add_political_power = 60
+			add_stability = 0.1
+			add_political_power = 120
 		}
 	}
 
@@ -10021,18 +10124,18 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			army_experience = 25
+			army_experience = 50
 			remove_ideas = SPR_disbanded_army_2
 			add_tech_bonus = {
 				name = SPR_the_spanish_red_army
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = motorized_equipment
 			}
 			add_doctrine_cost_reduction = {
 				name = SPR_the_spanish_red_army
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = land_doctrine
 			}
 		}
@@ -10105,7 +10208,7 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = communism
-			    popularity = 0.05
+			    popularity = 0.1
 			}
 			SOV = {
 				add_timed_idea = { idea = SPA_spanish_civil_war_commitments days = 730 }
@@ -10137,10 +10240,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_soviet_equipment_shipments_1mil }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10150,7 +10253,7 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = communism
-			    popularity = 0.05
+			    popularity = 0.1
 			}
 			SOV = {
 				add_timed_idea = { idea = SPR_equipment_shipments days = 730 }
@@ -10166,10 +10269,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_soviet_equipment_shipments_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10183,10 +10286,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_soviet_equipment_shipments_1mil }
 				}
 				set_state_flag = SPR_soviet_equipment_shipments_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10200,10 +10303,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_soviet_equipment_shipments_1mil }
 				}
 				set_state_flag = SPR_soviet_equipment_shipments_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10230,8 +10333,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			army_experience = 25
-			add_war_support = 0.1
+			army_experience = 50
+			add_war_support = 0.2
 			add_ideas = SPR_soviet_military_advisors
 			custom_effect_tooltip = SPR_seize_public_transport_tt
 		}
@@ -10259,10 +10362,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_soviet_industrial_aid_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -10273,7 +10376,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_soviet_industrial_aid
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			add_timed_idea = { idea = SPR_soviet_industrial_aid days = 730 }
@@ -10286,10 +10389,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_soviet_industrial_aid_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -10318,20 +10421,20 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 			    ideology = communism
-			    popularity = 0.05
+			    popularity = 0.1
 			}
 			add_to_tech_sharing_group = spr_research
 			SOV = { add_to_tech_sharing_group = spr_research }
 			add_tech_bonus = {
 				name = SPR_soviet_technological_advancements
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = infantry_weapons
 			}
 			add_tech_bonus = {
 				name = SPR_soviet_technological_advancements
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = armor
 			}
 		}
@@ -10360,10 +10463,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit	= {	has_state_flag = SPR_soviet_recovery_aid_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -10401,10 +10504,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_soviet_recovery_aid_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -10526,13 +10629,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_arm_the_tide
 				bonus = 1.0
-				uses = 2
+				uses = 4
 				category = infantry_weapons
 			}
 			add_tech_bonus = {
 				name = SPR_arm_the_tide
 				bonus = 1.0
-				uses = 2
+				uses = 4
 				category = artillery
 			}
 		}
@@ -10592,13 +10695,13 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
-				uses = 2
+				uses = 4
 				category = land_doctrine
 			}
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = air_doctrine
 			}
 		}
@@ -10625,7 +10728,7 @@ focus_tree = {
 			add_doctrine_cost_reduction = {
 				name = SPA_doctrinal_advancements
 				cost_reduction = 0.5
-				uses = 2
+				uses = 4
 				category = land_doctrine
 			}
 		}
@@ -10650,10 +10753,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_nationalize_the_industry_1civ }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10664,7 +10767,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_nationalize_the_industry
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			random_owned_controlled_state = {
@@ -10676,10 +10779,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_nationalize_the_industry_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10693,10 +10796,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_nationalize_the_industry_1civ }
 				}
 				set_state_flag = SPR_nationalize_the_industry_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10710,10 +10813,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_nationalize_the_industry_1civ }
 				}
 				set_state_flag = SPR_nationalize_the_industry_1civ
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10738,7 +10841,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -10761,10 +10864,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_increase_arms_production_1mil }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10780,10 +10883,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_increase_arms_production_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10797,10 +10900,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_increase_arms_production_1mil }
 				}
 				set_state_flag = SPR_increase_arms_production_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10814,10 +10917,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_increase_arms_production_1mil }
 				}
 				set_state_flag = SPR_increase_arms_production_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -10962,8 +11065,9 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					any_country = {
-						original_tag = SOV
+					any_country_with_original_tag = {
+						exists = yes
+						original_tag_to_check = SOV
 						has_government = communism
 						NOT = { has_completed_focus = SOV_the_right_opposition }
 					}
@@ -11030,7 +11134,7 @@ focus_tree = {
 						province = {
 							id = 6756
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -11041,7 +11145,7 @@ focus_tree = {
 							id = 3737
 							id = 3931
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -11051,7 +11155,7 @@ focus_tree = {
 						province = {
 							id = 11838
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -11062,7 +11166,7 @@ focus_tree = {
 							id = 915
 							id = 899
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -11075,7 +11179,7 @@ focus_tree = {
 							id = 11779
 							id = 9824
 						}
-						level = 2
+						level = 4
 						instant_build = yes
 					}
 				}
@@ -11093,7 +11197,7 @@ focus_tree = {
 						all_provinces = yes
 						limit_to_naval_base = yes
 					}
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				add_building_construction = {
@@ -11102,7 +11206,7 @@ focus_tree = {
 						all_provinces = yes
 						limit_to_naval_base = yes
 					}
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11169,25 +11273,25 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_modernize_the_armed_forces
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = infantry_weapons
 			}
 			add_tech_bonus = {
 				name = SPR_modernize_the_armed_forces
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = artillery
 			}
 			add_tech_bonus = {
 				name = SPR_modernize_the_armed_forces
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = light_fighter
 			}
 			add_tech_bonus = {
 				name = SPR_modernize_the_armed_forces
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = armor
 			}
 		}
@@ -11234,6 +11338,12 @@ focus_tree = {
 			is_subject = no
 		}
 		bypass = {
+			FRA = {
+				OR = {
+					exists = no
+					is_ally_with = ROOT
+				}
+			}
 		}
 		prerequisite = { focus = SPR_modernize_the_armed_forces }
 
@@ -11242,6 +11352,8 @@ focus_tree = {
 		y = 1
 		relative_position_id = SPR_modernize_the_armed_forces
 		cost = 10
+
+		will_lead_to_war_with = FRA
 
 		available_if_capitulated = yes
 
@@ -11351,10 +11463,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_collectivize_industry_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -11370,10 +11482,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_collectivize_industry_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -11387,10 +11499,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_collectivize_industry_2civ }
 				}
 				set_state_flag = SPR_collectivize_industry_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -11420,7 +11532,7 @@ focus_tree = {
 				limit	= {	has_state_flag = SPR_connect_the_country_1inf }
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11438,7 +11550,7 @@ focus_tree = {
 				set_state_flag = SPR_connect_the_country_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11454,7 +11566,7 @@ focus_tree = {
 				set_state_flag = SPR_connect_the_country_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11470,7 +11582,7 @@ focus_tree = {
 				set_state_flag = SPR_connect_the_country_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11486,7 +11598,7 @@ focus_tree = {
 				set_state_flag = SPR_connect_the_country_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11502,7 +11614,7 @@ focus_tree = {
 				set_state_flag = SPR_connect_the_country_1inf
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11531,10 +11643,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_transplant_soviet_industry_2mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -11550,10 +11662,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_transplant_soviet_industry_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -11567,10 +11679,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_transplant_soviet_industry_2mil }
 				}
 				set_state_flag = SPR_transplant_soviet_industry_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -11658,15 +11770,15 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_slipway_enlargement_2DY }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11675,7 +11787,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
@@ -11685,15 +11797,15 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_slipway_enlargement_2DY
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11707,15 +11819,15 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_slipway_enlargement_2DY }
 				}
 				set_state_flag = SPR_slipway_enlargement_2DY
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -11742,23 +11854,23 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			navy_experience = 50
+			navy_experience = 100
 			add_tech_bonus = {
 				name = SPR_a_red_fleet
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPR_a_red_fleet
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = ca_tech
 			}
 			add_tech_bonus = {
 				name = SPR_a_red_fleet
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = bb_tech
 			}
 		}
@@ -11790,8 +11902,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_political_power = 60
-			add_war_support = 0.05
+			add_political_power = 120
+			add_war_support = 0.1
 			activate_mission = SPR_anarchist_uprising_mission
 			custom_effect_tooltip = available_military_high_command
 			show_ideas_tooltip = SPR_antonio_escobar_huerta
@@ -11816,7 +11928,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
-			add_stability = 0.05
+			add_stability = 0.1
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = SPR_jesus_hernandez_tomas
 		}
@@ -11840,7 +11952,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_political_power = 200
+			add_political_power = 400
 		}
 	}
 
@@ -11871,7 +11983,7 @@ focus_tree = {
 
 		completion_reward = {
 			effect_tooltip = {
-				add_war_support = 0.15
+				add_war_support = 0.3
 				FRA = {
 					add_timed_idea = { idea = SPR_equipment_shipments days = 730 }
 					add_opinion_modifier = { target = ROOT modifier = SPA_spanish_civil_war_commitments }
@@ -11901,7 +12013,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			add_stability = 0.1
+			add_stability = 0.2
 		}
 	}
 
@@ -11956,6 +12068,10 @@ focus_tree = {
 						division = "name = \"1. Carabineros\" division_template = \"Carabineros\" start_experience_factor = 0.1" 
 						owner = ROOT
 					}
+					create_unit = {
+						division = "division_template = \"Carabineros\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
 				}
 				random_owned_controlled_state = {
 					limit = {
@@ -11963,6 +12079,10 @@ focus_tree = {
 					}
 					create_unit = {
 						division = "name = \"2. Carabineros\" division_template = \"Carabineros\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Carabineros\" start_experience_factor = 0.1" 
 						owner = ROOT
 					}
 				}
@@ -11974,6 +12094,10 @@ focus_tree = {
 						division = "name = \"3. Carabineros\" division_template = \"Carabineros\" start_experience_factor = 0.1" 
 						owner = ROOT
 					}
+					create_unit = {
+						division = "division_template = \"Carabineros\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
 				}
 				random_owned_controlled_state = {
 					limit = {
@@ -11983,6 +12107,10 @@ focus_tree = {
 						division = "name = \"4. Carabineros\" division_template = \"Carabineros\" start_experience_factor = 0.1" 
 						owner = ROOT
 					}
+					create_unit = {
+						division = "division_template = \"Carabineros\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
 				}
 				random_owned_controlled_state = {
 					limit = {
@@ -11990,6 +12118,10 @@ focus_tree = {
 					}
 					create_unit = {
 						division = "name = \"5. Carabineros\" division_template = \"Carabineros\" start_experience_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "division_template = \"Carabineros\" start_experience_factor = 0.1" 
 						owner = ROOT
 					}
 				}
@@ -12021,13 +12153,13 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_the_popular_army
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = infantry_weapons
 			}
 			add_doctrine_cost_reduction = {
 				name = SPR_the_popular_army
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = land_doctrine
 			}
 		}
@@ -12086,7 +12218,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_victory_point = yes
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -12100,7 +12232,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_victory_point > 2
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -12114,7 +12246,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_victory_point > 9
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -12128,7 +12260,7 @@ focus_tree = {
 							all_provinces = yes
 							limit_to_victory_point > 29
 						}
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -12154,7 +12286,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -12177,8 +12309,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
-			add_stability = 0.05
-			add_war_support = 0.1
+			add_stability = 0.1
+			add_war_support = 0.2
 		}
 	}
 
@@ -12232,8 +12364,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL}
 		completion_reward = {
-			add_stability = 0.1
-			add_political_power = 120
+			add_stability = 0.2
+			add_political_power = 240
 		}
 	}
 
@@ -12256,10 +12388,10 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
-			add_stability = 0.1
+			add_stability = 0.2
 			add_popularity = {
 				ideology = democratic
-				popularity = 0.1
+				popularity = 0.2
 			}
 		}
 	}
@@ -12326,7 +12458,7 @@ focus_tree = {
 			}
 			add_popularity = {
 			    ideology = democratic
-			    popularity = 0.1
+			    popularity = 0.2
 			}
 			effect_tooltip = {
 				SOV = {
@@ -12455,11 +12587,11 @@ focus_tree = {
 			}
 			else_if = {
 				limit = {
-					any_country = {
+					any_collection_element = {
+						collection = game:all_majors
 						has_government = democratic
 						is_faction_leader = yes
 						NOT = { has_war_with = ROOT }
-						is_major = yes
 					}
 				}
 				random_country = {
@@ -12604,19 +12736,19 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_foreign_industrial_aid_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
 			every_state = {
 				limit = { has_state_flag = SPR_foreign_industrial_aid_2mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -12667,10 +12799,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_foreign_industrial_aid_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -12684,10 +12816,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_foreign_industrial_aid_2civ }
 				}
 				set_state_flag = SPR_foreign_industrial_aid_2mil
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -12713,7 +12845,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_STABILITY}
 		completion_reward = {
 			custom_effect_tooltip = SPR_recovering_from_civil_war_focus_tt
-			add_stability = 0.2
+			add_stability = 0.4
 		}
 	}
 
@@ -12810,7 +12942,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_research_slot = 1
+			add_research_slot = 2
 		}
 	}
 
@@ -12870,19 +13002,19 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_engineering_advances
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = industry
 			}
 			add_tech_bonus = {
 				name = SPR_engineering_advances
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = light_fighter
 			}
 			add_tech_bonus = {
 				name = SPR_engineering_advances
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = armor
 			}
 		}
@@ -12907,10 +13039,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_rebuild_the_nation_2civ }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -12926,10 +13058,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_rebuild_the_nation_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -12943,10 +13075,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_rebuild_the_nation_2civ }
 				}
 				set_state_flag = SPR_rebuild_the_nation_2civ
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -12992,11 +13124,11 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			army_experience = 15
+			army_experience = 30
 			add_doctrine_cost_reduction = {
 				name = SPR_engineering_advances
 				cost_reduction = 0.5
-				uses = 2
+				uses = 4
 				category = land_doctrine
 			}
 		}
@@ -13020,7 +13152,7 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = {
-			army_experience = 25
+			army_experience = 50
 			swap_ideas = {
 				remove_idea = SPR_professional_military_1
 				add_idea = SPR_professional_military_2
@@ -13047,17 +13179,17 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_revive_the_republican_navy_1DY }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = dockyard
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
 		}
 
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
@@ -13067,10 +13199,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = dockyard
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				set_state_flag = SPR_revive_the_republican_navy_1DY
@@ -13085,10 +13217,10 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPR_revive_the_republican_navy_1DY }
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = dockyard
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				set_state_flag = SPR_revive_the_republican_navy_1DY
@@ -13103,10 +13235,10 @@ focus_tree = {
 					is_core_of = ROOT
 					NOT = { has_state_flag = SPR_revive_the_republican_navy_1DY }
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = dockyard
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 				set_state_flag = SPR_revive_the_republican_navy_1DY
@@ -13132,17 +13264,17 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			navy_experience = 25
+			navy_experience = 50
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
-				uses = 2
+				uses = 4
 				category = dd_tech
 			}
 			add_tech_bonus = {
 				name = SPR_navy_modernization
 				bonus = 1
-				uses = 2
+				uses = 4
 				category = ca_tech
 			}
 		}
@@ -13167,11 +13299,11 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			navy_experience = 50
+			navy_experience = 100
 			add_doctrine_cost_reduction = {
 				name = SPR_navy_modernization
 				cost_reduction = 0.5
-				uses = 3
+				uses = 6
 				category = naval_doctrine
 			}
 		}
@@ -13197,10 +13329,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_prepare_for_the_next_war_2mil }
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -13209,11 +13341,11 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
-			add_war_support = 0.1
+			add_war_support = 0.2
 			add_doctrine_cost_reduction = {
 				name = SPR_engineering_advances
 				cost_reduction = 0.5
-				uses = 1
+				uses = 2
 				category = land_doctrine
 			}
 			random_owned_controlled_state = {
@@ -13225,10 +13357,10 @@ focus_tree = {
 					}
 					is_core_of = ROOT
 				}
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 4
 					instant_build = yes
 				}
 				set_state_flag = SPR_prepare_for_the_next_war_2mil
@@ -13256,10 +13388,10 @@ focus_tree = {
 		complete_tooltip = {
 			every_state = {
 				limit = { has_state_flag = SPR_wartime_industry_1mil }
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -13275,10 +13407,10 @@ focus_tree = {
 					is_core_of = ROOT
 				}
 				set_state_flag = SPR_wartime_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -13292,10 +13424,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_wartime_industry_1mil }
 				}
 				set_state_flag = SPR_wartime_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -13309,10 +13441,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_wartime_industry_1mil }
 				}
 				set_state_flag = SPR_wartime_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -13326,10 +13458,10 @@ focus_tree = {
 					NOT = { has_state_flag = SPR_wartime_industry_1mil }
 				}
 				set_state_flag = SPR_wartime_industry_1mil
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -13356,7 +13488,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SPR_fuel_for_the_war_machine
 				bonus = 1.5
-				uses = 2
+				uses = 4
 				category = excavation_tech
 			}
 			custom_effect_tooltip = SPA_reduce_reliance_on_foreign_resources_tt

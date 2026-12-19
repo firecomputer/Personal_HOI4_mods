@@ -14,4 +14,18 @@ on_actions = {
 			buffed_bombing_update_country_modifiers = yes
 		}
 	}
+
+	# Fire the staged upgrade on the exact day (1940/1943/1945.6.25).
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					difficulty < 3
+				}
+				buffed_bombing_advance_stage = yes
+				buffed_bombing_sync_player_stage_ideas = yes
+			}
+		}
+	}
 }

@@ -197,5 +197,385 @@ ideas = {
 				}
 			}
 		}
+
+		# Stage 1 (1/3 of BN_player_navy_spirit). Generated from the final idea.
+		BN_player_navy_spirit_stage1 = {
+
+			picture = GFX_idea_fleet_in_being_navy_spirit
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_hit_chance = 0.10
+				naval_damage_factor = 0.10
+				naval_defense_factor = 0.10
+				naval_critical_effect_factor = 0.10
+				naval_critical_score_chance_factor = 0.08
+				naval_torpedo_hit_chance_factor = 0.08
+				naval_light_gun_hit_chance_factor = 0.07
+				naval_heavy_gun_hit_chance_factor = 0.07
+				naval_night_attack = 0.08
+				naval_coordination = 0.07
+				navy_weather_penalty = -0.10
+
+				navy_capital_ship_attack_factor = 0.08
+				navy_capital_ship_defence_factor = 0.08
+				navy_screen_attack_factor = 0.08
+				navy_screen_defence_factor = 0.08
+				navy_submarine_attack_factor = 0.08
+				navy_submarine_defence_factor = 0.08
+				navy_submarine_detection_factor = 0.08
+				navy_carrier_air_attack_factor = 0.10
+				navy_carrier_air_agility_factor = 0.10
+				navy_carrier_air_targetting_factor = 0.10
+
+				port_strike = 0.17
+				sortie_efficiency = 0.17
+				carrier_sortie_hours_delay = -1
+				carrier_traffic = 0.13
+				carrier_night_traffic = 0.13
+				carrier_capacity_penalty_reduction = -0.13
+				air_carrier_night_penalty_reduction_factor = 0.10
+				screening_without_screens = 0.13
+				naval_strike_attack_factor = 0.10
+				naval_strike_targetting_factor = 0.10
+				naval_strike_agility_factor = 0.10
+				ships_at_battle_start = 0.05
+				strike_force_movement_org_loss = -0.13
+				naval_enemy_fleet_size_ratio_penalty_factor = 0.07
+				critical_receive_chance = -0.07
+
+				naval_speed_factor = 0.07
+				navy_max_range_factor = 0.10
+				naval_detection = 0.10
+				navy_visibility = -0.08
+				spotting_chance = 0.08
+				navy_org_factor = 0.07
+				naval_morale_factor = 0.08
+				naval_retreat_speed = 0.08
+				naval_accidents_chance = -0.17
+				navy_fuel_consumption_factor = -0.08
+
+				experience_gain_navy_factor = 0.17
+				navy_leader_start_level = 1
+				navy_leader_cost_factor = -0.17
+				navy_chief_cost_factor = -0.17
+
+				industrial_capacity_dockyard = 0.08
+				production_speed_dockyard_factor = 0.08
+				naval_doctrine_cost_factor = -0.08
+				naval_equipment_upgrade_xp_cost = -0.08
+				naval_manufacturer_cost_factor = -0.17
+
+				convoy_escort_efficiency = 0.08
+				convoy_raiding_efficiency_factor = 0.08
+				naval_invasion_capacity = 7
+				naval_invasion_prep_speed = 0.33
+				naval_invasion_penalty = -0.10
+			}
+
+			research_bonus = {
+				naval_equipment = 0.05
+				naval_doctrine = 0.05
+				cv_tech = 0.05
+			}
+
+			equipment_bonus = {
+				ship_hull_light = {
+					lg_attack = 0.07
+					torpedo_attack = 0.07
+					sub_attack = 0.07
+					anti_air_attack = 0.07
+					armor_value = 0.07
+					surface_detection = 0.07
+					sub_detection = 0.07
+					surface_visibility = -0.05
+					naval_speed = 0.03
+					reliability = 0.03
+					naval_range = 0.08
+					max_strength = 0.07
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				ship_hull_cruiser = {
+					lg_attack = 0.07
+					hg_attack = 0.07
+					torpedo_attack = 0.07
+					anti_air_attack = 0.07
+					armor_value = 0.07
+					surface_detection = 0.07
+					surface_visibility = -0.05
+					naval_speed = 0.03
+					reliability = 0.03
+					naval_range = 0.08
+					max_strength = 0.07
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				ship_hull_heavy = {
+					lg_attack = 0.07
+					hg_attack = 0.07
+					anti_air_attack = 0.07
+					armor_value = 0.07
+					surface_detection = 0.07
+					surface_visibility = -0.05
+					naval_speed = 0.03
+					reliability = 0.03
+					naval_range = 0.08
+					max_strength = 0.07
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				ship_hull_carrier = {
+					anti_air_attack = 0.12
+					armor_value = 0.07
+					surface_detection = 0.07
+					surface_visibility = -0.05
+					naval_speed = 0.03
+					reliability = 0.03
+					naval_range = 0.08
+					max_strength = 0.07
+					build_cost_ic = -0.05
+					naval_weather_penalty_factor = -0.08
+					instant = yes
+				}
+				ship_hull_mega_carrier = {
+					anti_air_attack = 0.12
+					armor_value = 0.07
+					surface_detection = 0.07
+					surface_visibility = -0.05
+					naval_speed = 0.03
+					reliability = 0.03
+					naval_range = 0.08
+					max_strength = 0.07
+					build_cost_ic = -0.05
+					naval_weather_penalty_factor = -0.08
+					instant = yes
+				}
+				ship_hull_escort_carrier = {
+					anti_air_attack = 0.12
+					sub_detection = 0.07
+					surface_detection = 0.07
+					surface_visibility = -0.07
+					naval_speed = 0.03
+					reliability = 0.03
+					naval_range = 0.08
+					max_strength = 0.07
+					build_cost_ic = -0.05
+					naval_weather_penalty_factor = -0.08
+					instant = yes
+				}
+				ship_hull_submarine = {
+					torpedo_attack = 0.07
+					sub_detection = 0.07
+					surface_visibility = -0.08
+					sub_visibility = -0.08
+					naval_speed = 0.03
+					reliability = 0.03
+					naval_range = 0.08
+					max_strength = 0.07
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+
+		# Stage 2 (2/3 of BN_player_navy_spirit). Generated from the final idea.
+		BN_player_navy_spirit_stage2 = {
+
+			picture = GFX_idea_fleet_in_being_navy_spirit
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				naval_hit_chance = 0.20
+				naval_damage_factor = 0.20
+				naval_defense_factor = 0.20
+				naval_critical_effect_factor = 0.20
+				naval_critical_score_chance_factor = 0.17
+				naval_torpedo_hit_chance_factor = 0.17
+				naval_light_gun_hit_chance_factor = 0.13
+				naval_heavy_gun_hit_chance_factor = 0.13
+				naval_night_attack = 0.17
+				naval_coordination = 0.13
+				navy_weather_penalty = -0.20
+
+				navy_capital_ship_attack_factor = 0.17
+				navy_capital_ship_defence_factor = 0.17
+				navy_screen_attack_factor = 0.17
+				navy_screen_defence_factor = 0.17
+				navy_submarine_attack_factor = 0.17
+				navy_submarine_defence_factor = 0.17
+				navy_submarine_detection_factor = 0.17
+				navy_carrier_air_attack_factor = 0.20
+				navy_carrier_air_agility_factor = 0.20
+				navy_carrier_air_targetting_factor = 0.20
+
+				port_strike = 0.33
+				sortie_efficiency = 0.33
+				carrier_sortie_hours_delay = -3
+				carrier_traffic = 0.27
+				carrier_night_traffic = 0.27
+				carrier_capacity_penalty_reduction = -0.27
+				air_carrier_night_penalty_reduction_factor = 0.20
+				screening_without_screens = 0.27
+				naval_strike_attack_factor = 0.20
+				naval_strike_targetting_factor = 0.20
+				naval_strike_agility_factor = 0.20
+				ships_at_battle_start = 0.10
+				strike_force_movement_org_loss = -0.27
+				naval_enemy_fleet_size_ratio_penalty_factor = 0.13
+				critical_receive_chance = -0.13
+
+				naval_speed_factor = 0.13
+				navy_max_range_factor = 0.20
+				naval_detection = 0.20
+				navy_visibility = -0.17
+				spotting_chance = 0.17
+				navy_org_factor = 0.13
+				naval_morale_factor = 0.17
+				naval_retreat_speed = 0.17
+				naval_accidents_chance = -0.33
+				navy_fuel_consumption_factor = -0.17
+
+				experience_gain_navy_factor = 0.33
+				navy_leader_start_level = 1
+				navy_leader_cost_factor = -0.33
+				navy_chief_cost_factor = -0.33
+
+				industrial_capacity_dockyard = 0.17
+				production_speed_dockyard_factor = 0.17
+				naval_doctrine_cost_factor = -0.17
+				naval_equipment_upgrade_xp_cost = -0.17
+				naval_manufacturer_cost_factor = -0.33
+
+				convoy_escort_efficiency = 0.17
+				convoy_raiding_efficiency_factor = 0.17
+				naval_invasion_capacity = 13
+				naval_invasion_prep_speed = 0.67
+				naval_invasion_penalty = -0.20
+			}
+
+			research_bonus = {
+				naval_equipment = 0.10
+				naval_doctrine = 0.10
+				cv_tech = 0.10
+			}
+
+			equipment_bonus = {
+				ship_hull_light = {
+					lg_attack = 0.13
+					torpedo_attack = 0.13
+					sub_attack = 0.13
+					anti_air_attack = 0.13
+					armor_value = 0.13
+					surface_detection = 0.13
+					sub_detection = 0.13
+					surface_visibility = -0.10
+					naval_speed = 0.07
+					reliability = 0.07
+					naval_range = 0.17
+					max_strength = 0.13
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_cruiser = {
+					lg_attack = 0.13
+					hg_attack = 0.13
+					torpedo_attack = 0.13
+					anti_air_attack = 0.13
+					armor_value = 0.13
+					surface_detection = 0.13
+					surface_visibility = -0.10
+					naval_speed = 0.07
+					reliability = 0.07
+					naval_range = 0.17
+					max_strength = 0.13
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_heavy = {
+					lg_attack = 0.13
+					hg_attack = 0.13
+					anti_air_attack = 0.13
+					armor_value = 0.13
+					surface_detection = 0.13
+					surface_visibility = -0.10
+					naval_speed = 0.07
+					reliability = 0.07
+					naval_range = 0.17
+					max_strength = 0.13
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_carrier = {
+					anti_air_attack = 0.23
+					armor_value = 0.13
+					surface_detection = 0.13
+					surface_visibility = -0.10
+					naval_speed = 0.07
+					reliability = 0.07
+					naval_range = 0.17
+					max_strength = 0.13
+					build_cost_ic = -0.10
+					naval_weather_penalty_factor = -0.17
+					instant = yes
+				}
+				ship_hull_mega_carrier = {
+					anti_air_attack = 0.23
+					armor_value = 0.13
+					surface_detection = 0.13
+					surface_visibility = -0.10
+					naval_speed = 0.07
+					reliability = 0.07
+					naval_range = 0.17
+					max_strength = 0.13
+					build_cost_ic = -0.10
+					naval_weather_penalty_factor = -0.17
+					instant = yes
+				}
+				ship_hull_escort_carrier = {
+					anti_air_attack = 0.23
+					sub_detection = 0.13
+					surface_detection = 0.13
+					surface_visibility = -0.13
+					naval_speed = 0.07
+					reliability = 0.07
+					naval_range = 0.17
+					max_strength = 0.13
+					build_cost_ic = -0.10
+					naval_weather_penalty_factor = -0.17
+					instant = yes
+				}
+				ship_hull_submarine = {
+					torpedo_attack = 0.13
+					sub_detection = 0.13
+					surface_visibility = -0.17
+					sub_visibility = -0.17
+					naval_speed = 0.07
+					reliability = 0.07
+					naval_range = 0.17
+					max_strength = 0.13
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
 	}
 }

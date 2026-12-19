@@ -92,6 +92,140 @@ ideas = {
 			}
 		}
 
+		buffed_bombing_player_bonus_stage1 = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				mothership_equipment = {
+					air_range = 0.17
+					instant = yes
+				}
+
+				fighter = {
+					air_agility = 0.03
+					instant = yes
+				}
+				heavy_fighter = {
+					air_agility = 0.03
+					instant = yes
+				}
+				cas = {
+					air_agility = 0.07
+					instant = yes
+				}
+				tactical_bomber = {
+					air_bombing = 0.03
+					instant = yes
+				}
+
+				strategic_bomber = {
+					air_bombing = 0.10
+					build_cost_ic = -0.07
+					air_range = 0.07
+					air_defence = 0.03
+					air_agility = 0.03
+					air_attack = 0.05
+					instant = yes
+				}
+			}
+
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.67
+				air_cas_present_factor = 0.10
+				air_range_factor = 0.03
+				local_resources_factor = 0.07
+				air_escort_efficiency = 0.08
+				air_intercept_efficiency = 0.07
+				air_nav_efficiency = 0.05
+				air_strategic_bomber_defence_factor = 0.23
+				air_strategic_bomber_night_penalty = -0.08
+				strategic_bomb_visibility = -0.05
+				air_cas_efficiency = 0.07
+				air_superiority_detect_factor = 0.05
+				air_ace_generation_chance_factor = 0.05
+				army_bonus_air_superiority_factor = 0.10
+				air_mission_xp_gain_factor = 0.05
+				air_interception_detect_factor = 0.03
+			}
+		}
+
+		buffed_bombing_player_bonus_stage2 = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				mothership_equipment = {
+					air_range = 0.33
+					instant = yes
+				}
+
+				fighter = {
+					air_agility = 0.07
+					instant = yes
+				}
+				heavy_fighter = {
+					air_agility = 0.07
+					instant = yes
+				}
+				cas = {
+					air_agility = 0.13
+					instant = yes
+				}
+				tactical_bomber = {
+					air_bombing = 0.07
+					instant = yes
+				}
+
+				strategic_bomber = {
+					air_bombing = 0.20
+					build_cost_ic = -0.13
+					air_range = 0.13
+					air_defence = 0.07
+					air_agility = 0.07
+					air_attack = 0.10
+					instant = yes
+				}
+			}
+
+			modifier = {
+				air_strategic_bomber_bombing_factor = 1.33
+				air_cas_present_factor = 0.20
+				air_range_factor = 0.07
+				local_resources_factor = 0.13
+				air_escort_efficiency = 0.17
+				air_intercept_efficiency = 0.13
+				air_nav_efficiency = 0.10
+				air_strategic_bomber_defence_factor = 0.47
+				air_strategic_bomber_night_penalty = -0.17
+				strategic_bomb_visibility = -0.10
+				air_cas_efficiency = 0.13
+				air_superiority_detect_factor = 0.10
+				air_ace_generation_chance_factor = 0.10
+				army_bonus_air_superiority_factor = 0.20
+				air_mission_xp_gain_factor = 0.10
+				air_interception_detect_factor = 0.07
+			}
+		}
+
 		buffed_bombing_large_airframe_bonus = {
 			picture = strategic_bombing_focus
 
@@ -121,6 +255,64 @@ ideas = {
 			}
 		}
 
+		buffed_bombing_large_airframe_bonus_stage1 = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				large_plane_airframe = {
+					air_range = 0.17
+					instant = yes
+				}
+				large_plane_maritime_patrol_plane_airframe = {
+					air_range = 0.17
+					instant = yes
+				}
+				strat_bomber_intercontinental_equipment = {
+					air_range = 0.17
+					instant = yes
+				}
+			}
+		}
+
+		buffed_bombing_large_airframe_bonus_stage2 = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				large_plane_airframe = {
+					air_range = 0.33
+					instant = yes
+				}
+				large_plane_maritime_patrol_plane_airframe = {
+					air_range = 0.33
+					instant = yes
+				}
+				strat_bomber_intercontinental_equipment = {
+					air_range = 0.33
+					instant = yes
+				}
+			}
+		}
+
 		buffed_bombing_legacy_strategic_bomber_bonus = {
 			picture = strategic_bombing_focus
 
@@ -137,6 +329,48 @@ ideas = {
 			equipment_bonus = {
 				strategic_bomber = {
 					air_range = 0.50
+					instant = yes
+				}
+			}
+		}
+
+		buffed_bombing_legacy_strategic_bomber_bonus_stage1 = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				strategic_bomber = {
+					air_range = 0.17
+					instant = yes
+				}
+			}
+		}
+
+		buffed_bombing_legacy_strategic_bomber_bonus_stage2 = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				strategic_bomber = {
+					air_range = 0.33
 					instant = yes
 				}
 			}

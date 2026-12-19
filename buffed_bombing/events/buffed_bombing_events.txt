@@ -1,0 +1,47 @@
+add_namespace = buffed_bombing
+
+# Fired by buffed_bombing_advance_stage on 1940/1943/1945.6.25.
+# The stage flag and the new ideas are applied when the event fires; the
+# event only announces the upgrade.
+
+country_event = {
+	id = buffed_bombing.1
+	title = buffed_bombing.1.t
+	desc = buffed_bombing.1.desc
+	picture = GFX_report_event_airplane_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_bombing.1.a
+		custom_effect_tooltip = buffed_bombing.1.tt
+	}
+}
+
+country_event = {
+	id = buffed_bombing.2
+	title = buffed_bombing.2.t
+	desc = buffed_bombing.2.desc
+	picture = GFX_report_event_generic_bombers
+
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_bombing.2.a
+		custom_effect_tooltip = buffed_bombing.2.tt
+	}
+}
+
+country_event = {
+	id = buffed_bombing.3
+	title = buffed_bombing.3.t
+	desc = buffed_bombing.3.desc
+	picture = GFX_report_event_GER_bombers
+
+	is_triggered_only = yes
+
+	option = {
+		name = buffed_bombing.3.a
+		custom_effect_tooltip = buffed_bombing.3.tt
+	}
+}

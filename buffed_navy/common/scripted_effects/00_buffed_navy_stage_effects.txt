@@ -1,0 +1,80 @@
+# Date-staged player bonuses.
+#   before 1940.6.25 : none
+#   1940.6.25        : stage 1 (1/3 of the final values)
+#   1943.6.25        : stage 2 (2/3 of the final values)
+#   1945.6.25        : stage 3 (the original full-strength ideas)
+# Country flags are the authoritative save-state. A country that becomes a
+# player country later (tag switch, late bookmark, old save) catches up to the
+# highest stage reached by the current date with a single event.
+# Every effect here is caller-gated: the caller decides who is a player, so a
+# helper mod may also apply them to observer-locked countries.
+
+BN_remove_navy_spirits = {
+	remove_ideas = BN_player_navy_spirit_stage1
+	remove_ideas = BN_player_navy_spirit_stage2
+	remove_ideas = BN_player_navy_spirit
+}
+
+BN_advance_stage = {
+	if = {
+		limit = {
+			NOT = { date < 1945.6.25 }
+			NOT = { has_country_flag = BN_stage_3 }
+		}
+		set_country_flag = BN_stage_1
+		set_country_flag = BN_stage_2
+		set_country_flag = BN_stage_3
+		country_event = { id = buffed_navy.3 }
+	}
+	else_if = {
+		limit = {
+			NOT = { date < 1943.6.25 }
+			NOT = { has_country_flag = BN_stage_2 }
+		}
+		set_country_flag = BN_stage_1
+		set_country_flag = BN_stage_2
+		country_event = { id = buffed_navy.2 }
+	}
+	else_if = {
+		limit = {
+			NOT = { date < 1940.6.25 }
+			NOT = { has_country_flag = BN_stage_1 }
+		}
+		set_country_flag = BN_stage_1
+		country_event = { id = buffed_navy.1 }
+	}
+}
+
+# Grants exactly one Buffed Navy spirit matching the reached stage.
+BN_sync_navy_spirit = {
+	if = {
+		limit = { has_country_flag = BN_stage_3 }
+		remove_ideas = BN_player_navy_spirit_stage1
+		remove_ideas = BN_player_navy_spirit_stage2
+		if = {
+			limit = { NOT = { has_idea = BN_player_navy_spirit } }
+			add_ideas = BN_player_navy_spirit
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BN_stage_2 }
+		remove_ideas = BN_player_navy_spirit_stage1
+		remove_ideas = BN_player_navy_spirit
+		if = {
+			limit = { NOT = { has_idea = BN_player_navy_spirit_stage2 } }
+			add_ideas = BN_player_navy_spirit_stage2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = BN_stage_1 }
+		remove_ideas = BN_player_navy_spirit_stage2
+		remove_ideas = BN_player_navy_spirit
+		if = {
+			limit = { NOT = { has_idea = BN_player_navy_spirit_stage1 } }
+			add_ideas = BN_player_navy_spirit_stage1
+		}
+	}
+	else = {
+		BN_remove_navy_spirits = yes
+	}
+}
