@@ -1,6 +1,7 @@
 ideas = {
 	hidden_ideas = {
-		# Global baseline: every country, including AI, gains 50% less mastery.
+		# Retired: mastery gain is back to the vanilla baseline for every country.
+		# Kept defined with no modifier so old saves can load and remove it.
 		cheap_doctrines_global_mastery_reduction = {
 			allowed = {
 				always = no
@@ -11,13 +12,6 @@ ideas = {
 			}
 
 			removal_cost = -1
-
-			modifier = {
-				land_mastery_gain_factor = -0.50
-				naval_mastery_gain_factor = -0.50
-				air_mastery_gain_factor = -0.50
-				special_forces_mastery_gain_factor = -0.50
-			}
 		}
 
 		# Global baseline: Land and Naval Doctrines cost 100% more for every
@@ -66,10 +60,10 @@ ideas = {
 				air_spirit_category_type_cost_factor = 0.50
 				army_chief_cost_factor = -0.50
 
-				land_mastery_gain_factor = 1.00
-				naval_mastery_gain_factor = 1.00
-				air_mastery_gain_factor = 1.00
-				special_forces_mastery_gain_factor = 1.00
+				land_mastery_gain_factor = 15.00
+				naval_mastery_gain_factor = 15.00
+				air_mastery_gain_factor = 15.00
+				special_forces_mastery_gain_factor = 15.00
 			}
 		}
 
@@ -100,10 +94,10 @@ ideas = {
 				air_spirit_category_type_cost_factor = 0.50
 				army_chief_cost_factor = -0.50
 
-				land_mastery_gain_factor = 1.00
-				naval_mastery_gain_factor = 1.00
-				air_mastery_gain_factor = 1.00
-				special_forces_mastery_gain_factor = 1.00
+				land_mastery_gain_factor = 15.00
+				naval_mastery_gain_factor = 15.00
+				air_mastery_gain_factor = 15.00
+				special_forces_mastery_gain_factor = 15.00
 			}
 		}
 
@@ -133,10 +127,10 @@ ideas = {
 				air_spirit_category_type_cost_factor = 0.50
 				army_chief_cost_factor = -0.50
 
-				land_mastery_gain_factor = 1.00
-				naval_mastery_gain_factor = 1.00
-				air_mastery_gain_factor = 1.00
-				special_forces_mastery_gain_factor = 1.00
+				land_mastery_gain_factor = 15.00
+				naval_mastery_gain_factor = 15.00
+				air_mastery_gain_factor = 15.00
+				special_forces_mastery_gain_factor = 15.00
 			}
 		}
 
@@ -167,10 +161,10 @@ ideas = {
 				air_spirit_category_type_cost_factor = 0.50
 				army_chief_cost_factor = -0.50
 
-				land_mastery_gain_factor = 1.00
-				naval_mastery_gain_factor = 1.00
-				air_mastery_gain_factor = 1.00
-				special_forces_mastery_gain_factor = 1.00
+				land_mastery_gain_factor = 15.00
+				naval_mastery_gain_factor = 15.00
+				air_mastery_gain_factor = 15.00
+				special_forces_mastery_gain_factor = 15.00
 			}
 		}
 	}

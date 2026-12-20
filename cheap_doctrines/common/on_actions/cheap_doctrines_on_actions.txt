@@ -4,11 +4,9 @@ on_actions = {
 			every_country = {
 				if = {
 					limit = {
-						NOT = {
-							has_idea = cheap_doctrines_global_mastery_reduction
-						}
+						has_idea = cheap_doctrines_global_mastery_reduction
 					}
-					add_ideas = cheap_doctrines_global_mastery_reduction
+					remove_ideas = cheap_doctrines_global_mastery_reduction
 				}
 
 				if = {
@@ -68,15 +66,6 @@ on_actions = {
 
 	on_weekly = {
 		effect = {
-			if = {
-				limit = {
-					NOT = {
-						has_idea = cheap_doctrines_global_mastery_reduction
-					}
-				}
-				add_ideas = cheap_doctrines_global_mastery_reduction
-			}
-
 			if = {
 				limit = {
 					NOT = {
