@@ -5578,7 +5578,6 @@ country_event = {
 					factor = 0
 					has_completed_focus = SPA_a_great_spain
 					is_historical_focus_on = yes
-					is_ai = yes
 				}
 				modifier = {
 					factor = 0
@@ -5656,7 +5655,6 @@ country_event = {
 					factor = 0
 					has_completed_focus = SPA_a_great_spain
 					is_historical_focus_on = yes
-					is_ai = yes
 				}
 				modifier = {
 					factor = 0
@@ -5690,7 +5688,6 @@ country_event = {
 					factor = 0
 					has_completed_focus = SPA_a_great_spain
 					is_historical_focus_on = yes
-					is_ai = yes
 				}
 				modifier = {
 					factor = 0
