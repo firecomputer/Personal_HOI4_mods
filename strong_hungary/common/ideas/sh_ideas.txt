@@ -1,0 +1,68 @@
+# 단계가 오르면 정신을 교체한다. 수치는 누적이 아니라 해당 단계의 총합.
+ideas = {
+	country = {
+		# 비밀 재무장
+		sh_stage_1 = {
+			picture = HUN_secret_rearmament
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.01
+				production_speed_arms_factory_factor = 0.50
+				training_time_army_factor = -0.10
+				experience_gain_army_factor = 0.15
+				stability_factor = 0.10
+				custom_modifier_tooltip = sh_vehicle_hardness_tt
+			}
+		}
+		# 죄르 계획
+		sh_stage_2 = {
+			picture = generic_production_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.015
+				production_speed_arms_factory_factor = 0.50
+				production_factory_efficiency_gain_factor = 0.30
+				production_lack_of_resource_penalty_factor = -0.30
+				training_time_army_factor = -0.20
+				experience_gain_army_factor = 0.25
+				equipment_capture_factor = 0.10
+				stability_factor = 0.10
+				cavalry_attack_factor = 0.10
+				motorized_attack_factor = 0.10
+				supply_consumption_factor = 0.05
+				custom_modifier_tooltip = sh_vehicle_hardness_tt
+			}
+		}
+		# 대헝가리
+		sh_stage_3 = {
+			picture = HUN_old_hungary_reclaimed
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.025
+				production_speed_arms_factory_factor = 0.50
+				production_factory_efficiency_gain_factor = 0.40
+				production_lack_of_resource_penalty_factor = -0.40
+				training_time_army_factor = -0.25
+				experience_gain_army_factor = 0.35
+				equipment_capture_factor = 0.15
+				stability_factor = 0.15
+				cavalry_attack_factor = 0.20
+				motorized_attack_factor = 0.20
+				supply_consumption_factor = 0.10
+				custom_modifier_tooltip = sh_vehicle_hardness_tt
+			}
+		}
+	}
+}

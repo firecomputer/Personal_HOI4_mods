@@ -1,0 +1,78 @@
+# 스코프: HUN. 단계 보상은 플래그로 한 번만 지급하고, 도달한 단계는 내려가지 않는다.
+sh_update_stage = {
+	if = {
+		limit = { NOT = { has_tech = sh_vehicle_hardness } }
+		set_technology = {
+			sh_vehicle_hardness = 1
+			popup = no
+		}
+	}
+
+	# 2단계: 죄르 계획 완료 (Götterdämmerung 트리 / 구 트리)
+	if = {
+		limit = {
+			NOT = { has_country_flag = sh_stage_2_reached }
+			OR = {
+				has_completed_focus = wuw_HUN_announce_the_gyor_program
+				has_completed_focus = HUN_announce_the_gyor_program
+			}
+		}
+		set_country_flag = sh_stage_2_reached
+		country_event = { id = strong_hungary.1 }
+	}
+
+	# 3단계: 대상 주 5개 중 3개 이상 소유
+	if = {
+		limit = {
+			NOT = { has_country_flag = sh_stage_3_reached }
+			count_triggers = {
+				amount = 3
+				owns_state = 664	# 남슬로바키아
+				owns_state = 73		# 카르파티아 루테니아
+				owns_state = 76		# 북트란실바니아
+				owns_state = 83		# 크리샤나
+				owns_state = 84		# 트란실바니아
+			}
+		}
+		set_country_flag = sh_stage_3_reached
+		country_event = { id = strong_hungary.2 }
+	}
+
+	# 도달한 최고 단계의 정신만 유지
+	if = {
+		limit = { has_country_flag = sh_stage_3_reached }
+		if = {
+			limit = { NOT = { has_idea = sh_stage_3 } }
+			remove_ideas = sh_stage_1
+			remove_ideas = sh_stage_2
+			add_ideas = sh_stage_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = sh_stage_2_reached }
+		if = {
+			limit = { NOT = { has_idea = sh_stage_2 } }
+			remove_ideas = sh_stage_1
+			add_ideas = sh_stage_2
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = sh_stage_1 } }
+		add_ideas = sh_stage_1
+	}
+}
+
+# 스코프: HUN. 부다페스트에 슬롯 포함 군수공장 3개.
+sh_add_budapest_arms_factories = {
+	if = {
+		limit = { owns_state = 43 }
+		43 = {
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = arms_factory
+				level = 3
+				instant_build = yes
+			}
+		}
+	}
+}

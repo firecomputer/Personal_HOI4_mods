@@ -1,0 +1,13 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = HUN }
+				HUN = { sh_update_stage = yes }
+			}
+		}
+	}
+	on_daily_HUN = {
+		effect = { sh_update_stage = yes }
+	}
+}

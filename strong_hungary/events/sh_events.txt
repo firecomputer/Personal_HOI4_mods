@@ -1,0 +1,31 @@
+add_namespace = strong_hungary
+
+# 2단계: 죄르 계획
+country_event = {
+	id = strong_hungary.1
+	title = strong_hungary.1.t
+	desc = strong_hungary.1.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = strong_hungary.1.a
+		add_research_slot = 1
+		sh_add_budapest_arms_factories = yes
+	}
+}
+
+# 3단계: 대헝가리
+country_event = {
+	id = strong_hungary.2
+	title = strong_hungary.2.t
+	desc = strong_hungary.2.d
+	picture = GFX_report_event_hungary_gains_transylvania
+	is_triggered_only = yes
+
+	option = {
+		name = strong_hungary.2.a
+		add_research_slot = 1
+		sh_add_budapest_arms_factories = yes
+	}
+}

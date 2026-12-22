@@ -1,0 +1,16 @@
+technologies = {
+	# 연구 화면에 없는 숨김 기술. 국가정신으로는 대대 분류별 hardness를 줄 수 없어 기술로 부여한다.
+	sh_vehicle_hardness = {
+		category_vehicle_infantry = {
+			hardness = 0.333
+		}
+		category_all_armor = {
+			hardness = 0.125
+		}
+
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1936
+		ai_will_do = { factor = 0 }
+	}
+}
