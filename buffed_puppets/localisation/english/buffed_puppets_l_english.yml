@@ -27,8 +27,8 @@
 
  buffed_puppets_annexation_preparation: "Annexation Preparation"
  buffed_puppets_annexation_preparation_desc: "This country is being prepared for annexation. It receives three offmap civilian factories, +100% construction speed for every building, an additional +100% civilian factory construction speed (+200% total), +500% monthly population, extra building slots in every state it currently owns, and a very large daily autonomy reduction, but suffers §R-80%§! Army Attack. After 180 days, the overlord can annex it without political power cost and retain all of its armed forces. It receives no research slot or special project facilities."
- buffed_puppets_annexation_compliance: "Integration Administration"
- buffed_puppets_annexation_compliance_desc: "Administrative experience gained from a prepared annexation permanently increases compliance growth throughout our occupied territories."
+ buffed_puppets_integrated_administration: "Integration Administration"
+ buffed_puppets_annexation_compliance: "Integration Administration (retired)"
 
  buffed_puppets_state_slots: "Overlord Development Program"
  buffed_puppets_factory_sharing_safeguard: "Protected Puppet Industry"
@@ -41,7 +41,7 @@
  buffed_puppets_annex_subject: "Annex [FROM.GetName]"
  buffed_puppets_annex_subject_desc: "Complete the prepared integration of [FROM.GetNameDef] without spending political power. All armed forces, unit leaders, and military stockpiles will be transferred to us."
  buffed_puppets_annex_subject_ready_tt: "The §Y180-day Annexation Preparation§! period has elapsed"
- buffed_puppets_annex_subject_effect_tt: "§Y[FROM.GetNameDefCap]§! is annexed without political power cost. We retain all of its army, navy, air force, unit leaders, and military stockpiles, and gain permanent §G+50%§! compliance growth. §YOverlord Administration - Accumulated Expansion§! also permanently gains §G+1%§! Resource Gain Efficiency, §G+2%§! Local Resources, §G+10%§! Non-Core Manpower, §G+1%§! Local Manpower, and §G+1%§! Local Factories."
+ buffed_puppets_annex_subject_effect_tt: "§Y[FROM.GetNameDefCap]§! is annexed without political power cost. We retain all of its army, navy, air force, unit leaders, and military stockpiles, and its former territory gains permanent §G+50%§! compliance growth. §YOverlord Administration - Accumulated Expansion§! also permanently gains §G+1%§! Resource Gain Efficiency, §G+2%§! Local Resources, §G+10%§! Non-Core Manpower, §G+1%§! Local Manpower, and §G+1%§! Local Factories."
  buffed_puppets_subject_development_category: "Puppet Investment Programs"
  buffed_puppets_subject_development_category_desc: "AI puppets with a support spirit develop their own resources and separately run investment programs for their overlord, sharing at most three programs at once across all of its puppets. Annexation Preparation countries are excluded."
  buffed_puppets_subject_investment_started_tt: "Start an investment program. All puppets of one overlord may run at most §Y3§! programs at once in total."

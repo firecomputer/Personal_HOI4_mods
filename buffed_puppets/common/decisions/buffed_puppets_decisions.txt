@@ -125,7 +125,14 @@ buffed_puppets_decision_category = {
 					}
 				}
 
-				add_ideas = buffed_puppets_annexation_compliance
+				# Compliance help stays on the annexed territory only.
+				FROM = {
+					every_owned_state = {
+						add_dynamic_modifier = {
+							modifier = buffed_puppets_integrated_administration
+						}
+					}
+				}
 
 				annex_country = {
 					target = FROM

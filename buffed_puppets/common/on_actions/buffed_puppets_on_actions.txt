@@ -10,6 +10,16 @@ on_actions = {
 				buffed_puppets_normalize_resource_rebalancing = yes
 			}
 
+			# Old saves: the country-wide compliance idea was replaced by a
+			# state modifier on annexed territory only.
+			every_country = {
+				limit = {
+					has_idea = buffed_puppets_annexation_compliance
+				}
+
+				remove_ideas = buffed_puppets_annexation_compliance
+			}
+
 			every_country = {
 				limit = {
 					is_subject = yes

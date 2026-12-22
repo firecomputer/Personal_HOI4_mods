@@ -89,9 +89,10 @@ ideas = {
 			}
 		}
 
-		# Granted to the overlord after completing a prepared annexation. The
-		# subject's idea disappears with the annexed country, so post-annexation
-		# compliance must be modified on the country that now owns the territory.
+		# Retired: used to give the overlord a country-wide +0.50 daily
+		# compliance_gain. Kept without effects only so old saves load it and
+		# on_startup can remove it. Replaced by the state dynamic modifier
+		# buffed_puppets_integrated_administration on annexed territory.
 		buffed_puppets_annexation_compliance = {
 			picture = generic_flexible_foreign_policy
 
@@ -100,10 +101,6 @@ ideas = {
 			}
 
 			removal_cost = -1
-
-			modifier = {
-				compliance_gain = 0.50
-			}
 		}
 
 		buffed_puppets_buffed_puppet = {

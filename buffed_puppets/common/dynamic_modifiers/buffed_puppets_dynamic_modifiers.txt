@@ -6,6 +6,17 @@ buffed_puppets_state_slots = {
 	local_building_slots_factor = 1.00
 }
 
+# Applied to every state the subject owns at the moment a prepared annexation
+# completes. Scoped to those states only, so occupied territory of other
+# countries is unaffected. compliance_growth is a factor on the daily growth
+# (base 0.075/day), unlike compliance_gain, which adds a flat daily amount and
+# at +0.50 drove compliance up by roughly 1% per day everywhere.
+buffed_puppets_integrated_administration = {
+	icon = GFX_modifiers_generic_political_support
+
+	compliance_growth = 0.50
+}
+
 # Keeps factory transfers below 100% under the strongest Soviet combination:
 # COMECON (+50%) and An Iron Curtain (+15%). The backing variables are set from
 # the subject's autonomy type when a support tier is granted or normalised.
