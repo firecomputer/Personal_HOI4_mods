@@ -1,0 +1,39 @@
+merge_puppets_category = {
+	# ROOT = overlord, FROM = puppet that absorbs a neighbour
+	mp_merge_puppet = {
+		icon = generic_form_nation
+		target_array = ROOT.subjects
+		target_trigger = {
+			FROM = {
+				is_subject_of = ROOT
+				is_puppet = yes
+			}
+		}
+		available = {
+			FROM = { has_capitulated = no }
+			custom_trigger_tooltip = {
+				tooltip = mp_has_other_puppet_tt
+				any_subject_country = { mp_is_merge_candidate = yes }
+			}
+		}
+		cost = 60
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = mp_merge_puppet_effect_tt
+			hidden_effect = {
+				FROM = { save_event_target_as = mp_receiver }
+				if = {
+					limit = { any_subject_country = { mp_is_neighbor_merge_candidate = yes } }
+					mp_select_merge_targets = yes
+					country_event = { id = merge_puppets.1 }
+				}
+				else = {
+					mp_rank_puppets_by_distance = yes
+					mp_select_ranked_targets = yes
+					country_event = { id = merge_puppets.2 }
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

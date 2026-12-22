@@ -1,0 +1,11 @@
+merge_puppets_category = {
+	icon = generic_political_actions
+	priority = 10
+	visible = {
+		is_ai = no
+		any_subject_country = {
+			is_subject_of = ROOT
+			is_puppet = yes
+		}
+	}
+}

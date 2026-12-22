@@ -1,0 +1,82 @@
+add_namespace = merge_puppets
+
+# ROOT = overlord. Event targets are saved by the mp_merge_puppet decision.
+
+# Neighbouring puppets found: choose the rule
+country_event = {
+	id = merge_puppets.1
+	title = merge_puppets.1.t
+	desc = merge_puppets.1.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = merge_puppets.1.a
+		if = {
+			limit = { event_target:mp_fewest_states = { mp_is_neighbor_merge_still_valid = yes } }
+			event_target:mp_fewest_states = { mp_merge_into_receiver = yes }
+		}
+		else = { mp_refund_merge = yes }
+	}
+
+	option = {
+		name = merge_puppets.1.b
+		if = {
+			limit = { event_target:mp_fewest_troops = { mp_is_neighbor_merge_still_valid = yes } }
+			event_target:mp_fewest_troops = { mp_merge_into_receiver = yes }
+		}
+		else = { mp_refund_merge = yes }
+	}
+
+	option = {
+		name = merge_puppets.1.c
+		if = {
+			limit = { event_target:mp_fewest_factories = { mp_is_neighbor_merge_still_valid = yes } }
+			event_target:mp_fewest_factories = { mp_merge_into_receiver = yes }
+		}
+		else = { mp_refund_merge = yes }
+	}
+}
+
+# No neighbouring puppet: offer the nearest ones, two at a time
+country_event = {
+	id = merge_puppets.2
+	title = merge_puppets.2.t
+	desc = merge_puppets.2.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+
+	option = {
+		name = merge_puppets.2.a
+		if = {
+			limit = { event_target:mp_distant_1 = { mp_is_merge_still_valid = yes } }
+			event_target:mp_distant_1 = { mp_merge_into_receiver = yes }
+		}
+		else = { mp_refund_merge = yes }
+	}
+
+	option = {
+		name = merge_puppets.2.b
+		trigger = {
+			event_target:mp_receiver = { check_variable = { mp_ranked_puppets^num > 1 } }
+		}
+		if = {
+			limit = { event_target:mp_distant_2 = { mp_is_merge_still_valid = yes } }
+			event_target:mp_distant_2 = { mp_merge_into_receiver = yes }
+		}
+		else = { mp_refund_merge = yes }
+	}
+
+	# Reroll
+	option = {
+		name = merge_puppets.2.c
+		trigger = {
+			event_target:mp_receiver = { check_variable = { mp_ranked_puppets^num > 2 } }
+		}
+		custom_effect_tooltip = mp_reroll_tt
+		hidden_effect = {
+			mp_reroll_ranked_targets = yes
+			country_event = { id = merge_puppets.2 }
+		}
+	}
+}

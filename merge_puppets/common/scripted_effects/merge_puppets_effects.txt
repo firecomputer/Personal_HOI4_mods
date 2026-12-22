@@ -1,0 +1,105 @@
+# Saves the lowest-ranked neighbouring puppet for each rule as an event target.
+# ROOT = overlord, FROM = receiving puppet. Ties go to the first puppet found.
+mp_select_merge_targets = {
+	set_temp_variable = { mp_min_states = 999999 }
+	set_temp_variable = { mp_min_troops = 999999 }
+	set_temp_variable = { mp_min_factories = 999999 }
+	every_subject_country = {
+		limit = { mp_is_neighbor_merge_candidate = yes }
+		if = {
+			limit = { check_variable = { num_owned_states < mp_min_states } }
+			set_temp_variable = { mp_min_states = num_owned_states }
+			save_event_target_as = mp_fewest_states
+		}
+		if = {
+			limit = { check_variable = { deployed_army_manpower_k < mp_min_troops } }
+			set_temp_variable = { mp_min_troops = deployed_army_manpower_k }
+			save_event_target_as = mp_fewest_troops
+		}
+		if = {
+			limit = { check_variable = { num_of_controlled_factories < mp_min_factories } }
+			set_temp_variable = { mp_min_factories = num_of_controlled_factories }
+			save_event_target_as = mp_fewest_factories
+		}
+	}
+}
+
+# The chosen merge is no longer possible: give the decision cost back.
+mp_refund_merge = {
+	custom_effect_tooltip = mp_merge_invalid_tt
+	add_political_power = 60
+}
+
+# Merges THIS into event_target:mp_receiver, which gets cores on all states THIS owns.
+mp_merge_into_receiver = {
+	custom_effect_tooltip = mp_merge_cores_tt
+	hidden_effect = {
+		every_owned_state = { add_core_of = event_target:mp_receiver }
+	}
+	event_target:mp_receiver = {
+		annex_country = {
+			target = PREV
+			transfer_troops = yes
+		}
+	}
+}
+
+# Fills FROM.mp_ranked_puppets with all other puppets, nearest first, measured from capital
+# to capital. ROOT = overlord, FROM = receiving puppet. Decision scope only.
+mp_rank_puppets_by_distance = {
+	FROM = {
+		clear_array = mp_ranked_puppets
+		set_variable = { mp_ranked_index = 0 }
+	}
+	set_temp_variable = { mp_subject_count = ROOT.subjects^num }
+	for_loop_effect = {
+		end = mp_subject_count
+		if = {
+			limit = { any_subject_country = { mp_is_unranked_merge_candidate = yes } }
+			set_temp_variable = { mp_min_distance = 999999 }
+			every_subject_country = {
+				limit = { mp_is_unranked_merge_candidate = yes }
+				capital_scope = {
+					set_temp_variable = { mp_distance = distance_to@FROM.capital }
+				}
+				if = {
+					limit = { check_variable = { mp_distance < mp_min_distance } }
+					set_temp_variable = { mp_min_distance = mp_distance }
+					save_event_target_as = mp_nearest
+				}
+			}
+			event_target:mp_nearest = {
+				add_to_array = { FROM.mp_ranked_puppets = THIS }
+			}
+		}
+	}
+}
+
+# Saves the two puppets at the current ranking position as event targets, wrapping around.
+mp_select_ranked_targets = {
+	event_target:mp_receiver = {
+		set_temp_variable = { mp_first = mp_ranked_index }
+		set_temp_variable = { mp_second = mp_ranked_index }
+		add_to_temp_variable = { mp_second = 1 }
+		if = {
+			limit = { NOT = { check_variable = { mp_second < mp_ranked_puppets^num } } }
+			set_temp_variable = { mp_second = 0 }
+		}
+		set_temp_variable = { mp_pick_1 = mp_ranked_puppets^mp_first }
+		set_temp_variable = { mp_pick_2 = mp_ranked_puppets^mp_second }
+		var:mp_pick_1 = { save_event_target_as = mp_distant_1 }
+		var:mp_pick_2 = { save_event_target_as = mp_distant_2 }
+	}
+}
+
+# Moves on to the next two puppets. Only offered with three or more puppets in the ranking.
+mp_reroll_ranked_targets = {
+	event_target:mp_receiver = {
+		add_to_variable = { mp_ranked_index = 2 }
+		if = {
+			limit = { NOT = { check_variable = { mp_ranked_index < mp_ranked_puppets^num } } }
+			subtract_from_variable = { mp_ranked_index = mp_ranked_puppets^num }
+		}
+	}
+	mp_select_ranked_targets = yes
+}

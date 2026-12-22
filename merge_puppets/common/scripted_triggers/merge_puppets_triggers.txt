@@ -1,0 +1,39 @@
+# THIS = candidate, ROOT = overlord, FROM = receiving puppet. Decision scope only.
+mp_is_merge_candidate = {
+	exists = yes
+	is_subject_of = ROOT
+	is_puppet = yes
+	has_capitulated = no
+	NOT = { tag = FROM }
+}
+
+mp_is_neighbor_merge_candidate = {
+	mp_is_merge_candidate = yes
+	is_neighbor_of = FROM
+}
+
+mp_is_unranked_merge_candidate = {
+	mp_is_merge_candidate = yes
+	NOT = { is_in_array = { FROM.mp_ranked_puppets = THIS } }
+}
+
+# Used when an event option is clicked, since the situation may have changed while the
+# event was open. THIS = puppet about to be merged, ROOT = overlord.
+mp_is_merge_still_valid = {
+	exists = yes
+	is_subject_of = ROOT
+	is_puppet = yes
+	has_capitulated = no
+	event_target:mp_receiver = {
+		exists = yes
+		is_subject_of = ROOT
+		is_puppet = yes
+		has_capitulated = no
+		NOT = { tag = PREV }
+	}
+}
+
+mp_is_neighbor_merge_still_valid = {
+	mp_is_merge_still_valid = yes
+	is_neighbor_of = event_target:mp_receiver
+}
