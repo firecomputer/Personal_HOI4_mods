@@ -198,6 +198,20 @@
       "position": 26,
       "source": "local",
       "gameRegistryId": "mod/faster_spain.mod"
+    },
+    {
+      "displayName": "Merge Puppets",
+      "enabled": true,
+      "position": 27,
+      "source": "local",
+      "gameRegistryId": "mod/merge_puppets.mod"
+    },
+    {
+      "displayName": "buffed_spain",
+      "enabled": true,
+      "position": 28,
+      "source": "local",
+      "gameRegistryId": "mod/buffed_spr.mod"
     }
   ]
 }

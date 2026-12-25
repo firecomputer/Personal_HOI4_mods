@@ -116,7 +116,7 @@
       "gameRegistryId": "mod/ugc_3373299258.mod"
     },
     {
-      "displayName": "More Division Limits - 120 division cap version",
+      "displayName": "More Division Limits",
       "enabled": true,
       "position": 15,
       "source": "steam",
@@ -159,7 +159,7 @@
       "gameRegistryId": "mod/basic_economy_decisions.mod"
     },
     {
-      "displayName": "Automatic Construction Assistant",
+      "displayName": "ACA测试版",
       "enabled": true,
       "position": 21,
       "source": "steam",

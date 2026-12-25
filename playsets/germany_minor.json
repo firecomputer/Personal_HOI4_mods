@@ -191,6 +191,13 @@
       "position": 25,
       "source": "local",
       "gameRegistryId": "mod/buffed_bombing.mod"
+    },
+    {
+      "displayName": "Merge Puppets",
+      "enabled": true,
+      "position": 26,
+      "source": "local",
+      "gameRegistryId": "mod/merge_puppets.mod"
     }
   ]
 }
