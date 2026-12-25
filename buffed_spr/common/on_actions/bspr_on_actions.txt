@@ -1,0 +1,17 @@
+on_actions = {
+	# 내전 진영은 동적 태그일 수 있어 on_daily_SPR 대신 original_tag로 검사한다.
+	# 1939년 시작은 국가 역사에서 spanish_civil_war 플래그가 설정되어 같은 조건으로 처리된다.
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = SPR
+					is_ai = no
+					has_global_flag = spanish_civil_war
+					NOT = { has_idea = bspr_crucible_of_civil_war }
+				}
+				add_ideas = bspr_crucible_of_civil_war
+			}
+		}
+	}
+}
