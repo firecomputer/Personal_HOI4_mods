@@ -198,6 +198,13 @@
       "position": 26,
       "source": "local",
       "gameRegistryId": "mod/merge_puppets.mod"
+    },
+    {
+      "displayName": "infinite_player_resources",
+      "enabled": true,
+      "position": 27,
+      "source": "local",
+      "gameRegistryId": "mod/infinite_player_resources.mod"
     }
   ]
 }

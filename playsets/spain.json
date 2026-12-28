@@ -212,6 +212,13 @@
       "position": 28,
       "source": "local",
       "gameRegistryId": "mod/buffed_spr.mod"
+    },
+    {
+      "displayName": "infinite_player_resources",
+      "enabled": true,
+      "position": 29,
+      "source": "local",
+      "gameRegistryId": "mod/infinite_player_resources.mod"
     }
   ]
 }
