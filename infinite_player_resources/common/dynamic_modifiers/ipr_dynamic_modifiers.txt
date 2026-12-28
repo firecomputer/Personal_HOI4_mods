@@ -1,0 +1,11 @@
+ipr_offmap_resources = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_production_bonus
+	country_resource_steel = ipr_offmap_steel
+	country_resource_aluminium = ipr_offmap_aluminium
+	country_resource_rubber = ipr_offmap_rubber
+	country_resource_coal = ipr_offmap_coal
+	country_resource_chromium = ipr_offmap_chromium
+	country_resource_tungsten = ipr_offmap_tungsten
+	country_resource_oil = ipr_offmap_oil
+}

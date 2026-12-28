@@ -1,0 +1,7 @@
+ipr_refresh_offmap_resources = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ipr_offmap_resources } } }
+		add_dynamic_modifier = { modifier = ipr_offmap_resources }
+	}
+	force_update_dynamic_modifier = yes
+}

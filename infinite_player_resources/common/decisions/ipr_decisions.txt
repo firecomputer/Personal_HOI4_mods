@@ -1,0 +1,147 @@
+ipr_resource_expansion = {
+	ipr_steel_production = {
+		icon = GFX_decision_steel
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = {
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		cost = 60
+		fire_only_once = no
+		days_remove = 90
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			custom_effect_tooltip = ipr_steel_production_tt
+			hidden_effect = {
+				add_to_variable = { ipr_offmap_steel = 6 }
+				ipr_refresh_offmap_resources = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ipr_aluminium_production = {
+		icon = GFX_decision_aluminium
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = {
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		cost = 60
+		fire_only_once = no
+		days_remove = 90
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			custom_effect_tooltip = ipr_aluminium_production_tt
+			hidden_effect = {
+				add_to_variable = { ipr_offmap_aluminium = 6 }
+				ipr_refresh_offmap_resources = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ipr_synthetic_rubber_plant = {
+		icon = GFX_decision_rubber
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = {
+			num_of_factories > 49
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		cost = 60
+		fire_only_once = no
+		days_remove = 90
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			custom_effect_tooltip = ipr_synthetic_rubber_plant_tt
+			hidden_effect = {
+				add_to_variable = { ipr_offmap_rubber = 3 }
+				ipr_refresh_offmap_resources = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ipr_coal_production = {
+		icon = GFX_decision_coal
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = {
+			num_of_factories > 49
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		cost = 60
+		fire_only_once = no
+		days_remove = 90
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			custom_effect_tooltip = ipr_coal_production_tt
+			hidden_effect = {
+				add_to_variable = { ipr_offmap_coal = 6 }
+				ipr_refresh_offmap_resources = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ipr_chromium_production = {
+		icon = GFX_decision_chromium
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = {
+			num_of_factories > 74
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		cost = 90
+		fire_only_once = no
+		days_remove = 90
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			custom_effect_tooltip = ipr_chromium_production_tt
+			hidden_effect = {
+				add_to_variable = { ipr_offmap_chromium = 3 }
+				ipr_refresh_offmap_resources = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ipr_tungsten_production = {
+		icon = GFX_decision_tungsten
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = {
+			num_of_factories > 74
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		cost = 90
+		fire_only_once = no
+		days_remove = 90
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			custom_effect_tooltip = ipr_tungsten_production_tt
+			hidden_effect = {
+				add_to_variable = { ipr_offmap_tungsten = 3 }
+				ipr_refresh_offmap_resources = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ipr_synthetic_oil_plant = {
+		icon = GFX_decision_oil
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = {
+			num_of_factories > 74
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		cost = 90
+		fire_only_once = no
+		days_remove = 90
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			custom_effect_tooltip = ipr_synthetic_oil_plant_tt
+			hidden_effect = {
+				add_to_variable = { ipr_offmap_oil = 3 }
+				ipr_refresh_offmap_resources = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

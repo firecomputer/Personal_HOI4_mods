@@ -1,0 +1,6 @@
+ipr_resource_expansion = {
+	icon = generic_prospect_for_resources
+	priority = 10
+	allowed = { always = yes }
+	visible = { is_ai = no }
+}
