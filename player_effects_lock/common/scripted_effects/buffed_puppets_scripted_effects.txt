@@ -66,8 +66,10 @@ buffed_puppets_try_offer_buff = {
 
 # Called in the subject country's scope.
 buffed_puppets_add_appropriate_buff = {
-	# Puppet support replaces the global resource-rebalancing spirit.
-	buffed_puppets_remove_resource_rebalancing = yes
+	# Accumulated administration growth is reserved for unsupported countries.
+	remove_dynamic_modifier = {
+		modifier = buffed_puppets_resource_rebalancing_growth
+	}
 
 	if = {
 		limit = {
@@ -101,9 +103,10 @@ buffed_puppets_add_appropriate_buff = {
 # factories are granted as an effect next to it. add_offsite_building stacks, so
 # a flag guards against a second grant if the relationship is re-established.
 buffed_puppets_add_annexation_preparation = {
-	# Annexation preparation also opts this country out of the global resource
-	# rebalance, even though it is separate from the three support tiers.
-	buffed_puppets_remove_resource_rebalancing = yes
+	# Annexation preparation also gives up accumulated administration growth.
+	remove_dynamic_modifier = {
+		modifier = buffed_puppets_resource_rebalancing_growth
+	}
 
 	add_ideas = buffed_puppets_annexation_preparation
 
@@ -156,35 +159,15 @@ buffed_puppets_add_annexation_preparation = {
 	}
 }
 
-# Remove either resource-rebalancing variant. Called immediately when a puppet
-# support choice is made and by the daily normalisation safety net.
-buffed_puppets_remove_resource_rebalancing = {
-	remove_ideas = buffed_puppets_resource_rebalancing
-	remove_ideas = buffed_puppets_player_resource_rebalancing
-	remove_dynamic_modifier = {
-		modifier = buffed_puppets_resource_rebalancing_growth
-	}
-}
-
 # Apply the accumulated player administration bonuses whenever at least one
 # backing variable is positive. Called after changing any variable and by daily
 # save migration/normalisation.
-buffed_puppets_apply_resource_rebalancing_growth = {
+buffed_puppets_apply_administration_growth = {
 	if = {
 		limit = {
 			player_effects_is_human_or_locked = yes
 			buffed_puppets_has_any_buff = no
 			OR = {
-				check_variable = {
-					var = buffed_puppets_resource_gain_efficiency_bonus
-					value = 0
-					compare = greater_than
-				}
-				check_variable = {
-					var = buffed_puppets_local_resources_bonus
-					value = 0
-					compare = greater_than
-				}
 				check_variable = {
 					var = buffed_puppets_non_core_manpower_bonus
 					value = 0
@@ -215,16 +198,8 @@ buffed_puppets_apply_resource_rebalancing_growth = {
 }
 
 # ROOT is the overlord completing a prepared annexation. Every completion grows
-# resources, occupation manpower access, and occupied-factory access.
+# occupation manpower access and occupied-factory access.
 buffed_puppets_add_annexation_growth_bonus = {
-	add_to_variable = {
-		var = buffed_puppets_resource_gain_efficiency_bonus
-		value = 0.01
-	}
-	add_to_variable = {
-		var = buffed_puppets_local_resources_bonus
-		value = 0.02
-	}
 	add_to_variable = {
 		var = buffed_puppets_non_core_manpower_bonus
 		value = 0.10
@@ -238,17 +213,7 @@ buffed_puppets_add_annexation_growth_bonus = {
 		value = 0.01
 	}
 
-	buffed_puppets_apply_resource_rebalancing_growth = yes
-}
-
-# ROOT is a human overlord that completed the 180-day PP investment.
-buffed_puppets_add_resource_efficiency_investment = {
-	add_to_variable = {
-		var = buffed_puppets_resource_gain_efficiency_bonus
-		value = 0.05
-	}
-
-	buffed_puppets_apply_resource_rebalancing_growth = yes
+	buffed_puppets_apply_administration_growth = yes
 }
 
 # ROOT is a human overlord that completed a 90-day manpower-administration
@@ -263,7 +228,7 @@ buffed_puppets_add_manpower_administration_investment = {
 		value = 0.02
 	}
 
-	buffed_puppets_apply_resource_rebalancing_growth = yes
+	buffed_puppets_apply_administration_growth = yes
 }
 
 # ROOT is a human overlord that completed a 90-day factory-administration
@@ -274,54 +239,23 @@ buffed_puppets_add_factory_administration_investment = {
 		value = 0.02
 	}
 
-	buffed_puppets_apply_resource_rebalancing_growth = yes
+	buffed_puppets_apply_administration_growth = yes
 }
 
-# Called in country scope. Every active, unbuffed country receives exactly one
-# resource-rebalancing spirit: the player replacement for human countries and
-# the -70% baseline for AI countries. Countries on either puppet-support track
-# receive neither.
-buffed_puppets_normalize_resource_rebalancing = {
+# Called in country scope. Unsupported player countries keep their accumulated
+# administration growth; every other country loses the modifier.
+buffed_puppets_normalize_administration_growth = {
 	if = {
 		limit = {
-			buffed_puppets_has_any_buff = yes
-		}
-
-		buffed_puppets_remove_resource_rebalancing = yes
-	}
-	else_if = {
-		limit = {
 			player_effects_is_human_or_locked = yes
+			buffed_puppets_has_any_buff = no
 		}
 
-		remove_ideas = buffed_puppets_resource_rebalancing
-
-		if = {
-			limit = {
-				NOT = {
-					has_idea = buffed_puppets_player_resource_rebalancing
-				}
-			}
-
-			add_ideas = buffed_puppets_player_resource_rebalancing
-		}
-
-		buffed_puppets_apply_resource_rebalancing_growth = yes
+		buffed_puppets_apply_administration_growth = yes
 	}
 	else = {
-		remove_ideas = buffed_puppets_player_resource_rebalancing
 		remove_dynamic_modifier = {
 			modifier = buffed_puppets_resource_rebalancing_growth
-		}
-
-		if = {
-			limit = {
-				NOT = {
-					has_idea = buffed_puppets_resource_rebalancing
-				}
-			}
-
-			add_ideas = buffed_puppets_resource_rebalancing
 		}
 	}
 }

@@ -4,10 +4,9 @@ on_actions = {
 	# satellites.
 	on_startup = {
 		effect = {
-			# Apply the resource rebalance immediately in new games and migrate
-			# existing saves without waiting for the first daily tick.
+			# Synchronise accumulated administration growth without waiting for the first daily tick.
 			every_country = {
-				buffed_puppets_normalize_resource_rebalancing = yes
+				buffed_puppets_normalize_administration_growth = yes
 			}
 
 			every_country = {

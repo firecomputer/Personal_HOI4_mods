@@ -4,10 +4,9 @@ on_actions = {
 	# satellites.
 	on_startup = {
 		effect = {
-			# Apply the resource rebalance immediately in new games and migrate
-			# existing saves without waiting for the first daily tick.
+			# Synchronise accumulated administration growth without waiting for the first daily tick.
 			every_country = {
-				buffed_puppets_normalize_resource_rebalancing = yes
+				buffed_puppets_normalize_administration_growth = yes
 			}
 
 			# Old saves: the country-wide compliance idea was replaced by a
@@ -37,9 +36,9 @@ on_actions = {
 	# offer the event for any eligible, unprocessed relationship.
 	on_daily = {
 		effect = {
-			# Apply the correct resource-rebalancing variant to newly created or
-			# player-switched countries, and keep buffed subjects opted out.
-			buffed_puppets_normalize_resource_rebalancing = yes
+			# Keep accumulated administration growth on unsupported player
+			# countries only, including after a player switches country.
+			buffed_puppets_normalize_administration_growth = yes
 
 			# Migrate old saves and react to factory-count changes.
 			buffed_puppets_normalize_buff = yes

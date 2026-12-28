@@ -20,14 +20,12 @@ while IFS= read -r -d '' file; do
 	' "$file"
 done < <(find "$mod_root/common" "$mod_root/events" -type f -name '*.txt' -print0)
 
-test "$(rg -c '^\s*buffed_puppets_(develop_capital_resources|develop_overlord_resources|invest_civilian_factory|invest_military_factory|invest_dockyard|share_army_experience|share_navy_experience|share_air_experience) = ' "$decisions")" -eq 8
-test "$(rg -c '^\s*cost = 25$' "$decisions")" -eq 1
-test "$(rg -c '^\s*cost = 50$' "$decisions")" -eq 7
-test "$(rg -c '^\s*days_remove = 365$' "$decisions")" -eq 4
+test "$(rg -c '^\s*buffed_puppets_(invest_civilian_factory|invest_military_factory|invest_dockyard|share_army_experience|share_navy_experience|share_air_experience) = ' "$decisions")" -eq 6
+test "$(rg -c '^\s*cost = 50$' "$decisions")" -eq 6
+test "$(rg -c '^\s*days_remove = 365$' "$decisions")" -eq 3
 test "$(rg -c '^\s*days_remove = 180$' "$decisions")" -eq 3
-test "$(rg -c '^\s*days_re_enable = 300$' "$decisions")" -eq 1
-test "$(rg -c 'buffed_puppets_start_subject_investment = yes' "$decisions")" -eq 7
-test "$(rg -c 'buffed_puppets_finish_subject_investment = yes' "$decisions")" -eq 14
+test "$(rg -c 'buffed_puppets_start_subject_investment = yes' "$decisions")" -eq 6
+test "$(rg -c 'buffed_puppets_finish_subject_investment = yes' "$decisions")" -eq 12
 ! rg -q 'buffed_puppets_expand_(resource_rebalancing|manpower_administration|factory_administration)' "$decisions"
 rg -q 'add_offsite_building = \{ type = industrial_complex level = 1 \}' "$decisions"
 rg -q 'add_offsite_building = \{ type = arms_factory level = 1 \}' "$decisions"
@@ -41,10 +39,10 @@ rg -q 'var = buffed_puppets_overlord_active_investments' "$triggers"
 test "$(rg -c 'buffed_puppets_recount_overlord_investments = yes' "$effects")" -eq 2
 rg -q 'buffed_puppets_recount_overlord_investments = yes' "$mod_root/common/on_actions/buffed_puppets_on_actions.txt"
 rg -q 'buffed_puppets_has_tier_buff = yes' "$triggers"
-rg -q 'production_lack_of_resource_penalty_factor = 1.00' "$ideas"
-rg -q 'navy_submarine_attack_factor = -0.25' "$ideas"
-rg -q 'convoy_raiding_efficiency_factor = -0.50' "$ideas"
-! rg -q 'local_resources_factor = -(0.70|0.90)' "$ideas"
+# Resource rebalancing spirits, resource decisions, and resource growth are gone.
+if rg -q 'production_lack_of_resource|local_resources_factor|(player_)?resource_rebalancing(_1940)? = \{|country_resource_|add_resource|develop_(capital|overlord)_resources|local_resources_bonus|resource_gain_efficiency|offmap_[a-z]+_bonus' "$mod_root/common" "$mod_root/localisation"; then
+	exit 1
+fi
 
 ! rg -q 'cic_to_overlord_factor = 0.25|mic_to_overlord_factor = 0.10' "$ideas"
 rg -q '^buffed_puppets_factory_sharing_safeguard = ' "$dynamic_modifiers"
@@ -65,7 +63,7 @@ rg -q 'end_civil_wars = no' "$effects"
 
 for language in english korean; do
 	loc="$mod_root/localisation/$language/buffed_puppets_l_${language}.yml"
-	for key in develop_capital_resources develop_overlord_resources invest_civilian_factory invest_military_factory invest_dockyard share_army_experience share_navy_experience share_air_experience; do
+	for key in invest_civilian_factory invest_military_factory invest_dockyard share_army_experience share_navy_experience share_air_experience; do
 		rg -q "^ buffed_puppets_${key}:" "$loc"
 	done
 	rg -q '^ buffed_puppets_factory_sharing_safeguard:' "$loc"

@@ -107,7 +107,7 @@ player_effects_remove_all_in_choice = {
 # on_daily/on_weekly/on_startup entry, so the individual source-mod on_actions
 # cannot safely perform these jobs in this playset.
 player_effects_sync_supported_country_effects = {
-	buffed_puppets_normalize_resource_rebalancing = yes
+	buffed_puppets_normalize_administration_growth = yes
 	buffed_bombing_update_country_modifiers = yes
 
 	# Buffed Navy spirits are date-staged by the source mod

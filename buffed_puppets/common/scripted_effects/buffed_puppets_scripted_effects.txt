@@ -51,8 +51,10 @@ buffed_puppets_try_offer_buff = {
 
 # Called in the subject country's scope.
 buffed_puppets_add_appropriate_buff = {
-	# Puppet support replaces the global resource-rebalancing spirit.
-	buffed_puppets_remove_resource_rebalancing = yes
+	# Accumulated administration growth is reserved for unsupported countries.
+	remove_dynamic_modifier = {
+		modifier = buffed_puppets_resource_rebalancing_growth
+	}
 	# Collaboration governments keep their type; every other subject is integrated.
 	# The autonomy change runs only here, when the buff is first granted.
 	buffed_puppets_integrate_subject_autonomy = yes
@@ -161,9 +163,10 @@ buffed_puppets_apply_factory_sharing_safeguard = {
 # factories are granted as an effect next to it. add_offsite_building stacks, so
 # a flag guards against a second grant if the relationship is re-established.
 buffed_puppets_add_annexation_preparation = {
-	# Annexation preparation also opts this country out of the global resource
-	# rebalance, even though it is separate from the three support tiers.
-	buffed_puppets_remove_resource_rebalancing = yes
+	# Annexation preparation also gives up accumulated administration growth.
+	remove_dynamic_modifier = {
+		modifier = buffed_puppets_resource_rebalancing_growth
+	}
 
 	add_ideas = buffed_puppets_annexation_preparation
 
@@ -215,36 +218,15 @@ buffed_puppets_add_annexation_preparation = {
 	}
 }
 
-# Remove every resource-rebalancing variant. Called immediately when a puppet
-# support choice is made and by the daily normalisation safety net.
-buffed_puppets_remove_resource_rebalancing = {
-	remove_ideas = buffed_puppets_resource_rebalancing
-	remove_ideas = buffed_puppets_resource_rebalancing_1940
-	remove_ideas = buffed_puppets_player_resource_rebalancing
-	remove_dynamic_modifier = {
-		modifier = buffed_puppets_resource_rebalancing_growth
-	}
-}
-
 # Apply the accumulated player administration bonuses whenever at least one
 # backing variable is positive. Called after changing any variable and by daily
 # save migration/normalisation.
-buffed_puppets_apply_resource_rebalancing_growth = {
+buffed_puppets_apply_administration_growth = {
 	if = {
 		limit = {
 			is_ai = no
 			buffed_puppets_has_any_buff = no
 			OR = {
-				check_variable = {
-					var = buffed_puppets_resource_gain_efficiency_bonus
-					value = 0
-					compare = greater_than
-				}
-				check_variable = {
-					var = buffed_puppets_local_resources_bonus
-					value = 0
-					compare = greater_than
-				}
 				check_variable = {
 					var = buffed_puppets_non_core_manpower_bonus
 					value = 0
@@ -257,11 +239,6 @@ buffed_puppets_apply_resource_rebalancing_growth = {
 				}
 				check_variable = {
 					var = buffed_puppets_local_factories_bonus
-					value = 0
-					compare = greater_than
-				}
-				check_variable = {
-					var = buffed_puppets_offmap_resource_investments
 					value = 0
 					compare = greater_than
 				}
@@ -280,16 +257,8 @@ buffed_puppets_apply_resource_rebalancing_growth = {
 }
 
 # ROOT is the overlord completing a prepared annexation. Every completion grows
-# resources, occupation manpower access, and occupied-factory access.
+# occupation manpower access and occupied-factory access.
 buffed_puppets_add_annexation_growth_bonus = {
-	add_to_variable = {
-		var = buffed_puppets_resource_gain_efficiency_bonus
-		value = 0.01
-	}
-	add_to_variable = {
-		var = buffed_puppets_local_resources_bonus
-		value = 0.02
-	}
 	add_to_variable = {
 		var = buffed_puppets_non_core_manpower_bonus
 		value = 0.10
@@ -303,7 +272,7 @@ buffed_puppets_add_annexation_growth_bonus = {
 		value = 0.01
 	}
 
-	buffed_puppets_apply_resource_rebalancing_growth = yes
+	buffed_puppets_apply_administration_growth = yes
 }
 
 # Shared slot accounting for the repeatable puppet investment decisions.
@@ -312,6 +281,7 @@ buffed_puppets_start_subject_investment = {
 		var = buffed_puppets_active_investments
 		value = 1
 	}
+	set_country_flag = buffed_puppets_investment_slots_migrated
 
 	OVERLORD = { buffed_puppets_recount_overlord_investments = yes }
 }
@@ -345,6 +315,20 @@ buffed_puppets_recount_overlord_investments = {
 	every_subject_country = {
 		limit = { has_variable = buffed_puppets_active_investments }
 
+		# Old saves: a removed resource programme that was still running can no
+		# longer release its slot, so reset each subject's count once.
+		if = {
+			limit = {
+				NOT = { has_country_flag = buffed_puppets_investment_slots_migrated }
+			}
+
+			set_country_flag = buffed_puppets_investment_slots_migrated
+			set_variable = {
+				var = buffed_puppets_active_investments
+				value = 0
+			}
+		}
+
 		OVERLORD = {
 			add_to_variable = {
 				var = buffed_puppets_overlord_active_investments
@@ -354,117 +338,20 @@ buffed_puppets_recount_overlord_investments = {
 	}
 }
 
-# Called in the investing puppet's scope. Resource rarity follows the original
-# 300-day self-development cycle, but these resources are off-map modifiers on
-# the human overlord rather than deposits in a state.
-buffed_puppets_add_overlord_resources = {
-	add_to_variable = {
-		var = buffed_puppets_overlord_uncommon_resource_cycle
-		value = 1
-	}
-	add_to_variable = {
-		var = buffed_puppets_overlord_rare_resource_cycle
-		value = 1
-	}
-
-	OVERLORD = {
-		add_to_variable = { var = buffed_puppets_offmap_aluminium_bonus value = 5 }
-		add_to_variable = { var = buffed_puppets_offmap_steel_bonus value = 5 }
-		add_to_variable = { var = buffed_puppets_offmap_coal_bonus value = 5 }
-		add_to_variable = { var = buffed_puppets_offmap_resource_investments value = 1 }
-	}
-
+# Called in country scope. Unsupported player countries keep their accumulated
+# administration growth; every other country loses the modifier.
+buffed_puppets_normalize_administration_growth = {
 	if = {
-		limit = {
-			check_variable = {
-				var = buffed_puppets_overlord_uncommon_resource_cycle
-				value = 2
-				compare = greater_than_or_equals
-			}
-		}
-
-		OVERLORD = {
-			add_to_variable = { var = buffed_puppets_offmap_oil_bonus value = 5 }
-			add_to_variable = { var = buffed_puppets_offmap_tungsten_bonus value = 5 }
-		}
-
-		set_variable = {
-			var = buffed_puppets_overlord_uncommon_resource_cycle
-			value = 0
-		}
-	}
-
-	if = {
-		limit = {
-			check_variable = {
-				var = buffed_puppets_overlord_rare_resource_cycle
-				value = 4
-				compare = greater_than_or_equals
-			}
-		}
-
-		OVERLORD = {
-			add_to_variable = { var = buffed_puppets_offmap_rubber_bonus value = 5 }
-			add_to_variable = { var = buffed_puppets_offmap_chromium_bonus value = 5 }
-		}
-
-		set_variable = {
-			var = buffed_puppets_overlord_rare_resource_cycle
-			value = 0
-		}
-	}
-
-	OVERLORD = {
-		buffed_puppets_apply_resource_rebalancing_growth = yes
-	}
-}
-
-# Called in country scope. Every active, unbuffed country receives exactly one
-# resource-rebalancing spirit: the player variant for humans and the shortage
-# and raiding variant for AI. Countries on either puppet track receive neither.
-buffed_puppets_normalize_resource_rebalancing = {
-	if = {
-		limit = {
-			buffed_puppets_has_any_buff = yes
-		}
-
-		buffed_puppets_remove_resource_rebalancing = yes
-	}
-	else_if = {
 		limit = {
 			is_ai = no
+			buffed_puppets_has_any_buff = no
 		}
 
-		remove_ideas = buffed_puppets_resource_rebalancing
-		remove_ideas = buffed_puppets_resource_rebalancing_1940
-
-		if = {
-			limit = {
-				NOT = {
-					has_idea = buffed_puppets_player_resource_rebalancing
-				}
-			}
-
-			add_ideas = buffed_puppets_player_resource_rebalancing
-		}
-
-		buffed_puppets_apply_resource_rebalancing_growth = yes
+		buffed_puppets_apply_administration_growth = yes
 	}
 	else = {
-		remove_ideas = buffed_puppets_player_resource_rebalancing
-		remove_ideas = buffed_puppets_resource_rebalancing_1940
 		remove_dynamic_modifier = {
 			modifier = buffed_puppets_resource_rebalancing_growth
-		}
-
-		if = {
-			limit = {
-				NOT = {
-					has_idea = buffed_puppets_resource_rebalancing
-				}
-			}
-
-			add_ideas = buffed_puppets_resource_rebalancing
 		}
 	}
 }

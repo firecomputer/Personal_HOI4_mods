@@ -27,21 +27,13 @@ buffed_puppets_factory_sharing_safeguard = {
 	mic_to_overlord_factor = buffed_puppets_mic_to_overlord_factor
 }
 
-# Permanent player-side growth earned by prepared annexations and puppet
-# investment. The backing variables update this modifier in place.
+# Permanent player-side manpower and factory growth earned by prepared
+# annexations. The backing variables update this modifier in place. The key keeps
+# its old name so existing saves retain the modifier; it grants no resources.
 buffed_puppets_resource_rebalancing_growth = {
-	icon = GFX_modifiers_increased_metal_production
+	icon = GFX_modifiers_generic_political_support
 
-	local_resources_factor = buffed_puppets_resource_gain_efficiency_bonus
-	local_resources = buffed_puppets_local_resources_bonus
 	non_core_manpower = buffed_puppets_non_core_manpower_bonus
 	local_manpower = buffed_puppets_local_manpower_bonus
 	local_factories = buffed_puppets_local_factories_bonus
-	country_resource_aluminium = buffed_puppets_offmap_aluminium_bonus
-	country_resource_steel = buffed_puppets_offmap_steel_bonus
-	country_resource_coal = buffed_puppets_offmap_coal_bonus
-	country_resource_oil = buffed_puppets_offmap_oil_bonus
-	country_resource_tungsten = buffed_puppets_offmap_tungsten_bonus
-	country_resource_rubber = buffed_puppets_offmap_rubber_bonus
-	country_resource_chromium = buffed_puppets_offmap_chromium_bonus
 }
