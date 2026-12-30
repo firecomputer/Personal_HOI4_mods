@@ -1,0 +1,319 @@
+INFANTRYFOCUS = {
+		
+		enable = {
+			
+			has_idea = FocusOnInf
+
+		}
+		
+		abort_when_not_enabled = yes
+
+				
+		ai_strategy = {
+			type = equipment_production_factor 
+			id = infantry
+			value = 200
+			
+			}
+			
+			
+		ai_strategy = {
+			type = role_ratio
+			id = infantry
+			value = 50
+			}
+
+
+		ai_strategy = {
+			type = equipment_production_factor 
+			id = armor
+			value = -40
+			
+			}
+			
+		ai_strategy = {
+			type = role_ratio 
+			id = armor_role
+			value = -30
+			
+			}
+			
+		ai_strategy = {
+		type = force_concentration_factor
+		value = -30
+	}
+		
+		
+}
+
+TANKFOCUS = {
+		
+		enable = {
+			
+			has_idea = FocusOnTank
+
+		}
+		
+		abort_when_not_enabled = yes
+
+				
+		ai_strategy = {
+			type = equipment_production_factor 
+			id = armor
+			value = 200
+			
+			}
+			
+			
+		ai_strategy = {
+			type = role_ratio
+			id = armor_role
+			value = 75
+			}
+			
+			
+		ai_strategy = {
+				type = role_ratio
+				id = infantry
+				value = -50
+			}
+
+		
+		
+}
+
+AIRPRODUCTIONFOCUS = {
+
+	enable = {
+			
+			has_idea = FocusOnAir
+
+		}
+		
+		abort_when_not_enabled = yes
+		
+		ai_strategy = {
+			type = air_factory_balance
+			value = 30
+}
+
+
+		ai_strategy = { 
+		type  = unit_ratio 
+		id    = tactical_bomber  
+		value = -30 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas              
+		value = -30 
+	}
+	
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = strategic_bomber 
+		value = -30 
+	}
+	
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = fighter  
+		value = 60 
+	}
+
+}
+
+
+ENDSIEG = {
+
+	enable = {
+			
+			has_idea = Endsieg
+
+		}
+		
+		abort_when_not_enabled = yes
+		
+		ai_strategy = {
+			type = air_factory_balance
+			value = -30
+	}
+
+	ai_strategy = {
+			type = equipment_production_factor 
+			id = infantry
+			value = 100
+			
+			}
+			
+			
+		ai_strategy = {
+			type = role_ratio
+			id = infantry
+			value = 70
+			}
+	
+
+}
+
+
+TheGreatCrusade = {
+
+	enable = {
+			
+			has_idea = TheGreatCrusade
+
+		}
+		
+		abort_when_not_enabled = yes
+		
+		ai_strategy = {
+			type = air_factory_balance
+			value = -20
+	}
+
+	ai_strategy = {
+			type = equipment_production_factor 
+			id = armor
+			value = 150
+			
+			}
+			
+			
+		ai_strategy = {
+			type = role_ratio
+			id = armor_role
+			value = 75
+			}
+			
+			
+		
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas              
+		value = 20 
+	}
+	
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = fighter  
+		value = -10 
+	}
+	
+
+}
+
+
+EarlyGameCivGreed = {
+
+
+	enable = {
+			
+			has_idea = CivGreedd
+			
+			has_war = no
+
+		}
+
+	abort_when_not_enabled = yes
+	
+	
+		ai_strategy = {
+			type = added_military_to_civilian_factory_ratio
+			value = -100
+		}
+		
+		ai_strategy = {
+			type = building_target
+			id = industrial_complex
+			value = 100
+}
+
+
+
+		ai_strategy = {
+			type = building_target
+			id = energy_infrastructure
+			value = -100
+}
+
+		ai_strategy = {
+			type = building_target
+			id = industrial_infrastructure
+			value = -100
+}
+
+
+
+	}
+#### AIRBASE BUILD ####
+
+		BABUILDAIRBASES = {
+
+
+	enable = {
+			
+			has_idea = AIRBASECONSTRUCTION
+
+		}
+
+	abort_when_not_enabled = yes
+	
+	
+		ai_strategy = {
+    type = building_target
+    id = air_base
+    value = 80
+}
+
+	}
+
+
+##### EXTRAS #####
+
+
+Wevelosttheairwar ={
+        
+        enable = {
+				
+				
+				
+				is_major = yes
+				
+				longest_war_length > 14
+				
+				OR = {
+					has_deployed_air_force_size = {
+						size < 100
+						type = fighter
+						}
+					}
+					
+				
+				
+				OR = {
+					has_tech = fighter2
+					has_tech = improved_small_airframe
+				}
+			
+				
+				
+			
+			
+			
+				NOT = {
+					has_idea = FocusOnAir
+				}
+        }
+        
+        abort_when_not_enabled = yes
+        
+        ai_strategy = {
+			type = air_factory_balance
+			value = -60
+	}
+        
+		
+		
+			
+    }

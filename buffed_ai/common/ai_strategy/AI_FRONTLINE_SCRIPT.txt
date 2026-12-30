@@ -1,0 +1,187 @@
+#BETTER_AI
+
+going_slow = {
+	allowed = {
+		
+	}
+	enable = {
+		has_war = yes
+		has_civil_war = no
+		NOT = {has_idea = ENMASSEDATTACK}
+		NOT = {has_idea = TheGreatCrusade}
+		enemies_strength_ratio > 0.3
+		check_variable = { FAI_fielded_eq_ratio > 0 }		# FAI is loaded and has measured
+		check_variable = { FAI_fielded_eq_ratio < 0.80 }	# divisions under 80% equipped
+	}
+	abort = {
+		OR = {
+			has_war = no
+			has_idea = ENMASSEDATTACK
+			enemies_strength_ratio < 0.3
+			has_idea = TheGreatCrusade
+			has_civil_war = yes
+			check_variable = { FAI_fielded_eq_ratio > 0.90 }	# back above 90%
+		}
+	}
+	
+	ai_strategy = {
+		type = front_control
+
+		country_trigger = {
+			has_war_with = FROM
+		}
+
+		ratio = 0.0
+
+		priority = 999
+		ordertype = front
+		execution_type = careful
+		manual_attack = yes
+		#execute_order = yes	# uncomment to make careful fronts press execute instead of waiting
+	}
+	
+}
+
+
+
+going_on_the_offensive_BA = {
+	allowed = {
+		
+	}
+	enable = {
+	
+	
+	OR = {
+		
+		has_idea = ENMASSEDATTACK
+		
+		has_idea = TheGreatCrusade
+		}
+		
+		NOT = {has_idea = NO_WEIGHTS_BA}
+	}
+	
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = front_control
+
+		country_trigger = {
+			has_war_with = FROM
+		}
+
+		ratio = 0.0
+
+		priority = 1001
+		ordertype = front
+		manual_attack = yes
+		execution_type = balanced
+	}
+	
+}
+
+
+
+
+RUSHRUSHRUSHNAVALINVASIONALERT = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		any_state = {
+			has_state_flag = BA_Naval_Invasion
+		}
+		
+		NOT = {has_idea = ENMASSEDATTACK}
+		NOT = {has_idea = TheGreatCrusade}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		ratio = 0.0
+		priority = 8000
+		ordertype = front
+		execution_type = balanced
+		#execute_order = yes
+		manual_attack = yes
+		state_trigger = {
+			has_state_flag = BA_Naval_Invasion
+		}
+	}
+}
+
+
+
+
+
+
+BANZIWITHNOWEIGHTS = {
+	allowed = {
+		
+	}
+	enable = {
+		has_idea = NO_WEIGHTS_BA
+		}
+	
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 15
+	}
+	
+}
+
+
+
+
+LETSATTACKWITHINF = {
+	enable = {
+		has_army_size = { size < 5 type = armor }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 15
+	}
+
+}
+
+SHOULDBEUSINGTHOSETANKSMORE = {
+	enable = {
+		has_army_size = { size > 40 type = armor }
+		
+		NOT = {has_doctrine = new_mobile_warfare}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+
+}
+
+
+
+
+BREAKTHESTALEMATE = {
+	enable = {
+		has_war = yes
+		has_civil_war = no
+		alliance_strength_ratio > 0.75
+		longest_war_length > 12
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+
+}
+
+

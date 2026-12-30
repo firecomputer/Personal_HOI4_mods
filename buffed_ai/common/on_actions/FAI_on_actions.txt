@@ -1,0 +1,235 @@
+on_actions = {
+
+	#Not run on a specific country.
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = bm_ai_production_fix
+							option = BM_PRODUCTION_FIX_ENABLE
+						}
+						has_game_rule = {
+							rule = bm_ai_production_fix
+							option = BM_AI_TRAINING_AND_PRODUCTION_FIX_ENABLE
+						}
+					}
+				}
+				every_country = {
+					add_dynamic_modifier = { modifier = BM_AI_production_efficiency_fix }
+					set_variable = { BM_AI_production_efficiency_fix_var = global.difficulty }
+					divide_variable = { BM_AI_production_efficiency_fix_var = 5 }
+					if = {
+						limit = {
+							difficulty > 2
+						}
+						set_variable = { BM_AI_production_max_efficiency_fix_var = 0.2 }
+					}
+					if = {
+						limit = {
+							difficulty > 3
+						}
+						add_to_variable = { 
+							var = BM_AI_production_max_efficiency_fix_var
+							value = 0.2
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = bm_ai_production_fix
+							option = BM_AI_TRAINING_FIX_ENABLE
+						}
+						has_game_rule = {
+							rule = bm_ai_production_fix
+							option = BM_AI_TRAINING_AND_PRODUCTION_FIX_ENABLE
+						}
+					}
+				}
+				every_country = {
+					add_dynamic_modifier = { modifier = BM_AI_minimum_training_fix }
+					set_variable = { BM_AI_minimum_training_level_fix_var = 0.7 }
+					set_variable = { BM_AI_training_time_army_factor_fix_var = -0.33 }
+				}
+			}
+			
+		}
+	}
+	
+	############################################
+	# FAI: per-front balance [v4]
+	############################################
+	# ROOT = new controller, FROM = old controller, FROM.FROM = the state.
+	on_state_control_changed = {
+		effect = {
+			FAI_front_balance_on_capture = yes
+		}
+	}
+
+	on_naval_invasion = {
+	 	effect = {
+		 	if = {
+				limit = {
+					NOT = { has_state_flag = recent_naval_invasion_flag }
+				}
+				set_state_flag = {
+					flag = recent_naval_invasion_flag
+					days = 180
+				}
+			}
+	 	}
+	}
+
+	############################################
+	# FAI: War Declaration Defensive Hold (#15)
+	############################################
+	on_declare_war = {
+		effect = {
+			# ROOT = aggressor, FROM = victim
+			# [v4] the two sides start this war with a neutral front balance
+			FAI_front_balance_reset_pair = yes
+			ROOT = {
+				set_country_flag = { flag = FAI_recent_wardec value = 1 days = 90 }
+				# [v2.2] fresh-war pause reset: nobody enters a brand new war mid-nap.
+				# Only the pause timer is cleared -- the resume timer keeps running, so the
+				# rest rhythm is delayed, not destroyed.
+				clr_country_flag = FAI_op_pause_timer
+			}
+			FROM = {
+				set_country_flag = { flag = FAI_recent_wardec value = 1 days = 90 }
+				clr_country_flag = FAI_op_pause_timer
+				# [v3] the victim gets no post-pause push window in a war it did not choose
+				clr_country_flag = FAI_op_push_window
+				# If attacker is 25%+ stronger, victim holds defensively for 60 days
+				if = {
+					limit = {
+						PREV = {
+							strength_ratio = { tag = PREV ratio > 1.25 }
+						}
+					}
+					set_country_flag = { flag = FAI_hold_against_@PREV value = 1 days = 60 }
+					# [v2] counter window marker: 90 day lifetime, FAI_counter_window opens days 61-90
+					set_country_flag = { flag = FAI_counter_target_@PREV value = 1 days = 90 }
+				}
+			}
+		}
+	}
+
+	############################################
+	# FAI: Chain Crush Momentum [v2.2]
+	############################################
+	# When a country capitulates, every enemy it was fighting gets a 45 day momentum
+	# window (FAI_chain_crush_momentum in Frontline Management). The wiki does not
+	# document ROOT/FROM for on_capitulation unambiguously, so this is written
+	# direction-proof: momentum is granted to the enemies of whichever scope actually
+	# has has_capitulated = yes. Under a wrong scope convention this no-ops safely,
+	# it can never hand momentum to the losing side.
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { ROOT = { has_capitulated = yes } }
+				ROOT = {
+					every_enemy_country = {
+						limit = { has_capitulated = no }
+						set_country_flag = { flag = FAI_momentum value = 1 days = 45 }
+					}
+				}
+			}
+			if = {
+				limit = { FROM = { has_capitulated = yes } }
+				FROM = {
+					every_enemy_country = {
+						limit = { has_capitulated = no }
+						set_country_flag = { flag = FAI_momentum value = 1 days = 45 }
+					}
+				}
+			}
+		}
+	}
+
+	############################################
+	# FAI: Monthly Air Tracking (#14)
+	############################################
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = yes
+				}
+				# [v5] re-enabled: fighter-loss tracking and the save-airforce check never ran before
+				FAI_monthly_air_update = yes
+			}
+		}
+	}
+
+	############################################
+	# FAI: Weekly Air Tracking
+	############################################
+	on_weekly = {
+		effect = {
+			# [v5] every country at war (players too) publishes its fighter count and weekly losses,
+			# so the AI can compare itself with any enemy
+			if = {
+				limit = { has_war = yes }
+				FAI_num_fighters_deployed = yes
+				FAI_casualty_update = yes
+			}
+			else = {
+				FAI_casualty_update = yes		# clears the casualty baseline in peace
+			}
+			if = {
+				limit = { is_ai = yes }
+				FAI_weekly_air_update = yes
+				# [v4] per-front balance fades weekly (replaces v3's whole-war band and hold list)
+				FAI_front_balance_decay = yes
+			}
+			# [v5] per-enemy exchange ratio and the salient / pocket-risk map flags
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = yes
+				}
+				FAI_exchange_ratio_update = yes
+				FAI_map_awareness_update = yes
+			}
+			# [v6] army-size trend, save navy, submarine loss brake (each clears itself in peace)
+			if = {
+				limit = { is_ai = yes }
+				FAI_army_trend_update = yes
+				FAI_save_navy_update = yes
+				FAI_sub_loss_update = yes
+			}
+			# [v2.2] telemetry: one game.log line per AI country at war, per week
+			# [v3] now off unless the "Frontline AI : Debug log" game rule is on
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = yes
+					has_game_rule = {
+						rule = fai_telemetry
+						option = FAI_TELEMETRY_ON
+					}
+				}
+				FAI_telemetry_log = yes
+			}
+		}
+	}
+	
+
+	############################################
+	# FAI: Operational Pause Timer (daily tick)
+	############################################
+	on_daily = {
+	effect = {
+		if = {
+			limit = { is_ai = yes }
+			FAI_operational_pause_update = yes
+		}
+	}
+}
+}

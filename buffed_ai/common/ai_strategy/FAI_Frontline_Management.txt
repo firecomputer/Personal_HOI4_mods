@@ -1,0 +1,890 @@
+####################################################################################################
+# [v12] THE GAME'S OWN PER-FRONT LOGIC DECIDES (built on v8)
+#
+# The game already picks careful / balanced / aggressive for each front from the local strength on
+# that front (NDefines.NAI.AGGRESSIVENESS_CHECK_*: fort-aware, pocket-aware, and a front that is
+# already attacking keeps going a little longer), and decides execute from the plan's value
+# (NAI.PLAN_VALUE_TO_EXECUTE). v4-v11 overrode that with ladders built on whole-war numbers
+# (strength_ratio compares whole armies), which made every army group facing an enemy act the same.
+# Those overrides are gone; the defines file retunes the game's own logic instead (see "[v12]").
+#
+# Removed: ai_posture_strong/normal/weak/broken, ai_we_civil_warring, the war-declaration hold,
+# FAI_bleed_guard, FAI_shrinking_army_hold, and the front orders of every push (pursuit,
+# strike-while-they-rest, post-pause, momentum, counter window, crush-weak, kill/death push,
+# empty-state rush, thin-gap, weak-state, encirclement cut). Their unit requests and spearhead
+# (force concentration) weights stay.
+#
+# Front orders still overriding the game, on purpose:
+#   FAI_operational_pause (rests)                              FAI_Air_Management.txt
+#   equipment / manpower / surrender crisis holds, no small attacks [v12]   FAI_Air_Management.txt
+#   end_pocket, FAI_beachhead_annihilation                     this file
+#   there_is_no_place_for_coward_in_a_civil_war [v14]          this file
+#   FAI_invasion_foothold_* (execution type only)              FAI_Naval_Invasion_Management.txt
+####################################################################################################
+
+####################################################################################################
+# CORE DEFENSE
+####################################################################################################
+
+# [v3] state_trigger fixed: v2 used any_state = { is_core_of ... }, which is true for EVERY front state
+# once one core is occupied anywhere, so the +50 never pointed at the homeland. The scope of a
+# state_trigger is the front state itself, so the core check goes on it directly.
+# dont_defend_ally_borders moved to the graded FAI_core_priority tiers below.
+protect_homeland = {
+	enable = {
+		surrender_progress > 0.50
+	}
+	abort = {
+		OR = {
+			surrender_progress < 0.30
+			has_capitulated = yes
+		}
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_core_of = FROM.FROM
+		}
+		value = 50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			NOT = { is_core_of = FROM.FROM }
+		}
+		value = -50
+	}
+}
+
+# [v3] Graded core priority (ported from Sheep's Mod, always_prioritize_our_core 1-4, tag checks
+# removed). The deeper we sink, the harder we stop covering allied borders. Each tier exits at a lower
+# surrender_progress than it enters, so it does not flicker.
+FAI_core_priority_1 = {
+	enable = {
+		surrender_progress > 0.25
+	}
+	abort = {
+		OR = {
+			surrender_progress < 0.15
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		value = 50
+	}
+}
+
+FAI_core_priority_2 = {
+	enable = {
+		surrender_progress > 0.50
+	}
+	abort = {
+		OR = {
+			surrender_progress < 0.40
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		value = 200
+	}
+}
+
+FAI_core_priority_3 = {
+	enable = {
+		surrender_progress > 0.75
+	}
+	abort = {
+		OR = {
+			surrender_progress < 0.60
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		value = 2000
+	}
+}
+
+FAI_core_priority_4 = {
+	enable = {
+		surrender_progress > 0.90
+	}
+	abort = {
+		OR = {
+			surrender_progress < 0.75
+			has_capitulated = yes
+		}
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		value = 9999
+	}
+}
+
+# Civil war: if the other side holds any of our cores, stop covering allies entirely (Sheep pattern).
+FAI_core_priority_civil_war = {
+	enable = {
+		has_civil_war = yes
+		any_state = {
+			is_core_of = ROOT
+			controller = { has_war_with = ROOT }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		value = 9999
+	}
+}
+
+####################################################################################################
+# FRONTLINE AI UTILITIES
+####################################################################################################
+
+end_pocket = {
+	enable = {
+		has_war = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state_trigger = {
+			OR = {
+				AND = {
+					is_controlled_by = FROM.FROM
+					NOT = { is_fully_controlled_by = FROM.FROM }
+				}
+				controller = {
+					has_war_with = FROM.FROM
+				}
+			}
+			all_neighbor_state = {
+				controller = {
+					NOT = { has_war_with = FROM.FROM }
+				}
+			}
+		}
+		ratio = 0.5		# [v3] was 0.0: one matching province overrode the whole front order
+		priority = 9000
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				AND = {
+					is_controlled_by = FROM.FROM
+					NOT = { is_fully_controlled_by = FROM.FROM }
+				}
+				controller = {
+					has_war_with = FROM.FROM
+				}
+			}
+			all_neighbor_state = {
+				controller = {
+					NOT = { has_war_with = FROM.FROM }
+				}
+			}
+		}
+		value = 40
+	}
+}
+
+forced_check_omega_lul = {
+	enable = {
+		has_war = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	# Deprioritize states without supply nodes
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			NOT = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = supply_node
+					level > 0
+				}
+			}
+		}
+		value = -5
+	}
+
+	# Prioritize capital area
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				is_capital = yes
+				any_neighbor_state = { is_capital = yes }
+			}
+		}
+		value = 15
+	}
+
+	# Heavily prioritize own capital
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_capital = yes
+			owner = { tag = FROM.FROM }
+		}
+		value = 50
+	}
+
+	# Reinforce supply hub corridors
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			any_neighbor_state = {
+				any_province_building_level = {
+					province = { all_provinces = yes }
+					building = supply_node
+					level > 0
+				}
+			}
+		}
+		value = 10
+	}
+
+	# Deprioritize low-value naval invasions
+	ai_strategy = {
+		type = invasion_unit_request
+		state_trigger = {
+			NOT = { has_state_flag = recent_naval_invasion_flag }
+			check_variable = { state_strategic_value < 3 }
+		}
+		value = -5
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state_trigger = {
+			NOT = { is_core_of = FROM.FROM }
+			NOT = { has_state_flag = recent_naval_invasion_flag }
+			check_variable = { state_strategic_value < 8 }
+		}
+		value = -3
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state_trigger = {
+			NOT = { is_core_of = FROM.FROM }
+			NOT = { has_state_flag = recent_naval_invasion_flag }
+		}
+		value = -3
+	}
+
+	ai_strategy = {
+		type = invasion_unit_request
+		state_trigger = {
+			NOT = { is_core_of = FROM.FROM }
+			NOT = { has_state_flag = recent_naval_invasion_flag }
+			NOT = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = supply_node
+					level > 0
+				}
+			}
+		}
+		value = -2
+	}
+}
+
+FAI_empty_enemy_front_state_rush = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes		# [v3] crisis gate
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = {
+				is_controlled_by = FROM.FROM
+			}
+			controller = {
+				divisions_in_state = {
+					state = PREV
+					size < 1
+				}
+			}
+		}
+		value = 100
+	}
+}
+
+# Finish off weak-but-defended enemy front states (between thin-gap push <2 and the
+# posture cascade). Only when overall not losing, so we don't overextend while on the back foot.
+# careful + execute_order = yes keeps it active but safe (won't hit forts / bad odds).
+FAI_finish_weak_defended_state = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes
+		alliance_strength_ratio > 1.0
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = {
+				is_controlled_by = FROM.FROM
+			}
+			controller = {
+				divisions_in_state = {
+					state = PREV
+					size < 4
+				}
+			}
+		}
+		value = 25
+	}
+}
+
+# Encirclement-cut: pinch the neck of a forming pocket. Targets enemy front states we
+# border that are adjacent to an enemy salient whose ONLY links to enemy territory are
+# borderable necks (every other neighbour is ours/neutral). Pressing the neck closes
+# the pocket. Uses only proven triggers (no identity comparison / count_neighbor_state).
+FAI_encirclement_cut_push = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = {
+				is_controlled_by = FROM.FROM
+			}
+			any_neighbor_state = {
+				is_controlled_by = FROM
+				all_neighbor_state = {
+					OR = {
+						controller = { NOT = { has_war_with = FROM.FROM } }
+						AND = {
+							is_controlled_by = FROM
+							any_neighbor_state = { is_controlled_by = FROM.FROM }
+						}
+					}
+				}
+			}
+		}
+		value = 35
+	}
+}
+
+FAI_thin_enemy_front_gap_push = {
+	enable = {
+		has_war = yes
+		FAI_no_crisis_hold = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = {
+				is_controlled_by = FROM.FROM
+			}
+			controller = {
+				divisions_in_state = {
+					state = PREV
+					size < 2
+				}
+			}
+		}
+		value = 40
+	}
+
+	# [v14] the spearhead goes for the gap too, not only more units
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = {
+			is_controlled_by = FROM
+			any_neighbor_state = {
+				is_controlled_by = FROM.FROM
+			}
+			controller = {
+				divisions_in_state = {
+					state = PREV
+					size < 2
+				}
+			}
+		}
+		value = 30
+	}
+}
+
+####################################################################################################
+# REACTIVE PRESSURE SYSTEMS [v2]
+####################################################################################################
+
+# Counter window: hold-then-punish. When a 25%+ stronger attacker declares on us, the wardec
+# hold (priority 5000) keeps us defensive for 60 days. If we are still standing and near parity
+# once it expires, open a ~30 day balanced counterpush against that aggressor (flag lives 90
+# days, window is days 61-90). Brakes: strength gate, crisis gate, auto-expiry, and crisis
+# holds (2500) plus a repeat wardec hold (5000) both outrank priority 1300.
+FAI_counter_window = {
+	enable = {
+		NOT = { has_country_flag = FAI_army_shrinking }	# [v6] no optional offensive while the army shrinks
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		alliance_strength_ratio > 0.9
+		any_enemy_country = {
+			PREV = {
+				has_country_flag = { flag = FAI_counter_target_@PREV days > 60 }
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				has_country_flag = { flag = FAI_counter_target_@PREV days > 60 }
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }	# [v4] not on a front we are losing
+			}
+		}
+		value = 25
+	}
+}
+
+# Stalemate breaker: if a war has ground on 12+ months against an enemy and neither side is
+# collapsing, stop headbutting the line and go around it: more naval invasions, bigger AIFC
+# spearheads, and AIFC target weighting aimed at the stubborn enemy specifically.
+# Brakes: crisis gate, both surrender-progress gates, not-losing gate, and AIFC self-gates
+# on org ratio (0.3) and in-position ratio (0.3) before activating any offensive.
+FAI_stalemate_breaker = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		has_capitulated = no
+		surrender_progress < 0.05
+		NOT = { alliance_strength_ratio < 0.75 }
+		any_enemy_country = {
+			surrender_progress < 0.1
+			ROOT = {
+				war_length_with = { tag = PREV months > 12 }
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 20
+	}
+
+	# [v2.2] when going around the line, clear the path first
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 30
+	}
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 15
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			surrender_progress < 0.1
+			FROM = {
+				war_length_with = { tag = PREV months > 12 }
+			}
+		}
+		value = 40
+	}
+}
+
+# Faction rescue: majors stop watching allies die. When a faction-mate is collapsing
+# (surrender progress > 15%) and our own homeland is safe (< 5%), defend ally borders and
+# push units toward the collapsing ally's fronts. Switches off once our own surrender passes 5%;
+# from 25% the FAI_core_priority tiers (dont_defend_ally_borders 50/200/2000/9999) take over.
+FAI_faction_rescue = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		has_capitulated = no
+		surrender_progress < 0.05
+		any_allied_country = {
+			has_war = yes
+			has_capitulated = no
+			surrender_progress > 0.15
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		value = 40
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			owner = {
+				NOT = { tag = FROM.FROM }
+				is_in_faction_with = FROM.FROM
+				has_capitulated = no
+				surrender_progress > 0.15
+			}
+		}
+		value = 25
+	}
+}
+
+####################################################################################################
+# ALLY FRONT MANNING + CRUSH WEAK ENEMIES [v2.1]
+####################################################################################################
+
+# Ally border manning: fixes the longstanding "Germany won't man the Hungarian/Romanian
+# segment in Barbarossa" behaviour from the strategy side. The theatre distribution defines
+# were starving ally-border fronts (see [FAI v2] notes in the defines file); this raises the
+# evaluated priority of front segments running along faction-mate territory against our
+# enemies, so the concentrated distribution feeds them instead of ignoring them. Works both
+# for wars already joined by the ally and for access-staged fronts on non-belligerent
+# faction-mate soil. Brakes: crisis gate, homeland gate (surrender < 5%), and the
+# FAI_core_priority tiers once we are being invaded ourselves.
+FAI_man_ally_borders = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		has_capitulated = no
+		surrender_progress < 0.05
+		is_in_faction = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			controller = { has_war_with = FROM.FROM }
+			any_neighbor_state = {
+				owner = {
+					NOT = { tag = FROM.FROM }
+					is_in_faction_with = FROM.FROM
+				}
+			}
+		}
+		value = 30
+	}
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		value = 15
+	}
+}
+
+# Crush weak enemies: when an enemy country fields less than 35% of our army strength and we
+# are not losing the wider war, stop treating them like a peer -- full rush with forced
+# execution and AIFC targeting so the minor folds in weeks, not years. Priority 4000: above
+# postures (1000), personalities (1180-1250), counter window (1300) and crisis holds (2500,
+# but FAI_no_crisis_hold disables this entirely in a crisis anyway), below the wardec hold
+# (5000, disjoint targets) and the opportunistic geometry systems (6000+).
+# Anti-suicide: the org (0.35) / strength (0.5) / supply (0.2) / balance (0.25) floors all
+# still gate every individual rush attack, and abort_when_not_enabled kills the stance the
+# moment the ratio shifts or a crisis flag rises.
+FAI_crush_weak_enemy = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		NOT = { alliance_strength_ratio < 0.9 }
+		any_enemy_country = {
+			strength_ratio = { tag = ROOT ratio < 0.35 }
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			strength_ratio = { tag = FROM ratio < 0.35 }
+			FROM = { NOT = { check_variable = { FAI_fb_@PREV < -1.5 } } }	# [v4] not on a front we are losing
+		}
+		value = 60
+	}
+}
+
+####################################################################################################
+# v2.2: BEACHHEAD ANNIHILATION / MOMENTUM / ISLAND PRESSURE / OPERATIONAL RESERVES
+####################################################################################################
+
+# Beachhead annihilation: an enemy landing on OUR soil gets rushed before it entrenches.
+# Detection rides the mod's own recent_naval_invasion_flag (set on the target state by
+# on_naval_invasion for 180 days -- fires for player landings too, so this IS the anti-D-Day
+# response). Covers both a fully captured state and enemy toeholds inside a state we still
+# control. Deliberately NOT crisis-gated and at priority 8000 (above crisis holds): throwing
+# an invader back into the sea is homeland defense, you do it even mid equipment crisis.
+# Own-invasion safety: is_owned_by FROM.FROM means our own footholds on enemy soil never
+# match, so no conflict with FAI_invasion_foothold_followup.
+FAI_beachhead_annihilation = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		any_owned_state = {
+			has_state_flag = recent_naval_invasion_flag
+			OR = {
+				controller = { has_war_with = ROOT }
+				AND = {
+					is_controlled_by = ROOT
+					NOT = { is_fully_controlled_by = ROOT }
+				}
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		ratio = 0.0
+		priority = 8000
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+		state_trigger = {
+			is_owned_by = FROM.FROM
+			has_state_flag = recent_naval_invasion_flag
+			OR = {
+				controller = { has_war_with = FROM.FROM }
+				AND = {
+					is_controlled_by = FROM.FROM
+					NOT = { is_fully_controlled_by = FROM.FROM }
+				}
+			}
+		}
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_owned_by = FROM.FROM
+			has_state_flag = recent_naval_invasion_flag
+			OR = {
+				controller = { has_war_with = FROM.FROM }
+				AND = {
+					is_controlled_by = FROM.FROM
+					NOT = { is_fully_controlled_by = FROM.FROM }
+				}
+			}
+		}
+		value = 60
+	}
+}
+
+# Chain crush momentum: for 45 days after an enemy capitulates (flag granted in on_actions),
+# keep pressing every remaining enemy weaker than parity instead of settling back into the
+# posture cascade -- and point the AIFC spearheads (the universal armor-routing mechanism,
+# since front_armor_score only documents static country ids) at those same targets.
+# Priority 1400: above counter window (1300), below operational pause (2000) -- a scheduled
+# rest still interrupts momentum, overextension protection stays intact.
+FAI_chain_crush_momentum = {
+	enable = {
+		NOT = { has_country_flag = FAI_army_shrinking }	# [v6] no optional offensive while the army shrinks
+		has_war = yes
+		has_an_actual_civil_war = no
+		FAI_no_crisis_hold = yes
+		has_country_flag = FAI_momentum
+		NOT = { alliance_strength_ratio < 0.9 }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_concentration_factor value = 10 }
+
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			strength_ratio = { tag = FROM ratio < 1.0 }
+			FROM = { NOT = { check_variable = { FAI_fb_@PREV < -1.5 } } }	# [v4] not on a front we are losing
+		}
+		value = 30
+	}
+}
+
+# Island enemy pressure: when we are at war with an enemy we do not border (unreachable by
+# land -- UK, Japan, overseas majors) and we have a real navy, weight naval invasions up and
+# focus the fleet on dominating the invasion path. Uses only value-based strategy types
+# (naval_invasion_focus, naval_invasion_dominance_weight) -- convoy_raiding_target and
+# naval_dominance need static tags / map region ids, so they are out for universal compat.
+# Stacks with Microscripts: +45 base focus at war, -40 during crises still applies on top.
+FAI_island_enemy_pressure = {
+	enable = {
+		has_war = yes
+		has_an_actual_civil_war = no
+		has_capitulated = no
+		has_navy_size = { size > 30 }
+		any_enemy_country = {
+			has_capitulated = no
+			NOT = { is_neighbor_of = ROOT }
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 25
+	}
+
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 30
+	}
+}
+
+####################################################################################################
+# v3: PER-ENEMY HOLD / POST-REST PUSH
+####################################################################################################
+
+
+# [v4] Never empty a contested front. Seen in testing: Italy pulled its troops out of southern
+# Somalia to swap in better divisions, and Ethiopia walked into the empty states before the new ones
+# arrived. This raises unit demand on every front state we hold where we have fewer than 2
+# divisions while the enemy has 2 or more in a neighbouring state, so the theatre keeps (or sends)
+# units there. Works with NAITheatre.AI_THEATRE_DISTRIBUTION_PERCENTAGE_OF_MINIMUM_UNITS_TO_KEEP = 1.0.
+# state_trigger scope: our front state; FROM = enemy; FROM.FROM = us (common/ai_strategy doc).
+FAI_hold_contested_fronts = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			NOT = { has_state_flag = FAI_pocket_risk }	# [v5] never pull units into a forming pocket
+			FROM.FROM = {
+				divisions_in_state = {
+					state = PREV
+					size < 2
+				}
+			}
+			any_neighbor_state = {
+				is_controlled_by = FROM
+				FROM = {
+					divisions_in_state = {
+						state = PREV
+						size > 1
+					}
+				}
+			}
+		}
+		value = 20
+	}
+}
+
+# [v4] Send units where the front balance says they matter: more units to fronts we are losing
+# (against that enemy only), and the force concentration spearhead to fronts we are winning so a
+# breakthrough is exploited instead of stalling. Scope = enemy, FROM = us.
+FAI_front_balance_reinforce = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			has_war_with = FROM
+			FROM = { check_variable = { FAI_fb_@PREV < -1.5 } }
+		}
+		value = 25
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = { check_variable = { FAI_fb_@PREV > 1.5 } }
+		}
+		value = 20
+	}
+}
+
+####################################################################################################
+# [v14] CIVIL WAR: finish it. We are in a civil war (enable) and so is the enemy (has_civil_war is true
+# for the revolter and for the target), so this covers both sides, rebels against rebels, and never a
+# foreign country that joined in. Only the side that is not clearly weaker rushes: enemy/us below 1.25,
+# so at least one side is always on the attack, and the weaker one does not charge to its death.
+# Priority 2600: above the operational pause (2000) and the crisis holds (2500), which come back in a
+# civil war as soon as a foreign country joins (has_an_actual_civil_war). Below the beachhead (8000)
+# and pocket (9000) rules. ratio = share of the front that must match before the rule applies.
+####################################################################################################
+there_is_no_place_for_coward_in_a_civil_war = {
+	enable = {
+		has_civil_war = yes
+		NOT = { original_tag = SPR }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			has_war_with = FROM
+			has_civil_war = yes
+			strength_ratio = { tag = FROM ratio < 1.25 }
+		}
+
+		ratio = 0.3
+
+		priority = 2600
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}

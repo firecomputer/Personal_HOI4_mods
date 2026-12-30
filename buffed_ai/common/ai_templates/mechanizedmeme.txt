@@ -1,0 +1,47 @@
+mech_role = {
+	role = mechanised_elites
+	upgrade_prio = {
+		factor = 0
+	}
+	
+	GENERIC_MECH_TEMPLATE_30 = {
+		enable = { 
+			
+				num_of_military_factories > 50
+				has_tech = mechanised_infantry
+		}
+		upgrade_prio = { factor = 50 }
+
+	# TEMPLATE
+		
+		reinforce_prio = 1
+		
+		# workaround for a PDX bug https://forum.paradoxplaza.com/forum/threads/hoi-4-incremental-division-upgrade-does-not-work-in-most-cases.1414193/
+		can_upgrade_in_field = { always = no }
+		
+		target_template = {
+			
+			regiments = {
+				mechanized = 14
+				medium_sp_artillery_brigade = 4
+			}
+
+			support = {
+				engineer = 1
+				anti_air = 1
+				artillery = 1
+				field_hospital = 1
+				
+			}
+			
+			regimental_support = {
+				mot_fire_support = 3
+				medium_tank_destroyer_support = 1
+			
+			}
+		}
+
+	}
+
+	
+}

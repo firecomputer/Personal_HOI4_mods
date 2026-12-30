@@ -1,0 +1,429 @@
+########################################################
+# AIR PRODUCTION – HYBRID
+########################################################
+
+BUILDFIGHTERSBUDDY = {
+	
+	enable = { 
+		has_idea = DEAD_AIR_JIMBO
+		
+		
+			
+	}
+	
+abort_when_not_enabled = yes
+	
+	
+ai_strategy = { 
+		type  = unit_ratio 
+		id    = fighter 
+		value = 100 
+	}
+	
+	
+ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas 
+		value = -100 
+	}
+	
+	
+ai_strategy = { 
+		type  = unit_ratio 
+		id    = tactical_bomber 
+		value = -100 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = strategic_bomber 
+		value = -100
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = scout_plane 
+		value = -100 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = maritime_patrol_plane 
+		value = -100 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = nav_bomber 
+		value = -100 
+	}
+
+
+
+
+
+}
+
+
+
+Too_many_factories_Focusonothershit = {
+	
+	enable = { 
+		
+		
+		num_of_military_factories > 100
+		
+		
+			OR = {
+		check_variable = { resource@aluminium < -40 }
+
+		check_variable = { resource@rubber < -40 }
+				}
+		
+	}
+	
+abort_when_not_enabled = yes
+	
+
+
+
+ai_strategy = { 
+		type  = air_factory_balance      
+		value = -40 
+	}
+	
+ai_strategy = {
+
+
+
+
+	}	
+	
+	
+ai_strategy = { 
+		type  = unit_ratio 
+		id    = fighter 
+		value = 50 
+	}
+	
+	
+ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas 
+		value = -50 
+	}
+	
+	
+ai_strategy = { 
+		type  = unit_ratio 
+		id    = tactical_bomber 
+		value = -50 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = strategic_bomber 
+		value = -50
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = scout_plane 
+		value = -50 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = maritime_patrol_plane 
+		value = -50 
+	}
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = nav_bomber 
+		value = -50 
+	}
+
+	
+
+
+}
+
+
+
+
+
+
+
+air_production_default = {
+	enable = { 
+		always = yes 
+	}
+	abort_when_not_enabled = yes
+
+	# Softer baselines so doctrines matter
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = fighter 
+		value = 40 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas 
+		value = 20 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = tactical_bomber 
+		value = 5 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = strategic_bomber 
+		value = 0 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = scout_plane 
+		value = 1 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = maritime_patrol_plane 
+		value = 0 
+	}
+}
+
+
+
+
+MidGameAir = {
+	
+	enable = { 
+		is_eligible_for_light_aircraft_production = yes 
+		
+			OR = {
+				has_tech = improved_small_airframe
+				has_tech = fighter2
+					}
+		
+			
+	}
+	
+	
+		ai_strategy = { 
+		type  = air_factory_balance      
+		value = 35 
+	}
+
+
+	
+
+
+}
+
+
+light_aircraft_production = {
+	enable = { 
+		is_eligible_for_light_aircraft_production = yes 
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = fighter  
+		value = 60 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas      
+		value = 25 
+	}
+	
+}
+
+tac_bomber_production_default = {
+	enable = { 
+		is_eligible_for_medium_aircraft_production = yes 
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = tactical_bomber  
+		value = 10 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas              
+		value = -5 
+	}
+}
+
+tac_bomber_production_operational_integrity = {
+	enable = { 
+		is_eligible_for_medium_aircraft_production = yes 
+		has_doctrine = new_operational_integrity
+		OR = {
+				has_tech = improved_small_airframe
+				has_tech = fighter2
+					}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = tactical_bomber  
+		value = 15 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas              
+		value = -10 
+	}
+	
+	ai_strategy = { 
+		type  = air_factory_balance      
+		value = 10
+	}
+}
+
+strat_bomber_air_production_default = {
+	enable = { 
+		is_eligible_for_heavy_aircraft_production = yes 
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = strategic_bomber 
+		value = 10 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = fighter          
+		value = -5 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = heavy_fighter    
+		value = 10 
+	}
+}
+
+strat_bomber_air_production_strategic_destruction = {
+	enable = { 
+		is_eligible_for_heavy_aircraft_production = yes 
+		num_of_military_factories > 40
+		has_doctrine = new_strategic_destruction
+			OR = {
+				has_tech = improved_small_airframe
+				has_tech = fighter2
+					}		
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = strategic_bomber 
+		value = 15 
+	}
+	
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = heavy_fighter    
+		value = 5 
+	}
+	
+	ai_strategy = { 
+		type  = air_factory_balance      
+		value = 15
+	}
+}
+
+cas_doctrine = {
+	enable = { 
+		has_doctrine = new_battlefield_support 
+		OR = {
+				has_tech = improved_small_airframe
+				has_tech = fighter2
+					}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = cas              
+		value = 25 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = tactical_bomber  
+		value = -5 
+	}
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = strategic_bomber 
+		value = -10 
+	}
+	
+	ai_strategy = { 
+		type  = air_factory_balance      
+		value = 7
+	}
+	
+	
+	
+	
+}
+
+cv_aircraft_production = {
+	enable = { 
+		is_eligible_for_cv_aircraft_production = yes 
+		
+		num_of_military_factories > 40
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = equipment_production_min_factories 
+		id    = cv_fighter      
+		value = 1 
+	}
+	ai_strategy = { 
+		type  = equipment_production_min_factories 
+		id    = cv_naval_bomber 
+		value = 1 
+	}
+	ai_strategy = { 
+		type  = equipment_production_min_factories 
+		id    = cv_cas          
+		value = 1 
+	}
+}
+
+other_aircraft_production = {
+	enable = { 
+		is_eligible_for_medium_aircraft_production = yes 
+		
+		num_of_military_factories > 40
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = equipment_production_min_factories 
+		id    = air_transport 
+		value = 1 
+	}
+	ai_strategy = { 
+		type  = equipment_production_min_factories 
+		id    = scout_plane   
+		value = 1 
+	}
+}
+
+maritime_patrol_production = {
+	enable = { 
+		has_navy_size > 40  # or custom trigger like coastal_major = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { 
+		type  = unit_ratio 
+		id    = maritime_patrol_plane 
+		value = 5 
+	}
+}

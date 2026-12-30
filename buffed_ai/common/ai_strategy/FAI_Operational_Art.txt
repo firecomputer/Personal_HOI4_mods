@@ -1,0 +1,351 @@
+####################################################################################################
+# FAI v5: OPERATIONAL ART
+#
+# Everything here is per front (country_trigger: scope = the enemy, FROM = us; state_trigger: scope =
+# the state, FROM = the enemy, FROM.FROM = us; common/ai_strategy documentation) and map-agnostic.
+#
+# Shared gates (scripted_triggers/FAI_triggers.txt):
+#   FAI_free_to_attack    no equipment/manpower/surrender crisis and not in the operational pause
+#   FAI_can_sustain_push  fielded infantry equipment >= 70% (Mass Assault 60%, Superior Firepower 75%)
+#   front not being lost  FROM = { NOT = { check_variable = { FAI_fb_@PREV < -1.5 } } }
+#
+# [v12] The front orders of these strategies were removed. What stays only nudges the game's own
+# logic: where the force concentration spearhead aims (pursuit, bulge sides, economy of force, human
+# focus), how many units a front or state asks for (escape encirclement, personalities), and the navy
+# brakes. The game decides when to execute and how hard to attack, front by front.
+####################################################################################################
+
+####################################################################################################
+# PURSUIT: after we take a state from an enemy, aim the force concentration spearhead at that front for
+# 10 days (14 for Mobile Warfare) so a breakthrough is exploited before the enemy line reforms.
+# FAI_pursuit_@<enemy> is set in FAI_front_balance_on_capture. Not on a front we are losing, not
+# without equipment. [v12] spearhead aim only, the front order was removed.
+####################################################################################################
+FAI_pursuit_window = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		NOT = { FAI_mobile_doctrine = yes }
+		FAI_free_to_attack = yes
+		FAI_can_sustain_push = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				has_country_flag = FAI_pursuit_@PREV
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }
+			}
+		}
+		value = 25
+	}
+}
+
+# Blitz personality (Mobile Warfare): the pursuit rushes.
+FAI_pursuit_window_blitz = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_mobile_doctrine = yes
+		FAI_free_to_attack = yes
+		FAI_can_sustain_push = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				has_country_flag = FAI_pursuit_@PREV
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }
+			}
+		}
+		value = 40
+	}
+}
+
+# [v12] FAI_strike_while_they_rest, FAI_exchange_ratio_push, FAI_bleed_guard and
+# FAI_shrinking_army_hold removed (see FAI_Frontline_Management.txt).
+
+
+####################################################################################################
+# ECONOMY OF FORCE (Schwerpunkt): while at least one front is being won, the spearhead goes there and
+# neutral fronts give up some of their claim on it, so the AI does not open a second offensive.
+####################################################################################################
+FAI_economy_of_force = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		any_enemy_country = {
+			ROOT = { check_variable = { FAI_fb_@PREV > 1.5 } }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		country_trigger = {
+			has_war_with = FROM
+			FROM = { check_variable = { FAI_fb_@PREV > 1.5 } }
+		}
+		value = 30
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		country_trigger = {
+			has_war_with = FROM
+			FROM = {
+				NOT = { check_variable = { FAI_fb_@PREV > 1.5 } }
+				NOT = { check_variable = { FAI_fb_@PREV < -1.5 } }
+			}
+		}
+		value = -20
+	}
+}
+
+####################################################################################################
+# PINCERS, NOT HEAD-ON: steer the spearhead to the shoulders of an enemy bulge and away from its tip.
+# Salient flags come from FAI_map_awareness_update (weekly, counts neighbouring states).
+# Works with FAI_encirclement_cut_push (Frontline Management), which attacks the neck itself.
+####################################################################################################
+FAI_salient_pincers = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_no_crisis_hold = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = {
+			is_controlled_by = FROM
+			has_state_flag = FAI_salient_shoulder
+			NOT = { has_state_flag = FAI_salient_tip }
+		}
+		value = 60
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = {
+			is_controlled_by = FROM
+			has_state_flag = FAI_salient_tip
+		}
+		value = -60
+	}
+}
+
+####################################################################################################
+# [v14] PUNISH OVEREXTENSION: ground the enemy took in the last 30 days is thinly held and badly
+# supplied, so the spearhead aims there first. With FAI_salient_pincers the two add up: the sides of
+# a fresh bulge get +100%, its tip stays below normal. Aim only, no front order: the game still
+# decides if and when to attack (v9/v10 lessons). Off when resting, in a crisis, short on equipment,
+# shrinking, or clearly outnumbered.
+####################################################################################################
+FAI_punish_overextension = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_free_to_attack = yes
+		FAI_can_sustain_push = yes
+		NOT = { alliance_strength_ratio < 0.75 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state_trigger = {
+			is_controlled_by = FROM
+			has_state_flag = FAI_recent_capture
+		}
+		value = 40
+	}
+}
+
+####################################################################################################
+# GET OUT BEFORE THE POCKET CLOSES: a state of ours with 2+ hostile neighbours and at most 1 of our
+# own asks for fewer units (the theatre pulls divisions out), and our states next to it ask for more,
+# so the corridor stays open. Cut-off units keep the engine's escape logic
+# (NAI.DESPERATE_AI_MIN_UNIT_ASSIGN_TO_ESCAPE, NAITheatre.AI_THEATRE_SUPPLY_CRISIS_LIMIT).
+####################################################################################################
+FAI_escape_encirclement = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			has_state_flag = FAI_pocket_risk
+		}
+		value = -50
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			has_state_flag = FAI_pocket_neck
+			NOT = { has_state_flag = FAI_pocket_risk }
+		}
+		value = 40
+	}
+}
+
+####################################################################################################
+# HUMAN PLAYERS (game rule "Frontline AI : Target human players", off by default)
+####################################################################################################
+FAI_human_focus = {
+	enable = {
+		has_war = yes
+		has_game_rule = {
+			rule = fai_human_focus
+			option = FAI_HUMAN_FOCUS_ON
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			is_ai = no
+		}
+		value = 50
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			has_war_with = FROM
+			is_ai = no
+		}
+		value = 25
+	}
+}
+
+FAI_human_hunt = {
+	enable = {
+		has_war = yes
+		has_game_rule = {
+			rule = fai_human_focus
+			option = FAI_HUMAN_HUNT
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		country_trigger = {
+			has_war_with = FROM
+			is_ai = no
+		}
+		value = 100
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			has_war_with = FROM
+			is_ai = no
+		}
+		value = 50
+	}
+}
+
+####################################################################################################
+# DOCTRINE PERSONALITIES (vanilla grand doctrines only; any other doctrine keeps the default)
+#   Blitz (Mobile Warfare):        pursuit rushes and lasts 14 days, rests 3 days less, +15% spearhead
+#   Attrition (Superior Firepower): pushes need 75% equipment, rests 7 more
+#   Set-piece (Grand Battleplan):  rests 7 more, push window 7 longer, holds contested fronts harder
+#   Human wave (Mass Assault):     pushes accept 60% equipment, rests 3 less
+# Rest lengths: FAI_operational_pause_update. Equipment: FAI_can_sustain_push. Ratios: above.
+####################################################################################################
+FAI_personality_blitz = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_mobile_doctrine = yes
+		FAI_free_to_attack = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 15
+	}
+}
+
+FAI_personality_set_piece = {
+	enable = {
+		has_war = yes
+		has_capitulated = no
+		FAI_grand_battleplan_doctrine = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			is_controlled_by = FROM.FROM
+			NOT = { has_state_flag = FAI_pocket_risk }
+			FROM.FROM = {
+				divisions_in_state = {
+					state = PREV
+					size < 2
+				}
+			}
+			any_neighbor_state = {
+				is_controlled_by = FROM
+				FROM = {
+					divisions_in_state = {
+						state = PREV
+						size > 1
+					}
+				}
+			}
+		}
+		value = 10
+	}
+}
+
+
+####################################################################################################
+# [v6] SAVE NAVY (Expert AI's EAI_MILITARY_NAVAL_save_navy): when FAI_save_navy is set
+# (FAI_save_navy_update: alliance naval strength under a third of the enemy's), the fleet stays in
+# port and no naval invasions are planned. A higher naval_mission_threshold means the AI is less
+# likely to run the mission (Wiki_AIModding).
+####################################################################################################
+FAI_save_navy = {
+	enable = {
+		has_country_flag = FAI_save_navy
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_PATROL" value = 500000 }
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_STRIKE_FORCE" value = 500000 }
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_CONVOY_ESCORT" value = 500000 }
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_CONVOY_RAIDING" value = 500000 }
+}
+
+####################################################################################################
+# [v6] SUBMARINE LOSS BRAKE (Expert AI's EAI_MILITARY_NAVAL_halt_sub_missions): lost 5%+ of our
+# submarines since last week -> no convoy raiding for 14 days.
+####################################################################################################
+FAI_halt_sub_missions = {
+	enable = {
+		has_country_flag = FAI_halt_sub_missions
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_mission_threshold id = "MISSION_CONVOY_RAIDING" value = 50000 }
+}

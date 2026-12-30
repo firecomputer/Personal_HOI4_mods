@@ -1,0 +1,141 @@
+generic_militia_role = {
+	role = militia 
+	upgrade_prio = {
+		base = 0
+	}
+		
+
+		ChineseTroopsArmedwithSticks = {
+	
+		enable = {  						
+			
+			has_doctrine = peoples_war
+					
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				militia = 9
+			}
+
+			support = {
+				engineer = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 3
+			}
+		}
+		
+
+	
+		replace_with = ANTITANKCHINESTROOPS
+	
+		
+	
+	
+	}
+	
+	
+	
+	ANTITANKCHINESTROOPS = {
+	
+		enable = {  						
+			has_doctrine = peoples_war
+			num_of_military_factories > 10
+			has_tech = interwar_antitank
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				militia = 12
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 4
+			}
+		}
+		
+
+	
+	
+		
+	
+	
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+	
+	
+	
+	
+
+	

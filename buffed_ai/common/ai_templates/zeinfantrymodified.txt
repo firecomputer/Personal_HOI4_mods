@@ -1,0 +1,677 @@
+generic_infantry_role = {
+	role = infantry 
+	upgrade_prio = {
+		base = 1
+	}
+		
+
+		BasicInfantryNewNew = {
+	
+		enable = {  						
+			
+			num_of_military_factories < 29
+					
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 12
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 4
+			}
+		}
+		
+
+	
+		replace_with = GoodBasicInf
+		replace_with = BasicInfantryNewNewAT
+	
+		
+	
+	
+	}
+	
+	
+	
+	BasicInfantryNewNewAT = {
+	
+		enable = {  						
+			
+			num_of_military_factories < 29
+			has_tech = interwar_antitank
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 12
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 4
+			}
+		}
+		
+
+	
+		replace_with = GoodBasicInf
+	
+		
+	
+	
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	GoodBasicInf = {
+	
+		enable = {  				
+				
+			NOT = {
+			
+				
+					OR = {
+					
+					has_doctrine = anti_tank_frontline
+					
+					has_doctrine = fire_concentration
+					
+					has_doctrine = large_unit_tactics
+					
+					has_doctrine = assault_infantry
+
+					has_doctrine = mounted_infantry
+					
+					has_doctrine = siege_artillery
+					
+					has_doctrine = air_cavalry
+					
+					has_doctrine = mounted_infantry
+					
+					has_doctrine = commandos
+						}
+			
+			
+			
+				}
+				
+					
+				
+					
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 4
+				anti_tank_battery = 1 
+			}
+		}
+		
+
+	
+		replace_with = TheSuperAnti_TankInf
+	
+		replace_with = ArtilaryOnly
+	
+		replace_with = SOVIETZERGINFANTRY
+		
+		replace_with = ASSULTINFANTRY
+		
+		replace_with = SIEGEINFANTRY
+	
+		replace_with = ApocalypseNow
+		
+		replace_with = CavInf
+		
+		replace_with = CommandoInfantry
+	}
+	
+	
+	
+	
+	
+	TheSuperAnti_TankInf = {
+	
+		enable = {  				
+				
+				
+				has_doctrine = anti_tank_frontline
+				
+				NOT = {
+				
+						has_doctrine = large_unit_tactics
+						has_doctrine = assault_infantry
+						has_doctrine = mounted_infantry
+						has_doctrine = commandos
+					}
+				
+				has_tech = interwar_antitank
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+				anti_tank_brigade = 2
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 5
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	ArtilaryOnly = {
+	
+		enable = {  				
+				
+				
+				has_doctrine = fire_concentration
+				
+				
+				
+				NOT = {
+				
+						has_doctrine = large_unit_tactics
+						has_doctrine = assault_infantry
+						has_doctrine = mounted_infantry
+						has_doctrine = commandos
+					}
+				
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+				artillery_brigade = 2
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 4
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	SOVIETZERGINFANTRY = {
+	
+		enable = {  				
+				
+		
+				has_doctrine = large_unit_tactics
+				
+				NOT = {
+				
+					has_doctrine = siege_artillery
+					has_doctrine = air_cavalry
+				
+				}
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 18
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+				field_hospital = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 4
+				anti_air_battery = 1
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	
+	ASSULTINFANTRY = {
+	
+		enable = {  				
+				
+		
+				has_doctrine = assault_infantry
+				
+				NOT = {
+				
+					has_doctrine = siege_artillery
+					has_doctrine = air_cavalry
+					
+					
+					
+					}
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+			}
+			
+			
+			regimental_support = {
+				field_guns = 3
+				fire_support = 2
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	SIEGEINFANTRY = {
+	
+		enable = {  				
+				
+		
+				has_doctrine = siege_artillery
+				
+				
+				
+				
+				
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+				super_heavy_artillery = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 5
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	
+	ApocalypseNow = {
+	
+		enable = {  				
+				
+		
+				has_doctrine = air_cavalry
+				
+				
+				
+				NOT = {
+				
+					has_doctrine = mounted_infantry
+					has_doctrine = commandos
+					
+					
+					
+				
+					}
+				
+				
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+				helicopter_brigade = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 5
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	CavInf = {
+	
+		enable = {  				
+				
+		
+				has_doctrine = mounted_infantry
+				
+				NOT = {
+				
+					has_doctrine = siege_artillery
+					
+					
+				
+					}
+				
+				
+				
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+			}
+
+			support = {
+				artillery = 1
+				anti_air = 1
+				engineer = 1
+				anti_tank = 1
+				recon = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 5
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	CommandoInfantry = {
+	
+		enable = {  				
+				
+			
+			
+				has_doctrine = commandos
+				
+				
+				
+				NOT = {
+				
+					has_doctrine = siege_artillery
+					
+					
+				
+					}
+				
+				
+				
+				
+			}
+		
+
+		can_upgrade_in_field = { always = yes }
+
+		# TEMPLATE
+		
+		reinforce_prio = 1
+
+		target_template = {
+
+			regiments = {
+				infantry = 15
+			}
+
+			support = {
+				artillery = 1
+				logistics_company = 1
+				engineer = 1
+				field_hospital = 1
+				recon = 1
+			}
+			
+			
+			regimental_support = {
+				fire_support = 3
+				anti_tank_battery = 1
+				anti_air_battery = 1
+			}
+		}
+		
+
+	
+	
+	
+	
+	
+	
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+	
+	
+	
+	
+
+	
+}

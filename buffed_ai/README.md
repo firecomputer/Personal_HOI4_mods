@@ -4,26 +4,45 @@
 
 ## 플레이어 동맹이 없는 AI
 
-국가정신: `BAI_war_of_exhaustion` (강력하지만 소모적인 군대)
+국가정신: `BAI_war_of_exhaustion` (끈질긴 군대)
 
 | 구분 | 효과 | 수치 | Modifier |
 |---|---|---:|---|
-| 버프 | 육군 공격 | +185% | `army_attack_factor` |
-| 버프 | 육군 방어 | +105% | `army_defence_factor` |
+| 버프 | 육군 공격 | +7% | `army_attack_factor` |
+| 버프 | 육군 방어 | +5% | `army_defence_factor` |
+| 버프 | 사단 내구도(HP) | +55% | `army_strength_factor` |
+| 버프 | 조직력 | +150% | `army_org_factor` |
+| 버프 | 조직력 회복 | +30% | `army_org_regain` |
+| 버프 | 사기 | +30% | `army_morale_factor` |
+| 버프 | 조직력 저하 시 손실 | -30% | `org_loss_at_low_org_factor` |
+| 버프 | 이동 시 조직력 손실 | -30% | `org_loss_when_moving` |
+| 버프 | 보급 소비량 | -15% | `supply_consumption_factor` |
+| 버프 | 사단 손실 | -5% | `attrition` |
 | 버프 | 최대 계획 수립 | +15% | `max_planning_factor` |
 | 버프 | 계획 수립 속도 | +30% | `planning_speed` |
-| AI 행동 | 공세 중점 성향 | +300% | `ai_focus_aggressive_factor` |
-| 디버프 | 보급 소비량 | +50% | `supply_consumption_factor` |
-| 디버프 | 숙련병 손실률 | +300% | `experience_loss_factor` |
-| 디버프 | 사단 손실 | +85% | `attrition` |
+| 버프 | 건설 속도 | +30% | `production_speed_buildings_factor` |
+| AI 행동 | 공세 중점 성향 | +500% | `ai_focus_aggressive_factor` |
+| 디버프 | 숙련병 손실률 | +150% | `experience_loss_factor` |
 | 디버프 | 자원 부족 불이익 | +150% | `production_lack_of_resource_penalty_factor` |
-| 버프 | 사단 내구도(HP) | +55% | `army_strength_factor` |
-| 디버프 | 연구 속도 | -70% | `research_speed_factor` |
+| 디버프 | 연구 속도 | -15% | `research_speed_factor` |
 | 디버프 | 특별 프로젝트 속도 | -55% | `special_project_speed_factor` |
 
-공격력은 기본값의 2.85배, 방어력은 2.05배가 됩니다. HP는 기본값의 155%이므로 HP만 고려하면 동일한 피격 피해에서 인력·장비 손실 비율이 약 0.65배가 됩니다.
+`attrition`은 전투 사상자 배율이 아니라 보급 부족, 험지 등의 비전투 손실 보정입니다.
 
-`attrition`은 전투 사상자 배율이 아니라 보급 부족, 험지 등의 비전투 손실 보정입니다. 실제 소모량은 전투 피해, 보급, 편제와 지형에 따라 달라집니다.
+## 내장된 Better AI / Frontline AI
+
+`buffed_ai`만 켜면 됩니다. 창작마당의 Better AI(`3369706283`)와 Frontline AI(`2984937408`)는 **끄십시오**. 두 모드의 파일이 이 모드 안에 들어 있습니다(목록: `tools/bundled_files.txt`).
+
+원본과 다른 점:
+
+- Better AI의 무료 장비·사단·육군 경험치와 생산 보정(결정 31개)은 `BAI_war_of_exhaustion`을 가진 AI만 받습니다. 지급량은 원본 그대로입니다.
+- 레드불 팝업은 뜨지 않으며, 건설 +30%가 이를 대신합니다. 팝업 선택이 조건인 최후 보병 물결 결정도 발동하지 않습니다.
+- Frontline AI의 생산·훈련 보정 게임 규칙은 기본으로 꺼져 있습니다.
+- 기계화 중형전차·구축전차 편제의 괄호 오류와 중복된 전략 ID를 고쳤습니다.
+- Frontline AI의 상단 바 아이콘은 뺐습니다.
+- `zzzzzzzzz_buffed_ai_defines.lua`가 AI 재계산 주기 등 13개 값을 `faster_fps_and_buffed_armor`와 같게 맞춥니다. 그 모드가 없어도 적용됩니다.
+
+창작마당 업데이트를 반영하려면 두 모드를 구독한 상태에서 `python3 buffed_ai/tools/build_ai_bundle.py`를 실행합니다. 내장 파일은 직접 수정하지 마십시오.
 
 ## 플레이어 동맹 AI
 
@@ -44,7 +63,12 @@
 | 버프 | 사단 손실 | -80% | `attrition` |
 | 버프 | 충원율 | +10% | `land_reinforce_rate` |
 | 버프 | 우선권 | +15% | `initiative_factor` |
-| 버프 | 전장 너비 | -50% | `combat_width_factor` |
+| 버프 | 전장 너비 | -35% | `combat_width_factor` |
+| 디버프 | 육군 공격 | -10% | `army_attack_factor` |
+| 디버프 | 육군 방어 | -50% | `army_defence_factor` |
+| 버프 | 최대 지휘력 | +50 | `max_command_power` |
+| 버프 | 지휘력 획득 | +50% | `command_power_gain_mult` |
+| 버프 | 공장 에너지 소비 | -30% | `factory_energy_consumption` |
 
 ## 항복 한계치
 
@@ -52,8 +76,8 @@
 
 | 국가정신 | 대상 | 수치 | 결과 |
 |---|---|---:|---|
-| `BAI_surrender_limit` (총력 항전) | 모든 국가 | +75% | 프랑스의 분열된 정부(-50%)를 포함해 모두 100% |
-| `BAI_ethiopia_surrender_limit` (취약한 제국) | `ETH`, 위와 중첩 | -90% | 바닐라 -15%와 합쳐 0.8 × 0.7 = 56% (바닐라 국민정신 제거 후 68%) |
+| `BAI_surrender_limit` (총력 항전) | 모든 국가 | +25% | 100% (프랑스는 분열된 정부 -50%로 60%) |
+| `BAI_ethiopia_surrender_limit` (취약한 제국) | `ETH`, 위와 중첩 | -40% | 바닐라 -15%와 합쳐 0.8 × 0.7 = 56% (바닐라 국민정신 제거 후 68%) |
 
 에티오피아의 중점과 이벤트(`ethiopia.txt`, `BBA_Ethiopia.txt`, `BBA_Italy.txt`, `ITA.txt`)는 `surrender_progress`를 읽으므로, 한계치를 올리면 이탈리아-에티오피아 전쟁 체인이 늦어지거나 멈춥니다. 에티오피아만 상쇄분을 더 얹어 바닐라보다 약간 빨리 진행되게 합니다.
 

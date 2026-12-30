@@ -1,0 +1,345 @@
+add_namespace = harmonychanges
+add_namespace = BETTERAI
+add_namespace = Doctrino
+add_namespace = DoctrinoMinors
+add_namespace = MOBILEWARFARE_BAI
+add_namespace = GRANDBATTLEPLAN_BAI
+add_namespace = SuperiorFirepower_BAI
+add_namespace = Massed_BAI
+
+country_event = {
+	id = harmonychanges.1
+	title = harmonychanges.t
+	desc = harmonychanges.desc
+	picture = GFX_report_event_lithuanian_ultimatum
+	is_triggered_only = yes
+	
+	
+	
+	
+		option = {
+			name = harmonychanges.1.a
+			country_event = {id = BETTERAI.1}
+		
+		}
+		
+		option = {
+			name = harmonychanges.1.b
+			
+			
+		}
+		
+		
+		
+		
+		
+	
+	
+}
+
+country_event = {
+	id = BETTERAI.1
+	title = BETTERAI.t
+	desc = BETTERAI.desc
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	
+		
+	
+
+
+option = {
+			name = BETTERAI.1.a
+			set_global_flag = Hardest
+		
+		}
+		
+		option = {
+			name = BETTERAI.1.b
+			set_global_flag = Harder
+			
+		}
+		
+		option = {
+			name = BETTERAI.1.c
+			set_global_flag = Softer
+			
+		}
+		
+		option = {
+			name = BETTERAI.1.d
+			
+			
+		}
+
+}
+
+
+country_event = {
+	id = Doctrino.1
+	title = Doctrino.t
+	desc = Doctrino.desc
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	
+		
+	
+
+
+option = {
+			name = Doctrino.1.a
+			
+			set_grand_doctrine = new_mobile_warfare
+		
+		}
+		
+		option = {
+			name = Doctrino.1.b
+			
+			set_grand_doctrine = grand_battleplan
+			
+		}
+		
+		option = {
+			name = Doctrino.1.c
+			
+			set_grand_doctrine = superior_firepower
+			
+		}
+		
+		option = {
+			name = Doctrino.1.d
+		
+			set_grand_doctrine = mass_assault
+			
+		}
+		
+		
+		
+		option = {
+			name = Doctrino.1.e
+		
+			
+			
+		}
+
+}
+
+
+country_event = {
+	id = DoctrinoMinors.1
+	title = DoctrinoMinors.t
+	desc = DoctrinoMinors.desc
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	
+		
+
+
+
+		
+		option = {
+			name = DoctrinoMinors.1.a
+			
+			set_grand_doctrine = grand_battleplan
+			
+		}
+		
+		option = {
+			name = DoctrinoMinors.1.b
+			
+			set_grand_doctrine = new_mobile_warfare
+			
+		}
+		
+		option = {
+			name = DoctrinoMinors.1.c
+		
+			set_grand_doctrine = mass_assault
+			
+			
+		}
+		
+		option = {
+			name = DoctrinoMinors.1.d
+		
+			
+			
+			
+		}
+		
+		
+		option = {
+			name = DoctrinoMinors.1.e
+		
+			
+			
+			
+		}
+		
+		
+		option = {
+			name = DoctrinoMinors.1.f
+		
+			
+			
+			
+		}
+		
+
+
+}
+
+
+country_event = {
+	id = MOBILEWARFARE_BAI.1
+	title = MOBILEWARFARE_BAI.t
+	desc = MOBILEWARFARE_BAI.desc
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	
+		
+
+
+
+		
+		option = {
+			name = MOBILEWARFARE_BAI.1.a
+			
+			
+			
+		}
+		
+		
+		
+		option = {
+			name = MOBILEWARFARE_BAI.1.b
+		
+			#set_sub_doctrine = tank_destroyer_force
+			
+			
+		}
+
+}
+
+
+country_event = {
+	id = GRANDBATTLEPLAN_BAI.1
+	title = GRANDBATTLEPLAN_BAI.t
+	desc = GRANDBATTLEPLAN_BAI.desc
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	
+		
+
+
+
+		
+		option = {
+			name = GRANDBATTLEPLAN_BAI.1.a
+			
+			
+			
+		}
+		
+		option = {
+			name = GRANDBATTLEPLAN_BAI.1.b
+			
+			set_sub_doctrine = commandos
+			
+		}
+		
+		option = {
+			name = GRANDBATTLEPLAN_BAI.1.c
+		
+			
+			
+			
+		}
+		
+		
+		
+		
+		
+
+}
+
+
+
+
+
+country_event = {
+	id = SuperiorFirepower_BAI.1
+	title = SuperiorFirepower_BAI.t
+	desc = SuperiorFirepower_BAI.desc
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	
+		
+
+
+
+		
+		option = {
+			name = SuperiorFirepower_BAI.1.a
+			
+			set_sub_doctrine = self_propelled_support
+			
+		}
+		
+		option = {
+			name = SuperiorFirepower_BAI.1.b
+			
+			set_sub_doctrine = siege_artillery
+			
+		}
+		
+		option = {
+			name = SuperiorFirepower_BAI.1.c
+		
+			
+			
+		}
+		
+		option = {
+			name = SuperiorFirepower_BAI.1.d
+		
+			
+			
+		}
+
+}
+
+
+
+country_event = {
+	id = Massed_BAI.1
+	title = Massed_BAI.t
+	desc = Massed_BAI.desc
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	
+		
+
+
+
+		
+		option = {
+			name = Massed_BAI.1.a
+			
+			
+			
+		}
+		
+		option = {
+			name = Massed_BAI.1.b
+			
+		}
+		
+		option = {
+			name = Massed_BAI.1.c
+			
+		}
+		
+
+}

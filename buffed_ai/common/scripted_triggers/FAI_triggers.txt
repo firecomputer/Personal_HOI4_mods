@@ -1,0 +1,151 @@
+has_selected_a_grand_doctrine = {
+	OR = {
+		has_doctrine = new_mobile_warfare
+		has_doctrine = superior_firepower
+		has_doctrine = grand_battleplan
+		has_doctrine = mass_assault
+	}
+}
+
+has_one_subdoctrine_track = {
+	has_subdoctrine_in_track = infantry
+}
+
+has_two_subdoctrine_tracks = {
+	has_subdoctrine_in_track = infantry
+	OR = {
+		has_subdoctrine_in_track = combat_support
+		has_subdoctrine_in_track = operations
+	}
+}
+
+has_three_subdoctrine_tracks = {
+	has_subdoctrine_in_track = infantry
+	has_subdoctrine_in_track = combat_support
+	has_subdoctrine_in_track = operations
+}
+
+has_four_subdoctrine_tracks = {
+	has_subdoctrine_in_track = infantry
+	has_subdoctrine_in_track = combat_support
+	has_subdoctrine_in_track = armor
+	has_subdoctrine_in_track = operations
+}
+
+is_losing_tank_war = {
+	any_enemy_country = {
+		ROOT = {
+			estimated_intel_max_armor = {
+				tag = PREV
+				value > 25
+			}
+		}
+	}
+}
+
+has_green_air = {
+	has_country_flag = FAI_strong_green_air
+}
+
+has_yellow_air = {
+	NOT = { has_country_flag = FAI_strong_green_air }
+	has_country_flag = FAI_weak_green_air
+}
+
+has_red_air = {
+	NOT = { has_country_flag = FAI_weak_green_air }
+}
+
+the_air_force_is_dead_jim = {
+	has_deployed_air_force_size = { type = fighter	size < 100 }
+}
+
+has_manpower_and_equipment_surplus = {
+	manpower_per_military_factory > 1000
+	check_variable = { FAI_fielded_eq_ratio > 0.90 }
+	NOT = { has_country_flag = FAI_eq_crisis }
+	NOT = { has_country_flag = FAI_manpower_crisis }
+}
+
+has_manpower_or_equipment_shortage = {
+	OR = {
+		has_country_flag = FAI_eq_crisis
+		has_country_flag = FAI_manpower_crisis
+		manpower_per_military_factory < 500
+		check_variable = { FAI_fielded_eq_ratio < 0.60 }	# [v7] was 0.70: Japan in China sat in the weak tier
+	}
+}
+
+has_an_actual_civil_war = {
+	has_civil_war = yes
+	NOT = {
+		any_enemy_country = {
+			has_civil_war = no
+		}
+	}
+}
+
+FAI_mobile_doctrine = {
+	has_doctrine = new_mobile_warfare
+}
+
+FAI_superior_firepower_doctrine = {
+	has_doctrine = superior_firepower
+}
+
+FAI_grand_battleplan_doctrine = {
+	has_doctrine = grand_battleplan
+}
+
+FAI_mass_assault_doctrine = {
+	has_doctrine = mass_assault
+}
+
+FAI_known_vanilla_grand_doctrine = {
+	OR = {
+		FAI_mobile_doctrine = yes
+		FAI_superior_firepower_doctrine = yes
+		FAI_grand_battleplan_doctrine = yes
+		FAI_mass_assault_doctrine = yes
+	}
+}
+
+FAI_unknown_or_modded_doctrine = {
+	NOT = { FAI_known_vanilla_grand_doctrine = yes }
+}
+
+FAI_no_crisis_hold = {
+	NOT = { has_country_flag = FAI_eq_crisis }
+	NOT = { has_country_flag = FAI_manpower_crisis }
+	NOT = { has_country_flag = FAI_surrender_crisis }
+}
+
+# [v5] Culminating point: can our armies sustain an offensive right now? Every v5 push reads this.
+# Fielded infantry equipment / needed (FAI_fielded_eq_ratio, weekly): 70% by default, 60% for
+# Mass Assault (human wave), 75% for Superior Firepower (attrition). [v14] each was 10 points
+# higher, so the pursuit almost never ran in mods with thin equipment. [v6] Also off while the
+# deployed army is shrinking (FAI_army_shrinking, FAI_navy_army_effects.txt).
+FAI_can_sustain_push = {
+	NOT = { has_country_flag = FAI_army_shrinking }	# [v6] army bleeding out: no optional offensives
+	OR = {
+		AND = {
+			FAI_mass_assault_doctrine = yes
+			check_variable = { FAI_fielded_eq_ratio > 0.6 }
+		}
+		AND = {
+			FAI_superior_firepower_doctrine = yes
+			check_variable = { FAI_fielded_eq_ratio > 0.75 }
+		}
+		AND = {
+			NOT = { FAI_mass_assault_doctrine = yes }
+			NOT = { FAI_superior_firepower_doctrine = yes }
+			check_variable = { FAI_fielded_eq_ratio > 0.7 }
+		}
+	}
+}
+
+# [v5] Free to attack: no crisis hold and not resting.
+FAI_free_to_attack = {
+	FAI_no_crisis_hold = yes
+	NOT = { has_country_flag = FAI_op_pause_timer }
+}

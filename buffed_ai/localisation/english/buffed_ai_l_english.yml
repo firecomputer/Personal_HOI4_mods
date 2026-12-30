@@ -1,6 +1,6 @@
 ﻿l_english:
- BAI_war_of_exhaustion:0 "Powerful but Exhaustible Army"
- BAI_war_of_exhaustion_desc:0 "Strong attacks, defenses, and HP come at the cost of higher supply use and faster losses of veterans and equipment. Higher HP limits combat losses, but attrition and resource shortages hinder replacement during a long war. Applies only to AI countries that are not allied with or subject to a player."
+ BAI_war_of_exhaustion:0 "Relentless Army"
+ BAI_war_of_exhaustion_desc:0 "High HP and organisation, lower supply use and faster construction, at the cost of heavier veteran losses, harsher resource shortages and slower research. Applies only to AI countries that are not allied with or subject to a player."
  BAI_allied_ai_attrition:0 "Allied AI Attrition"
  BAI_allied_ai_attrition_desc:0 "Increases attrition for AI countries allied with or subject to a player."
  BAI_player_army_buff:0 "Player Army Buff"

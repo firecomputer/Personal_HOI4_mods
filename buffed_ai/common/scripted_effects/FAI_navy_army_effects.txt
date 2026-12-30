@@ -1,0 +1,132 @@
+############################################
+# FAI v6: army-size trend, save navy, submarine loss brake
+# Weekly, AI countries (called from on_weekly in FAI_on_actions.txt). Ideas from Expert AI 5.0
+# (EAI_MILITARY_track_army_trend, EAI_MILITARY_NAVAL_save_navy, EAI_MILITARY_track_submarine_losses),
+# with our own triggers. Map- and tag-agnostic: documented country variables only
+# (deployed_army_manpower_k, num_ships_with_type@submarine) and the alliance_naval_strength_ratio trigger.
+############################################
+
+############################################
+# Army-size trend -> FAI_army_shrinking
+# Deployed army manpower (thousands), newest first, last 18 weeks. Trend = (average of the last
+# 6 weeks - average of the whole window) / average of the whole window.
+# Enter below -10%, leave above -5%. Read by FAI_can_sustain_push (no optional offensives while
+# the army is bleeding out) and FAI_shrinking_army_hold (FAI_Operational_Art.txt).
+############################################
+FAI_army_trend_update = {
+	if = {
+		limit = { has_war = yes }
+
+		add_to_array = { array = FAI_army_k_weekly index = 0 value = deployed_army_manpower_k }
+		if = {
+			limit = { check_variable = { FAI_army_k_weekly^num > 18 } }
+			resize_array = { FAI_army_k_weekly = 18 }
+		}
+
+		if = {
+			limit = { check_variable = { FAI_army_k_weekly^num > 7 } }
+			set_temp_variable = { FAI_army_short = 0 }
+			set_temp_variable = { FAI_army_long = 0 }
+			for_each_loop = {
+				array = FAI_army_k_weekly
+				index = FAI_ai
+				value = FAI_av
+				add_to_temp_variable = { FAI_army_long = FAI_av }
+				if = {
+					limit = { check_variable = { FAI_ai < 6 } }
+					add_to_temp_variable = { FAI_army_short = FAI_av }
+				}
+			}
+			divide_temp_variable = { FAI_army_short = 6 }
+			set_temp_variable = { FAI_army_window = FAI_army_k_weekly^num }
+			divide_temp_variable = { FAI_army_long = FAI_army_window }
+			clamp_temp_variable = { var = FAI_army_long min = 1 }
+
+			set_temp_variable = { FAI_army_tmp = FAI_army_short }
+			subtract_from_temp_variable = { FAI_army_tmp = FAI_army_long }
+			divide_temp_variable = { FAI_army_tmp = FAI_army_long }
+			set_variable = { FAI_army_trend = FAI_army_tmp }
+
+			if = {
+				limit = {
+					NOT = { has_country_flag = FAI_army_shrinking }
+					check_variable = { FAI_army_trend < -0.10 }
+				}
+				set_country_flag = FAI_army_shrinking
+			}
+			else_if = {
+				limit = {
+					has_country_flag = FAI_army_shrinking
+					check_variable = { FAI_army_trend > -0.05 }
+				}
+				clr_country_flag = FAI_army_shrinking
+			}
+		}
+	}
+	else = {
+		clear_array = FAI_army_k_weekly
+		clear_variable = FAI_army_trend
+		clr_country_flag = FAI_army_shrinking
+	}
+}
+
+############################################
+# Save navy -> FAI_save_navy
+# Enter: we and our allies have under a third of the enemies' naval strength
+#        (alliance_naval_strength_ratio < 0.33) and we have a fleet worth saving.
+# Stays at least 60 days. Leave: the ratio is back above 0.5, or peace.
+# Expert AI's strategy (all fleet missions off, no invasions) is in FAI_Operational_Art.txt; its own
+# trigger is commented out in Expert AI 5.0, so this one is ours.
+############################################
+FAI_save_navy_update = {
+	if = {
+		limit = { has_war = yes }
+		if = {
+			limit = {
+				NOT = { has_country_flag = FAI_save_navy }
+				alliance_naval_strength_ratio < 0.33
+				OR = {
+					check_variable = { num_ships_with_type@capital > 0 }
+					check_variable = { num_ships_with_type@carrier > 0 }
+					check_variable = { num_ships_with_type@screen > 5 }
+				}
+			}
+			set_country_flag = FAI_save_navy
+			set_country_flag = { flag = FAI_save_navy_min_duration value = 1 days = 60 }
+		}
+		else_if = {
+			limit = {
+				has_country_flag = FAI_save_navy
+				NOT = { has_country_flag = FAI_save_navy_min_duration }
+				alliance_naval_strength_ratio > 0.5
+			}
+			clr_country_flag = FAI_save_navy
+		}
+	}
+	else = {
+		clr_country_flag = FAI_save_navy
+	}
+}
+
+############################################
+# Submarine loss brake -> FAI_halt_sub_missions (14 days)
+# If we have fewer submarines than at the last weekly check by more than 5%, convoy raiding stops
+# for 14 days so the submarines are not fed into a losing fight. New submarines entering service
+# hide some losses, as Expert AI notes for fighters, so this only catches heavy losses.
+############################################
+FAI_sub_loss_update = {
+	if = {
+		limit = {
+			has_war = yes
+			check_variable = { FAI_previous_subs > 0 }
+		}
+		set_temp_variable = { FAI_subs_lost = FAI_previous_subs }
+		subtract_from_temp_variable = { FAI_subs_lost = num_ships_with_type@submarine }
+		divide_temp_variable = { FAI_subs_lost = FAI_previous_subs }
+		if = {
+			limit = { check_variable = { FAI_subs_lost > 0.05 } }
+			set_country_flag = { flag = FAI_halt_sub_missions value = 1 days = 14 }
+		}
+	}
+	set_variable = { FAI_previous_subs = num_ships_with_type@submarine }
+}

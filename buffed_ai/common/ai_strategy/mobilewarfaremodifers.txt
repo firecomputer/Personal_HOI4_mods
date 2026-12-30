@@ -1,0 +1,271 @@
+HeavyTanksRollsOut = { # Factory Size
+    enable = { 
+	
+		AND = {
+		arms_factory > 100
+		
+			OR = {
+		has_doctrine = new_mobile_warfare 
+		has_doctrine = armored_infantry_support
+			}
+		has_tech = improved_heavy_tank_chassis
+		has_tech = mechanised_infantry
+			}
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = role_ratio
+        id = heavy_armor_role
+        value = 100
+    }
+	
+	ai_strategy = {
+        type = role_ratio
+        id = armor_role
+        value = -100
+    }
+	
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = -100
+	}
+	
+	
+	ai_strategy = {
+        type = equipment_variant_production_factor
+        id = heavy_tank_destroyer_chassis
+        value = 200
+    }
+	
+	ai_strategy = {
+        type = equipment_variant_production_factor
+        id = heavy_tank_chassis
+        value = 100
+    }
+	
+	
+}
+
+
+
+#equipment_variant_production_factor
+
+MechanizedTank = {
+
+enable = { arms_factory > 30
+
+		has_doctrine = self_propelled_support 
+		has_tech = basic_medium_tank_chassis
+		has_tech = mechanised_infantry
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = equipment_variant_production_factor
+        id = medium_tank_artillery_chassis
+        value = 400
+    }
+
+
+	ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = -35
+    }
+
+	ai_strategy = { 
+				type = role_ratio                          
+				id = mechanised_elites                       
+				value = 200 
+			}
+					
+	ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -50
+	}
+
+}
+
+
+SovUnionBuildInf = {
+
+enable = { 
+		has_doctrine = mass_assault 
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = equipment_production_factor 
+		id = infantry
+		value = 30
+    }
+	
+	ai_strategy = {
+      type = role_ratio 
+		id = infantry
+		value = 20
+    }
+
+
+
+
+}
+
+
+#mobile_infantry
+
+
+MORETRUCKSBOI = {
+
+enable = { 
+		has_doctrine = mobile_infantry 
+	}
+    abort_when_not_enabled = yes
+	
+	
+ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = 60
+	}
+
+
+ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -35
+	}
+
+}
+
+
+
+
+
+Milita_Unite = {
+
+enable = { 
+		has_doctrine = peoples_war 
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = equipment_production_factor 
+		id = infantry
+		value = 25
+    }
+	
+	
+ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -500
+	}
+
+ai_strategy = {
+		type = role_ratio
+		id = militia
+		value = 500
+	}
+	
+ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -35
+
+
+	}	
+
+
+}
+
+
+IWANNABEINHTECALVARY = {
+
+enable = { 
+		has_doctrine = mounted_infantry 
+	}
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = equipment_production_factor 
+		id = infantry
+		value = 25
+    }
+	
+	
+ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -50
+	}
+
+ai_strategy = {
+		type = role_ratio
+		id = cavalry
+		value = 300
+	}
+	
+	
+ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_destroyer_chassis
+		value = 100
+	}
+
+}
+
+
+TDSONLY = {
+
+enable = { 
+		has_doctrine = tank_destroyer_force 
+		
+	}
+    abort_when_not_enabled = yes
+    
+	
+	
+ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -1000
+	}
+
+	
+	
+ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_destroyer_chassis
+		value = 300
+	}
+	
+
+}
+
+#super_heavy_railway_gun_equipment
+
+#SUPERHEAVYARTY = {
+#
+#enable = { 
+#		has_doctrine = siege_artillery 
+#		
+#	}
+#   abort_when_not_enabled = yes
+#   
+#	
+#
+#	
+#	
+#ai_strategy = {
+#		type = equipment_production_factor
+#		id = super_heavy_railway_gun_equipment
+#		value = 300
+#	}
+#	
+#
+#}
+
+
+#NEW UNITS
+
+#CALVARY
+#MILITA

@@ -1,0 +1,87 @@
+############################################
+# FAI v5: map awareness (salients and pocket risk)
+#
+# Weekly, AI countries at war. Counts neighbouring states, which a strategy trigger cannot do, and
+# leaves short-lived STATE flags that the strategies in FAI_Operational_Art.txt read:
+#   FAI_salient_tip      enemy state that pokes into our line: 3+ of its neighbours are ours and
+#                        more of them are ours than hostile
+#   FAI_salient_shoulder enemy state that borders us and touches a salient tip (attack here instead)
+#   FAI_pocket_risk      our state with 2+ hostile neighbours and at most 1 of our own (pull out)
+#   FAI_pocket_neck      our state next to a pocket-risk state (hold the corridor open; the
+#                        strategies skip necks that are themselves at risk)
+# Flags last 8 days and are refreshed every week, so they disappear by themselves when the map
+# changes. They are not tagged per country: allies share the same picture of the same line.
+# Map-agnostic: only neighbour and controller checks, no state or region ids.
+############################################
+
+FAI_map_awareness_update = {
+	if = {
+		limit = { has_war = yes }
+
+		every_controlled_state = {
+			limit = {
+				any_neighbor_state = { controller = { has_war_with = ROOT } }
+			}
+
+			### Our front state: count own vs hostile neighbours
+			set_temp_variable = { FAI_own_n = 0 }
+			set_temp_variable = { FAI_hostile_n = 0 }
+			every_neighbor_state = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_to_temp_variable = { FAI_own_n = 1 }
+				}
+				else_if = {
+					limit = { controller = { has_war_with = ROOT } }
+					add_to_temp_variable = { FAI_hostile_n = 1 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { FAI_hostile_n > 1 }
+					check_variable = { FAI_own_n < 2 }
+				}
+				set_state_flag = { flag = FAI_pocket_risk value = 1 days = 8 }
+				every_neighbor_state = {
+					limit = { is_controlled_by = ROOT }
+					set_state_flag = { flag = FAI_pocket_neck value = 1 days = 8 }
+				}
+			}
+
+			### Hostile neighbours of this state: salient tips
+			every_neighbor_state = {
+				limit = {
+					controller = { has_war_with = ROOT }
+				}
+				set_temp_variable = { FAI_tip_own_n = 0 }
+				set_temp_variable = { FAI_tip_hostile_n = 0 }
+				every_neighbor_state = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						add_to_temp_variable = { FAI_tip_own_n = 1 }
+					}
+					else_if = {
+						limit = { controller = { has_war_with = ROOT } }
+						add_to_temp_variable = { FAI_tip_hostile_n = 1 }
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { FAI_tip_own_n > 2 }
+						check_variable = { FAI_tip_own_n > FAI_tip_hostile_n }
+					}
+					set_state_flag = { flag = FAI_salient_tip value = 1 days = 8 }
+					# Shoulders: hostile states next to the tip that also border us
+					every_neighbor_state = {
+						limit = {
+							controller = { has_war_with = ROOT }
+							any_neighbor_state = { is_controlled_by = ROOT }
+							NOT = { has_state_flag = FAI_salient_tip }
+						}
+						set_state_flag = { flag = FAI_salient_shoulder value = 1 days = 8 }
+					}
+				}
+			}
+		}
+	}
+}

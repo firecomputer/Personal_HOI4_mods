@@ -1,0 +1,110 @@
+IWANNABEINTHECALVARY = {
+	role = cavalry 
+	upgrade_prio = { 
+		base = 0
+	}
+		
+
+	#####################################################
+	#	OKATY CAV ##
+	#####################################################
+	
+	Light_Calvary = {
+		
+		enable = { 
+			has_doctrine = mounted_infantry
+			}
+			
+		
+		
+		upgrade_prio = { factor = 150 }
+	
+		
+	# TEMPLATE
+		reinforce_prio = 2
+		
+		can_upgrade_in_field = { always = yes }
+
+		target_template = {
+
+			regiments = {
+				cavalry = 18
+			}
+
+			support = {
+				recon = 1
+				artillery = 1
+				engineer = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+			
+			
+			
+			regimental_support = {
+				field_guns = 5
+			}
+			
+		}
+
+			replace_with = HEAVY_CALVARY
+	}
+	
+	
+	#####################################################
+	#	BETTER CAV 
+	#####################################################
+	
+	HEAVY_CALVARY = {
+		
+		enable = { 
+			num_of_military_factories > 30
+			OR = {
+					has_tech = basic_medium_tank_chassis
+					has_tech = basic_medium_tank
+			}
+			
+			has_doctrine = mounted_infantry
+			
+		}
+		
+		upgrade_prio = { factor = 150 }
+	
+		
+	# TEMPLATE
+		reinforce_prio = 2
+		
+		can_upgrade_in_field = { always = yes }
+
+		target_template = {
+
+			regiments = {
+				cavalry = 15
+				medium_armor = 3
+			}
+
+			support = {
+				recon = 1
+				artillery = 1
+				engineer = 1
+				anti_tank = 1
+				anti_air = 1
+			}
+		}
+		
+		
+			regimental_support = {
+				mot_fire_support = 5
+			}
+
+	
+	}
+	
+	
+	
+	
+	
+	}
+	
+	
+	

@@ -1,0 +1,117 @@
+
+generic_light_armor_role = {
+	role =  light_armor_role 
+	upgrade_prio = { 
+		base = 0
+	}
+
+
+
+
+	#####################################################
+	#	LIGHT TANK TEMPLATE
+	#####################################################
+	
+	GENERIC_LIGHT_ARMOR_BASIC_25W_A = {
+		
+		enable = { 
+			OR = {
+				has_tech = gwtank_chassis
+				has_tech = basic_light_tank
+			}
+			num_of_military_factories > 9
+			
+			
+		}
+		
+		upgrade_prio = { factor = 150 }
+			
+		
+		
+	# TEMPLATE
+		reinforce_prio = 2
+		
+		# workaround for a PDX bug https://forum.paradoxplaza.com/forum/threads/hoi-4-incremental-division-upgrade-does-not-work-in-most-cases.1414193/
+		can_upgrade_in_field = { always = no }
+
+		target_template = {
+
+			regiments = {
+				light_armor = 6
+				motorized = 12
+			}
+
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				light_tank_recon = 1
+			}
+			
+			regimental_support = {
+				medium_tank_destroyer_support = 2
+				anti_air_battery = 2
+				mot_fire_support = 1
+			
+			}
+		}
+		
+		replace_with = GENERIC_LIGHT_ARMOR_BASIC_25W_B
+
+	
+	}
+
+	
+	
+	
+	
+	GENERIC_LIGHT_ARMOR_BASIC_25W_B = {
+		
+		enable = { 
+			OR = {
+				has_tech = basic_light_tank_chassis
+				has_tech = basic_light_tank
+			}
+			has_tech = mechanised_infantry
+			num_of_military_factories > 50
+			
+			
+			
+		}
+		
+		upgrade_prio = { factor = 150 }
+			
+		
+		
+	# TEMPLATE
+		reinforce_prio = 2
+		
+		# workaround for a PDX bug https://forum.paradoxplaza.com/forum/threads/hoi-4-incremental-division-upgrade-does-not-work-in-most-cases.1414193/
+		can_upgrade_in_field = { always = no }
+
+		target_template = {
+
+			regiments = {
+				light_armor = 6
+				mechanized = 12
+			}
+
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				light_tank_recon = 1
+			}
+			
+			regimental_support = {
+				medium_tank_destroyer_support = 2
+				anti_air_battery = 2
+				mot_fire_support = 1
+			
+			}
+		}
+
+	
+	}
+
+	}

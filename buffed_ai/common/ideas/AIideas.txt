@@ -1,0 +1,416 @@
+ideas = {
+
+
+	hidden_ideas = {
+	
+	
+		Too_Much_Shit = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		
+		
+			always = no
+		
+		}		
+		
+		
+		
+				modifier = {
+					
+				}
+	
+    }
+	
+		NO_WEIGHTS_BA = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		
+		
+			always = no
+		
+		}		
+		
+		
+		
+				modifier = {
+					
+				}
+	
+    }
+	
+	
+	
+	
+		AIINDUSTRYBUFF = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		
+		
+			always = no
+		
+		}		
+		
+		
+		
+				modifier = {
+					production_speed_buildings_factor = 0.18
+					industrial_capacity_dockyard = 0.25
+					army_fuel_consumption_factor = -0.2
+					navy_fuel_consumption_factor = -0.2
+					air_fuel_consumption_factor = -0.2
+				}
+	
+    }
+	
+	
+	AIINDUSTRYBUFFgigachad = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		
+		
+			always = no
+		
+		}		
+		
+		
+		
+				modifier = {
+					production_speed_buildings_factor = 0.30
+					industrial_capacity_dockyard = 0.2
+					recruitable_population_factor = 0.3
+					factory_energy_consumption = -0.2
+					army_fuel_consumption_factor = -0.1
+					navy_fuel_consumption_factor = -0.1
+					air_fuel_consumption_factor = -0.1
+			
+				}
+	
+    }
+		
+		
+		
+	
+				CivGreedd = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+	AIINDUSTRYBUFFWeak = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		
+		
+			always = no
+		
+		}		
+		
+		
+		
+				modifier = {
+					production_speed_buildings_factor = 0.15
+			
+			
+				}
+	
+    }
+		
+		
+		
+	
+				CivGreedd = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+		MilitaryGreedd = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+	
+	AIRCHECK = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	AIRCHECK1 = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+	AIRCHECK2 = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+	
+	
+	
+	
+	
+	
+			mechdesignworkaround = { 
+			name = mechdesignworkaround
+
+			removal_cost = -1
+
+			picture = generic_air_bonus
+
+			allowed = {
+				always = no
+			}
+
+			
+			equipment_bonus = {
+				mechanized = {
+					instant = yes
+					build_cost_ic = -0.5
+				}
+				
+				motorized = {
+				
+					instant = yes
+					build_cost_ic = -0.15
+				}
+    
+}
+
+
+}
+
+
+		ProductionFix = {
+		name = AIProductionFix
+		
+		removal_cost = -1
+		
+		picture = generic_air_bonus
+		
+		allowed = {
+		always = no
+		}
+		
+		
+		
+		modifier = {
+		
+	
+		production_factory_start_efficiency_factor = 0.3
+		
+		supply_consumption_factor = -0.10
+		
+		experience_gain_army = 0.03
+		experience_gain_navy = 0.03
+		experience_gain_air = 0.03
+		
+		
+		
+		
+		}
+		
+		
+		
+
+}
+
+
+
+
+
+
+}
+
+
+
+	country = {
+	
+		FocusOnAir = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_fighter
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+		FocusOnTank = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_acquire_tanks
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+		FocusOnInf = {
+		
+		
+		removal_cost = -1
+		
+		picture = SOV_stakhanovite_movement
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+		Endsieg = {
+		
+		
+		removal_cost = -1
+		
+		picture = tur_golden_age_of_the_wolf
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+		TheGreatCrusade = {
+		
+		
+		removal_cost = -1
+		
+		picture = CHL_fuerza_aerea_de_chile
+		
+		allowed = {
+		always = no
+		}		
+    }
+		
+		AIRBASECONSTRUCTION = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_air_payment
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+		ENMASSEDATTACK = {
+		
+		
+		removal_cost = -1
+		
+		picture = ARG_war_division
+		
+		allowed = {
+		always = no
+		}		
+    }
+	
+	
+		DEAD_AIR_JIMBO = {
+		
+		
+		removal_cost = -1
+		
+		picture = generic_anti_air
+		
+		allowed = {
+		always = no
+		}		
+    }
+		
+
+	
+
+
+
+
+
+	}
+		
+	
+	
+}
+
+
+
+
+
+

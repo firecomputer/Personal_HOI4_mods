@@ -1,0 +1,176 @@
+############################################################################################################
+#	Divisional AI mod - Tank Production AI Boost - MODERN TANKS
+#	Takes over from DAI_orea_tank_fixes.txt once a country can field modern tanks
+#	(same conditions as GENERIC_MODERN_ARMOR_TITAN_36W). Not for tank destroyer doctrine countries,
+#	which keep DAI_orea_tank_Tank_Destroyers.txt.
+#	Names are unique on purpose: two strategies with the same name can't both load.
+############################################################################################################
+
+
+modern_large_armor_army_offset = { # Factory Size
+	enable = {
+		arms_factory > 100
+		OR = {
+			has_tech = main_battle_tank_chassis
+			has_tech = main_battle_tank
+		}
+		has_tech = mechanised_infantry
+		num_of_military_factories > 100
+		
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = modern_armor_role
+		value = 500
+	}
+	
+	
+	ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -800
+	}
+	
+	
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = -200
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = modern_tank_chassis
+		value = 200
+	}
+}
+
+
+modern_tank_focus_offset = { # FocusOnTank idea: send its tank push to modern divisions instead of mediums
+	enable = {
+		has_idea = FocusOnTank
+		OR = {
+			has_tech = main_battle_tank_chassis
+			has_tech = main_battle_tank
+		}
+		has_tech = mechanised_infantry
+		num_of_military_factories > 100
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = armor_role
+		value = -75		# cancels TANKFOCUS's +75 to armor_role
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = modern_armor_role
+		value = 75		# and gives it to modern tank divisions
+	}
+}
+
+
+modern_large_armor_production_offset = { # Army Size
+	enable = {
+		num_divisions > 56
+		has_army_size = { size > 56 type = infantry }
+		OR = {
+			has_tech = main_battle_tank_chassis
+			has_tech = main_battle_tank
+		}
+		has_tech = mechanised_infantry
+		num_of_military_factories > 100
+		NOT = { has_doctrine = tank_destroyer_force }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -40
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = -10
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = modern_armor_role
+		value = 80
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = modern_tank_chassis
+		value = 80
+	}
+}
+
+modern_massive_armor_production_offset = { # Army Size
+	enable = {
+		num_divisions > 112
+		has_army_size = { size > 112 type = infantry }
+		OR = {
+			has_tech = main_battle_tank_chassis
+			has_tech = main_battle_tank
+		}
+		has_tech = mechanised_infantry
+		num_of_military_factories > 100
+		NOT = { has_doctrine = tank_destroyer_force }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -40
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = -10
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = modern_armor_role
+		value = 80
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = modern_tank_chassis
+		value = 80
+	}
+}
+
+modern_gigantic_armor_production_offset = { # Army Size
+	enable = {
+		num_divisions > 168
+		has_army_size = { size > 168 type = infantry }
+		OR = {
+			has_tech = main_battle_tank_chassis
+			has_tech = main_battle_tank
+		}
+		has_tech = mechanised_infantry
+		num_of_military_factories > 100
+		NOT = { has_doctrine = tank_destroyer_force }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = -30
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = -10
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = modern_armor_role
+		value = 80
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = modern_tank_chassis
+		value = 80
+	}
+}

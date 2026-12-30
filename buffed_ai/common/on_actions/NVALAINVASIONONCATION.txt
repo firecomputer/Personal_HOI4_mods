@@ -1,0 +1,15 @@
+on_actions = {
+
+    on_naval_invasion = {
+        effect = {
+            
+                set_state_flag = {
+					flag = BA_Naval_Invasion
+					days = 90
+}
+
+            
+        }
+    }
+
+}

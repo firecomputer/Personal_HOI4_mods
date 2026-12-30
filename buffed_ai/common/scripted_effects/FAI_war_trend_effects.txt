@@ -1,0 +1,122 @@
+############################################
+# FAI v4: per-front balance
+#
+# v3 judged the whole war with alliance_strength_ratio, so a country losing every front against one
+# enemy still felt "winning" because of its allies' divisions elsewhere. v4 keeps one number per
+# enemy instead: FAI_fb_@<enemy tag>, a targeted variable on our country (Wiki_DataStructures:
+# "var_name_@PREV resolves to var_name_<TAG>").
+#   +1 every time we take a state from that enemy, -1 every time that enemy takes one of ours
+#   (on_state_control_changed in FAI_on_actions.txt), then x0.9 every week (half-life ~6.5 weeks).
+# Read in front_control country_triggers (scope = enemy, FROM = us) as
+#   FROM = { check_variable = { FAI_fb_@PREV < -1.5 } }    -> this front is being lost
+#   FROM = { check_variable = { FAI_fb_@PREV > 1.5 } }     -> this front is being won
+# A variable that was never set reads as 0, i.e. a neutral front.
+# Map-agnostic: no tags, state ids or map arrays.
+############################################
+
+# on_state_control_changed: ROOT = new controller, FROM = old controller.
+FAI_front_balance_on_capture = {
+	if = {
+		limit = {
+			ROOT = { has_war_with = FROM }
+		}
+		ROOT = {
+			add_to_variable = { FAI_fb_@FROM = 1 }
+			clamp_variable = { var = FAI_fb_@FROM min = -10 max = 10 }
+			# [v5] pursuit window on this front: 10 days, 14 for Mobile Warfare (FAI_pursuit_window)
+			if = {
+				limit = { FAI_mobile_doctrine = yes }
+				set_country_flag = { flag = FAI_pursuit_@FROM value = 1 days = 14 }
+			}
+			else = {
+				set_country_flag = { flag = FAI_pursuit_@FROM value = 1 days = 10 }
+			}
+		}
+		FROM = {
+			add_to_variable = { FAI_fb_@ROOT = -1 }
+			clamp_variable = { var = FAI_fb_@ROOT min = -10 max = 10 }
+		}
+		# [v14] the ground was just taken: FAI_punish_overextension aims the spearhead at it if it is
+		# in enemy hands. FROM.FROM = the state (on_state_control_changed).
+		FROM.FROM = {
+			clr_state_flag = FAI_recent_capture
+			set_state_flag = { flag = FAI_recent_capture value = 1 days = 30 }
+		}
+	}
+}
+
+# Weekly, per country: fade every enemy's front balance so old gains and losses stop counting.
+FAI_front_balance_decay = {
+	every_enemy_country = {
+		ROOT = {
+			multiply_variable = { FAI_fb_@PREV = 0.9 }
+		}
+	}
+}
+
+# on_declare_war: a new war between two countries starts from a neutral front.
+# ROOT = attacker, FROM = defender.
+FAI_front_balance_reset_pair = {
+	ROOT = { clear_variable = FAI_fb_@FROM }
+	FROM = { clear_variable = FAI_fb_@ROOT }
+}
+
+############################################
+# [v5] Exchange ratio (kill/death) per enemy
+#
+# Every country at war smooths its own weekly casualties (thousands, the documented casualties_k
+# variable) into FAI_cas_week (exponential average, ~6 weeks). Each AI then stores, per enemy,
+#   FAI_kd_@<enemy> = enemy FAI_cas_week / our FAI_cas_week     (> 1: they bleed more than we do)
+# casualties_k counts all of a country's wars, so the ratio is exact in a one-on-one war and an
+# approximation in coalition wars. Both sides need 0.5k+ losses a week before a ratio is stored;
+# below that it reads 1 (neutral).
+############################################
+
+# Weekly, every country at war (players too: their numbers feed the AI's ratios).
+FAI_casualty_update = {
+	if = {
+		limit = { has_war = yes }
+		if = {
+			limit = { NOT = { has_country_flag = FAI_cas_initialized } }
+			# First week of war: only take the baseline, so old wars do not count as one huge week.
+			set_variable = { FAI_cas_last = casualties_k }
+			set_variable = { FAI_cas_week = 0 }
+			set_country_flag = FAI_cas_initialized
+		}
+		else = {
+			set_temp_variable = { FAI_cas_delta = casualties_k }
+			subtract_from_temp_variable = { FAI_cas_delta = FAI_cas_last }
+			clamp_temp_variable = { var = FAI_cas_delta min = 0 }
+			set_variable = { FAI_cas_last = casualties_k }
+			# EMA: 80% old, 20% this week
+			multiply_variable = { FAI_cas_week = 0.8 }
+			multiply_temp_variable = { FAI_cas_delta = 0.2 }
+			add_to_variable = { FAI_cas_week = FAI_cas_delta }
+		}
+	}
+	else = {
+		clr_country_flag = FAI_cas_initialized
+		clear_variable = FAI_cas_last
+		clear_variable = FAI_cas_week
+	}
+}
+
+# Weekly, AI countries at war, after every country ran FAI_casualty_update at least once.
+FAI_exchange_ratio_update = {
+	every_enemy_country = {
+		set_temp_variable = { FAI_enemy_cas = FAI_cas_week }
+		ROOT = {
+			if = {
+				limit = {
+					check_variable = { FAI_cas_week > 0.5 }
+					check_variable = { FAI_enemy_cas > 0.5 }
+				}
+				set_variable = { FAI_kd_@PREV = FAI_enemy_cas }
+				divide_variable = { FAI_kd_@PREV = FAI_cas_week }
+			}
+			else = {
+				set_variable = { FAI_kd_@PREV = 1 }
+			}
+		}
+	}
+}

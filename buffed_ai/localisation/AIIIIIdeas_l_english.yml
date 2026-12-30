@@ -1,0 +1,18 @@
+﻿l_english:
+ FocusOnTank:0 "AI Focus: Tank Production"
+ FocusOnTank_desc:0 "'My men can eat their belts, but my tanks have gotta have gas.' - George S. Patton"
+ FocusOnAir:0 "AI Focus: Air Production"
+ FocusOnAir_desc:0 "'If we lose the war in the air we lose the war and lose it quickly.' - Bernard Law Montgomery"
+ FocusOnInf:0 "AI Posture: Enemy At The Gates"
+ FocusOnInf_desc:0 "'Not one step back! Such should now be our main slogan.' - Joseph Stalin"
+ Endsieg:0 "AI Posture: Endsieg"
+ Endsieg_desc:0 " 'I ask you! Do you want total war?! Do you want it, if necessary, more total and radical than anything that we can yet today even conceive?!' - Joseph Goebbels"
+ TheGreatCrusade:0 "AI Posture: The Great Crusade"
+ TheGreatCrusade_desc:0 " 'Almighty God. Our sons, pride of our Nation, this day have set upon a mighty endeavor, a struggle to preserve our Republic, our religion, and our civilization, and to set free a suffering humanity.' - Franklin D. Roosevelt"
+ AIRBASECONSTRUCTION:0 "AI Focus: Air Bases"
+ AIRBASECONSTRUCTION_desc:0 " 'Never in the field of human conflict was so much owed by so many to so few.' - Winston Churchill"
+ ENMASSEDATTACK:0 "AI Focus: Offensive Operations"
+ ENMASSEDATTACK_desc:0 " 'I am going to attack the enemy. If he is as strong as reported, I shall be beaten. If he is not, I shall beat him.' - Major-General Richard O’Connor"
+ DEAD_AIR_JIMBO:0 "AI Action: Holding Back Airforce"
+ DEAD_AIR_JIMBO_desc:0 " 'I'll come back as soon as I can with as much as I can. In the meantime, you've got to hold!' - Douglas MacArthur"
+ 

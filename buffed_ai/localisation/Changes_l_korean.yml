@@ -1,0 +1,28 @@
+﻿l_korean:
+
+ZeChanges: "Better AI와 함께 플레이해 주셔서 감사합니다!"
+
+harmonychanges.t: "Better AI 1.17 | AI에게 레드불을 먹이시겠습니까? (건설 보너스)"
+  
+harmonychanges.desc:0 "레드불은 AI에게 건설 속도 보너스를 제공하여 난이도를 높이고, 숙련된 플레이어의 산업 극대화 수준에 맞춥니다. 전투 능력치나 플레이어 자신에게는 영향을 주지 않습니다. \n\n 숙련된 플레이어 및/또는 주요국 플레이에 권장됩니다."
+
+harmonychanges.1.a: "예"
+
+harmonychanges.1.b: "아니요"
+
+BETTERAI.t: "얼마나 줄까요?"
+  
+BETTERAI.desc:0 "."
+
+BETTERAI.1.a: "한 팩 전부 (60%)"
+
+BETTERAI.1.b: "한 캔만 (30%)"
+
+BETTERAI.1.c: "조금만 한 모금 (15%)"
+
+BETTERAI.1.d: "주지 않음"
+
+
+
+
+

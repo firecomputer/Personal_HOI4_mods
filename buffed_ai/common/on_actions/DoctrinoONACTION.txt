@@ -1,0 +1,24 @@
+on_actions = {
+	
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { 
+							is_ai = yes
+				
+							is_major = yes
+
+					NOT = { has_doctrine = new_mobile_warfare }
+					NOT = { has_doctrine = superior_firepower }
+					NOT = { has_doctrine = grand_battleplan }
+					NOT = { has_doctrine = mass_assault }
+
+
+
+
+				}
+				country_event = { id = Doctrino.1 }
+			}
+		}
+	}
+}

@@ -1,6 +1,6 @@
 ﻿l_korean:
- BAI_war_of_exhaustion:0 "강력하지만 소모적인 군대"
- BAI_war_of_exhaustion_desc:0 "강력한 공격과 방어, 높은 HP를 갖지만 보급을 더 소비하고 숙련병과 장비를 빠르게 잃는다. 높은 HP는 전투 손실을 억제하지만, 손실 및 자원 부족 불이익은 장기전의 보충을 어렵게 만든다. 플레이어와 동맹·종속 관계가 아닌 AI 국가에만 적용된다."
+ BAI_war_of_exhaustion:0 "끈질긴 군대"
+ BAI_war_of_exhaustion_desc:0 "높은 HP와 조직력으로 오래 버티고 보급을 적게 소비하며 건설이 빠르다. 대신 숙련병을 빠르게 잃고 자원 부족에 취약하며 연구가 느리다. 플레이어와 동맹·종속 관계가 아닌 AI 국가에만 적용된다."
  BAI_allied_ai_attrition:0 "아군 AI 소모"
  BAI_allied_ai_attrition_desc:0 "플레이어와 동맹·종속 관계인 AI 국가의 사단 손실이 증가한다."
  BAI_player_army_buff:0 "플레이어 군대 강화"
