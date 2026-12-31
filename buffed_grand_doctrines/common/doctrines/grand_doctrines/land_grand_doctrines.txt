@@ -142,7 +142,7 @@ new_mobile_warfare = {
                 max_organisation = 15
                 reliability = 0.1
                 maximum_speed = 0.1
-                soft_attack = 0.1
+                soft_attack = 0.3
             }
             category_tanks = {
                 default_morale = 0.1
@@ -292,6 +292,8 @@ superior_firepower = {
             enable_tactic = tactic_bgd_heli_river_scout
             enable_tactic = tactic_bgd_heli_fire_direction
             enable_tactic = tactic_bgd_heli_counterbattery
+            air_cas_present_factor = 0.2
+            army_bonus_air_superiority_factor = 0.05
             category_artillery = {
                 soft_attack = 0.2
                 breakthrough = 0.1
@@ -301,14 +303,12 @@ superior_firepower = {
             }
             category_line_artillery = {
                 hard_attack = 0.1
-                ap_attack = 0.1
             }
             category_rocket_artillery = {
                 soft_attack = 0.15
             }
             category_regimental_support_battalions = {
                 breakthrough = 0.1
-                defense = 0.1
             }
             effect = {
                 if = {
@@ -368,13 +368,13 @@ superior_firepower = {
             org_loss_when_moving = -0.15
             land_reinforce_rate = 0.02
             max_command_power = 20
+            army_bonus_air_superiority_factor = 0.05
             category_all_infantry = {
                 default_morale = 0.2
                 max_organisation = 10
             }
             category_all_armor = {
                 default_morale = 0.1
-                maximum_speed = 0.1
             }
             category_regimental_support_battalions = {
                 max_organisation = 5
@@ -485,8 +485,6 @@ grand_battleplan = {
             enable_tactic = tactic_bgd_heli_river_scout
             enable_tactic = tactic_bgd_heli_planned_strike
             enable_tactic = tactic_bgd_heli_reserve_interdiction
-            air_cas_efficiency = 0.1
-            army_bonus_air_superiority_factor = 0.05
             category_support_battalions = {
                 max_strength = 0.25
                 max_organisation = 10
@@ -494,12 +492,16 @@ grand_battleplan = {
                 entrenchment = 0.2
             }
             category_artillery = {
-                soft_attack = 0.15
+                soft_attack = 0.3
                 defense = 0.1
                 max_organisation = 5
             }
+            category_line_artillery = {
+                ap_attack = 0.1
+            }
             category_regimental_support_battalions = {
                 breakthrough = 0.1
+                defense = 0.1
             }
             effect = {
                 if = {
@@ -555,16 +557,14 @@ grand_battleplan = {
             enable_tactic = tactic_tactical_withdrawal
             # Buffed Grand Doctrines tactics
             enable_tactic = tactic_bgd_gb_methodical_battle
-            max_planning = 0.2
+            max_planning = 0.1
             planning_speed = -0.05
             operative_slot = 1
             max_command_power = 30
             coordination_bonus = 0.1
-            army_bonus_air_superiority_factor = 0.05
-            category_army = {
-                breakthrough = 0.15
-            }
+            land_reinforce_rate = 0.02
             category_all_infantry = {
+                breakthrough = 0.15
                 max_organisation = 5
             }
             category_regimental_support_battalions = {
@@ -604,7 +604,7 @@ mass_assault = {
 
     # Activation (12 modifiers)
     enable_tactic = tactic_relentless_assault
-    combat_width_factor = -0.15
+    combat_width_factor = -0.1
     conscription = 0.01
     land_reinforce_rate = 0.03
     attrition = -0.05
@@ -642,7 +642,7 @@ mass_assault = {
                 soft_attack = 0.2
                 max_organisation = 10
                 breakthrough = 0.1
-                defense = 0.1
+                supply_consumption = -0.02
             }
             equipment_bonus = {
                 infantry_equipment = {
@@ -718,7 +718,7 @@ mass_assault = {
             # Buffed Grand Doctrines tactics
             enable_tactic = tactic_bgd_ma_narrow_breakthrough
             category_tanks = {
-                combat_width = -0.3
+                supply_consumption = -0.05
                 default_morale = 0.05
             }
             light_armor = {
