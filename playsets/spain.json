@@ -2,7 +2,7 @@
   "game": "hoi4",
   "id": "fd90b267-0ef2-43dc-802b-65874b70c21f",
   "name": "spain",
-  "isActive": true,
+  "isActive": false,
   "mods": [
     {
       "displayName": "faster fps and buffed armor",
