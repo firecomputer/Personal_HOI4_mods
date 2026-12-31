@@ -9,7 +9,7 @@ phases = { # phase = no is the standard phase
 	seize_bridge
 	hold_bridge
 	street_fighting
-	recon_screen # Buffed Grand Doctrines: armored car recon phase
+	recon_screen # Buffed Grand Doctrines: armored car / light tank recon phase
 }
 
 tactic_basic_attack = {
@@ -1188,7 +1188,7 @@ tactic_sf_ambush = { #countered by mouse holing
 # Defender-side recon_screen tactics are active for everyone so the defender
 # always has an answer once the phase starts.
 #
-#   Armored car recon (armored_car_recon)   -> Mobile Warfare, Mass Assault
+#   Armored car / light tank recon (armored_car_recon, light_tank_recon) -> Mobile Warfare, Mass Assault
 #   Helicopter recon  (helicopter_recon)    -> Superior Firepower, Grand Battleplan
 #   Concept tactics (3 per grand doctrine)  -> infantry / armor / operations milestones
 #
@@ -1196,14 +1196,17 @@ tactic_sf_ambush = { #countered by mouse holing
 #               SF rolling barrage <- MW
 ###############################################################################
 
-### ARMORED CAR RECON (Mobile Warfare + Mass Assault) #########################
+### ARMORED CAR / LIGHT TANK RECON (Mobile Warfare + Mass Assault) ############
 
 tactic_bgd_ac_recon_screen = { # enters recon_screen
 	is_attacker = yes
 	trigger = {
 		is_attacker = yes
 		phase = no
-		has_unit_type = armored_car_recon
+		OR = {
+			has_unit_type = armored_car_recon
+			has_unit_type = light_tank_recon
+		}
 		NOT = {
 			OR = {
 				is_fighting_in_terrain = forest
@@ -1327,7 +1330,10 @@ tactic_bgd_ac_mobile_screen = {
 	trigger = {
 		is_attacker = no
 		phase = no
-		has_unit_type = armored_car_recon
+		OR = {
+			has_unit_type = armored_car_recon
+			has_unit_type = light_tank_recon
+		}
 	}
 
 	base = { factor = 4 }
@@ -1343,7 +1349,10 @@ tactic_bgd_tw_ac_pursuit = {
 	trigger = {
 		is_attacker = yes
 		phase = tactical_withdrawal
-		has_unit_type = armored_car_recon
+		OR = {
+			has_unit_type = armored_car_recon
+			has_unit_type = light_tank_recon
+		}
 	}
 
 	base = { factor = 4 }
@@ -1396,7 +1405,10 @@ tactic_bgd_ac_recon_by_battle = { # enters recon_screen
 	trigger = {
 		is_attacker = yes
 		phase = no
-		has_unit_type = armored_car_recon
+		OR = {
+			has_unit_type = armored_car_recon
+			has_unit_type = light_tank_recon
+		}
 		OR = {
 			frontage_full = yes
 			has_reserves = yes
