@@ -43,7 +43,7 @@
  sov_fyw_war.1.d:0 "전선이 밀리자 유격대가 독일 직할 점령지 가운데 이미 저항이 벌어지고 있는 소련 핵심 주에서 공격을 강화한다."
  sov_fyw_war.1.a:0 "유격대에 보급을 계속하라"
  SOV_FYW_node_loss_mobilization:0 "보급 중심지 함락에 따른 전시 동원"
- SOV_FYW_node_loss_mobilization_desc:0 "적이 보급 거점을 빼앗을 때마다 인민은 더 큰 희생으로 응답한다. 소련 보급 중심지를 잃을 때마다 다음 효과가 누적된다:\n  사단 조직력 §G+5%§!, 사단 내구도 §G+5%§!, 조직력 회복 §G+1%§!, 사기 §G+1%§!, 보급 효율 §G+1%§!\n  오프맵 민간공장 §G1§!개, 군수공장 §G1§!개\n\n함락된 보급 중심지: §Y[?SOV_FYW_lost_nodes_count|0]§!/97"
+ SOV_FYW_node_loss_mobilization_desc:0 "적이 보급 거점을 빼앗을 때마다 인민은 더 큰 희생으로 응답한다. 소련 보급 중심지를 잃을 때마다 다음 효과가 누적된다:\n  사단 조직력 §G+5%§!, 사단 내구도 §G+5%§!, 조직력 회복 §G+1%§!, 사기 §G+1%§!, 보급 효율 §G+1%§! (§Y30곳§!까지만 누적)\n  오프맵 민간공장 §G1§!개, 군수공장 §G1§!개\n\n함락된 보급 중심지: §Y[?SOV_FYW_lost_nodes_count|0]§!/97"
  SOV_FYW_protracted_infantry_production:0 "장기 항전: 소총 증산"
  SOV_FYW_protracted_infantry_production_desc:0 "후방의 모든 공방과 공장이 소총을 찍어낸다. §Y총력전 방침을 고르면 사라진다.§!"
  SOV_FYW_stalin_late_dynamic_modifier:0 "스탈린 체제의 완성"

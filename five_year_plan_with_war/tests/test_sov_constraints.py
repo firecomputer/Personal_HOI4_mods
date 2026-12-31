@@ -397,6 +397,7 @@ def main() -> None:
     assert node_loss.count("is_owned_by = ROOT") == 97
     assert len(set(re.findall(r"SOV_FYW_lost_node_(\d+) }", node_loss))) == 97
     for line in (
+        "limit = { check_variable = { SOV_FYW_lost_nodes_count < 31 } }",
         "add_to_variable = { SOV_FYW_node_loss_org = 0.05 }",
         "add_to_variable = { SOV_FYW_node_loss_strength = 0.05 }",
         "add_to_variable = { SOV_FYW_node_loss_org_regain = 0.01 }",

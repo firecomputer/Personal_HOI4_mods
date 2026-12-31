@@ -43,7 +43,7 @@
  sov_fyw_war.1.d:0 "As the front recedes, partisan networks intensify attacks in Soviet core states under direct German occupation where resistance is already active."
  sov_fyw_war.1.a:0 "Keep the networks supplied"
  SOV_FYW_node_loss_mobilization:0 "Wartime Mobilization after Supply Hub Losses"
- SOV_FYW_node_loss_mobilization_desc:0 "Every supply hub taken by the enemy is answered with greater sacrifice. Each lost Soviet supply hub adds:\n  Division organization §G+5%§!, division strength §G+5%§!, organization recovery §G+1%§!, morale §G+1%§!, supply efficiency §G+1%§!\n  §G1§! off-map civilian factory and §G1§! military factory\n\nSupply hubs lost: §Y[?SOV_FYW_lost_nodes_count|0]§!/97"
+ SOV_FYW_node_loss_mobilization_desc:0 "Every supply hub taken by the enemy is answered with greater sacrifice. Each lost Soviet supply hub adds:\n  Division organization §G+5%§!, division strength §G+5%§!, organization recovery §G+1%§!, morale §G+1%§!, supply efficiency §G+1%§! (stacks up to §Y30 hubs§!)\n  §G1§! off-map civilian factory and §G1§! military factory\n\nSupply hubs lost: §Y[?SOV_FYW_lost_nodes_count|0]§!/97"
  SOV_FYW_protracted_infantry_production:0 "War of Endurance: Rifle Output"
  SOV_FYW_protracted_infantry_production_desc:0 "Every workshop and factory in the rear turns out rifles. §YRemoved while the Total War policy is chosen.§!"
  SOV_FYW_stalin_late_dynamic_modifier:0 "Stalinist System Perfected"

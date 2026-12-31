@@ -1,7 +1,7 @@
 ###########################################
 # 보급 중심지 함락에 따른 전시 동원 (hard_barbarossa 도시 함락 효과를 대체)
 # 장기 항전 중(독일과 전쟁, 항복 전) 소련이 소유한 보급 중심지 97곳 중 하나를 적이 처음 점령할 때마다:
-#   조직력 +5%, 사단 내구도 +5%, 조직력 회복 +1%, 사기 +1%, 보급 효율 +1% (누적)
+#   조직력 +5%, 사단 내구도 +5%, 조직력 회복 +1%, 사기 +1%, 보급 효율 +1% (누적, 30곳까지)
 #   오프맵 민간공장 1 + 군수공장 1
 #   보병장비 2000, 지원 장비 100, 견인포 50 (사용자 지정값, 2026-12-04)
 # 대상: 1940.1.1 게임 기록상 소련 영토의 보급 중심지 77곳 + 1940년 병합지(동부 폴란드·발트·베사라비아·부코비나·카리알라) 20곳
@@ -10,12 +10,15 @@
 ###########################################
 
 SOV_FYW_reward_node_loss = {
-	add_to_variable = { SOV_FYW_node_loss_org = 0.05 }
-	add_to_variable = { SOV_FYW_node_loss_strength = 0.05 }
-	add_to_variable = { SOV_FYW_node_loss_org_regain = 0.01 }
-	add_to_variable = { SOV_FYW_node_loss_morale = 0.01 }
-	add_to_variable = { SOV_FYW_node_loss_supply = 0.01 }
 	add_to_variable = { SOV_FYW_lost_nodes_count = 1 }
+	if = { # 모디파이어 누적은 30곳까지, 공장·장비는 상한 없음
+		limit = { check_variable = { SOV_FYW_lost_nodes_count < 31 } }
+		add_to_variable = { SOV_FYW_node_loss_org = 0.05 }
+		add_to_variable = { SOV_FYW_node_loss_strength = 0.05 }
+		add_to_variable = { SOV_FYW_node_loss_org_regain = 0.01 }
+		add_to_variable = { SOV_FYW_node_loss_morale = 0.01 }
+		add_to_variable = { SOV_FYW_node_loss_supply = 0.01 }
+	}
 	add_offsite_building = { type = industrial_complex level = 1 }
 	add_offsite_building = { type = arms_factory level = 1 }
 	add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = SOV }
