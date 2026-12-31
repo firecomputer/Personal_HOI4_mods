@@ -41,6 +41,7 @@
 - 기계화 중형전차·구축전차 편제의 괄호 오류와 중복된 전략 ID를 고쳤습니다.
 - Frontline AI의 상단 바 아이콘은 뺐습니다.
 - `zzzzzzzzz_buffed_ai_defines.lua`가 AI 재계산 주기 등 13개 값을 `faster_fps_and_buffed_armor`와 같게 맞춥니다. 그 모드가 없어도 적용됩니다.
+- 같은 파일에서 `GARRISON_FRACTION`을 0.1에서 바닐라 값 0.0으로 되돌립니다. 0보다 크면 스페인 내전의 독일·포르투갈 의용군(2개 사단)이 전선 명령을 받지 못하고 멈춰 있었습니다.
 
 창작마당 업데이트를 반영하려면 두 모드를 구독한 상태에서 `python3 buffed_ai/tools/build_ai_bundle.py`를 실행합니다. 내장 파일은 직접 수정하지 마십시오.
 

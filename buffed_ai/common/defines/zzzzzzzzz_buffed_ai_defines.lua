@@ -14,3 +14,7 @@ NDefines.NAI.AIFC_UNIT_NUDGE_FREQUENCY_DAYS = 30 -- FAI 15
 NDefines.NAI.REASSIGN_TO_ANOTHER_FRONT_FACTOR = 0.35 -- FAI 0.4
 NDefines.NAI.REASSIGN_TO_ANOTHER_FRONT_IF_IN_COMBAT_FACTOR = 0.1 -- FAI 0.1
 NDefines.NAI.RESERVE_TO_COMMITTED_BALANCE = 0.2 -- FAI 0.5
+
+-- Vanilla value. Any value above 0 (0.02, 0.05 and 0.1 tested in game) left the 2-division German and
+-- Portuguese volunteer armies in the Spanish Civil War without a front order, so they stood idle.
+NDefines.NAI.GARRISON_FRACTION = 0.0 -- FAI 0.1

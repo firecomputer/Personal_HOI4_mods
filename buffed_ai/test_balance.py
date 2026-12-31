@@ -195,6 +195,8 @@ def defines(path):
 ours_path = ROOT / 'buffed_ai/common/defines/zzzzzzzzz_buffed_ai_defines.lua'
 ours = defines(ours_path)
 fast = defines(ROOT / 'faster_fps_and_buffed_armor/common/defines/zz_ffba_defines.lua')
+# Not a performance value: above 0, small volunteer armies get no front order and stand idle.
+assert ours.pop('NAI.GARRISON_FRACTION') == 0
 assert ours and all(fast[key] == value for key, value in ours.items())
 for path in ours_path.parent.glob('*.lua'):
     for key in set(defines(path)) & set(fast):
