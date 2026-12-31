@@ -4,7 +4,7 @@
  BAI_allied_ai_attrition:0 "아군 AI 소모"
  BAI_allied_ai_attrition_desc:0 "플레이어와 동맹·종속 관계인 AI 국가의 사단 손실이 증가한다."
  BAI_player_army_buff:0 "플레이어 군대 강화"
- BAI_player_army_buff_desc:0 "조직력, 사단 내구도, 충원율과 우선권이 증가하고 손실과 전장 너비가 감소한다. 플레이어 국가에만 적용된다."
+ BAI_player_army_buff_desc:0 "조직력, 충원율, 우선권과 지휘력이 증가한다. 플레이어 국가에만 적용된다."
  BAI_exploitation_occupation:0 "점령지 착취"
  BAI_war_against_player:0 "대플레이어 전시 동원"
  BAI_war_against_player_desc:0 "사단 훈련, 인력 동원, 생산과 공장 복구가 빨라져 손실을 빠르게 메운다. 플레이어와 전쟁 중인 AI 주요국에만 적용되며 내전 중에는 적용되지 않는다."

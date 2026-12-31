@@ -41,15 +41,10 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-        # Lower attack power, but higher long survival bonus.
-        army_attack_factor = -0.10
-        army_defence_factor = -0.50
+        # Organisation, reinforcement and command only. No attack, defence, HP, attrition or width modifier.
 				army_org_factor = 0.50
-				army_strength_factor = 0.50
-				attrition = -0.80
 				land_reinforce_rate = 0.10
 				initiative_factor = 0.15
-				combat_width_factor = -0.35
         max_command_power = 50.00
         command_power_gain_mult = 0.50
         factory_energy_consumption = -0.30

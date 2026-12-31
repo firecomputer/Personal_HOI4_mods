@@ -163,9 +163,7 @@ allied_mods = dict((key, float(value)) for key, _, value in get(get(ai_ideas, 'B
 assert allied_mods == {'attrition': 0.5}
 player_mods = dict((key, float(value)) for key, _, value in get(get(ai_ideas, 'BAI_player_army_buff'), 'modifier'))
 assert player_mods == {
-    'army_attack_factor': -0.1, 'army_defence_factor': -0.5,
-    'army_org_factor': 0.5, 'army_strength_factor': 0.5, 'attrition': -0.8,
-    'land_reinforce_rate': 0.1, 'initiative_factor': 0.15, 'combat_width_factor': -0.35,
+    'army_org_factor': 0.5, 'land_reinforce_rate': 0.1, 'initiative_factor': 0.15,
     'max_command_power': 50, 'command_power_gain_mult': 0.5, 'factory_energy_consumption': -0.3,
 }
 war_mods, home_mods = (dict((k, float(v)) for k, _, v in get(get(ai_ideas, idea), 'modifier')) for idea in (WAR, HOME))

@@ -3,12 +3,10 @@ buffed_slot_sync_ally_relief = {
 		limit = {
 			is_ai = yes
 			any_country = {
-				limit = {
-					is_ai = no
-					OR = {
-						has_subject = PREV
-						is_in_faction_with = PREV
-					}
+				is_ai = no
+				OR = {
+					has_subject = PREV
+					is_in_faction_with = PREV
 				}
 			}
 		}

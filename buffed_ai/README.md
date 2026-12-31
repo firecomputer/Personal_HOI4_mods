@@ -59,13 +59,8 @@
 | 구분 | 효과 | 수치 | Modifier |
 |---|---|---:|---|
 | 버프 | 조직력 | +50% | `army_org_factor` |
-| 버프 | 사단 내구도(HP) | +50% | `army_strength_factor` |
-| 버프 | 사단 손실 | -80% | `attrition` |
 | 버프 | 충원율 | +10% | `land_reinforce_rate` |
 | 버프 | 우선권 | +15% | `initiative_factor` |
-| 버프 | 전장 너비 | -35% | `combat_width_factor` |
-| 디버프 | 육군 공격 | -10% | `army_attack_factor` |
-| 디버프 | 육군 방어 | -50% | `army_defence_factor` |
 | 버프 | 최대 지휘력 | +50 | `max_command_power` |
 | 버프 | 지휘력 획득 | +50% | `command_power_gain_mult` |
 | 버프 | 공장 에너지 소비 | -30% | `factory_energy_consumption` |

@@ -12,6 +12,8 @@ assert "global_building_slots_factor = -0.65" in ideas
 assert "global_building_slots_factor = 0.50" in ideas
 assert "has_subject = PREV" in effects
 assert "is_in_faction_with = PREV" in effects
+# any_country is a trigger: a nested limit is not evaluated and matches every AI country.
+assert "any_country={is_ai=no" in "".join(effects.split())
 assert actions.count("buffed_slot_sync_ally_relief = yes") == 2
 assert "global_building_slots = 2" in ideas
 assert "global_building_slots_factor = 49.0" in ideas

@@ -4,7 +4,7 @@
  BAI_allied_ai_attrition:0 "Allied AI Attrition"
  BAI_allied_ai_attrition_desc:0 "Increases attrition for AI countries allied with or subject to a player."
  BAI_player_army_buff:0 "Player Army Buff"
- BAI_player_army_buff_desc:0 "Increases organization, division HP, reinforcement rate, and initiative while reducing attrition and combat width. Applies only to player countries."
+ BAI_player_army_buff_desc:0 "Increases organization, reinforcement rate, initiative, and command power. Applies only to player countries."
  BAI_exploitation_occupation:0 "Occupation Exploitation"
  BAI_war_against_player:0 "Mobilized Against the Player"
  BAI_war_against_player_desc:0 "Faster training, mobilization, production and factory repair replace losses quickly. Applies only to AI majors at war with a player, and not during a civil war."
