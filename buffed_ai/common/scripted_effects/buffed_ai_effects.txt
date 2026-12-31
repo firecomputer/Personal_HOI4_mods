@@ -39,6 +39,39 @@ BAI_sync_country = {
 		remove_ideas = BAI_player_army_buff
 	}
 	if = {
+		limit = {
+			is_ai = yes
+			is_major = yes
+			has_civil_war = no
+			any_enemy_country = { is_ai = no }
+		}
+		if = {
+			limit = { NOT = { has_idea = BAI_war_against_player } }
+			add_ideas = BAI_war_against_player
+		}
+	}
+	else_if = {
+		limit = { has_idea = BAI_war_against_player }
+		remove_ideas = BAI_war_against_player
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			is_major = yes
+			has_civil_war = no
+			any_enemy_country = { is_ai = no }
+			surrender_progress > 0.20
+		}
+		if = {
+			limit = { NOT = { has_idea = BAI_homeland_defence } }
+			add_ideas = BAI_homeland_defence
+		}
+	}
+	else_if = {
+		limit = { has_idea = BAI_homeland_defence }
+		remove_ideas = BAI_homeland_defence
+	}
+	if = {
 		limit = { tag = ETH }
 		if = {
 			limit = { NOT = { has_idea = BAI_ethiopia_surrender_limit } }
@@ -49,9 +82,17 @@ BAI_sync_country = {
 		limit = { has_idea = BAI_ethiopia_surrender_limit }
 		remove_ideas = BAI_ethiopia_surrender_limit
 	}
+	# Set by national_sacrifice_for_total_war, whose last stand carries its own surrender limit.
 	if = {
-		limit = { NOT = { has_idea = BAI_surrender_limit } }
-		add_ideas = BAI_surrender_limit
+		limit = { NOT = { has_country_flag = nsftw_last_stand_active } }
+		if = {
+			limit = { NOT = { has_idea = BAI_surrender_limit } }
+			add_ideas = BAI_surrender_limit
+		}
+	}
+	else_if = {
+		limit = { has_idea = BAI_surrender_limit }
+		remove_ideas = BAI_surrender_limit
 	}
 }
 

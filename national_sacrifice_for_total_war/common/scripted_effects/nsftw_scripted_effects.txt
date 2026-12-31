@@ -42,6 +42,7 @@ nsftw_clear_last_stand = {
 		remove_dynamic_modifier = { modifier = nsftw_last_stand }
 		force_update_dynamic_modifier = yes
 	}
+	clr_country_flag = nsftw_last_stand_active
 	clear_variable = nsftw_last_stand_stage
 	clear_variable = nsftw_last_stand_factory
 	clear_variable = nsftw_last_stand_recovery
@@ -101,6 +102,8 @@ nsftw_apply_last_stand_progress = {
 	}
 	else = {
 		set_variable = { nsftw_last_stand_stage = next_stage }
+		# buffed_ai drops its own surrender limit bonus while this flag is set.
+		set_country_flag = nsftw_last_stand_active
 
 		set_temp_variable = { stage_fraction = next_stage }
 		subtract_from_temp_variable = { stage_fraction = 1 }
@@ -121,7 +124,8 @@ nsftw_apply_last_stand_progress = {
 		set_variable = { nsftw_last_stand_research = next_stage }
 		multiply_variable = { nsftw_last_stand_research = -0.03 }
 		set_variable = { nsftw_last_stand_surrender = next_stage }
-		multiply_variable = { nsftw_last_stand_surrender = 0.125 }
+		multiply_variable = { nsftw_last_stand_surrender = 0.01 }
+		add_to_variable = { nsftw_last_stand_surrender = 0.10 }
 
 		set_variable = { nsftw_last_stand_factory = next_stage }
 		multiply_variable = { nsftw_last_stand_factory = 0.25 }

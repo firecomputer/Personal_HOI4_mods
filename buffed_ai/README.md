@@ -70,14 +70,34 @@
 | 버프 | 지휘력 획득 | +50% | `command_power_gain_mult` |
 | 버프 | 공장 에너지 소비 | -30% | `factory_energy_consumption` |
 
+## 플레이어와 전쟁 중인 AI 주요국
+
+`is_ai = yes`, `is_major = yes`, `has_civil_war = no`이고 적 중에 플레이어가 있으면 적용됩니다. 위 국가정신과 중첩되며, 조건이 풀리면 다음 일일 갱신에 제거됩니다.
+
+| 국가정신 | 조건 | 효과 | 수치 | Modifier |
+|---|---|---|---:|---|
+| `BAI_war_against_player` | 플레이어와 전쟁 | 사단 훈련 시간 | -25% | `training_time_army_factor` |
+| | | 동원 속도 | +50% | `mobilization_speed` |
+| | | 숙련병 손실률 | -50% | `experience_loss_factor` |
+| | | 자원 부족 불이익 | -50% | `production_lack_of_resource_penalty_factor` |
+| | | 생산 효율 증가 | +15% | `production_factory_efficiency_gain_factor` |
+| | | 공장 수리 | +25% | `industry_repair_factor` |
+| | | 적 제공권 지상 보너스 | -15% | `enemy_army_bonus_air_superiority_factor` |
+| | | 충원율 | +2% | `land_reinforce_rate` |
+| `BAI_homeland_defence` | 위 조건 + `surrender_progress > 0.20` | 핵심 영토 방어 | +10% | `army_core_defence_factor` |
+| | | 핵심 영토 보급 부족 전투 불이익 | -15% | `supply_combat_penalties_on_core_factor` |
+| | | 사단 훈련 시간 | -15% | `training_time_army_factor` |
+
 ## 항복 한계치
 
 항복 한계치는 `0.8 × (1 + 합산 modifier)`이며 20%~100%로 잘립니다(`00_defines.lua`의 `BASE_SURRENDER_LIMIT`, `MIN_SURRENDER_LIMIT`, `BASE_SURRENDER_LEVEL`). 위 세 국가정신과 별개로 아래 국가정신이 붙습니다.
 
 | 국가정신 | 대상 | 수치 | 결과 |
 |---|---|---:|---|
-| `BAI_surrender_limit` (총력 항전) | 모든 국가 | +25% | 100% (프랑스는 분열된 정부 -50%로 60%) |
-| `BAI_ethiopia_surrender_limit` (취약한 제국) | `ETH`, 위와 중첩 | -40% | 바닐라 -15%와 합쳐 0.8 × 0.7 = 56% (바닐라 국민정신 제거 후 68%) |
+| `BAI_surrender_limit` (총력 항전) | 모든 국가 (최후의 저항 발동 중 제외) | +10% | 88% (프랑스는 분열된 정부 -50%로 48%) |
+| `BAI_ethiopia_surrender_limit` (취약한 제국) | `ETH`, 위와 중첩 | -25% | 바닐라 -15%와 합쳐 0.8 × 0.7 = 56% (바닐라 국민정신 제거 후 68%) |
+
+`national_sacrifice_for_total_war`의 최후의 저항이 발동하면 `nsftw_last_stand_active` 국가 플래그를 보고 `BAI_surrender_limit`을 제거합니다. 최후의 저항은 `0.10 + 단계 × 0.01`을 대신 주므로 두 보정이 중복되지 않습니다(1단계 89%, 12단계 98%). 어느 한 모드만 켜도 작동합니다.
 
 에티오피아의 중점과 이벤트(`ethiopia.txt`, `BBA_Ethiopia.txt`, `BBA_Italy.txt`, `ITA.txt`)는 `surrender_progress`를 읽으므로, 한계치를 올리면 이탈리아-에티오피아 전쟁 체인이 늦어지거나 멈춥니다. 에티오피아만 상쇄분을 더 얹어 바닐라보다 약간 빨리 진행되게 합니다.
 

@@ -55,22 +55,54 @@ ideas = {
         factory_energy_consumption = -0.30
 			}
 		}
-		# Surrender limit is 0.8 x (1 + sum) clamped to 20%-100%; +0.25 puts every country except France (-0.5, 60%) at 100%.
+		# AI majors at war with a player: recovery and replacement only, no direct attack, HP or organisation.
+		BAI_war_against_player = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.25
+				mobilization_speed = 0.50
+				# Partly offset the +1.50 penalties of BAI_war_of_exhaustion.
+				experience_loss_factor = -0.50
+				production_lack_of_resource_penalty_factor = -0.50
+				production_factory_efficiency_gain_factor = 0.15
+				# Halves the -0.50 repair penalty of buffed_bombing.
+				industry_repair_factor = 0.25
+				enemy_army_bonus_air_superiority_factor = -0.15
+				land_reinforce_rate = 0.02
+			}
+		}
+		# Stacked on BAI_war_against_player above 20% surrender progress. Combat bonuses work on core territory only.
+		BAI_homeland_defence = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				supply_combat_penalties_on_core_factor = -0.15
+				training_time_army_factor = -0.15
+			}
+		}
+		# Surrender limit is 0.8 x (1 + sum) clamped to 20%-100%; +0.10 gives 88% (France, -0.5: 48%).
+		# Replaced by the national_sacrifice_for_total_war last stand while nsftw_last_stand_active is set; that value includes this +0.10.
 		BAI_surrender_limit = {
 			picture = generic_morale_bonus
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			modifier = { surrender_limit = 0.25 }
+			modifier = { surrender_limit = 0.10 }
 		}
-		# Stacked on top of the +0.25 for Ethiopia only: its focus/event chain reads surrender_progress.
-		# Net with vanilla ETH -0.15: 0.8 x (1 - 0.15 + 0.25 - 0.4) = 56%.
+		# Stacked on top of the +0.10 for Ethiopia only: its focus/event chain reads surrender_progress.
+		# Net with vanilla ETH -0.15: 0.8 x (1 - 0.15 + 0.10 - 0.25) = 56%.
 		BAI_ethiopia_surrender_limit = {
 			picture = generic_morale_bonus
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			modifier = { surrender_limit = -0.40 }
+			modifier = { surrender_limit = -0.25 }
 		}
 	}
 }

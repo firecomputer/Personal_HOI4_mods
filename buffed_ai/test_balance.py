@@ -43,7 +43,7 @@ def get(block, key):
 
 def check_limit(block, state):
     for key, op, value in block:
-        assert op == '='
+        assert op == '=' or key == 'surrender_progress'
         if key == 'NOT':
             passed = not check_limit(value, state)
         elif key == 'is_ai':
@@ -52,6 +52,13 @@ def check_limit(block, state):
             passed = state['tag'] == value
         elif key == 'any_allied_country':
             passed = any(check_limit(value, ally) for ally in state['allies'])
+        elif key == 'any_enemy_country':
+            passed = any(check_limit(value, enemy) for enemy in state.get('enemies', ()))
+        elif key in ('is_major', 'has_civil_war'):
+            passed = state.get(key, False) == (value == 'yes')
+        elif key == 'surrender_progress':
+            assert op == '>'
+            passed = state.get(key, 0) > float(value)
         elif key == 'has_idea':
             passed = value in state['ideas']
         elif key == 'has_country_flag':
@@ -105,9 +112,28 @@ for ai in (True, False):
             expected = ({'BAI_war_of_exhaustion'} if ai and human_ally else
                         {'BAI_allied_ai_attrition'} if ai else {'BAI_player_army_buff'}) | surrender
             assert s['ideas'] == expected
-# Losing the ETH tag drops the offset but keeps the shared +25%.
+# Losing the ETH tag drops the offset but keeps the shared +10%.
 s = state(tag='ETH'); apply(ai_effect, s); s['tag'] = 'GER'; apply(ai_effect, s)
 assert s['ideas'] == {'BAI_player_army_buff', 'BAI_surrender_limit'}
+# AI majors at war with a player gain the recovery spirit, then homeland defence above 20% surrender progress.
+WAR, HOME = 'BAI_war_against_player', 'BAI_homeland_defence'
+for change, expected in [({}, {WAR}), ({'surrender_progress': 0.2}, {WAR}), ({'surrender_progress': 0.21}, {WAR, HOME}),
+                         ({'is_major': False}, set()), ({'has_civil_war': True}, set()), ({'ai': False}, set()),
+                         ({'enemies': [state(ai=True)]}, set()), ({'enemies': []}, set())]:
+    s = state(ai=True, ideas=[WAR, HOME])
+    s.update({'is_major': True, 'enemies': [state(ai=False)], 'surrender_progress': 0.0 if not change else 0.5}, **change)
+    for _ in range(2):
+        apply(ai_effect, s)
+        assert s['ideas'] & {WAR, HOME} == expected, change
+# The last stand of national_sacrifice_for_total_war replaces the shared surrender bonus and hands it back.
+s = state(ai=True, flags=['nsftw_last_stand_active'], ideas=['BAI_surrender_limit'])
+apply(ai_effect, s); assert 'BAI_surrender_limit' not in s['ideas']
+s['flags'].clear(); apply(ai_effect, s); assert 'BAI_surrender_limit' in s['ideas']
+nsftw_text = (ROOT / 'national_sacrifice_for_total_war/common/scripted_effects/nsftw_scripted_effects.txt').read_text(encoding='utf-8-sig')
+parse(nsftw_text)
+assert re.search(r'set_variable = \{ nsftw_last_stand_surrender = next_stage \}\s+multiply_variable = \{ nsftw_last_stand_surrender = 0\.01 \}\s+add_to_variable = \{ nsftw_last_stand_surrender = 0\.10 \}', nsftw_text)
+assert nsftw_text.count('set_country_flag = nsftw_last_stand_active') == 1
+assert nsftw_text.count('clr_country_flag = nsftw_last_stand_active') == 1
 actions = get(read('buffed_ai/common/on_actions/buffed_ai_on_actions.txt'), 'on_actions')
 assert get(get(get(get(actions, 'on_startup'), 'effect'), 'every_country'), 'BAI_sync_country') == 'yes'
 assert get(get(get(actions, 'on_daily'), 'effect'), 'BAI_sync_country') == 'yes'
@@ -142,9 +168,16 @@ assert player_mods == {
     'land_reinforce_rate': 0.1, 'initiative_factor': 0.15, 'combat_width_factor': -0.35,
     'max_command_power': 50, 'command_power_gain_mult': 0.5, 'factory_energy_consumption': -0.3,
 }
-# +25% clamps ordinary countries to 100% (BASE_SURRENDER_LIMIT 0.8); France's -50% leaves it at 60%.
-# Ethiopia stacks -40% on top: 0.8 x (1 - 0.15 + 0.25 - 0.4) = 56% with its vanilla -15% idea.
-for idea, value in (('BAI_surrender_limit', 0.25), ('BAI_ethiopia_surrender_limit', -0.4)):
+war_mods, home_mods = (dict((k, float(v)) for k, _, v in get(get(ai_ideas, idea), 'modifier')) for idea in (WAR, HOME))
+assert war_mods == {
+    'training_time_army_factor': -0.25, 'mobilization_speed': 0.5, 'experience_loss_factor': -0.5,
+    'production_lack_of_resource_penalty_factor': -0.5, 'production_factory_efficiency_gain_factor': 0.15,
+    'industry_repair_factor': 0.25, 'enemy_army_bonus_air_superiority_factor': -0.15, 'land_reinforce_rate': 0.02,
+}
+assert home_mods == {'army_core_defence_factor': 0.1, 'supply_combat_penalties_on_core_factor': -0.15, 'training_time_army_factor': -0.15}
+# +10% gives ordinary countries 88% (BASE_SURRENDER_LIMIT 0.8); France's -50% leaves it at 48%.
+# Ethiopia stacks -25% on top: 0.8 x (1 - 0.15 + 0.10 - 0.25) = 56% with its vanilla -15% idea.
+for idea, value in (('BAI_surrender_limit', 0.1), ('BAI_ethiopia_surrender_limit', -0.25)):
     assert dict((k, float(v)) for k, _, v in get(get(ai_ideas, idea), 'modifier')) == {'surrender_limit': value}
 assert 'surrender_limit' not in mods and 'surrender_limit' not in player_mods
 laws = read('buffed_ai/common/occupation_laws/buffed_ai_occupation_laws.txt')
