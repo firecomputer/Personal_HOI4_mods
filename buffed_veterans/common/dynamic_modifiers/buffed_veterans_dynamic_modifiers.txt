@@ -17,9 +17,6 @@ buffed_veterans_player_modifier = {
 
 # ---------------------------------------------------------------------------
 # Staged progression (player only). Swapped in/out by buffed_veterans_update_stages.
-#   1936      : penalty full
-#   1937.1.1  : penalty half
-#   1938.1.1  : penalty removed
 #   1940.1.1  : industry base
 #   1941.1.1  : army base
 #   1942.1.1  : air base
@@ -27,20 +24,16 @@ buffed_veterans_player_modifier = {
 #   1944.1.1  : all four upgraded to final (final / base = 2.0x ~ 3.0x)
 # ---------------------------------------------------------------------------
 
+# Legacy 1936-37 industry penalties, no longer applied. Kept as disabled stubs so
+# buffed_veterans_update_stages can remove them from saves that still carry them.
 buffed_veterans_penalty_full = {
-	enable = { buffed_veterans_is_player_country = yes }
+	enable = { always = no }
 	icon = GFX_idea_generic_economic_crisis
-
-	industrial_capacity_factory = -0.40
-	production_factory_max_efficiency_factor = -0.04
 }
 
 buffed_veterans_penalty_half = {
-	enable = { buffed_veterans_is_player_country = yes }
+	enable = { always = no }
 	icon = GFX_idea_generic_economic_crisis
-
-	industrial_capacity_factory = -0.20
-	production_factory_max_efficiency_factor = -0.02
 }
 
 # --- Industry (1940) -------------------------------------------------------

@@ -12,7 +12,7 @@ on_actions = {
 		}
 	}
 
-	# Staged penalty/buff: checked daily so each event fires on its exact date.
+	# Staged buffs: checked daily so each event fires on its exact date.
 	on_daily = {
 		effect = {
 			if = {

@@ -3,39 +3,6 @@ add_namespace = buffed_veterans
 # Modifiers are applied by buffed_veterans_update_stages before the event fires.
 # Options only show them via effect_tooltip.
 
-# 1937: penalty halved
-country_event = {
-	id = buffed_veterans.1
-	title = buffed_veterans.1.t
-	desc = buffed_veterans.1.d
-	picture = GFX_report_event_generic_construction_site
-	is_triggered_only = yes
-
-	option = {
-		name = buffed_veterans.1.a
-		effect_tooltip = {
-			remove_dynamic_modifier = { modifier = buffed_veterans_penalty_full }
-			add_dynamic_modifier = { modifier = buffed_veterans_penalty_half }
-		}
-	}
-}
-
-# 1938: penalty removed
-country_event = {
-	id = buffed_veterans.2
-	title = buffed_veterans.2.t
-	desc = buffed_veterans.2.d
-	picture = GFX_report_event_generic_factory
-	is_triggered_only = yes
-
-	option = {
-		name = buffed_veterans.2.a
-		effect_tooltip = {
-			remove_dynamic_modifier = { modifier = buffed_veterans_penalty_half }
-		}
-	}
-}
-
 # 1940: industry
 country_event = {
 	id = buffed_veterans.3
