@@ -508,7 +508,7 @@ set_variable = { SOV_national_academy_of_sciences_construction_time = 180 } #MOD
 set_variable = { SOV_academies_required_for_atomic_bomb_project = 7 } #Number of academies of sciences required to pick focus Soviet Atomic Bomb Project
 
 #THIRD FIVE YEAR PLAN FACTORY REQUIREMENTS
-set_variable = { SOV_fyp_factory_requirement_tier_1 = 100 }
+set_variable = { SOV_fyp_factory_requirement_tier_1 = 88 } #MOD: 100 -> 88. Start 85 + Heavy Industry 4 = 89, reachable without conquest
 set_variable = { SOV_fyp_factory_requirement_tier_2 = 120 }
 set_variable = { SOV_fyp_factory_requirement_tier_3 = 130 }
 set_variable = { SOV_fyp_factory_requirement_tier_4 = 150 }
@@ -907,7 +907,7 @@ add_ideas = {
 	SOV_five_year_plan_momentum
 	SOV_mass_mobilization_readiness
 }
-set_variable = { SOV_reserved_civilian_factories = 30 }
+set_variable = { SOV_reserved_civilian_factories = 15 }
 add_dynamic_modifier = { modifier = SOV_planned_economy_burden_dynamic_modifier }
 if = {
 	limit = { date < 1939.1.1 }
@@ -1209,7 +1209,7 @@ if = {
 	complete_national_focus = SOV_baltic_security #35 -> 1939
 
 	#FYP NS
-	set_variable = { SOV_reserved_civilian_factories = 5 }
+	set_variable = { SOV_reserved_civilian_factories = 4 }
 	add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 }
 	add_to_variable = { SOV_fyp_consumer_goods_factor = 0.10 }
 	remove_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier }

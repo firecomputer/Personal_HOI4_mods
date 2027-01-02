@@ -7,3 +7,21 @@ SOV_return_one_reserved_civilian_factory = {
 		}
 	}
 }
+
+SOV_return_four_reserved_civilian_factories = {
+	custom_effect_tooltip = SOV_return_reserved_factories_4_tt
+	hidden_effect = {
+		add_to_variable = { SOV_reserved_civilian_factories = -4 }
+		# Total refunds exceed the initial reserve: never go negative (would grant free factories)
+		clamp_variable = { var = SOV_reserved_civilian_factories min = 0 }
+	}
+}
+
+SOV_return_three_reserved_civilian_factories = {
+	custom_effect_tooltip = SOV_return_reserved_factories_3_tt
+	hidden_effect = {
+		add_to_variable = { SOV_reserved_civilian_factories = -3 }
+		# Total refunds exceed the initial reserve: never go negative (would grant free factories)
+		clamp_variable = { var = SOV_reserved_civilian_factories min = 0 }
+	}
+}

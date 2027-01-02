@@ -141,13 +141,17 @@ def main() -> None:
 
     early_industry = idea_block(ideas, "SOV_five_year_plan_momentum")
     for modifier in (
-        "production_speed_buildings_factor = -0.40",
-        "industrial_capacity_factory = -0.35",
-        "political_power_factor = -0.30",
-        "research_speed_factor = -0.25",
-        "stability_factor = -0.10",
+        "production_factory_efficiency_gain_factor = -0.35",
+        "production_factory_max_efficiency_factor = -0.10",
+        "political_power_factor = -0.15",
+        "research_speed_factor = -0.15",
+        "production_lack_of_resource_penalty_factor = 0.25",
     ):
         assert modifier in early_industry
+    # These stack with other playset mods down to zero construction/output
+    for block in (early_industry, idea_block(ideas, "SOV_five_year_plan_recovery")):
+        for modifier in ("production_speed_buildings_factor", "industrial_capacity_factory", "consumer_goods_factor", "stability_factor"):
+            assert modifier not in block
 
 
     recovering_army = idea_block(ideas, "SOV_mass_mobilization_recovery")
@@ -287,12 +291,13 @@ def main() -> None:
             assert f" {key}:0" in localization
 
     expected_industry_refunds = {
-        "SOV_infrastructure_effort_nsb": -3,
-        "SOV_finish_the_five_year_plan": -4,
-        "SOV_third_five_year_plan": -5,
+        "SOV_infrastructure_effort_nsb": "four",
+        "SOV_heavy_industry": "four",
+        "SOV_finish_the_five_year_plan": "three",
+        "SOV_third_five_year_plan": "four",
     }
     for focus_id, amount in expected_industry_refunds.items():
-        assert f"SOV_reserved_civilian_factories = {amount}" in focus_block(focuses, focus_id)
+        assert f"SOV_return_{amount}_reserved_civilian_factories = yes" in focus_block(focuses, focus_id)
 
     for focus_id in (
         "SOV_heavy_industry",
@@ -333,8 +338,9 @@ def main() -> None:
     assert "SOV_reserved_civilian_factories = 0" in fourth_plan
     assert "remove_dynamic_modifier = { modifier = SOV_planned_economy_burden_dynamic_modifier }" in fourth_plan
 
-    assert "SOV_reserved_civilian_factories = 30" in history
-    assert "SOV_reserved_civilian_factories = 5" in history
+    assert "SOV_reserved_civilian_factories = 15" in history
+    assert "SOV_fyp_factory_requirement_tier_1 = 88 }" in history
+    assert "SOV_reserved_civilian_factories = 4" in history
     assert "add_dynamic_modifier = { modifier = SOV_planned_economy_burden_dynamic_modifier }" in history
     assert "limit = { date < 1939.1.1 }" in history
     assert "add_ideas = SOV_prewar_diplomatic_restraint" in history
@@ -346,6 +352,7 @@ def main() -> None:
 
     effects = (ROOT / "common/scripted_effects/zz_sov_planned_economy_effects.txt").read_text()
     assert "check_variable = { SOV_reserved_civilian_factories > 0 }" in effects
+    assert effects.count("clamp_variable = { var = SOV_reserved_civilian_factories min = 0 }") == 2
 
     for path in (
         ROOT / "common/national_focus/soviet.txt",
@@ -429,7 +436,7 @@ def main() -> None:
         for key in ("SOV_FYW_protracted_war", "SOV_FYW_occupied_resistance", "sov_fyw_war.1.t", "sov_fyw_war.1.d", "sov_fyw_war.1.a"):
             assert f" {key}:" in loc, (lang, key)
         buffs = (ROOT / f"localisation/{lang}/zz_sov_national_buffs_l_{lang}.yml").read_text(encoding="utf-8-sig")
-        assert buffs.count("[?SOV_reserved_civilian_factories|0]") == 6, lang
+        assert buffs.count("[?SOV_reserved_civilian_factories|0]") == 5, lang
 
 
     # 2026-12-04: 보병장비 회복 대책 (사용자 지정값)
@@ -454,7 +461,17 @@ def main() -> None:
     category = (ROOT / "common/decisions/categories/zz_sov_republic_industrialization_categories.txt").read_text()
     assert "has_completed_focus = SOV_finish_the_five_year_plan" in category
     republics = ("UKR", "BLR", "GEO", "AZR", "ARM", "KAZ", "UZB", "TMS", "KYR", "TAJ")
-    assert decisions.count("cost = 90") == len(republics)
+    for line in (
+        "cost = 60\n",
+        "days_remove = 90\n",
+        "civilian_factory_use = 3\n",
+        "num_of_civilian_factories_available_for_projects > 2\n",
+        "check_variable = { SOV_FYW_republic_industry_active < 3 }",
+        "add_to_variable = { SOV_FYW_republic_industry_active = 1 }",
+        "add_to_variable = { SOV_FYW_republic_industry_active = -1 }",
+    ):
+        assert decisions.count(line) == len(republics), line
+    assert decisions.count("{") == decisions.count("}")
     for tag in republics:
         assert f"check_variable = {{ SOV_FYW_republic_industry_{tag} < 3 }}" in decisions, tag
         block = build[build.index(f"SOV_FYW_republic_build_{tag} = {{"):].split("\n}\n", 1)[0]
